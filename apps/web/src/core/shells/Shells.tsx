@@ -1,9 +1,11 @@
-// The four shells of spec 4.3. Plain markup until Raisa's core/ui primitives are wired in.
+// The four shells of spec 4.3.
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import { session } from '../store';
+import { LanguageToggle, PrototypeRibbon, Toaster } from '../ui';
 import { EXIT_FLAG, QuickExit } from './QuickExit';
 import { useHead } from './head';
-import { session } from './vault';
 
 /** Intake and entry screens reachable while locked. After a QuickExit only `/app` and `/app/unlock` stay open. */
 const OPEN = ['/app', '/app/start', '/app/danger', '/app/age', '/app/child', '/app/pin', '/app/unlock'];
@@ -47,8 +49,15 @@ export function AppShell() {
   }, []);
   return (
     <div className="min-h-dvh bg-paper text-ink">
-      <QuickExit />
+      <header className="sticky top-0 z-40 bg-paper pt-[env(safe-area-inset-top)]">
+        <PrototypeRibbon />
+        <div className="mx-auto flex max-w-app items-center justify-between gap-2 px-3 py-2">
+          <LanguageToggle />
+          <QuickExit />
+        </div>
+      </header>
       <Guarded />
+      <Toaster />
     </div>
   );
 }
@@ -59,6 +68,7 @@ export function PublicShell() {
   return (
     <div className="min-h-dvh bg-paper text-ink">
       <Outlet />
+      <Toaster />
     </div>
   );
 }
@@ -66,12 +76,14 @@ export function PublicShell() {
 /** `/partner/*`, `/dashboard`: dark workbench with a "simulated" ribbon. */
 export function PartnerShell() {
   useHead('DeepTrace · Partner', '/icons/deeptrace.svg');
+  const { i18n } = useTranslation();
   return (
     <div className="min-h-dvh bg-night text-paper">
       <div role="note" className="bg-accent px-4 py-1 text-center text-sm text-ink">
-        {document.documentElement.lang === 'bn' ? 'পার্টনার ভিউ · সিমুলেটেড' : 'Partner view · simulated'}
+        {i18n.language === 'bn' ? 'পার্টনার ভিউ · সিমুলেটেড' : 'Partner view · simulated'}
       </div>
       <Outlet />
+      <Toaster />
     </div>
   );
 }

@@ -12,7 +12,14 @@
 - Tests: T-ROUTES; `p0-taeen.spec.ts` 8 pass, the protected-placeholder test skips until the vault is merged
   (it passed with a stand-in vault).
 
-## Left for wiring after the merges
+## Wired after the merges (7 Dec, PR #5)
+- Direct imports of the vault, theme, fonts, i18n and `core/demo/dev` (window.__dt); `shells/vault.ts` removed.
+- App shell: sticky top bar with PrototypeRibbon, LanguageToggle and QuickExit (Button `ink`); Toaster in the app, public and partner shells.
+- Placeholders use each module's `placeholder` string; Playwright also starts the API.
+- Node 20 test fix in `vitest.setup.ts` (jsdom ArrayBuffers and Web Crypto).
+- Still open for P1 entry: clear `dt.exit` on a successful unlock and on Start at `/app`.
+
+## (Was) left for wiring after the merges
 - Direct imports of `core/store/session` (Sara), `core/theme` and `core/i18n` (Raisa); Raisa's LanguageToggle,
   PrototypeRibbon and QuickExit button variant in the shells; the API in Playwright's webServer list (Salwa).
 

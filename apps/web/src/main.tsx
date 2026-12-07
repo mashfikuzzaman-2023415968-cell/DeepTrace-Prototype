@@ -1,11 +1,13 @@
-// Entry point: theme, fonts and i18n (p0-raisa, found by glob so the spine builds before they exist), then the router.
+// Entry point: Tailwind, theme and fonts, i18n, the dev/demo scenario hook, then the router.
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router-dom';
 import './core/shells/base.css';
+import './core/theme/tokens.css';
+import './core/theme/fonts';
+import './core/i18n';
+import './core/demo/dev'; // installs window.__dt only in dev or with ?demo=1
 import { buildRouter } from './core/router';
-
-import.meta.glob(['./core/theme/tokens.css', './core/theme/fonts.ts', './core/i18n/index.ts'], { eager: true });
 
 const router = buildRouter(); // once: StrictMode renders twice and each router owns a history listener
 
