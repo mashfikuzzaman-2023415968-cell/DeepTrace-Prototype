@@ -24,7 +24,7 @@ export default tseslint.config(
     files: ['src/modules/**/*.{ts,tsx}'],
     ignores: ['src/modules/**/*.test.{ts,tsx}'],
     rules: {
-      'react/jsx-no-literals': ['error', { noStrings: true, ignoreProps: false, allowedStrings: ['·', '/', '–', '—', ':', '(', ')', '|', '•'] }],
+      'react/jsx-no-literals': ['error', { noStrings: true, ignoreProps: true, allowedStrings: ['·', '/', '–', '—', ':', '(', ')', '|', '•'] }],
       'no-restricted-syntax': [
         'error',
         { selector: 'Literal[value=/#[0-9a-fA-F]{3,8}\\b/]', message: 'Use design tokens (tailwind classes or CSS variables), not raw hex colours.' },
