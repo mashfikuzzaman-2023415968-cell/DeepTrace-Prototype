@@ -31,6 +31,11 @@ class BodyGuard:
         if scope["type"] != "http":  # lifespan (and websockets, which we do not serve) pass untouched
             return await self.app(scope, receive, send)
 
+        # A repeated framing header is refused outright: the guard and the framework could each read a different
+        # copy (Starlette reads the first), so "image/png" + "application/json" would otherwise slip through.
+        names = [k.decode("latin-1").lower() for k, _ in scope["headers"]]
+        if any(names.count(h) > 1 for h in ("content-type", "content-length", "transfer-encoding")):
+            return await _reject(send, 415, "Repeated content headers")
         headers = {k.decode("latin-1").lower(): v.decode("latin-1") for k, v in scope["headers"]}
         content_type = headers.get("content-type", "")
         declared = headers.get("content-length", "")

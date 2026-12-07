@@ -32,6 +32,13 @@ def test_body_without_content_type_is_415(client, echo):
     assert r.status_code == 415
 
 
+def test_duplicate_content_type_is_415(client, echo):
+    """Security review finding: image/png first (what Starlette reads) + application/json last must not pass."""
+    r = client.post("/api/_test/echo", content=b"\x89PNG\r\n\x1a\n",
+                    headers=[("content-type", "image/png"), ("content-type", "application/json")])
+    assert r.status_code == 415
+
+
 def test_json_body_over_64kb_is_413(client, echo):
     body = b'{"sha256": "' + b"a" * (65_537 - 14) + b'"}'
     assert len(body) == 65_537

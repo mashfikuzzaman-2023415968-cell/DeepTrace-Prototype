@@ -32,6 +32,7 @@ export interface SeedSession { setPin(pin: string): Promise<void>; unlock(pin: s
 type Bus = { emit(k: 'demo:loaded', p: { scenario: ScenarioId }): void };
 type Manifest = { id: string; demo?: { contribute(caseId: string, s: ScenarioId): Promise<void> } };
 
+/** The demo PIN of every seeded case (spec 5.1). */
 export const DEMO_PIN = '2468';
 // DEMO ONLY: the API's default secret (apps/api/app/core/settings.py), so a seeded receipt verifies on the demo server.
 const DEMO_RECEIPT_SECRET = 'demo-only-secret';

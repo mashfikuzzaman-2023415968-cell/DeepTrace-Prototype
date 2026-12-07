@@ -91,6 +91,7 @@ class WatchRequest(Strict):
 
 
 class WatchResponse(Strict):
+    """Id of the server-side watchlist; DELETE it to stop monitoring."""
     watchId: str
 
 
@@ -111,6 +112,7 @@ class LinkWatchRequest(Strict):
 
 
 class LinkWatchResult(Strict):
+    """Whether one case URL is still live (status only, nothing downloaded)."""
     url: str
     status: Literal["live", "removed", "unknown"]
     checkedAt: ISODate
@@ -119,6 +121,7 @@ class LinkWatchResult(Strict):
 
 # --- referral (p3-sara) ---------------------------------------------------------------------------------
 class EvidenceContext(Strict):
+    """Where and when the survivor saw an item (contracts.ts EvidenceContext)."""
     url: str | None = None
     platform: Platform | None = None
     account: str | None = None
@@ -136,6 +139,7 @@ class PackEvidence(Strict):
 
 
 class PackRegistry(Strict):
+    """One registry line of a pack summary, always with its single label."""
     label: RegistryLabel
     platform: Platform
     username: str | None = None
@@ -161,6 +165,7 @@ class HandoverCreate(Strict):
 
 
 class HandoverCreated(Strict):
+    """POST /referral/handovers response: the one-time, expiring link."""
     id: str
     token: str
     expiresAt: ISODate
@@ -173,6 +178,7 @@ class AckRequest(Strict):
 
 
 class Ack(Strict):
+    """A partner acknowledgement; simulated in the prototype."""
     at: ISODate
     by: str
     note: str
