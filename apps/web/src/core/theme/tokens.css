@@ -1,0 +1,83 @@
+/* Design tokens (spec 6.1, 6.2, 6.3). tailwind.config.ts maps its colour, font and radius names to these variables. */
+:root {
+  --paper: #f6f3ec;
+  --surface: #ffffff;
+  --ink: #101512;
+  --ink-muted: #4b5a52;
+  --line: #ddd8cc; /* decorative dividers only, never a control border */
+  --edge: #6f7f75; /* input and control borders */
+  --primary: #0e4d3a;
+  --primary-hover: #0a3a2b;
+  --primary-soft: #e2efe8;
+  --night: #0b100d;
+  --night-muted: #a8b8ae;
+  --accent: #e8a33d; /* never text on light */
+  --accent-ink: #8a5a00;
+  --danger: #b3261e;
+  --warn-bg: #fbefd5;
+  --danger-bg: #fbe9e7;
+
+  --font-display: 'Source Serif 4 Variable', Georgia, serif;
+  --font-ui: 'Inter', system-ui, sans-serif;
+  --leading-body: 1.55;
+
+  color-scheme: light;
+}
+
+/* Bangla: its own families, about 10 percent more line-height, never letter-spacing, italics or caps (6.2). */
+html[lang='bn'] {
+  --font-display: 'Noto Serif Bengali', 'Source Serif 4 Variable', serif;
+  --font-ui: 'Hind Siliguri', 'Inter', system-ui, sans-serif;
+  --leading-body: 1.7;
+}
+html[lang='bn'] * {
+  letter-spacing: normal !important;
+  font-style: normal !important;
+  text-transform: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 16px; /* 16 minimum in /app; inputs 16 so iOS does not zoom */
+  line-height: var(--leading-body);
+  overflow-x: hidden;
+}
+
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+
+/* Focus ring: 3 px primary, offset 2 (6.3 rule 8). */
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.2s !important;
+  }
+}
