@@ -1,0 +1,4 @@
+/* Tailwind layers. Colour variables and fonts come from core/theme (p0-raisa). */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
