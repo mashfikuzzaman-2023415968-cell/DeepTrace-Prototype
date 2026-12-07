@@ -2,7 +2,8 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { bus } from '../events';
-import { session } from './vault';
+import { session } from '../store';
+import { Button } from '../ui';
 
 /** localStorage flag set by QuickExit; cleared by a successful unlock or by Start on `/app`. Neutral name on purpose. */
 export const EXIT_FLAG = 'dt.exit';
@@ -31,17 +32,13 @@ function useEscTwice() {
   }, []);
 }
 
-/** The always-visible exit button, top right of every app screen. Ink, never red (spec 6). */
+/** The exit button in the app shell's sticky top bar, so it is visible on every app screen. Ink, never red (spec 6). */
 export function QuickExit() {
   const { t } = useTranslation('core');
   useEscTwice();
   return (
-    <button
-      type="button"
-      onClick={quickExit}
-      className="fixed right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-50 min-h-11 min-w-11 rounded-input bg-ink px-4 text-paper font-ui"
-    >
-      {t('exit', { defaultValue: 'Exit' })}
-    </button>
+    <Button variant="ink" onClick={quickExit} className="px-4">
+      {t('exit')}
+    </Button>
   );
 }
