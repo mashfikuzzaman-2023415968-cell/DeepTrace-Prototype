@@ -5,7 +5,9 @@
  * never throws into the UI.
  */
 
-export const MAX_BODY = 65_536; // bytes; the server refuses more with 413
+/** Largest body ever sent, in bytes; the server refuses more with 413 (spec 4.5). */
+export const MAX_BODY = 65_536;
+/** Give up after 8 s, so a weak connection never leaves the survivor waiting on a spinner. */
 export const TIMEOUT_MS = 8_000;
 
 /** What every call returns: data on success, a reason otherwise. */

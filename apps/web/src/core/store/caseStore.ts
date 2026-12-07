@@ -21,7 +21,10 @@ const emit = (k: string, p: object = {}) => bus?.emit(k, p);
 const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no 0/O, 1/I/L: easy to read aloud and type
 
 // --- encrypted row helpers ---------------------------------------------------------------------------------
+/** Writes one encrypted row. Refuses to overwrite a row that belongs to another case (FR-14.5: cases never mix). */
 async function put(t: TableName, id: string, caseId: string, value: unknown): Promise<void> {
+  const existing = await table(t).get(id);
+  if (existing && existing.caseId !== caseId) throw new Error('row belongs to another case');
   const { iv, ct } = await sealJson(currentKey(), value);
   await table(t).put({ id, caseId, iv, ct });
 }
@@ -199,9 +202,7 @@ export const caseStore = {
 
   /** Adds or replaces a registry entry of the active case. */
   async upsertRegistry(e: Omit<RegistryEntry, 'caseId' | 'id'> & { id?: string }): Promise<RegistryEntry> {
-    const caseId = await requireCase();
-    const existing = e.id ? await table('registry').get(e.id) : undefined;
-    if (existing && existing.caseId !== caseId) throw new Error('registry entry belongs to another case');
+    const caseId = await requireCase(); // `put` refuses an id that belongs to another case
     const entry: RegistryEntry = { ...e, id: e.id ?? crypto.randomUUID(), caseId };
     await put('registry', entry.id, caseId, entry);
     emit('registry:changed', { id: entry.id });

@@ -149,3 +149,13 @@ describe('privacy rules', () => {
     expect(await caseStore.verifyCustody()).toEqual({ ok: true });
   });
 });
+
+describe('case isolation on every write', () => {
+  it('no write can overwrite a row of another case', async () => {
+    await freshCase();
+    await caseStore.upsertNodes([{ id: 'n1', caseId: 'x', kind: 'post', platform: 'facebook', label: 'a', firstSeenAt: '2026-12-01T00:00:00.000Z', simulated: false }]);
+    await caseStore.createCase('bn'); // case B
+    await expect(caseStore.upsertNodes([{ id: 'n1', caseId: 'x', kind: 'post', platform: 'facebook', label: 'b', firstSeenAt: '2026-12-01T00:00:00.000Z', simulated: false }])).rejects.toThrow();
+    expect((await caseStore.getGraph()).nodes).toEqual([]);
+  });
+});

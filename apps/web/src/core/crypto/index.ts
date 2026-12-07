@@ -4,7 +4,8 @@
  * random 12-byte IV, so the same data never encrypts to the same bytes twice.
  */
 
-export const PBKDF2_ITERATIONS = 210_000; // OWASP 2023 guidance for PBKDF2-HMAC-SHA256
+/** PBKDF2 rounds (spec 3.1): slows down guessing a PIN from a copied database (OWASP 2023 guidance). */
+export const PBKDF2_ITERATIONS = 210_000;
 /** Bytes backed by a plain ArrayBuffer, the type Web Crypto accepts (TypeScript 5.9). */
 export type Bytes = Uint8Array<ArrayBuffer>;
 const enc = new TextEncoder();
