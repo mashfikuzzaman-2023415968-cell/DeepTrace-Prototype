@@ -1,3 +1,106 @@
 {
-  "placeholder": "Coming in phase 1"
+  "hub": {
+    "title": "Seal evidence",
+    "body": "Keep the fingerprint of a picture or screenshot on this phone. The picture is never sent."
+  },
+  "seal": {
+    "title": "Seal evidence",
+    "titleThreat": "Seal the threatening messages",
+    "privacy": "The picture stays on your phone. We keep only a \"fingerprint\".",
+    "pick": "Pick a picture or screenshot",
+    "linkOnly": "Add a link only",
+    "pickHint": "The picture is blurred at first.",
+    "checking": "Checking on this phone…",
+    "checkFirst": "The first time takes a moment.",
+    "hidden": "Hidden to protect you.",
+    "hiddenWhy": "The check on this phone could not confirm that this picture is safe.",
+    "shown": "The check on this phone found no nudity.",
+    "shownWhy": "The check can be wrong. You can keep the picture hidden.",
+    "show": "Show picture",
+    "hide": "Hide picture",
+    "contextTitle": "Where did you see it? (optional)",
+    "seal": "Seal",
+    "reassure": "It is not your fault. The decision is yours.",
+    "fingerprint": "Fingerprint",
+    "sealedBody": "Your evidence is kept safe on this phone. You can decide about reporting later.",
+    "receiptTitle": "Time receipt",
+    "receiptBody": "Sends only the fingerprint. Never the picture.",
+    "receiptGet": "Get a time receipt",
+    "receiptSending": "Sending…",
+    "receiptOk": "Receipt received.",
+    "receiptFailed": "No receipt right now. Your evidence is still safe on this phone.",
+    "sealAnother": "Seal another",
+    "viewEvidence": "View evidence",
+    "couldNotRead": "We could not read this file. Try a screenshot instead.",
+    "failed": "We could not seal this. Try again."
+  },
+  "ctx": {
+    "link": "Link",
+    "linkHint": "A public link to the post or profile. Nothing is sent until you say so.",
+    "linkError": "This does not look like a link.",
+    "platform": "Platform",
+    "account": "Account",
+    "accountHint": "For example @name",
+    "firstSeen": "First seen",
+    "caption": "Caption",
+    "captionHint": "Only if you want to. Do not write names or addresses."
+  },
+  "platform": {
+    "facebook": "Facebook",
+    "telegram": "Telegram",
+    "whatsapp": "WhatsApp",
+    "imo": "imo",
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "x": "X",
+    "website": "Website",
+    "other": "Other"
+  },
+  "kind": {
+    "image": "Picture",
+    "screenshot": "Screenshot",
+    "link": "Link",
+    "message": "Message"
+  },
+  "picture": {
+    "none": "No picture was kept."
+  },
+  "list": {
+    "title": "Evidence",
+    "empty": "Nothing is sealed yet.",
+    "emptyBody": "Start with a screenshot or a picture.",
+    "sealMore": "Seal more",
+    "receipt": "Time receipt",
+    "showPictures": "Show pictures",
+    "hidePictures": "Hide pictures"
+  },
+  "detail": {
+    "fingerprints": "Fingerprints",
+    "copy": "Copy",
+    "copySha": "Copy SHA-256",
+    "copyPhash": "Copy pHash",
+    "copied": "Copied.",
+    "copyFailed": "Could not copy.",
+    "context": "Where you saw it",
+    "nothing": "Nothing added.",
+    "history": "Record history",
+    "chainOk": "Chain intact",
+    "chainBroken": "Chain broken",
+    "receipt": "Time receipt",
+    "serverTime": "Server time",
+    "signature": "Signature",
+    "signals": "Run signal check",
+    "missing": "This evidence is no longer on this phone."
+  },
+  "action": {
+    "sealed": "Sealed",
+    "context_added": "Details added",
+    "receipt_attached": "Time receipt attached",
+    "signal_run": "Signal check run",
+    "included_in_pack": "Added to pack",
+    "excluded_from_pack": "Removed from pack",
+    "exported": "Exported",
+    "match_approved": "Match approved",
+    "deleted": "Deleted"
+  }
 }

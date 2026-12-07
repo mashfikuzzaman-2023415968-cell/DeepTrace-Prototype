@@ -9,6 +9,8 @@ const manifest: ModuleManifest = {
     { path: '/app/evidence/:id', shell: 'app', load: () => import('./pages/EvidenceIdPage') },
   ],
   i18n: { en: () => import('./i18n/en.json'), bn: () => import('./i18n/bn.json') },
+  // The hub (entry module) shows one tile per manifest, in order; sealing is the first thing a survivor does.
+  hubTiles: [{ order: 10, route: '/app/seal', icon: 'Fingerprint', titleKey: 'hub.title', bodyKey: 'hub.body' }],
 };
 
 export default manifest;
