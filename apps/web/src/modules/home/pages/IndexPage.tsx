@@ -1,6 +1,42 @@
-import Placeholder from '@/core/shells/Placeholder';
+// `/`: the public homepage, 13 sections of spec 7 in order. English by default unless a language was chosen.
+import { useTranslation } from 'react-i18next';
+import { CtaBand } from '../components/CtaBand';
+import { Faq } from '../components/Faq';
+import { HeroImageCard } from '../components/HeroImageCard';
+import { HighlightsCarousel } from '../components/HighlightsCarousel';
+import { HowItWorks } from '../components/HowItWorks';
+import { InstitutionOffer } from '../components/InstitutionOffer';
+import { LawCards } from '../components/LawCards';
+import { LoopSteps } from '../components/LoopSteps';
+import { NumbersBand } from '../components/NumbersBand';
+import { Promises } from '../components/Promises';
+import { SiteFooter } from '../components/SiteFooter';
+import { SiteNav } from '../components/SiteNav';
+import { SpreadMiniMap } from '../components/SpreadMiniMap';
+import { ValueTabs } from '../components/ValueTabs';
 
-/** /: placeholder until phase 1. Replace this file; keep the default export. */
+/** The homepage. Waits for the `home` strings so no raw keys flash on first load. */
 export default function IndexPage() {
-  return <Placeholder />;
+  const { ready } = useTranslation('home');
+  if (!ready) return null;
+  return (
+    <div className="min-h-svh overflow-x-clip bg-paper">
+      <SiteNav />
+      <main>
+        <HeroImageCard />
+        <HighlightsCarousel />
+        <NumbersBand />
+        <HowItWorks />
+        <SpreadMiniMap />
+        <LoopSteps />
+        <LawCards />
+        <Promises />
+        <ValueTabs />
+        <InstitutionOffer />
+        <Faq />
+        <CtaBand />
+      </main>
+      <SiteFooter />
+    </div>
+  );
 }
