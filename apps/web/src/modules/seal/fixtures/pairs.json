@@ -1,0 +1,99 @@
+{
+  "pictures": {
+    "original.png": "bbe9c016ed9344ac",
+    "reencode-q60.jpg": "bbe9c016ed9344ac",
+    "crop.png": "bbe9c016e99344ec",
+    "crop-90.png": "93e9dc06e913e58c",
+    "screenshot-of-screenshot.png": "bf3bc0803e3fe1c0",
+    "unrelated-1.png": "992566ca5ac99da5",
+    "unrelated-2.png": "c6c69939e9c61617",
+    "unrelated-3.png": "b35c8c1c71269be9",
+    "unrelated-4.png": "817be77b2c841d45"
+  },
+  "pairs": [
+    {
+      "a": "original.png",
+      "b": "reencode-q60.jpg",
+      "expect": "likely",
+      "hamming": 0
+    },
+    {
+      "a": "original.png",
+      "b": "crop.png",
+      "expect": "likely",
+      "hamming": 2
+    },
+    {
+      "a": "original.png",
+      "b": "crop-90.png",
+      "expect": "possible",
+      "hamming": 12
+    },
+    {
+      "a": "original.png",
+      "b": "screenshot-of-screenshot.png",
+      "expect": "notRecognised",
+      "hamming": 26
+    },
+    {
+      "a": "original.png",
+      "b": "unrelated-1.png",
+      "expect": "unrelated",
+      "hamming": 32
+    },
+    {
+      "a": "original.png",
+      "b": "unrelated-2.png",
+      "expect": "unrelated",
+      "hamming": 34
+    },
+    {
+      "a": "original.png",
+      "b": "unrelated-3.png",
+      "expect": "unrelated",
+      "hamming": 30
+    },
+    {
+      "a": "original.png",
+      "b": "unrelated-4.png",
+      "expect": "unrelated",
+      "hamming": 32
+    },
+    {
+      "a": "unrelated-1.png",
+      "b": "unrelated-2.png",
+      "expect": "unrelated",
+      "hamming": 42
+    },
+    {
+      "a": "unrelated-1.png",
+      "b": "unrelated-3.png",
+      "expect": "unrelated",
+      "hamming": 34
+    },
+    {
+      "a": "unrelated-1.png",
+      "b": "unrelated-4.png",
+      "expect": "unrelated",
+      "hamming": 26
+    },
+    {
+      "a": "unrelated-2.png",
+      "b": "unrelated-3.png",
+      "expect": "unrelated",
+      "hamming": 32
+    },
+    {
+      "a": "unrelated-2.png",
+      "b": "unrelated-4.png",
+      "expect": "unrelated",
+      "hamming": 30
+    },
+    {
+      "a": "unrelated-3.png",
+      "b": "unrelated-4.png",
+      "expect": "unrelated",
+      "hamming": 32
+    }
+  ]
+}
