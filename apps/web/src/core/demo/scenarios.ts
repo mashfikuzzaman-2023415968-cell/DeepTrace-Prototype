@@ -4,10 +4,13 @@
  * `expectedRules` and `expectedSteps` are copied from the 5.1 table so P1's tests can assert them literally.
  */
 import type {
-  DistNode, EdgeLabel, EvidenceItem, LadderStep, RegistryEntry, RouteExtras, RuleId, ScenarioId, TriageAnswers,
+  DistNode, EdgeLabel, EvidenceItem, LadderStep, ModuleId, RegistryEntry, RouteExtras, RuleId, ScenarioId, TriageAnswers,
 } from '../contracts';
 import type { DemoHashKey } from './hashes';
 import s1Screenshot from './img/s1-screenshot.png';
+import s2Threat1 from './img/s2-threat-1.png';
+import s2Threat2 from './img/s2-threat-2.png';
+import s4Threat from './img/s4-threat.png';
 import s5Screenshot from './img/s5-screenshot.png';
 
 /** An evidence item before it has a case: `picture` is a bundled PNG (its blob is sealed), `phashKey` names its demo hash. */
@@ -35,6 +38,8 @@ export interface ScenarioRecords {
   nodes: SeedNode[];
   edges: SeedEdge[];
   ladder: LadderStep[];
+  /** Module data written with `caseStore.setExt` (for example S4's `threat.paid`). */
+  ext?: Partial<Record<ModuleId, unknown>>;
 }
 
 /** One scenario: who it is (fictional), what they answered, where the app opens, what the rules must give. */
@@ -46,7 +51,7 @@ export interface Scenario {
   opensAt: string;
   expectedRules: RuleId[];
   expectedSteps: string[];
-  records: ScenarioRecords | null; // null: records not seeded yet (S2, S4, S6 arrive in late P0)
+  records: ScenarioRecords | null; // null only for S3, which stores nothing
 }
 
 /** Triage with the defaults of an intake where the question was skipped. */
@@ -111,6 +116,45 @@ const s5Records: ScenarioRecords = {
   ladder: ladder({ pcsw_complaint: { status: 'escalated', note: 'police_refused' } }),
 };
 
+/** S2, Shathi: two screenshots of the threatening messages (pictures of text bubbles, no person); no registry yet. */
+const s2Records: ScenarioRecords = {
+  evidence: [
+    { key: 'threat1', kind: 'screenshot', source: 'threat', nsfw: 'safe', picture: s2Threat1,
+      context: { platform: 'whatsapp', account: '01XXXXXXXXX', firstSeenAt: '2026-12-03T21:15:00.000Z' } },
+    { key: 'threat2', kind: 'screenshot', source: 'threat', nsfw: 'safe', picture: s2Threat2,
+      context: { platform: 'whatsapp', account: '01XXXXXXXXX', firstSeenAt: '2026-12-04T07:30:00.000Z' } },
+  ],
+  registry: [],
+  nodes: [],
+  edges: [],
+  ladder: ladder(),
+};
+
+/** S4, Tanvir: one threat screenshot; he says he already paid (`ext.threat.paid`, read by the threat module). */
+const s4Records: ScenarioRecords = {
+  evidence: [
+    { key: 'threat', kind: 'screenshot', source: 'threat', nsfw: 'safe', picture: s4Threat,
+      context: { platform: 'instagram', account: '@demo_stranger_404', firstSeenAt: '2026-12-06T22:05:00.000Z' } },
+  ],
+  registry: [],
+  nodes: [],
+  edges: [],
+  ladder: ladder(),
+  ext: { threat: { paid: true } },
+};
+
+/** S6, Nabila: a link to the campus group post; monitoring stays off (the default). */
+const s6Records: ScenarioRecords = {
+  evidence: [
+    { key: 'link', kind: 'link', source: 'survivor', nsfw: 'not_run',
+      context: { url: 'https://facebook.com/groups/demo.campus.notice/posts/44', platform: 'facebook', firstSeenAt: '2026-12-04T16:20:00.000Z' } },
+  ],
+  registry: [],
+  nodes: [],
+  edges: [],
+  ladder: ladder(),
+};
+
 /** Beat 3 of the demo (spec 5.3): the caseworker pastes these three public links in this order. */
 export const S5_TELEGRAM_LINKS = [
   'https://t.me/demo_dhaka_gossip/412',
@@ -136,7 +180,7 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
     extras: {}, opensAt: '/app',
     expectedRules: ['R6', 'R10', 'R15'],
     expectedSteps: ['threat_path', 'seal_evidence', 'pcsw_pack'],
-    records: null,
+    records: s2Records,
   },
   's3-minor-sextortion': {
     id: 's3-minor-sextortion', persona: { name: 'Rakib', age: 17 },
@@ -152,7 +196,7 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
     extras: {}, opensAt: '/app/threat',
     expectedRules: ['R5', 'R6', 'R10', 'R13', 'R15'],
     expectedSteps: ['sextortion_mode', 'threat_path', 'seal_evidence', 'pcsw_pack'],
-    records: null,
+    records: s4Records,
   },
   's5-police-refuse': {
     id: 's5-police-refuse', persona: { name: 'Joya', age: 26 },
@@ -168,6 +212,6 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
     extras: {}, opensAt: '/app/plan',
     expectedRules: ['R3', 'R6', 'R8', 'R10'],
     expectedSteps: ['platform_report', 'seal_evidence', 'pcsw_pack', 'committee'],
-    records: null,
+    records: s6Records,
   },
 };

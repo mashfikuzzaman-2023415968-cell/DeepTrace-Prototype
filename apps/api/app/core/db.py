@@ -5,6 +5,8 @@ from pathlib import Path
 
 from fastapi import Request
 
+from .outcomes import init_outcomes
+
 
 def connect(path: Path) -> sqlite3.Connection:
     """A fresh connection with dict-like rows. One per request: sqlite3 connections are not shared across threads."""
@@ -14,12 +16,13 @@ def connect(path: Path) -> sqlite3.Connection:
 
 
 def init_core(conn: sqlite3.Connection) -> None:
-    """Core tables. `audit` holds no body, no query value and no IP by design (FR-11.2)."""
+    """Core tables: `audit` (and `outcome`, see outcomes.py). `audit` holds no body, no query value and no IP by design (FR-11.2)."""
     conn.execute(
         "CREATE TABLE IF NOT EXISTS audit ("
         " id INTEGER PRIMARY KEY, at TEXT NOT NULL, method TEXT NOT NULL,"
         " path_template TEXT NOT NULL, status INTEGER NOT NULL)"
     )
+    init_outcomes(conn)  # the fictional outcome rows, so the stats module has data from day one
 
 
 def get_db(request: Request) -> Iterator[sqlite3.Connection]:

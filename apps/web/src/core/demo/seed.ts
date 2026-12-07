@@ -8,9 +8,10 @@
  * half-loading.
  */
 import type {
-  Case, CustodyAction, DistEdge, DistNode, EvidenceItem, HashReceipt, Lang, LadderStep, RegistryEntry, ScenarioId,
+  Case, CustodyAction, DistEdge, DistNode, EvidenceItem, HashReceipt, Lang, LadderStep, ModuleId, RegistryEntry, ScenarioId,
   TriageAnswers,
 } from '../contracts';
+import { useUi } from '../state/ui';
 import { demoHash } from './hashes';
 import { SCENARIOS, type SeedEvidence } from './scenarios';
 
@@ -26,11 +27,14 @@ export interface SeedCaseStore {
   upsertNodes(n: DistNode[]): Promise<void>;
   upsertEdges(e: DistEdge[]): Promise<void>;
   setLadder(s: LadderStep[]): Promise<void>;
+  setExt<T>(m: ModuleId, v: T): Promise<void>;
 }
 /** The part of `session` (spec 4.2) the seed uses. */
 export interface SeedSession { setPin(pin: string): Promise<void>; unlock(pin: string): Promise<boolean> }
 type Bus = { emit(k: 'demo:loaded', p: { scenario: ScenarioId }): void };
 type Manifest = { id: string; demo?: { contribute(caseId: string, s: ScenarioId): Promise<void> } };
+/** The in-memory UI flags the seed may preset (core/state/ui); never written to storage. */
+type Ui = { setUnder18(v: boolean): void };
 
 /** The demo PIN of every seeded case (spec 5.1). */
 export const DEMO_PIN = '2468';
@@ -87,7 +91,7 @@ async function evidenceItem(e: SeedEvidence): Promise<{ item: Omit<EvidenceItem,
 }
 
 /** What the seed talks to. Tests may pass their own; the app always uses the real core files. */
-export interface SeedDeps { caseStore: SeedCaseStore; session: SeedSession; bus: Bus; manifests: Manifest[] }
+export interface SeedDeps { caseStore: SeedCaseStore; session: SeedSession; bus: Bus; manifests: Manifest[]; ui: Ui }
 
 /** Loads a fictional scenario into a fresh, unlocked store and returns the route it opens at. */
 export async function loadScenario(id: ScenarioId, deps: Partial<SeedDeps> = {}): Promise<string> {
@@ -97,10 +101,12 @@ export async function loadScenario(id: ScenarioId, deps: Partial<SeedDeps> = {})
   const session = deps.session ?? await need(stores, 'session');
   const bus = deps.bus ?? await need(spine, 'bus');
   const manifests = deps.manifests ?? await need(spine, 'manifests');
+  const ui = deps.ui ?? useUi.getState();
 
   await caseStore.wipeAll();
   if (!scenario.triage) {
-    // S3, the child path: no PIN, no case, nothing written (FR-2.2). The in-memory `under18` preselect is late P0.
+    // S3, the child path: no PIN, no case, nothing written (FR-2.2). "Yes" is preselected in memory only.
+    ui.setUnder18(scenario.extras.under18 === 'yes' || scenario.extras.under18 === 'unsure');
     bus.emit('demo:loaded', { scenario: id });
     return scenario.opensAt;
   }
@@ -132,6 +138,7 @@ export async function loadScenario(id: ScenarioId, deps: Partial<SeedDeps> = {})
       ...e, id: `${created.id}-e${i + 1}`, caseId: created.id, from: nodeId(e.from), to: nodeId(e.to),
     })));
     await caseStore.setLadder(r.ladder);
+    for (const [m, v] of Object.entries(r.ext ?? {})) await caseStore.setExt(m as ModuleId, v);
   }
 
   for (const m of manifests) await m.demo?.contribute(created.id, id); // each module adds its own demo data
