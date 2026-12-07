@@ -48,6 +48,16 @@ describe('PinPad', () => {
     expect(screen.getByRole('alert').textContent).toContain('That PIN did not work');
   });
 
+  it('a failing check clears the PIN, shows the wrong-PIN message and keeps the pad usable', async () => {
+    render(<PinPad onSubmit={() => Promise.reject(new Error('vault'))} />);
+    for (const d of '2468') press(`Digit ${d}`);
+    await act(async () => press('OK'));
+    expect(filled()).toBe(0);
+    expect(screen.getByRole('alert').textContent).toContain('That PIN did not work');
+    press('Digit 1');
+    expect(filled()).toBe(1);
+  });
+
   it('erase removes the last digit, the keyboard works, and 8 digits is the most', async () => {
     const onSubmit = vi.fn(() => true);
     render(<PinPad onSubmit={onSubmit} />);

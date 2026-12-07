@@ -41,9 +41,15 @@ export function PinPad({ onSubmit, minLength = 4, maxLength = 8, label, error, d
   const submit = async () => {
     if (pin.length < minLength || off) return;
     setBusy(true);
-    const ok = await onSubmit(pin);
-    setBusy(false);
-    setPin(''); // never keep the PIN, right or wrong
+    let ok = false;
+    try {
+      ok = await onSubmit(pin);
+    } catch {
+      ok = false; // fail closed: an error reads as a wrong PIN and reveals nothing
+    } finally {
+      setBusy(false);
+      setPin(''); // never keep the PIN, right, wrong or failed
+    }
     setWrong(!ok);
   };
 

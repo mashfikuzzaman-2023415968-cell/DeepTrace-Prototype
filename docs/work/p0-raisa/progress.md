@@ -19,7 +19,7 @@
 - `.claude/skills/deeptrace-ui/SKILL.md`: spec 6 word for word, the CLAUDE.md rules and the primitive inventory.
 
 **Checks:**
-- `tsc -b`, eslint and vitest are green. T-I18N has 5 tests on this branch. The render tests (PinPad, ChoiceChips, Sheet, EvidenceLabel, Button) have 9.
+- `tsc -b`, eslint and vitest are green. T-I18N has 5 tests on this branch. The render tests (PinPad, ChoiceChips, Sheet, EvidenceLabel, Button) have 10.
 - `npm run own` prints "ownership OK for p0-raisa".
 - Scratch merge of main, p0/taeen, p0/sara and p0/raisa, made in a temporary worktree and then deleted:
   - No conflicts. 74 vitest tests pass; T-I18N has 20 there, covering every module placeholder.
@@ -34,3 +34,5 @@
 **Open:**
 - Raisa reads the new Bangla strings aloud. They are listed in `decisions.md`.
 - Taeen's shells should mount `<Toaster />` and can use `PrototypeRibbon`.
+
+**Code review (low):** one finding, now fixed: PinPad did not handle an `onSubmit` that throws. It now fails closed: the PIN is cleared, the wrong-PIN message shows and the pad stays usable. A test covers it.
