@@ -1,0 +1,399 @@
+# DeepTrace prototype: who may touch which paths, phase by phase.
+# Read by scripts/ownership_check.py. Run `npm run lint:spec` after any edit (it must print "lint OK").
+#
+# Model: 6 phases (p0..p5). In every phase each of the four people has exactly one slice, on their own
+# branch `pN/<person>`. Within a phase no two slices may own the same path (checked mechanically).
+# Phases 1-3 build the feature modules; each module has exactly ONE building slice and keeps its owner
+# afterwards. Phases 4-5 never add features: a slice there may touch only its person's modules plus its
+# own new test and doc files (`extends: person_modules`).
+# Globs: ** = any depth, * = one path segment. Paths are repo-relative with forward slashes.
+# Frozen after phase 0 (change only by contract patch: a one-commit PR by Taeen; late-P0 work by its P0 owner is the other exception, 8.0): everything in the p0 slices
+# except apps/web/src/modules/** and the e2e/doc files.
+
+people:
+  taeen: Mashfikuzzaman Taeen
+  sara: Sara Binte Shafayet
+  raisa: Raisa Tabassum
+  salwa: Salwa Baki
+
+# Every in-scope functional requirement of proposal 11.2 (tag P or S): 64 ids. Each must appear in
+# exactly one slice's `frs` list below, and only in phases 0-3 (no new FRs in phases 4-5).
+required_frs: [
+  FR-1.1, FR-1.2, FR-1.3, FR-1.4, FR-1.5,
+  FR-2.1, FR-2.2, FR-2.3, FR-2.4,
+  FR-3.1, FR-3.2, FR-3.3, FR-3.4, FR-3.5, FR-3.6,
+  FR-4.1, FR-4.2, FR-4.3, FR-4.4, FR-4.6,
+  FR-5.1, FR-5.2, FR-5.3, FR-5.5, FR-5.6, FR-5.7, FR-5.9,
+  FR-6.1, FR-6.2, FR-6.3, FR-6.4,
+  FR-7.1, FR-7.2, FR-7.3, FR-7.4,
+  FR-8.1, FR-8.2, FR-8.3, FR-8.4, FR-8.5,
+  FR-9.1, FR-9.2, FR-9.4,
+  FR-10.1, FR-10.2,
+  FR-11.1, FR-11.2,
+  FR-12.1,
+  FR-13.1, FR-13.2, FR-13.3, FR-13.4, FR-13.5, FR-13.6,
+  FR-14.1, FR-14.2, FR-14.3, FR-14.4, FR-14.5,
+  FR-15.1, FR-15.2, FR-15.3, FR-15.4, FR-15.5,
+]
+
+# Every route of the app (43). Each must be built by exactly one slice (`routes:` below) and be listed in
+# apps/web/src/core/routes.ts. Placeholder pages from phase 0 do not count as building a route.
+required_routes: [
+  "/app", "/app/start", "/app/danger", "/app/age",
+  "/app/child", "/app/pin", "/app/unlock", "/app/situation",
+  "/app/wish", "/app/home", "/app/seal", "/app/evidence",
+  "/app/evidence/:id", "/app/plan", "/app/law", "/app/law/:cardId",
+  "/app/family-card", "/app/services", "/app/authorisation", "/",
+  "/help", "/app/signals/:id", "/app/registry", "/app/registry/edit/:id?",
+  "/app/spread", "/app/spread/link", "/app/spread/map", "/app/reports",
+  "/app/threat", "/app/threat/safety", "/app/threat/accounts", "/app/threat/prevent",
+  "/app/monitor", "/app/monitor/review/:alertId", "/app/pack", "/app/pack/print",
+  "/app/handover", "/partner", "/partner/h/:token", "/app/ladder",
+  "/app/privacy", "/demo", "/dashboard",
+]
+
+# Files that are frozen once phase 0 is tagged. A builder who touches one gets a "frozen" message.
+frozen:
+  - package.json
+  - package-lock.json
+  - apps/web/package.json
+  - apps/web/vite.config.ts
+  - apps/web/tailwind.config.ts
+  - apps/web/index.html
+  - apps/web/src/main.tsx
+  - apps/web/src/core/**
+  - apps/web/e2e/helpers.ts
+  - apps/api/requirements.txt
+  - apps/api/app/main.py
+  - apps/api/app/core/**
+  - apps/api/tests/conftest.py
+  - shared/**
+  - scripts/**
+  - ownership.yaml
+  - CLAUDE.md
+  - DEEPTRACE_BUILD_SPEC.md
+
+slices:
+
+  # ---------------------------------------------------------------- phase 0: foundations (Mon 7 Dec)
+  p0-taeen:   # "Spine": repo, contracts, routing, shells, placeholders, scripts
+    phase: 0
+    person: taeen
+    title: Spine
+    frs: [FR-1.2]
+    paths:
+      - package.json
+      - package-lock.json
+      - .gitignore
+      - .gitattributes
+      - .editorconfig
+      - .prettierrc.json
+      - eslint.config.js
+      - README.md
+      - CLAUDE.md
+      - DEEPTRACE_BUILD_SPEC.md
+      - ownership.yaml
+      - .github/**
+      - scripts/**
+      - docs/proposal/**
+      - docs/contract-patches.md
+      - docs/work/p0-taeen/**
+      - apps/web/package.json
+      - apps/web/index.html
+      - apps/web/vite.config.ts
+      - apps/web/tsconfig*.json
+      - apps/web/tailwind.config.ts
+      - apps/web/postcss.config.js
+      - apps/web/playwright.config.ts
+      - apps/web/public/icons/**
+      - apps/web/src/main.tsx
+      - apps/web/src/vite-env.d.ts
+      - apps/web/src/core/contracts.ts
+      - apps/web/src/core/routes.ts
+      - apps/web/src/core/module.ts
+      - apps/web/src/core/router.tsx
+      - apps/web/src/core/events.ts
+      - apps/web/src/core/shells/**
+      - apps/web/src/modules/**          # one placeholder folder per module (module.ts, pages/, i18n/)
+      - apps/web/e2e/helpers.ts
+      - apps/web/e2e/p0-taeen.spec.ts
+
+  p0-sara:    # "Vault": hashing, crypto, encrypted store, session, API client
+    phase: 0
+    person: sara
+    title: Vault
+    frs: [FR-3.4, FR-3.6]
+    paths:
+      - apps/web/src/core/crypto/**
+      - apps/web/src/core/hash/**
+      - apps/web/src/core/store/**
+      - apps/web/src/core/api.ts
+      - apps/web/src/core/api.test.ts
+      - docs/work/p0-sara/**
+
+  p0-raisa:   # "Look and feel": tokens, fonts, primitives, i18n, UI state, deeptrace-ui skill
+    phase: 0
+    person: raisa
+    title: Look and feel
+    frs: [FR-1.3]
+    paths:
+      - apps/web/src/core/theme/**
+      - apps/web/src/core/ui/**
+      - apps/web/src/core/i18n/**
+      - apps/web/src/core/state/**
+      - .claude/skills/**
+      - apps/web/e2e/p0-raisa.spec.ts
+      - docs/work/p0-raisa/**
+
+  p0-salwa:   # "Server and seed": API core, demo hash recipe, demo seed
+    phase: 0
+    person: salwa
+    title: Server and seed
+    frs: [FR-11.2]
+    paths:
+      - apps/api/**
+      - shared/**
+      - apps/web/src/core/demo/**
+      - apps/web/e2e/p0-salwa.spec.ts
+      - docs/work/p0-salwa/**
+
+  # ---------------------------------------------------------------- phase 1: enter, seal, know the law, front door (Tue 8 Dec)
+  p1-taeen:
+    phase: 1
+    person: taeen
+    title: Safe entry and intake
+    web_modules: [entry]
+    frs: [FR-1.1, FR-1.4, FR-1.5, FR-2.1, FR-2.2, FR-2.3, FR-2.4]
+    routes: ["/app", "/app/start", "/app/danger", "/app/age", "/app/child", "/app/pin", "/app/unlock", "/app/situation", "/app/wish", "/app/home"]
+    paths:
+      - apps/web/src/modules/entry/**
+      - apps/web/e2e/p1-taeen.spec.ts
+      - docs/work/p1-taeen/**
+
+  p1-sara:
+    phase: 1
+    person: sara
+    title: Sealing
+    web_modules: [seal]
+    api_modules: [receipts]
+    frs: [FR-3.1, FR-3.2, FR-3.3, FR-3.5]
+    routes: ["/app/seal", "/app/evidence", "/app/evidence/:id"]
+    paths:
+      - apps/web/src/modules/seal/**
+      - apps/web/public/models/**
+      - apps/api/app/modules/receipts/**
+      - apps/api/tests/receipts/**
+      - apps/web/e2e/p1-sara.spec.ts
+      - docs/work/p1-sara/**
+
+  p1-raisa:
+    phase: 1
+    person: raisa
+    title: Legal routing and plan
+    web_modules: [legal]
+    frs: [FR-6.1, FR-6.2, FR-6.3, FR-6.4, FR-8.1, FR-8.5, FR-11.1]
+    routes: ["/app/plan", "/app/law", "/app/law/:cardId", "/app/family-card", "/app/services", "/app/authorisation"]
+    paths:
+      - apps/web/src/modules/legal/**
+      - apps/web/e2e/p1-raisa.spec.ts
+      - docs/work/p1-raisa/**
+
+  p1-salwa:
+    phase: 1
+    person: salwa
+    title: Public homepage
+    web_modules: [home]
+    frs: []
+    routes: ["/", "/help"]
+    paths:
+      - apps/web/src/modules/home/**
+      - apps/web/public/home/**
+      - apps/web/e2e/p1-salwa.spec.ts
+      - docs/work/p1-salwa/**
+
+  # ---------------------------------------------------------------- phase 2: signals, spread, threats, monitoring (Wed 9 Dec)
+  p2-taeen:
+    phase: 2
+    person: taeen
+    title: Signals and account registry
+    web_modules: [signals, registry]
+    frs: [FR-4.1, FR-4.2, FR-4.3, FR-4.4, FR-4.6, FR-14.1, FR-14.2, FR-14.3, FR-14.4, FR-14.5]
+    routes: ["/app/signals/:id", "/app/registry", "/app/registry/edit/:id?"]
+    paths:
+      - apps/web/src/modules/signals/**
+      - apps/web/src/modules/registry/**
+      - apps/web/e2e/p2-taeen.spec.ts
+      - docs/work/p2-taeen/**
+
+  p2-sara:
+    phase: 2
+    person: sara
+    title: Re-posts and distribution map
+    web_modules: [spread]
+    api_modules: [telegram]
+    frs: [FR-5.1, FR-5.2, FR-5.3, FR-5.5, FR-5.6, FR-5.7, FR-5.9]
+    routes: ["/app/spread", "/app/spread/link", "/app/spread/map", "/app/reports"]
+    paths:
+      - apps/web/src/modules/spread/**
+      - apps/api/app/modules/telegram/**
+      - apps/api/tests/telegram/**
+      - apps/web/e2e/p2-sara.spec.ts
+      - docs/work/p2-sara/**
+
+  p2-raisa:
+    phase: 2
+    person: raisa
+    title: Threat response
+    web_modules: [threat]
+    frs: [FR-13.1, FR-13.2, FR-13.3, FR-13.4, FR-13.5, FR-13.6]
+    routes: ["/app/threat", "/app/threat/safety", "/app/threat/accounts", "/app/threat/prevent"]
+    paths:
+      - apps/web/src/modules/threat/**
+      - apps/web/e2e/p2-raisa.spec.ts
+      - docs/work/p2-raisa/**
+
+  p2-salwa:
+    phase: 2
+    person: salwa
+    title: Survivor-controlled monitoring
+    web_modules: [monitor]
+    api_modules: [monitoring]
+    frs: [FR-15.1, FR-15.2, FR-15.3, FR-15.4, FR-15.5]
+    routes: ["/app/monitor", "/app/monitor/review/:alertId"]
+    paths:
+      - apps/web/src/modules/monitor/**
+      - apps/api/app/modules/monitoring/**
+      - apps/api/tests/monitoring/**
+      - apps/web/e2e/p2-salwa.spec.ts
+      - docs/work/p2-salwa/**
+
+  # ---------------------------------------------------------------- phase 3: pack, hand-over, follow-up, control, demo (Thu 10 Dec)
+  p3-taeen:
+    phase: 3
+    person: taeen
+    title: Evidence pack
+    web_modules: [pack]
+    frs: [FR-7.1, FR-7.2, FR-7.3, FR-7.4]
+    routes: ["/app/pack", "/app/pack/print"]
+    paths:
+      - apps/web/src/modules/pack/**
+      - apps/web/e2e/p3-taeen.spec.ts
+      - docs/work/p3-taeen/**
+
+  p3-sara:
+    phase: 3
+    person: sara
+    title: Hand-over and partner inbox
+    web_modules: [partner]
+    api_modules: [referral]
+    frs: [FR-8.2, FR-8.3, FR-8.4, FR-10.1]
+    routes: ["/app/handover", "/partner", "/partner/h/:token"]
+    paths:
+      - apps/web/src/modules/partner/**
+      - apps/api/app/modules/referral/**
+      - apps/api/tests/referral/**
+      - apps/web/e2e/p3-sara.spec.ts
+      - docs/work/p3-sara/**
+
+  p3-raisa:
+    phase: 3
+    person: raisa
+    title: Escalation ladder and privacy controls
+    web_modules: [ladder, privacy]
+    frs: [FR-9.1, FR-9.2, FR-9.4, FR-12.1]
+    routes: ["/app/ladder", "/app/privacy"]
+    paths:
+      - apps/web/src/modules/ladder/**
+      - apps/web/src/modules/privacy/**
+      - apps/web/e2e/p3-raisa.spec.ts
+      - docs/work/p3-raisa/**
+
+  p3-salwa:
+    phase: 3
+    person: salwa
+    title: Presenter launcher and institution dashboard
+    web_modules: [demo, dashboard]
+    api_modules: [stats]
+    frs: [FR-10.2]
+    routes: ["/demo", "/dashboard"]
+    paths:
+      - apps/web/src/modules/demo/**
+      - apps/web/src/modules/dashboard/**
+      - apps/api/app/modules/stats/**
+      - apps/api/tests/stats/**
+      - apps/web/e2e/p3-salwa.spec.ts
+      - docs/work/p3-salwa/**
+
+  # ---------------------------------------------------------------- phase 4: join-up (Fri 11 Dec). No new features.
+  # Each slice: its person's modules (all of phases 1-3) + new scenario specs + own docs.
+  p4-taeen:
+    phase: 4
+    person: taeen
+    title: Journeys S1 and S3, fixes
+    extends: person_modules
+    paths:
+      - apps/web/e2e/scenario-s1.spec.ts
+      - apps/web/e2e/scenario-s3.spec.ts
+      - docs/work/p4-taeen/**
+  p4-sara:
+    phase: 4
+    person: sara
+    title: Journey S5, fixes
+    extends: person_modules
+    paths:
+      - apps/web/e2e/scenario-s5.spec.ts
+      - docs/work/p4-sara/**
+  p4-raisa:
+    phase: 4
+    person: raisa
+    title: Journeys S2 and S4, usability session, Q and A cards
+    extends: person_modules
+    paths:
+      - apps/web/e2e/scenario-s2.spec.ts
+      - apps/web/e2e/scenario-s4.spec.ts
+      - docs/qa/**
+      - docs/work/p4-raisa/**
+  p4-salwa:
+    phase: 4
+    person: salwa
+    title: Journey S6, homepage refresh, fixes
+    extends: person_modules
+    paths:
+      - apps/web/e2e/scenario-s6.spec.ts
+      - docs/work/p4-salwa/**
+
+  # ---------------------------------------------------------------- phase 5: prove and polish (Sat 12 Dec). No new features.
+  p5-taeen:
+    phase: 5
+    person: taeen
+    title: Full demo spec, rehearsal kit
+    extends: person_modules
+    paths:
+      - apps/web/e2e/demo.spec.ts
+      - docs/demo/**
+      - docs/work/p5-taeen/**
+  p5-sara:
+    phase: 5
+    person: sara
+    title: Zero-image proof, real-phone pass
+    extends: person_modules
+    paths:
+      - apps/web/e2e/zero-image.spec.ts
+      - docs/work/p5-sara/**
+  p5-raisa:
+    phase: 5
+    person: raisa
+    title: Safety checks, Bangla review
+    extends: person_modules
+    paths:
+      - apps/web/e2e/safety.spec.ts
+      - docs/qa/**
+      - docs/work/p5-raisa/**
+  p5-salwa:
+    phase: 5
+    person: salwa
+    title: Responsive and accessibility sweep
+    extends: person_modules
+    paths:
+      - apps/web/e2e/responsive.spec.ts
+      - docs/work/p5-salwa/**
