@@ -9,3 +9,5 @@
 - The control rating's Skip hides it for this visit only; nothing is stored.
 - PIN is chosen twice (choose, confirm): there is no recovery, so a typo would lock the person out.
 - Lint needs CP-1 (`ignoreProps: true`); without it every Tailwind `className` in a module fails `react/jsx-no-literals`.
+- /simplify: shared `WipeSheet`, table-driven Situation questions, `afterUnlock` reuses `clearExitMark` and core's idle default, hub rating Skip uses a flag (no fake score). Skipped: extra decrypts on hub and intake load (a few ms), unifying tel-link styles.
+- Follow-up for a CP (core, not entry): `session.unlock`/`setPin` should start the idle timer themselves; `core/demo` unlocks without it, so a seeded demo never idle-locks, and `session.lock()` leaves the activity listeners attached.

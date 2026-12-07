@@ -7,6 +7,7 @@ import { manifests } from '@/core/module';
 import { caseStore, session } from '@/core/store';
 import { useUi } from '@/core/state/ui';
 import { Button, Card, ChoiceChips, num, PageHeader, Sheet } from '@/core/ui';
+import { WipeSheet } from '../components/WipeSheet';
 
 type Score = '1' | '2' | '3' | '4' | '5';
 const SCORES: Score[] = ['1', '2', '3', '4', '5'];
@@ -15,16 +16,19 @@ const SCORES: Score[] = ['1', '2', '3', '4', '5'];
 const TILES = manifests
   .flatMap((m) => (m.hubTiles ?? []).map((tile) => ({ ...tile, ns: m.id })))
   .sort((a, b) => a.order - b.order);
+/** Namespaces the hub reads: its own, core, legal (next step) and each tile's module, once each. */
+const NS = [...new Set(['entry', 'core', 'legal', ...TILES.map((x) => x.ns)])];
 
 /** The hub. The next step comes from the legal plan when one exists, else "Seal evidence". */
 export default function HomePage() {
-  const { t } = useTranslation(['entry', 'core', 'legal', ...TILES.map((x) => x.ns)]);
+  const { t } = useTranslation(NS);
   const navigate = useNavigate();
   const { danger, toast, lang } = useUi();
   const [c, setCase] = useState<Case | null>(null);
   const [step, setStep] = useState<PlanStep | null>(null);
   const [menu, setMenu] = useState(false);
   const [confirm, setConfirm] = useState(false);
+  const [skipped, setSkipped] = useState(false); // rating skipped for this visit only; nothing is saved
 
   useEffect(() => {
     let live = true;
@@ -48,11 +52,6 @@ export default function HomePage() {
   const lock = () => {
     session.lock();
     navigate('/app/unlock', { replace: true });
-  };
-  const wipe = async () => {
-    await caseStore.wipeAll();
-    toast(t('home.deleted'));
-    navigate('/app', { replace: true });
   };
 
   return (
@@ -83,7 +82,7 @@ export default function HomePage() {
         {TILES.length === 0 && <p className="text-muted">{t('home.noTiles')}</p>}
       </section>
 
-      {c && c.controlBefore === undefined && (
+      {c && c.controlBefore === undefined && !skipped && (
         <section className="flex flex-col gap-2">
           <h2 className="font-display text-lg text-ink">{t('home.controlQ')}</h2>
           <p className="text-sm text-muted">{t('home.controlHint')}</p>
@@ -91,7 +90,7 @@ export default function HomePage() {
             label={t('home.controlQ')}
             value={null}
             onChange={rate}
-            onSkip={() => setCase({ ...c, controlBefore: 3 })} // hide for this visit only; nothing is saved
+            onSkip={() => setSkipped(true)}
             options={SCORES.map((v) => ({ value: v, label: num(Number(v), lang) }))}
           />
         </section>
@@ -109,18 +108,7 @@ export default function HomePage() {
           </>
         }
       />
-      <Sheet
-        open={confirm}
-        onOpenChange={setConfirm}
-        title={t('unlock.forgotTitle')}
-        description={t('home.deleteBody')}
-        footer={
-          <>
-            <Button variant="danger" block onClick={wipe}>{t('unlock.deleteAll')}</Button>
-            <Button variant="secondary" block onClick={() => setConfirm(false)}>{t('core:cancel')}</Button>
-          </>
-        }
-      />
+      <WipeSheet open={confirm} onOpenChange={setConfirm} description={t('home.deleteBody')} onDone={() => toast(t('home.deleted'))} />
     </main>
   );
 }

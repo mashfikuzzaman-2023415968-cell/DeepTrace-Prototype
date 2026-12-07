@@ -4,13 +4,19 @@ import { useNavigate } from 'react-router-dom';
 import type { Situation, TriageAnswers } from '@/core/contracts';
 import { Button, ChoiceChips, Field } from '@/core/ui';
 import { Step } from '../components/Step';
-import { EMPTY_DRAFT } from '../lib/triage';
+import { EMPTY_DRAFT, type IntakeDraft } from '../lib/triage';
 import { useIntake } from '../lib/useIntake';
 
 const SITUATIONS: Situation[] = ['image_online', 'fake_image', 'threat_to_share', 'money_demand', 'helping_someone'];
 const SETTINGS: TriageAnswers['setting'][] = ['none', 'university', 'factory'];
 const GENDERS: TriageAnswers['survivorGender'][] = ['woman', 'man', 'other', 'prefer_not'];
 const ORIGINAL: TriageAnswers['hasOriginal'][] = ['yes', 'no', 'unknown'];
+/** The three single-choice questions: draft field, its options, and the i18n key prefix. */
+const SINGLE = [
+  { field: 'setting', values: SETTINGS, key: 'setting' },
+  { field: 'gender', values: GENDERS, key: 'gender' },
+  { field: 'hasOriginal', values: ORIGINAL, key: 'original' },
+] as const satisfies readonly { field: keyof IntakeDraft; values: readonly string[]; key: string }[];
 
 /** Every question can be skipped (Skip resets it to its default). Next saves and goes to the wish screen. */
 export default function SituationPage() {
@@ -36,33 +42,17 @@ export default function SituationPage() {
         onSkip={() => set({ situations: [] })}
         options={SITUATIONS.map((v) => ({ value: v, label: t(`situation.${v}`) }))}
       />
-      <Question title={t('situation.settingQ')}>
-        <ChoiceChips
-          label={t('situation.settingQ')}
-          value={draft.setting}
-          onChange={(setting) => set({ setting })}
-          onSkip={() => set({ setting: EMPTY_DRAFT.setting })}
-          options={SETTINGS.map((v) => ({ value: v, label: t(`situation.setting_${v}`) }))}
-        />
-      </Question>
-      <Question title={t('situation.genderQ')}>
-        <ChoiceChips
-          label={t('situation.genderQ')}
-          value={draft.gender}
-          onChange={(gender) => set({ gender })}
-          onSkip={() => set({ gender: EMPTY_DRAFT.gender })}
-          options={GENDERS.map((v) => ({ value: v, label: t(`situation.gender_${v}`) }))}
-        />
-      </Question>
-      <Question title={t('situation.originalQ')}>
-        <ChoiceChips
-          label={t('situation.originalQ')}
-          value={draft.hasOriginal}
-          onChange={(hasOriginal) => set({ hasOriginal })}
-          onSkip={() => set({ hasOriginal: EMPTY_DRAFT.hasOriginal })}
-          options={ORIGINAL.map((v) => ({ value: v, label: t(`situation.original_${v}`) }))}
-        />
-      </Question>
+      {SINGLE.map(({ field, values, key }) => (
+        <Question key={field} title={t(`situation.${key}Q`)}>
+          <ChoiceChips<string>
+            label={t(`situation.${key}Q`)}
+            value={draft[field]}
+            onChange={(v) => set({ [field]: v })}
+            onSkip={() => set({ [field]: EMPTY_DRAFT[field] })}
+            options={values.map((v) => ({ value: v, label: t(`situation.${key}_${v}`) }))}
+          />
+        </Question>
+      ))}
       <Field label={t('situation.textLabel')} hint={t('situation.textHint')}>
         {(c) => (
           <textarea

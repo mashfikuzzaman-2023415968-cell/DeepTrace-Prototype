@@ -2,9 +2,10 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { caseStore, session } from '@/core/store';
-import { Button, PinPad, Sheet } from '@/core/ui';
+import { session } from '@/core/store';
+import { Button, PinPad } from '@/core/ui';
 import { Step } from '../components/Step';
+import { WipeSheet } from '../components/WipeSheet';
 import { afterUnlock } from '../lib/session';
 
 /** Unlocks and goes to the hub. Without a PIN on this device it goes to the start instead. */
@@ -28,27 +29,12 @@ export default function UnlockPage() {
     navigate('/app/home', { replace: true });
     return true;
   };
-  const wipe = async () => {
-    await caseStore.wipeAll();
-    navigate('/app', { replace: true });
-  };
 
   return (
     <Step title={t('notes.title')} back={false}>
       <PinPad error={error} onSubmit={submit} />
       <Button variant="ghost" onClick={() => setForgot(true)} className="self-center">{t('unlock.forgot')}</Button>
-      <Sheet
-        open={forgot}
-        onOpenChange={setForgot}
-        title={t('unlock.forgotTitle')}
-        description={t('unlock.forgotBody')}
-        footer={
-          <>
-            <Button variant="danger" block onClick={wipe}>{t('unlock.deleteAll')}</Button>
-            <Button variant="secondary" block onClick={() => setForgot(false)}>{t('core:cancel')}</Button>
-          </>
-        }
-      />
+      <WipeSheet open={forgot} onOpenChange={setForgot} description={t('unlock.forgotBody')} />
     </Step>
   );
 }
