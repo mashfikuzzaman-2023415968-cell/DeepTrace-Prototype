@@ -12,7 +12,13 @@
     "dev:web": "npm -w apps/web run dev",
     "dev:api": "node scripts/py.mjs -m uvicorn app.main:app --app-dir apps/api --reload --port 8000",
     "lint:spec": "node scripts/py.mjs scripts/ownership_check.py --lint",
-    "own": "node scripts/py.mjs scripts/ownership_check.py"
+    "own": "node scripts/py.mjs scripts/ownership_check.py",
+    "setup:check": "node scripts/py.mjs scripts/setup_check.py",
+    "check": "node scripts/py.mjs scripts/check.py",
+    "check:all": "node scripts/py.mjs scripts/check.py --all",
+    "demo": "node scripts/py.mjs scripts/demo.py",
+    "format": "prettier --write apps/web/src apps/web/e2e",
+    "test:e2e": "npm -w apps/web run e2e"
   },
   "devDependencies": {
     "concurrently": "^9.2.5"
