@@ -1208,6 +1208,8 @@ frozen:
   - apps/web/package.json
   - apps/web/vite.config.ts
   - apps/web/tailwind.config.ts
+  - apps/web/eslint.config.js
+  - apps/web/vitest.setup.ts
   - apps/web/index.html
   - apps/web/src/main.tsx
   - apps/web/src/core/**
@@ -1237,7 +1239,9 @@ slices:
       - .gitattributes
       - .editorconfig
       - .prettierrc.json
-      - eslint.config.js
+      - apps/web/eslint.config.js
+      - apps/web/vitest.setup.ts
+      - LICENSE
       - README.md
       - CLAUDE.md
       - DEEPTRACE_BUILD_SPEC.md

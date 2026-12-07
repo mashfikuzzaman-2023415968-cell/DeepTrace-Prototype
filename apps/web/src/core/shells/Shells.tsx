@@ -12,21 +12,28 @@ const OPEN_AFTER_EXIT = ['/app', '/app/unlock'];
 /** Where a locked visitor goes: unlock if a PIN exists, else the neutral landing. Null while deciding. */
 function useLockRedirect(): string | null {
   const { pathname } = useLocation();
-  const [tick, setTick] = useState(0);
-  const [target, setTarget] = useState<string | null>(null);
-  // The idle timer locks the session outside React; re-check every second so the redirect follows it.
+  // The idle timer locks the session outside React; poll it so the page re-renders (only) when the state flips.
+  // The decision below always reads the live session, never this possibly second-old copy.
+  const [, setUnlocked] = useState(() => session.isUnlocked());
   useEffect(() => {
-    const id = setInterval(() => setTick((n) => n + 1), 1000);
+    const id = setInterval(() => setUnlocked(session.isUnlocked()), 1000);
     return () => clearInterval(id);
   }, []);
+  const [target, setTarget] = useState<string | null>(null);
   const open = (localStorage.getItem(EXIT_FLAG) ? OPEN_AFTER_EXIT : OPEN).includes(pathname.replace(/\/$/, '') || '/');
   const blocked = !open && !session.isUnlocked();
   useEffect(() => {
     let live = true;
     if (blocked) session.hasPin().then((p) => live && setTarget(p ? '/app/unlock' : '/app'));
     return () => { live = false; };
-  }, [blocked, pathname, tick]);
+  }, [blocked, pathname]);
   return blocked ? (target ?? 'wait') : null;
+}
+
+/** Renders the page, nothing while the PIN check runs, or the redirect for a locked visitor. */
+function Guarded() {
+  const redirect = useLockRedirect();
+  return redirect === 'wait' ? null : redirect ? <Navigate to={redirect} replace /> : <Outlet />;
 }
 
 /** `/app/*`: looks like "Notes", QuickExit everywhere, lock guard, no back-forward-cache ghosts. */
@@ -38,11 +45,10 @@ export function AppShell() {
     window.addEventListener('pageshow', onShow);
     return () => window.removeEventListener('pageshow', onShow);
   }, []);
-  const redirect = useLockRedirect();
   return (
     <div className="min-h-dvh bg-paper text-ink">
       <QuickExit />
-      {redirect === 'wait' ? null : redirect ? <Navigate to={redirect} replace /> : <Outlet />}
+      <Guarded />
     </div>
   );
 }
@@ -62,18 +68,20 @@ export function PartnerShell() {
   useHead('DeepTrace · Partner', '/icons/deeptrace.svg');
   return (
     <div className="min-h-dvh bg-night text-paper">
-      <div role="note" className="bg-accent px-4 py-1 text-center text-sm text-ink">Partner view · simulated</div>
+      <div role="note" className="bg-accent px-4 py-1 text-center text-sm text-ink">
+        {document.documentElement.lang === 'bn' ? 'পার্টনার ভিউ · সিমুলেটেড' : 'Partner view · simulated'}
+      </div>
       <Outlet />
     </div>
   );
 }
 
-/** `/app/pack/print`: no chrome, white paper. Same neutral title as the app. */
+/** `/app/pack/print`: no chrome, white paper, same neutral title and the same lock guard as the app. */
 export function PrintShell() {
   useHead('Notes', '/icons/notes.svg');
   return (
     <div className="bg-white text-black print:p-0">
-      <Outlet />
+      <Guarded />
     </div>
   );
 }

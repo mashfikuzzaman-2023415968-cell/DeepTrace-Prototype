@@ -7,8 +7,10 @@ import { buildRouter } from './core/router';
 
 import.meta.glob(['./core/theme/tokens.css', './core/theme/fonts.ts', './core/i18n/index.ts'], { eager: true });
 
+const router = buildRouter(); // once: StrictMode renders twice and each router owns a history listener
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <RouterProvider router={buildRouter()} />
+    <RouterProvider router={router} />
   </StrictMode>,
 );
