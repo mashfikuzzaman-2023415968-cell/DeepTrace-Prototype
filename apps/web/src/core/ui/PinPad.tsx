@@ -20,7 +20,9 @@ export interface PinPadProps {
 }
 
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
-const KEY = 'flex min-h-14 items-center justify-center rounded-card border border-edge bg-surface font-display text-2xl text-ink disabled:opacity-50';
+const BASE = 'flex min-h-14 items-center justify-center rounded-card border disabled:opacity-50';
+const KEY = `${BASE} border-edge bg-surface font-display text-2xl text-ink`;
+const OK = `${BASE} border-primary bg-primary font-ui text-lg font-semibold text-surface`; // separate: two bg classes would fight
 
 /** Keypad with masked dots. Physical digits, Backspace and Enter work too (desktop). */
 export function PinPad({ onSubmit, minLength = 4, maxLength = 8, label, error, disabled }: PinPadProps) {
@@ -90,7 +92,7 @@ export function PinPad({ onSubmit, minLength = 4, maxLength = 8, label, error, d
           type="button"
           disabled={off || pin.length < minLength}
           onClick={() => void submit()}
-          className={cx(KEY, 'border-primary bg-primary font-ui text-lg font-semibold text-surface')}
+          className={OK}
         >
           {t('pin.ok')}
         </button>
