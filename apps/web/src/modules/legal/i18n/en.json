@@ -1,3 +1,105 @@
 {
-  "placeholder": "Coming in phase 1"
+  "hub": { "title": "Your plan", "body": "Next steps from your answers" },
+  "plan": {
+    "title": "Your plan",
+    "count_one": "{{n}} step, based on your answers",
+    "count_other": "{{n}} steps, based on your answers",
+    "doIt": "Do it for me",
+    "open": "Open",
+    "call": "Call {{n}}",
+    "illDoIt": "I will do it",
+    "markDone": "Mark as done",
+    "undo": "Not done yet",
+    "done": "Done",
+    "more": "More steps",
+    "why": "Why am I seeing this?",
+    "notReady": "Not ready to decide?",
+    "mediation": "Mediation is not used for image abuse cases.",
+    "mediationLink": "Read why",
+    "loading": "Making your plan…",
+    "links": "Also here for you"
+  },
+  "why": {
+    "title": "Why am I seeing this?",
+    "intro": "Your plan comes from a fixed table of rules, not from guessing. These rules matched your answers:",
+    "empty": "No answers were given, so this is the starting plan.",
+    "version": "Rules version {{v}}",
+    "signoff": "Pending counsel review",
+    "cards": "Law behind your plan"
+  },
+  "notReady": {
+    "title": "Not ready to decide?",
+    "body": "That is fine. Nothing happens unless you choose it. You can keep what you have safe now, and come back any time.",
+    "seal": "Keep what I have",
+    "call": "Talk to someone: 109"
+  },
+  "step": {
+    "danger_call": { "title": "Get safe now", "who": "You, with 999 or 109", "when": "Right now", "what": "If you are in danger, call 999. 109 is there for women and children." },
+    "child_path": { "title": "Help for under 18s", "who": "You, with a trusted adult", "when": "Now", "what": "Child helpline 1098, 109, 999. Nothing is saved." },
+    "sextortion_mode": { "title": "Do not pay, keep the messages", "who": "You", "when": "Now", "what": "Do not send money or more pictures. If money has already moved, call Bangladesh Bank 16236." },
+    "threat_path": { "title": "Respond to the threat", "who": "You, with the app", "when": "Today", "what": "Seal the threats and lock down your accounts." },
+    "review_match": { "title": "Look at a possible match", "who": "You decide", "when": "When you are ready", "what": "Nothing is reported unless you approve it." },
+    "platform_report": { "title": "Report the post to the platform", "who": "You, with the app's guide", "when": "Today", "what": "The fastest way to ask for it to be taken down." },
+    "stopncii": { "title": "Block copies with StopNCII", "who": "You, on your own phone", "when": "When you are ready", "what": "Makes a fingerprint on your device; the picture never leaves it." },
+    "seal_evidence": { "title": "Keep what you have", "who": "You, with the app", "when": "Now, before posts disappear", "what": "Seal screenshots and links on this phone." },
+    "talk": { "title": "Talk to someone", "who": "109 helpline", "when": "Any time", "what": "Free, 24 hours." },
+    "pcsw_pack": { "title": "Prepare a complaint for PCSW", "who": "You, with the app", "when": "This week", "what": "A pack with fingerprints and links, no pictures." },
+    "s40_route": { "title": "Go to the Cyber Tribunal (s.40)", "who": "A lawyer or legal aid 16699", "when": "After a refusal", "what": "If the police station refuses, a complaint can go straight to the tribunal." },
+    "family_card": { "title": "Show your family the card", "who": "You, or someone you trust", "when": "When you choose", "what": "Whatever the picture is, sharing it can be an offence. You did nothing wrong." },
+    "helplines": { "title": "Know who can help", "who": "Helplines", "when": "Any time", "what": "999, 109, 1098, PCSW and free legal aid 16699." },
+    "committee": { "title": "University committee", "who": "Your university's complaint committee", "when": "As well as police and platform", "what": "In addition to, never instead of, the other routes." },
+    "factory_committee": { "title": "Factory committee and Amader Kotha", "who": "Anti-harassment committee", "when": "As well as police", "what": "In addition to the other routes." },
+    "authorisation": { "title": "Written authorisation for your helper", "who": "You and your helper", "when": "Before filing", "what": "Lets someone file for you under CSA s.40." }
+  },
+  "law": {
+    "title": "Know the law",
+    "subtitle": "Plain-language cards. Each shows its source.",
+    "disclaimer": "Legal information, not legal advice.",
+    "forYou": "For your situation",
+    "all": "All cards",
+    "means": "What it means for you",
+    "todo": "What to do",
+    "verified": "Last verified {{d}}",
+    "askLawyer": "Free legal aid: 16699",
+    "authorisation": "Someone helping you? Written authorisation",
+    "notFound": "We could not find this card.",
+    "back": "All law cards"
+  },
+  "stale": "Needs re-checking",
+  "services": {
+    "title": "Help and services",
+    "subtitle": "Every entry shows when it was last checked.",
+    "call": "Call {{n}}",
+    "email": "Email",
+    "website": "Website",
+    "nameOnly": "Listed by name only. No verified number yet.",
+    "hours": "Hours",
+    "cost": "Cost",
+    "checked": "Checked {{d}}",
+    "phoneVerified": "Phone-verified",
+    "notPhoneVerified": "Not yet phone-verified"
+  },
+  "family": {
+    "title": "For the family",
+    "lead": "Whether the picture is real or fake, sharing it or threatening to share it can be an offence.",
+    "notFault": "It is not their fault.",
+    "doTitle": "What you can do",
+    "do1": "Stay with them. Listen; do not question.",
+    "do2": "Do not share or forward the picture, even to warn others.",
+    "do3": "Do not blame. Help them get support.",
+    "law": "Cyber Suraksha Act 2026, s.2 and s.25 [3]",
+    "help": "Women and children: 109 · Legal aid: 16699",
+    "print": "Print",
+    "note": "The card is in Bangla so it can be handed to the family; the English line is under each."
+  },
+  "auth": {
+    "title": "Written authorisation (CSA s.40)",
+    "intro": "Under CSA s.40, someone helping you can file a complaint only with your written authorisation. Print it and fill it in by hand. Do not type real names into this phone.",
+    "body": "I, ____________________ (the person affected), authorise ____________________ (the helper) to file a complaint on my behalf under section 40 of the Cyber Suraksha Act 2026 about the sharing of, or threat to share, images of me.",
+    "date": "Date: ______________",
+    "signSelf": "Signature of the person affected",
+    "signHelper": "Signature of the helper",
+    "check": "Template. Ask a lawyer or legal aid (16699) to check it before use.",
+    "print": "Print"
+  }
 }

@@ -1,0 +1,124 @@
+# Law cards (FR-6.1). Summarised only from proposal section 9 and its references [n]; no section or number is added.
+# Every card is legal information, not legal advice (the disclaimer is a shared string, law.disclaimer).
+# last_verified: the month the proposal says the primary texts were read (December 2026, reference list note).
+cards:
+  - id: csa-2
+    citation: "Cyber Suraksha Act 2026, s.2 [3]"
+    last_verified: "2026-12-01"
+    title:
+      en: "Making a sexual image of you with technology is harassment"
+      bn: "প্রযুক্তি দিয়ে আপনার যৌন ছবি বানানো হয়রানি"
+    means:
+      en: "The Cyber Suraksha Act 2026 counts turning a person's image into sexual material with technology, without permission, as sexual harassment. Section 2 also defines sextortion. Whether the picture shows something that happened is not the question."
+      bn: "সাইবার সুরক্ষা আইন ২০২৬ অনুযায়ী অনুমতি ছাড়া প্রযুক্তি দিয়ে কারও ছবিকে যৌন ছবিতে রূপ দেওয়া যৌন হয়রানি। ধারা ২-এ সেক্সটর্শনেরও সংজ্ঞা আছে। ছবিতে যা দেখা যাচ্ছে তা সত্যিই ঘটেছে কি না, সেটি এখানে মূল প্রশ্ন নয়।"
+    todo:
+      en: "Keep what you have by sealing it. Report the post to the platform. Show your family the family card."
+      bn: "যা আছে তা সিল করে রাখুন। প্ল্যাটফর্মে পোস্টটি রিপোর্ট করুন। পরিবারকে পরিবারের কার্ডটি দেখান।"
+  - id: csa-25
+    citation: "Cyber Suraksha Act 2026, s.25 [3]"
+    last_verified: "2026-12-01"
+    title:
+      en: "Sharing, or threatening to share, is an offence"
+      bn: "ছড়ানো বা ছড়ানোর হুমকি দেওয়া অপরাধ"
+    means:
+      en: "Sending, publishing or threatening to publish data that was created, obtained, stored, or made or edited with AI, to blackmail or sexually harass someone, is an offence. It can carry up to 2 years or Tk 10 lakh, and up to 5 years or Tk 20 lakh when the person harmed is a woman or a child under 18. It applies whether the image is AI-made or not."
+      bn: "ব্ল্যাকমেইল বা যৌন হয়রানির জন্য তৈরি, সংগ্রহ বা সংরক্ষণ করা, কিংবা এআই দিয়ে বানানো বা এডিট করা তথ্য পাঠানো, প্রকাশ করা বা প্রকাশের হুমকি দেওয়া অপরাধ। শাস্তি ২ বছর পর্যন্ত বা ১০ লাখ টাকা পর্যন্ত; ক্ষতিগ্রস্ত ব্যক্তি নারী বা ১৮ বছরের কম বয়সী শিশু হলে ৫ বছর পর্যন্ত বা ২০ লাখ টাকা পর্যন্ত। ছবি এআই দিয়ে বানানো হোক বা না হোক, এটি প্রযোজ্য।"
+    todo:
+      en: "Seal the threats and the posts. You can complain to Police Cyber Support for Women (PCSW) with your pack. Free legal aid: 16699."
+      bn: "হুমকি ও পোস্টগুলো সিল করুন। আপনার প্যাক নিয়ে পুলিশ সাইবার সাপোর্ট ফর উইমেন (পিসিএসডব্লিউ)-এ অভিযোগ করতে পারেন। বিনামূল্যে আইনি সহায়তা: ১৬৬৯৯।"
+  - id: csa-30-46
+    citation: "Cyber Suraksha Act 2026, s.30 and s.46 [3]"
+    last_verified: "2026-12-01"
+    title:
+      en: "Compensation, and nobody can make you settle"
+      bn: "ক্ষতিপূরণ, এবং কেউ আপনাকে আপস করতে বাধ্য করতে পারে না"
+    means:
+      en: "Under s.30 the Cyber Tribunal can order compensation for the person harmed. Under s.46 the offence in s.25 is cognisable and bailable, and it can be compounded only with the court's consent. No one may pressure you to compromise."
+      bn: "ধারা ৩০ অনুযায়ী সাইবার ট্রাইব্যুনাল ক্ষতিগ্রস্ত ব্যক্তিকে ক্ষতিপূরণ দেওয়ার আদেশ দিতে পারে। ধারা ৪৬ অনুযায়ী ধারা ২৫-এর অপরাধ আমলযোগ্য ও জামিনযোগ্য, এবং আদালতের সম্মতি ছাড়া আপস করা যায় না। কেউ আপনাকে আপসের জন্য চাপ দিতে পারে না।"
+    todo:
+      en: "Ask a lawyer about compensation when your case reaches the tribunal. Free legal aid: 16699."
+      bn: "মামলা ট্রাইব্যুনালে গেলে ক্ষতিপূরণ নিয়ে আইনজীবীকে জিজ্ঞেস করুন। বিনামূল্যে আইনি সহায়তা: ১৬৬৯৯।"
+  - id: csa-40
+    citation: "Cyber Suraksha Act 2026, s.40 [3]"
+    last_verified: "2026-12-01"
+    title:
+      en: "If the police station will not take your complaint"
+      bn: "থানা যদি অভিযোগ নিতে না চায়"
+    means:
+      en: "Only the person harmed, someone they authorise in writing, or law enforcement may file. If the thana refuses, a complaint with an affidavit can go directly to the Cyber Tribunal."
+      bn: "শুধু ক্ষতিগ্রস্ত ব্যক্তি, তাঁর লিখিত অনুমতিপ্রাপ্ত কেউ, বা আইনশৃঙ্খলা বাহিনী অভিযোগ করতে পারে। থানা অভিযোগ না নিলে হলফনামাসহ সরাসরি সাইবার ট্রাইব্যুনালে অভিযোগ করা যায়।"
+    todo:
+      en: "Write down the date, the station and the reason you were given. A lawyer, or free legal aid at 16699, can help with the tribunal complaint. If someone is helping you, use the written authorisation template."
+      bn: "তারিখ, থানার নাম এবং যে কারণ বলা হয়েছে তা লিখে রাখুন। ট্রাইব্যুনালে অভিযোগের জন্য আইনজীবী বা বিনামূল্যে আইনি সহায়তা ১৬৬৯৯ সাহায্য করতে পারে। কেউ আপনার হয়ে সাহায্য করলে লিখিত অনুমতিপত্রের নমুনা ব্যবহার করুন।"
+  - id: pca-4
+    citation: "Pornography Control Act 2012, s.4 [4]"
+    last_verified: "2026-12-01"
+    title:
+      en: "Why we never keep your pictures"
+      bn: "কেন আমরা আপনার ছবি কখনো রাখি না"
+    means:
+      en: "The law forbids producing, storing, carrying, supplying or displaying pornography. That is why this app keeps only a fingerprint of a picture, never the picture itself, on any server."
+      bn: "আইন পর্নোগ্রাফি তৈরি, সংরক্ষণ, বহন, সরবরাহ বা প্রদর্শন নিষিদ্ধ করে। তাই এই অ্যাপ কোনো সার্ভারে ছবি রাখে না, শুধু ছবির একটি \"ফিঙ্গারপ্রিন্ট\" রাখে।"
+    todo:
+      en: "Keep the original on your phone, or hand it directly to the police or PCSW if they ask for it. Do not send it to anyone else."
+      bn: "মূল ছবিটি আপনার ফোনেই রাখুন, অথবা পুলিশ বা পিসিএসডব্লিউ চাইলে সরাসরি তাদের দিন। অন্য কাউকে পাঠাবেন না।"
+  - id: pca-8
+    citation: "Pornography Control Act 2012, s.8 and s.10 [4]"
+    last_verified: "2026-12-01"
+    title:
+      en: "Recording, sharing or extorting with such images"
+      bn: "এমন ছবি ধারণ, ছড়ানো বা তা দিয়ে টাকা আদায়"
+    means:
+      en: "s.8(1): recording someone, with or without their knowledge, up to 7 years. s.8(2): damaging someone's dignity, extorting money or causing mental torture with such material, up to 5 years. s.8(3): supplying it through the internet or a phone, up to 5 years. s.10: these offences are non-bailable."
+      bn: "ধারা ৮(১): কারও জ্ঞাতসারে বা অজ্ঞাতসারে ধারণ করলে ৭ বছর পর্যন্ত। ধারা ৮(২): এমন ছবি দিয়ে সম্মানহানি, টাকা আদায় বা মানসিক নির্যাতন করলে ৫ বছর পর্যন্ত। ধারা ৮(৩): ইন্টারনেট বা মোবাইলে ছড়ালে ৫ বছর পর্যন্ত। ধারা ১০: এসব অপরাধ জামিন-অযোগ্য।"
+    todo:
+      en: "Give your pack to PCSW or the police. If the person is released, plan your safety with a caseworker."
+      bn: "আপনার প্যাক পিসিএসডব্লিউ বা পুলিশকে দিন। অভিযুক্ত ছাড়া পেলে কেসওয়ার্কারের সাথে নিজের নিরাপত্তার পরিকল্পনা করুন।"
+  - id: evidence-65b
+    citation: "Evidence (Amendment) Act 2022, s.65A, s.65B, s.85B, s.88A [5]"
+    last_verified: "2026-12-01"
+    title:
+      en: "How digital evidence counts in court"
+      bn: "আদালতে ডিজিটাল প্রমাণ কীভাবে গণ্য হয়"
+    means:
+      en: "Digital records can be used without the original if conditions are met. An official in a responsible position signs the s.65B(4) certificate; this app never does. s.85B presumes a secure record was not changed; s.88A does not presume who sent a message."
+      bn: "শর্ত পূরণ হলে মূল কপি ছাড়াই ডিজিটাল রেকর্ড প্রমাণ হিসেবে ব্যবহার করা যায়। ধারা ৬৫খ(৪)-এর সনদে দায়িত্বশীল পদের একজন কর্মকর্তা সই করেন; এই অ্যাপ কখনো করে না। ধারা ৮৫খ ধরে নেয় নিরাপদ রেকর্ড বদলানো হয়নি; ধারা ৮৮ক ধরে নেয় না যে বার্তাটি কে পাঠিয়েছে।"
+    todo:
+      en: "Seal things as early as you can. Take your pack to PCSW or a partner; their official completes the blank certificate page."
+      bn: "যত আগে পারেন সিল করুন। আপনার প্যাক পিসিএসডব্লিউ বা সহযোগী সংস্থায় নিন; তাদের কর্মকর্তা ফাঁকা সনদের পাতাটি পূরণ করবেন।"
+  - id: no-mediation
+    citation: "Legal Aid Services (Amendment) Ordinance 2025 [7]"
+    last_verified: "2026-12-01"
+    title:
+      en: "Mediation is not used for image abuse cases"
+      bn: "ছবি দিয়ে নির্যাতনের ক্ষেত্রে মধ্যস্থতা ব্যবহার করা হয় না"
+    means:
+      en: "Mandatory pre-case mediation at the Legal Aid Office covers nine laws. It does not cover cyber or pornography offences (its 2026 status is still being verified). You never have to meet or negotiate with the person who did this."
+      bn: "লিগ্যাল এইড অফিসে মামলার আগে বাধ্যতামূলক মধ্যস্থতা নয়টি আইনের জন্য। সাইবার বা পর্নোগ্রাফি অপরাধ এর মধ্যে নেই (২০২৬ সালের অবস্থা এখনও যাচাই হচ্ছে)। যিনি এটি করেছেন, তাঁর সাথে দেখা করা বা দর-কষাকষি করার কোনো প্রয়োজন আপনার নেই।"
+    todo:
+      en: "If anyone sends you to mediation, show them this card. Free legal aid: 16699."
+      bn: "কেউ আপনাকে মধ্যস্থতায় পাঠাতে চাইলে এই কার্ডটি দেখান। বিনামূল্যে আইনি সহায়তা: ১৬৬৯৯।"
+  - id: child
+    citation: "Cyber Suraksha Act 2026, s.25 [3]; Pornography Control Act 2012, s.8(6) [4]; Children Act 2013 [9]"
+    last_verified: "2026-12-01"
+    title:
+      en: "If you are under 18"
+      bn: "আপনার বয়স ১৮-এর কম হলে"
+    means:
+      en: "The law gives children stronger protection. Sharing such images of a child carries a higher penalty, and the Children Act protects a child's privacy. This app stores nothing about you."
+      bn: "আইন শিশুদের বেশি সুরক্ষা দেয়। শিশুর এমন ছবি ছড়ালে শাস্তি বেশি, আর শিশু আইন শিশুর গোপনীয়তা রক্ষা করে। এই অ্যাপ আপনার সম্পর্কে কিছুই সংরক্ষণ করে না।"
+    todo:
+      en: "Call 1098 (child helpline), 109 or 999. Tell an adult you trust. Take It Down can help stop the picture spreading."
+      bn: "১০৯৮ (শিশু হেল্পলাইন), ১০৯ বা ৯৯৯-এ ফোন করুন। বিশ্বাস করেন এমন একজন বড় মানুষকে জানান। Take It Down ছবি ছড়ানো থামাতে সাহায্য করতে পারে।"
+  - id: pdpo
+    citation: "Personal Data Protection Ordinance 2025 [8]"
+    last_verified: "2026-12-01"
+    title:
+      en: "Your data, your consent"
+      bn: "আপনার তথ্য, আপনার সম্মতি"
+    means:
+      en: "Consent must be explicit and can be withdrawn. Sensitive data has extra protection, children need a guardian's consent, and some sections apply 18 months after the gazette. This app collects no location and asks before every hand-over."
+      bn: "সম্মতি স্পষ্ট হতে হবে এবং তা ফিরিয়ে নেওয়া যায়। সংবেদনশীল তথ্যের বাড়তি সুরক্ষা আছে, শিশুদের জন্য অভিভাবকের সম্মতি লাগে, আর কিছু ধারা গেজেটের ১৮ মাস পরে কার্যকর হয়। এই অ্যাপ কোনো অবস্থান সংগ্রহ করে না এবং প্রতিবার তথ্য দেওয়ার আগে আপনার অনুমতি নেয়।"
+    todo:
+      en: "You can delete everything at any time. Share only what you choose."
+      bn: "যেকোনো সময় সব মুছে ফেলতে পারেন। শুধু যা আপনি চান তা-ই শেয়ার করুন।"
