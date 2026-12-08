@@ -25,3 +25,8 @@
 
 ## Late P0 (Tuesday)
 - PWA manifest "Notes" and service worker registration; `setup:check` niceties.
+
+## Late P0 (8 Dec): PWA
+- Manifest "Notes" (name, short name, description), `start_url` `/app`, paper colours, neutral notes icon as SVG plus 192 and 512 px PNG (maskable, for Android install).
+- `main.tsx` registers the worker (`virtual:pwa-register`, auto-update; a no-op in dev). Workbox precaches 163 files (6.7 MB, the seal model included); `/api` is never cached.
+- Verified on `npm run demo` build: after one visit, with the network off, `/app`, `/app/start` and `/` load, the tab reads "Notes", and the seal model loads from the cache.

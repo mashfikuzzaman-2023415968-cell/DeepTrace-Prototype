@@ -7,11 +7,25 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   plugins: [
     react(),
-    // Manifest "Notes" and the service worker are finished in late P0 (Taeen); registered here so no one edits this file later.
+    // Installs as a plain "Notes" app (FR-1.1): no brand in the name, icon or colours. main.tsx registers the worker.
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: null,
-      manifest: false,
+      manifest: {
+        name: 'Notes',
+        short_name: 'Notes',
+        description: 'Notes',
+        start_url: '/app',
+        scope: '/',
+        display: 'standalone',
+        background_color: '#F6F3EC',
+        theme_color: '#F6F3EC',
+        icons: [
+          { src: '/icons/notes-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+          { src: '/icons/notes-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+          { src: '/icons/notes.svg', sizes: 'any', type: 'image/svg+xml' },
+        ],
+      },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2,json,bin}'],
         maximumFileSizeToCacheInBytes: 30 * 1024 * 1024, // nsfwjs model shards and fonts must be precached (NFR-5)
