@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { EvidenceItem, RegistryEntry, TriageAnswers } from '@/core/contracts';
 import { bus } from '@/core/events';
 import { caseStore } from '@/core/store';
-import { loadThreat, saveThreat, type ThreatExt } from './store';
+import { saveThreat, type ThreatExt } from './store';
 
 /** The threat screens' data. `null` until the first load finishes. */
 export interface ThreatData { triage: TriageAnswers | null; ext: ThreatExt; evidence: EvidenceItem[]; registry: RegistryEntry[] }
@@ -13,12 +13,12 @@ const safe = <T,>(p: Promise<T>, empty: T) => p.catch(() => empty);
 
 /** Reads everything the threat screens show. */
 async function read(): Promise<ThreatData> {
-  const [kase, ext, evidence, registry] = await Promise.all([
+  const [kase, evidence, registry] = await Promise.all([
     safe(caseStore.getActiveCase(), null),
-    loadThreat(),
     safe(caseStore.listEvidence(), []),
     safe(caseStore.listRegistry(), []),
   ]);
+  const ext = (kase?.ext.threat ?? {}) as ThreatExt;
   return { triage: kase?.triage ?? null, ext, evidence: evidence.filter((e) => e.source === 'threat'), registry };
 }
 

@@ -1,11 +1,12 @@
 // /app/threat/accounts, B4 (FR-13.4, proposal 6.5): the account-security checklist, one platform at a time. Every tick
 // is saved in `case.ext.threat` at once, so progress survives a reload. Links come from data/platforms.yaml only.
-import { Check, ExternalLink, TriangleAlert } from 'lucide-react';
+import { Check, ExternalLink } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useUi } from '@/core/state/ui';
 import { Accordion, Button, cx, date, num } from '@/core/ui';
-import { Page, ToVerify } from '../components/bits';
+import { Note, Page, ToVerify } from '../components/bits';
+import { isCloseBy } from '../lib/store';
 import { checkKey, CHECKLIST, helpUrl, type CheckItem, type PlatformEntry } from '../lib/data';
 import { useThreat } from '../lib/useThreat';
 
@@ -24,7 +25,7 @@ export default function ThreatAccountsPage() {
     else next[key] = true;
     void save({ checklist: next });
   };
-  const closeBy = data.ext.closeBy === 'yes' || (data.ext.closeBy !== 'no' && !!data.triage?.sharedPhone);
+  const closeBy = isCloseBy(data.ext, data.triage);
   const total = CHECKLIST.items.length;
 
   return (
@@ -34,10 +35,7 @@ export default function ThreatAccountsPage() {
       actions={<Button block onClick={() => navigate('/app/threat/prevent')}>{t('core:next')}</Button>}
     >
       {closeBy && (
-        <p role="note" className="flex items-start gap-3 rounded-input bg-[var(--warn-bg)] px-4 py-3 font-ui text-base text-accent-ink">
-          <TriangleAlert aria-hidden size={22} className="mt-0.5 shrink-0" />
-          {t('accounts.alertWarn')}
-        </p>
+        <Note tone="warn">{t('accounts.alertWarn')}</Note>
       )}
 
       <Accordion

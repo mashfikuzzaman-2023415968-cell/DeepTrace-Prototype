@@ -1,16 +1,15 @@
 // /app/threat/prevent, B5 and B6 (FR-13.5, FR-13.6, proposal 6.5): the rule-based plan from the legal engine, the
 // legal routes, and report text ready to paste. With a shared phone the alerting steps wait, folded, at the end.
-import { ArrowRight, Copy, ExternalLink, Phone, Scale, TriangleAlert } from 'lucide-react';
+import { ArrowRight, Copy, ExternalLink, Scale } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getModuleApi } from '@/core/module';
 import { useUi } from '@/core/state/ui';
 import { Accordion, Button, Card, date, num, SimulatedBadge, StatusBadge, TextArea } from '@/core/ui';
-import { LeaveNow, LinkButton, Page } from '../components/bits';
-import { telLabel } from '../lib/format';
+import { CallButton, LeaveNow, LinkButton, Note, Page } from '../components/bits';
 import { platformName } from '../lib/data';
 import { threatPlan, type LegalApi, type ThreatStep } from '../lib/plan';
-import { threatAccounts } from '../lib/store';
+import { threatAccounts, wantsMoney } from '../lib/store';
 import { useThreat, type ThreatData } from '../lib/useThreat';
 
 type LegalWithCards = LegalApi & { legalCardTitle: (id: string, lang: 'bn' | 'en') => string };
@@ -26,12 +25,11 @@ export default function ThreatPreventPage() {
 
   const legal = getModuleApi<LegalWithCards>('legal');
   const plan = threatPlan({ triage: data.triage, ext: data.ext, under18, danger }, legal);
-  const closeBy = plan.later.length > 0;
 
   return (
     <Page title={t('prevent.title')} subtitle={t('prevent.subtitle')}>
-      {closeBy && <LeaveNow />}
-      <p className="rounded-input bg-primary-soft px-4 py-3 font-ui text-base text-primary">{t('prevent.noPromise')}</p>
+      {plan.closeBy && <LeaveNow />}
+      <Note>{t('prevent.noPromise')}</Note>
 
       {plan.fallback ? (
         // Fail closed: the rules could not run, so the survivor gets the helplines, never a blank screen.
@@ -52,12 +50,9 @@ export default function ThreatPreventPage() {
             </ol>
           </section>
 
-          {closeBy && (
+          {plan.later.length > 0 && (
             <section data-testid="later" className="flex flex-col gap-2">
-              <p role="note" className="flex items-start gap-3 rounded-input bg-[var(--warn-bg)] px-4 py-3 font-ui text-base text-accent-ink">
-                <TriangleAlert aria-hidden size={22} className="mt-0.5 shrink-0" />
-                {t('prevent.laterWarn')}
-              </p>
+              <Note tone="warn">{t('prevent.laterWarn')}</Note>
               <Accordion
                 items={[{
                   value: 'later',
@@ -121,23 +116,12 @@ function StepCard({ step, n }: { step: ThreatStep; n?: number }) {
           <p className="font-ui text-base text-ink">{t(`step.${step.id}.body`)}</p>
         </div>
       </div>
-      {a?.kind === 'tel' && (
-        // tel: keeps ASCII digits; the label shows them in the reader's script.
-        <LinkButton to={`tel:${a.number}`} variant="secondary" block className="sm:w-auto sm:self-start">
-          <Phone aria-hidden size={18} />
-          {t('call', { n: telLabel(a.number, lang) })}
-        </LinkButton>
-      )}
-      {a?.kind === 'external' && (
-        <LinkButton to={a.url} variant="secondary" block className="sm:w-auto sm:self-start">
-          {t('prevent.open')}
-          <ExternalLink aria-hidden size={16} />
-        </LinkButton>
-      )}
-      {a?.kind === 'route' && (
-        <LinkButton to={a.to} variant="secondary" block className="sm:w-auto sm:self-start">
-          {t('prevent.go')}
-          <ArrowRight aria-hidden size={18} />
+      {a?.kind === 'tel' && <CallButton number={a.number} />}
+      {a && a.kind !== 'tel' && (
+        // A screen in the app ("Go") or an outside site ("Open the site", new tab).
+        <LinkButton to={a.kind === 'route' ? a.to : a.url} variant="secondary" block className="sm:w-auto sm:self-start">
+          {a.kind === 'route' ? t('prevent.go') : t('prevent.open')}
+          {a.kind === 'route' ? <ArrowRight aria-hidden size={18} /> : <ExternalLink aria-hidden size={16} />}
         </LinkButton>
       )}
     </Card>
@@ -150,12 +134,11 @@ function ReportText({ data }: { data: ThreatData }) {
   const lang = useUi((s) => s.lang);
   const [copied, setCopied] = useState(false);
   const first = threatAccounts(data.evidence)[0];
-  const seen = first?.items.map((e) => e.context.firstSeenAt ?? e.sealedAt).sort()[0];
-  const money = !!data.ext.paid || !!data.ext.kinds?.some((k) => k !== 'share');
+  const money = wantsMoney(data.ext);
   const text = t('report.text', {
     account: first?.account ?? t('report.someone'),
     platform: first ? platformName(first.platform) : t('report.platform'),
-    date: seen ? date(seen, lang) : t('report.recently'),
+    date: first ? date(first.firstSeen, lang) : t('report.recently'),
     money: money ? t('report.money') : '',
     interpolation: { escapeValue: false },
   });

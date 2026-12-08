@@ -7,8 +7,8 @@ import { telLabel } from './format';
 import { threatPlan, type LegalApi, type ThreatStep } from './plan';
 
 const legal = getModuleApi<LegalApi>('legal');
-const s2 = SCENARIOS['s2-threat-shared-phone'].triage;
-const s4 = SCENARIOS['s4-male-sextortion'].triage;
+const s2 = SCENARIOS['s2-threat-shared-phone'].triage!; // both scenarios always carry a triage
+const s4 = SCENARIOS['s4-male-sextortion'].triage!;
 const ids = (steps: ThreatStep[]) => steps.map((s) => s.id);
 
 describe('T-THREAT', () => {

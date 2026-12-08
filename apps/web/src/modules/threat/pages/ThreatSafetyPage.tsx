@@ -1,20 +1,17 @@
 // /app/threat/safety, B2 (FR-13.2, proposal 6.5): danger first (999, 109), then whether the person lives with the
 // survivor or uses her phone. "Yes" folds the alerting steps away at the end of the plan and makes the exit large.
-import { Phone, ShieldCheck } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { getModuleApi } from '@/core/module';
-import { useUi } from '@/core/state/ui';
 import { Button, Card, ChoiceChips } from '@/core/ui';
-import { LeaveNow, LinkButton, Page } from '../components/bits';
-import { telLabel } from '../lib/format';
+import { CallButton, LeaveNow, Note, Page } from '../components/bits';
 import type { LegalApi } from '../lib/plan';
 import { useThreat } from '../lib/useThreat';
 
 /** `/app/threat/safety`. */
 export default function ThreatSafetyPage() {
   const { t } = useTranslation(['threat', 'core']);
-  const lang = useUi((s) => s.lang);
   const navigate = useNavigate();
   const { data, save } = useThreat();
   if (!data) return null;
@@ -44,10 +41,7 @@ export default function ThreatSafetyPage() {
         {lines.map((l) => (
           <div key={l.id} className="flex flex-col gap-2">
             <p className="font-ui text-base text-ink">{l.label}</p>
-            <LinkButton to={`tel:${l.n}`} variant={l.id === 'emergency' ? 'primary' : 'secondary'} block className="sm:w-auto sm:self-start">
-              <Phone aria-hidden size={18} />
-              {t('call', { n: telLabel(l.n, lang) })}
-            </LinkButton>
+            <CallButton number={l.n} variant={l.id === 'emergency' ? 'primary' : 'secondary'} />
           </div>
         ))}
       </Card>
@@ -67,10 +61,7 @@ export default function ThreatSafetyPage() {
 
       {closeBy === 'yes' && (
         <div className="flex flex-col gap-3">
-          <p role="note" className="flex items-start gap-3 rounded-input bg-primary-soft px-4 py-3 font-ui text-base text-primary">
-            <ShieldCheck aria-hidden size={22} className="mt-0.5 shrink-0" />
-            {t('safety.closeYes')}
-          </p>
+          <Note icon={<ShieldCheck aria-hidden size={22} className="mt-0.5 shrink-0" />}>{t('safety.closeYes')}</Note>
           <LeaveNow />
         </div>
       )}

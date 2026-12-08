@@ -12,3 +12,6 @@
 - 2026-12-08: Under 18 the threat module writes nothing (`saveThreat` is a no-op) and shows only Take It Down, 1098 and 109.
 - 2026-12-08: Phone labels keep every digit (`telLabel`, `minimumIntegerDigits`): the first screenshot showed PCSW as 1320000888.
 - 2026-12-08: Saves to `case.ext.threat` run one after another, so two quick ticks cannot overwrite each other.
+- 2026-12-08: /simplify: the shared-phone and money rules now live once in `lib/store.ts` (`isCloseBy`, `wantsMoney`); `CallButton` and `Note` replace 3-4 copies; the first-seen date is computed once in `threatAccounts`; the hook reads `ext.threat` from the case it already has. The planned `api: { threatPlan }` was dropped (nothing reads it).
+- 2026-12-08: /simplify skipped: `LinkButton` copying core Button's classes (core does not export them, core is frozen); core `Toggle` for the checklist (a switch is a different design from a tick list); reloading only the changed list on bus events (a handful of records).
+- 2026-12-08: /code-review low read only part of the 86 KB diff and found nothing; its one open point (`legal.api.service` may return undefined) is handled: the step is dropped, covered by a T-THREAT test.

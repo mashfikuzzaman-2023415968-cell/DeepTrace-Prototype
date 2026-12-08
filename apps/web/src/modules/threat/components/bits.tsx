@@ -1,9 +1,11 @@
 // Small building blocks shared by the threat pages: module-level variants of the core/ui primitives.
-import { CircleHelp, LogOut } from 'lucide-react';
+import { CircleHelp, LogOut, Phone, TriangleAlert } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
+import { telLabel } from '../lib/format';
 import { quickExit } from '@/core/shells/QuickExit';
+import { useUi } from '@/core/state/ui';
 import { BottomActionBar, Button, cx, PageHeader, StatusBadge } from '@/core/ui';
 
 /** One threat screen: the 720 px app column, a header with Back, and the screen's one action in the sticky bar. */
@@ -62,3 +64,31 @@ export function ToVerify() {
   );
 }
 
+/** A tap-to-call button. tel: keeps ASCII digits; the label shows every digit in the reader's script. */
+export function CallButton({ number, variant = 'secondary' }: { number: string; variant?: keyof typeof LOOK }) {
+  const { t } = useTranslation('threat');
+  const lang = useUi((s) => s.lang);
+  return (
+    <LinkButton to={`tel:${number}`} variant={variant} block className="sm:w-auto sm:self-start">
+      <Phone aria-hidden size={18} />
+      {t('call', { n: telLabel(number, lang) })}
+    </LinkButton>
+  );
+}
+
+/** A calm note: `info` (green) for reassurance, `warn` (amber, with an icon) for "this could alert them". */
+export function Note({ tone = 'info', icon, children }: { tone?: 'info' | 'warn'; icon?: ReactNode; children: ReactNode }) {
+  const warn = tone === 'warn';
+  return (
+    <p
+      role="note"
+      className={cx(
+        'flex items-start gap-3 rounded-input px-4 py-3 font-ui text-base',
+        warn ? 'bg-[var(--warn-bg)] text-accent-ink' : 'bg-primary-soft text-primary',
+      )}
+    >
+      {icon ?? (warn && <TriangleAlert aria-hidden size={22} className="mt-0.5 shrink-0" />)}
+      <span>{children}</span>
+    </p>
+  );
+}

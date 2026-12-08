@@ -1,17 +1,16 @@
 // /app/threat, B1 and B3 (FR-13.1, FR-13.3, proposal 6.5): tap what is happening; "already paid" gets the Bangladesh
 // Bank card and "it is not your fault"; seal the threats; then offer to add each account to the registry.
-import { Fingerprint, HeartHandshake, Phone } from 'lucide-react';
+import { Fingerprint, HeartHandshake } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { getModuleApi } from '@/core/module';
 import { useUi } from '@/core/state/ui';
 import { Button, Card, ChoiceChips, EvidenceLabel, num } from '@/core/ui';
-import { LinkButton, Page } from '../components/bits';
-import { telLabel } from '../lib/format';
+import { CallButton, LinkButton, Page } from '../components/bits';
 import { platformName } from '../lib/data';
 import type { LegalApi } from '../lib/plan';
-import { addSurvivorReported, inRegistry, threatAccounts, type ThreatAccount, type ThreatKind } from '../lib/store';
+import { addSurvivorReported, inRegistry, threatAccounts, wantsMoney, type ThreatAccount, type ThreatKind } from '../lib/store';
 import { useThreat } from '../lib/useThreat';
 
 type Choice = ThreatKind | 'paid';
@@ -29,7 +28,7 @@ export default function ThreatPage() {
   const value: Choice[] = [...(ext.kinds ?? []), ...(ext.paid ? (['paid'] as const) : [])];
   const choose = (v: Choice[]) => void save({ kinds: v.filter((c): c is ThreatKind => c !== 'paid'), paid: v.includes('paid') });
   const accounts = threatAccounts(data.evidence);
-  const money = !!ext.paid || !!ext.kinds?.some((k) => k !== 'share');
+  const money = wantsMoney(ext);
   const sealed = data.evidence.length;
 
   return (
@@ -81,7 +80,6 @@ export default function ThreatPage() {
 /** "I already paid or sent" (S4): it is not your fault (Appendix C), stop now, and the Bangladesh Bank hotline [12]. */
 function PaidCard() {
   const { t } = useTranslation('threat');
-  const lang = useUi((s) => s.lang);
   const n = getModuleApi<LegalApi>('legal')?.service('bangladesh-bank')?.number;
   return (
     <section data-testid="paid-card" className="flex flex-col gap-3 rounded-card border border-primary bg-primary-soft p-4 md:p-5">
@@ -93,13 +91,7 @@ function PaidCard() {
           <p>{t('paid.bank')}</p>
         </div>
       </div>
-      {n && (
-        // tel: keeps ASCII digits; the label shows them in the reader's script.
-        <LinkButton to={`tel:${n}`} block className="sm:w-auto sm:self-start">
-          <Phone aria-hidden size={18} />
-          {t('call', { n: telLabel(n, lang) })}
-        </LinkButton>
-      )}
+      {n && <CallButton number={n} variant="primary" />}
     </section>
   );
 }

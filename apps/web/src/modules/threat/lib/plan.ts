@@ -2,7 +2,7 @@
 // run in the legal module (`legal.api.route`); this file turns the fired rules and the threat answers into steps, and
 // puts the steps that could alert someone who shares the phone at the end, folded away (B2).
 import type { PlanStep, RouteExtras, RuleId, Situation, TriageAnswers } from '@/core/contracts';
-import type { ThreatExt } from './store';
+import { isCloseBy, wantsMoney, type ThreatExt } from './store';
 
 /** The two functions of the legal module's api this plan needs. */
 export interface LegalApi {
@@ -21,6 +21,8 @@ export interface ThreatPlan {
   /** PCSW and legal aid, as tap-to-call steps. */
   support: ThreatStep[];
   firedRules: RuleId[];
+  /** B2 said the person is close by: the alerting steps are in `later` and the exit is made large. */
+  closeBy: boolean;
   /** The rules could not run: the page shows the helplines only (fail closed). */
   fallback: boolean;
 }
@@ -37,13 +39,13 @@ const EMPTY: TriageAnswers = {
 function withThreat(t: TriageAnswers, ext: ThreatExt): TriageAnswers {
   const add: Situation[] = [];
   if (ext.kinds?.includes('share')) add.push('threat_to_share');
-  if (ext.kinds?.includes('money') || ext.kinds?.includes('more') || ext.paid) add.push('money_demand');
+  if (wantsMoney(ext)) add.push('money_demand');
   return { ...t, situations: [...new Set([...t.situations, ...add])] };
 }
 
 /** Builds the threat plan. With no legal api, or if it throws, it returns `fallback` and no steps. */
 export function threatPlan(input: ThreatInput, legal: LegalApi | undefined): ThreatPlan {
-  const empty: ThreatPlan = { now: [], later: [], legalCardIds: [], support: [], firedRules: [], fallback: true };
+  const empty: ThreatPlan = { now: [], later: [], legalCardIds: [], support: [], firedRules: [], closeBy: false, fallback: true };
   if (!legal) return empty;
   try {
     const t = withThreat(input.triage ?? EMPTY, input.ext);
@@ -56,15 +58,15 @@ export function threatPlan(input: ThreatInput, legal: LegalApi | undefined): Thr
       return n ? [{ id, action: { kind: 'tel', number: n }, alerts: false }] : [];
     };
     const site = (id: string, service: string): ThreatStep[] => {
-      const u = legal.service(service)?.url;
-      return u ? [{ id, action: { kind: 'external', url: u }, alerts: false }] : [];
+      const url = legal.service(service)?.url;
+      return url ? [{ id, action: { kind: 'external', url }, alerts: false }] : [];
     };
     const step = (id: string, alerts = false, to?: string): ThreatStep => ({ id, alerts, ...(to ? { action: { kind: 'route', to } } : {}) });
 
     // Under 18 (R2): Take It Down, 1098 and 109 only. Nothing else is offered and nothing is stored (proposal 8.4).
     if (fired.has('R2')) {
       const now = [step('take_it_down'), ...tel('child_line', 'child-helpline'), ...tel('women_children', 'women-children')];
-      return { now, later: [], legalCardIds: [], support: [], firedRules, fallback: false };
+      return { now, later: [], legalCardIds: [], support: [], firedRules, closeBy: false, fallback: false };
     }
 
     const all: ThreatStep[] = [
@@ -80,11 +82,11 @@ export function threatPlan(input: ThreatInput, legal: LegalApi | undefined): Thr
     ];
 
     // B2: if the person lives with her or uses her phone, anything that could alert them waits until it is safe.
-    const closeBy = input.ext.closeBy === 'yes' || (input.ext.closeBy !== 'no' && t.sharedPhone);
+    const closeBy = isCloseBy(input.ext, t);
     const now = closeBy ? all.filter((s) => !s.alerts) : all;
     const later = closeBy ? all.filter((s) => s.alerts) : [];
     const support = [...tel('pcsw', 'pcsw'), ...tel('nlaso', 'nlaso')];
-    return { now, later, legalCardIds: legalCardIds.filter((c) => c !== 'child'), support, firedRules, fallback: false };
+    return { now, later, legalCardIds: legalCardIds.filter((c) => c !== 'child'), support, firedRules, closeBy, fallback: false };
   } catch {
     return empty;
   }
