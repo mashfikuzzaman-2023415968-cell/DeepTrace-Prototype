@@ -17,7 +17,11 @@
     "call999": "Call 999 (emergency)",
     "call109": "Call 109 (women and children)",
     "callNote": "A call from this phone may show in its call history.",
-    "continue": "I am safe for now. Continue"
+    "continue": "I am safe for now. Continue",
+    "callbackTitle": "Talk to a caseworker",
+    "callbackBody": "A trained caseworker from a partner organisation can call you back when it is safe.",
+    "callbackAsk": "Ask for a call back",
+    "callbackDone": "Request noted. In the real service a caseworker calls you back. In this prototype nothing is sent."
   },
   "age": {
     "title": "One question first",
@@ -46,7 +50,15 @@
     "mismatch": "The two PINs are different. Please start again.",
     "codeTitle": "Your case code",
     "codeBody": "You can write this code down. It is not your name, and nobody can find you with it.",
-    "continue": "Continue"
+    "continue": "Continue",
+    "contactQ": "Can a caseworker reach you? (optional)",
+    "contactHint": "Choose only if it is safe. If someone else reads your messages, keep No contact.",
+    "contact_none": "No contact",
+    "contact_sms": "SMS",
+    "contact_whatsapp": "WhatsApp",
+    "contact_email": "Email",
+    "contactValue": "Number or email address",
+    "contactValueHint": "Stays locked on this phone with your PIN."
   },
   "unlock": {
     "forgot": "Forgot PIN?",
