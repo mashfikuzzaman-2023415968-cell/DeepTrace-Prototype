@@ -34,9 +34,10 @@ function recordingDeps() {
   const session = { setPin: vi.fn(async () => {}), unlock: vi.fn(async () => true) };
   const bus = { emit: vi.fn() };
   const contribute = vi.fn(async () => {});
-  const deps: SeedDeps = { caseStore, session, bus, manifests: [{ id: 'monitor', demo: { contribute } }, { id: 'home' }] };
+  const ui = { setUnder18: vi.fn() };
+  const deps: SeedDeps = { caseStore, session, bus, ui, manifests: [{ id: 'monitor', demo: { contribute } }, { id: 'home' }] };
   const named = (name: string) => calls.filter((c) => c.name === name);
-  return { deps, calls, named, session, bus, contribute };
+  return { deps, calls, named, session, bus, contribute, ui };
 }
 
 beforeEach(stubPictureFetch);
@@ -84,6 +85,33 @@ describe('seed.ts', () => {
     expect(r.calls.map((c) => c.name)).toEqual(['wipeAll']);
     expect(r.session.setPin).not.toHaveBeenCalled();
     expect(r.contribute).not.toHaveBeenCalled();
+    expect(r.ui.setUnder18).toHaveBeenCalledWith(true); // "Yes" preselected, in memory only
+  });
+
+  it('every scenario but S3 has records', () => {
+    expect(IDS.filter((id) => !SCENARIOS[id].records)).toEqual(['s3-minor-sextortion']);
+  });
+
+  it('S2 seals two threat screenshots and adds no registry entry', async () => {
+    const r = recordingDeps();
+    await loadScenario('s2-threat-shared-phone', r.deps);
+    const items = r.named('addEvidence').map((c) => c.args[0] as { source: string; kind: string });
+    expect(items).toEqual([expect.objectContaining({ source: 'threat', kind: 'screenshot' }), expect.objectContaining({ source: 'threat', kind: 'screenshot' })]);
+    expect(r.named('upsertRegistry')).toHaveLength(0);
+  });
+
+  it('S4 seals one threat screenshot and records that he already paid', async () => {
+    const r = recordingDeps();
+    await loadScenario('s4-male-sextortion', r.deps);
+    expect(r.named('addEvidence')).toHaveLength(1);
+    expect(r.named('setExt')[0].args).toEqual(['threat', { paid: true }]);
+  });
+
+  it('S6 seeds one link item and leaves monitoring alone (off by default)', async () => {
+    const r = recordingDeps();
+    await loadScenario('s6-university', r.deps);
+    expect(r.named('addEvidence').map((c) => (c.args[0] as { kind: string }).kind)).toEqual(['link']);
+    expect(r.named('setMonitoring')).toHaveLength(0);
   });
 
   it('S1 seeds the case, 4 evidence items, the registry, the map and the ladder, then lets modules contribute', async () => {
@@ -126,5 +154,11 @@ const realStore = import.meta.glob(['../store/index.ts', '../store/caseStore.ts'
 describe.skipIf(Object.keys(realStore).length === 0)('seed on the real caseStore', () => {
   it.each(IDS)('%s loads', async (id) => {
     expect(await loadScenario(id)).toBe(SCENARIOS[id].opensAt);
+  });
+
+  it('S4 leaves threat.paid in the encrypted case', async () => {
+    await loadScenario('s4-male-sextortion');
+    const { caseStore } = await import('../store');
+    expect(await caseStore.getExt('threat')).toEqual({ paid: true });
   });
 });

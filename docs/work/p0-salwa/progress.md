@@ -31,3 +31,20 @@
 ## Known issues
 - uvicorn's own console access log (from the frozen `dev:api` script) prints client IP and raw path to the terminal. Nothing is stored; the audit table is clean. If wanted, `--no-access-log` is a one-word contract patch to `package.json`.
 - Until the lock file exists, seeded items have no `phash` (a console warning says so; values are never invented).
+
+## Tue 8 Dec 2026: late P0 (branch `p0/salwa` from `origin/main` after `phase-0`)
+- **`shared/demo-hashes.lock.json`**, made by `gen hashes` with the real `phash()` in Chromium:
+  - `A_origin` is `fa6a856678c84357` and `B_origin` is `c16150be1f3f8743`.
+  - **T-HASHLOCK now runs and passes** on both Playwright projects; it skipped before.
+- **`app/core/outcomes.py`**:
+  - The `outcome` table, created by `init_core` at start-up.
+  - 240 fixed fictional rows, content-free (case type, outcome, a fictional institution code, ISO week). They are seeded once, so a restart adds nothing.
+  - Exactly one group is under 10: `money_demand × closed_by_survivor`, which has 7.
+- **`app/core/demo_hashes.py`**: `demo_hashes()` and `resolve_phash(key or hex)`, which read only the lock file.
+- **Tests**: `tests/core/test_outcomes.py` checks the row count, the single group of 7, that a restart adds no rows, that the values are valid categories, that the lock distances equal the recipe, and key lookup. pytest: 23 passed.
+- **Seeds**:
+  - S2: two threat screenshots (`source: threat`), no registry.
+  - S4: one threat screenshot and `ext.threat.paid = true`, written through `caseStore.setExt`.
+  - S6: one link item; monitoring is left off.
+  - S3: preselects `under18` through `core/state/ui` (in memory only); it still writes nothing.
+  - Seed tests: 25 passed, including all six scenarios on the real encrypted store.
