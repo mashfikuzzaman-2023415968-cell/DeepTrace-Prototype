@@ -1,4 +1,12 @@
+import { bus } from '@/core/events';
 import type { ModuleManifest } from '@/core/module';
+import { legalCardTitle } from './lib/data';
+import { refreshPlan } from './lib/plan';
+import { route } from './lib/route';
+
+// The plan follows the answers and the evidence: rebuild it whenever either changes (spec 8.1).
+bus.on('triage:updated', () => void refreshPlan());
+bus.on('evidence:sealed', () => void refreshPlan());
 
 /** Manifest of the legal module (built in phase 1). Routes must match core/routes.ts exactly. */
 const manifest: ModuleManifest = {
@@ -12,6 +20,11 @@ const manifest: ModuleManifest = {
     { path: '/app/authorisation', shell: 'app', load: () => import('./pages/AuthorisationPage') },
   ],
   i18n: { en: () => import('./i18n/en.json'), bn: () => import('./i18n/bn.json') },
+  hubTiles: [{ order: 20, route: '/app/plan', icon: 'ListChecks', titleKey: 'hub.title', bodyKey: 'hub.body' }],
+  // The seed adds the evidence after the answers, so the plan is rebuilt once everything is in (seal_evidence done).
+  demo: { contribute: async () => void (await refreshPlan()) },
+  // Read-only functions for other modules (spec 4.3): the threat module routes with the same engine.
+  api: { route, legalCardTitle },
 };
 
 export default manifest;

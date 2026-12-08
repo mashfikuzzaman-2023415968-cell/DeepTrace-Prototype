@@ -1,0 +1,17 @@
+/* Print for the family card and the authorisation template: only the `.legal-print` block reaches the paper.
+   The app shell (QuickExit, ribbon, language toggle) is core and cannot be edited, so it is hidden from here. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .legal-print,
+  .legal-print * {
+    visibility: visible;
+  }
+  .legal-print {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    box-shadow: none;
+  }
+}
