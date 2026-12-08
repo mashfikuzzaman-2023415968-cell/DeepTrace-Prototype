@@ -12,8 +12,10 @@
 - Playwright `p1-taeen.spec.ts`, both projects: S0 to hub with the saved triage checked, wrong PIN, child path,
   QuickExit from S3 then Back lands on unlock, idle lock redirect (browser clock). 10/10.
 
-## Cut
-- Caseworker-call offer on `/app/danger`; contact-channel chooser (default none).
+## Cut, then built (8 Dec, after the merge)
+- `/app/danger`: caseworker call-back offer (rule R1), marked Simulated; stores and sends nothing (no case exists yet).
+- `/app/pin`: optional contact channel after the case code (No contact, SMS, WhatsApp, Email; default No contact, which is also the skip). Saved to `case.contact` only if chosen; the number or address stays encrypted on the phone.
+- e2e: default stays `none`, a chosen channel is saved trimmed, the call-back shows the Simulated badge and opens no database.
 
 ## Hand-off for Phase 2
 - Modules add a hub tile with `hubTiles` in their `module.ts` (strings in their own namespace).
