@@ -71,6 +71,25 @@ select {
   padding-top: max(0.75rem, env(safe-area-inset-top));
 }
 
+/* Accordion open and close (core/ui/Accordion.tsx). Radix measures the content into this variable; the global
+   reduced-motion rule at the end of this file shortens both to a blink. */
+@keyframes dt-accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes dt-accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

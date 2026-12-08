@@ -1,17 +1,27 @@
 // core/ui: the shared primitives (spec 6). Modules build their own variants from these, inside the module.
+export { Accordion, type AccordionItem, type AccordionProps } from './Accordion';
 export { BottomActionBar } from './BottomActionBar';
 export { Button, type ButtonProps, type ButtonVariant } from './Button';
 export { Card, type CardProps } from './Card';
 export { ChoiceChips, type Choice } from './ChoiceChips';
 export { cx } from './cx';
+export { Dialog, type DialogProps } from './Dialog';
+export { EmptyState, type EmptyStateProps } from './EmptyState';
 export { EvidenceLabel } from './EvidenceLabel';
 export { Field, TextInput, type FieldControlProps } from './Field';
 export { date, num, time } from './format';
+export { IconButton, type IconButtonProps } from './IconButton';
 export { LanguageToggle } from './LanguageToggle';
 export { PageHeader, type PageHeaderProps } from './PageHeader';
 export { PinPad, type PinPadProps } from './PinPad';
 export { PrototypeRibbon } from './PrototypeRibbon';
+export { Reveal } from './Reveal';
 export { Sheet, type SheetProps } from './Sheet';
 export { SimulatedBadge } from './SimulatedBadge';
+export { Skeleton } from './Skeleton';
 export { StatusBadge, type BadgeTone, type StatusBadgeProps } from './StatusBadge';
+export { Stepper, type StepperProps } from './Stepper';
+export { Tabs, type TabItem, type TabsProps } from './Tabs';
+export { TextArea } from './TextArea';
 export { Toaster } from './Toast';
+export { Toggle, type ToggleProps } from './Toggle';

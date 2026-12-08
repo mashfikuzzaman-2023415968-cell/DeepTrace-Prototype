@@ -13,3 +13,6 @@
 - The e2e spec sets the viewport to 360 and 1440 px itself (the spec asks for those widths; the Playwright projects are 390 and 1440).
 - The `deeptrace-ui` skill was written without the skill-creator eval loop (time-boxed P0); its description is written to trigger on any apps/web UI work.
 - Bangla, for native-speaker review in P5: `survivor_reported` is "আপনার জানানো" ("reported by you"), because the literal "ভুক্তভোগী" means "victim", which CLAUDE.md bans. Other new strings that are not from Appendix C: পরবর্তী, বাদ দিন, এখন নয়, মুছে ফেলুন, বাতিল, বন্ধ করুন, শেষ, লক করা, the pin.* and status.* strings, and the gallery.* strings.
+- Late P0 Bangla strings (read aloud by Raisa, no corrections): লোড হচ্ছে…, খুঁজুন, ধাপগুলো, "ধাপ {{n}}, মোট {{total}}", and the new gallery.* strings (সরাসরি যান, the demo dialog "এই পাতা থেকে বের হবেন?", the stepper steps শুরু / বয়স / পরিস্থিতি / ইচ্ছা, the empty, skeleton, reveal, accordion, tabs, text area and toggle examples).
+- Toggle is always controlled by its caller and never starts on, so no consent is pre-ticked.
+- Dialog is a bottom sheet on phones and a centred box from `md` up (spec 6.3 rule 3); `alert` gives role="alertdialog" for a step that cannot be undone.

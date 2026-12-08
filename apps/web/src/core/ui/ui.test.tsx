@@ -1,15 +1,26 @@
-// Render tests (spec 8 p0-raisa): PinPad, ChoiceChips, Sheet, EvidenceLabel, plus the QuickExit-style button is never red.
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+// Render tests (spec 8 p0-raisa): PinPad, ChoiceChips, Sheet, EvidenceLabel, the QuickExit-style button is never red,
+// and (late P0) the primitives with logic: Dialog, Tabs, Toggle, Accordion, Reveal, Stepper.
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { setLang } from '../i18n';
 import { useUi } from '../state/ui';
+import { Accordion } from './Accordion';
 import { Button } from './Button';
 import { ChoiceChips } from './ChoiceChips';
+import { Dialog } from './Dialog';
 import { EvidenceLabel } from './EvidenceLabel';
+import { Field } from './Field';
 import { num } from './format';
+import { IconButton } from './IconButton';
 import { PinPad } from './PinPad';
+import { Reveal } from './Reveal';
 import { Sheet } from './Sheet';
+import { Skeleton } from './Skeleton';
+import { Stepper } from './Stepper';
+import { Tabs } from './Tabs';
+import { TextArea } from './TextArea';
+import { Toggle } from './Toggle';
 
 beforeAll(async () => {
   // jsdom has no matchMedia; framer-motion's reduced-motion hook asks for it.
@@ -159,5 +170,193 @@ describe('Button', () => {
     expect(b.className).not.toMatch(/danger/);
     expect(b.className).toContain('min-h-11');
     expect(b.getAttribute('type')).toBe('button');
+  });
+});
+
+describe('Dialog', () => {
+  function Host({ alert = false }: { alert?: boolean }) {
+    const [open, setOpen] = useState(false);
+    return (
+      <>
+        <button onClick={() => setOpen(true)}>open</button>
+        <Dialog open={open} onOpenChange={setOpen} title="Leave this screen?" description="Answers stay saved." alert={alert} footer={<Button>Stay</Button>}>
+          <p>Body text</p>
+        </Dialog>
+      </>
+    );
+  }
+
+  it('opens as a titled dialog with its description, and closes on Escape and on Close', () => {
+    render(<Host />);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    press('open');
+    expect(screen.getByRole('dialog', { name: 'Leave this screen?', description: 'Answers stay saved.' })).toBeTruthy();
+    expect(screen.getByText('Body text')).toBeTruthy();
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    press('open');
+    press('Close');
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('a decision that cannot be undone is announced as an alertdialog', () => {
+    render(<Host alert />);
+    press('open');
+    expect(screen.getByRole('alertdialog', { name: 'Leave this screen?' })).toBeTruthy();
+  });
+});
+
+describe('Tabs', () => {
+  const setup = () =>
+    render(
+      <Tabs
+        label="Views"
+        defaultValue="a"
+        tabs={[
+          { value: 'a', label: 'First', content: <p>Panel one</p> },
+          { value: 'b', label: 'Second', content: <p>Panel two</p> },
+        ]}
+      />,
+    );
+
+  it('shows one panel at a time and selects a tab when it is pressed', () => {
+    setup();
+    expect(screen.getByRole('tab', { name: 'First' }).getAttribute('aria-selected')).toBe('true');
+    expect(screen.getByRole('tabpanel', { name: 'First' }).textContent).toBe('Panel one');
+    expect(screen.queryByText('Panel two')).toBeNull(); // only the open panel is on the page
+    fireEvent.mouseDown(screen.getByRole('tab', { name: 'Second' }), { button: 0 }); // Radix selects on press, before the click
+    expect(screen.getByRole('tab', { name: 'Second' }).getAttribute('aria-selected')).toBe('true');
+    expect(screen.getByRole('tabpanel', { name: 'Second' }).textContent).toBe('Panel two');
+  });
+
+  it('moves with the arrow keys, and the tab that gets focus opens', async () => {
+    setup();
+    const first = screen.getByRole('tab', { name: 'First' });
+    first.focus(); // a key press always starts from the focused tab
+    fireEvent.keyDown(first, { key: 'ArrowRight' });
+    const second = screen.getByRole('tab', { name: 'Second' });
+    await waitFor(() => expect(document.activeElement).toBe(second)); // Radix moves the focus on the next tick
+    fireEvent.focusIn(second); // a browser fires focusin after focus(); jsdom does not
+    expect(second.getAttribute('aria-selected')).toBe('true');
+  });
+});
+
+describe('Toggle', () => {
+  it('is on only when the caller says so; the switch and its label are one target', () => {
+    const on = vi.fn();
+    const { rerender } = render(<Toggle checked={false} onCheckedChange={on} label="Include in the pack" description="You decide." />);
+    const control = () => screen.getByRole('switch', { name: 'Include in the pack', description: 'You decide.' });
+    expect(control().getAttribute('aria-checked')).toBe('false');
+    fireEvent.click(control());
+    expect(on).toHaveBeenLastCalledWith(true);
+    fireEvent.click(screen.getByText('Include in the pack')); // the label stands in for the switch
+    expect(on).toHaveBeenCalledTimes(2);
+    rerender(<Toggle checked disabled onCheckedChange={on} label="Include in the pack" />);
+    const offNow = screen.getByRole('switch', { name: 'Include in the pack' });
+    expect(offNow.getAttribute('aria-checked')).toBe('true');
+    fireEvent.click(offNow);
+    expect(on).toHaveBeenCalledTimes(2); // disabled: nothing changes
+  });
+});
+
+describe('Accordion', () => {
+  it('opens one section at a time, as a region named after its header', () => {
+    render(
+      <Accordion
+        items={[
+          { value: 'a', title: 'First', body: <p>Body one</p> },
+          { value: 'b', title: 'Second', body: <p>Body two</p> },
+        ]}
+      />,
+    );
+    const first = screen.getByRole('button', { name: 'First' });
+    expect(first.getAttribute('aria-expanded')).toBe('false');
+    expect(screen.queryByRole('region')).toBeNull(); // folded content is not on the page
+    fireEvent.click(first);
+    expect(first.getAttribute('aria-expanded')).toBe('true');
+    expect(screen.getByRole('region', { name: 'First' }).textContent).toBe('Body one');
+    fireEvent.click(screen.getByRole('button', { name: 'Second' }));
+    expect(first.getAttribute('aria-expanded')).toBe('false');
+    expect(screen.getByRole('region', { name: 'Second' }).textContent).toBe('Body two');
+  });
+});
+
+describe('Reveal', () => {
+  it('never leaves content hidden: where scrolling cannot be observed it shows at once', () => {
+    const { container } = render(
+      <Reveal className="kept">
+        <p>Visible now</p>
+      </Reveal>,
+    );
+    expect(screen.getByText('Visible now')).toBeTruthy();
+    expect(container.querySelector('.kept')).toBeTruthy();
+  });
+
+  it('fades up when the block scrolls into view', async () => {
+    type Entry = { isIntersecting: boolean; target: Element };
+    type Callback = (entries: Entry[]) => void;
+    const waiting: Callback[] = [];
+    class FakeObserver {
+      constructor(cb: Callback) {
+        waiting.push(cb);
+      }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    }
+    const w = window as unknown as { IntersectionObserver?: unknown };
+    w.IntersectionObserver = FakeObserver;
+    try {
+      render(
+        <Reveal>
+          <p>Faded in</p>
+        </Reveal>,
+      );
+      const block = screen.getByText('Faded in').parentElement!;
+      expect(Number(block.style.opacity)).toBeLessThan(0.01); // framer holds hidden content at 0.001
+      await act(async () => {
+        for (const cb of waiting) cb([{ isIntersecting: true, target: block }]);
+      });
+      await waitFor(() => expect(block.style.opacity).toBe('1'), { timeout: 3000 });
+    } finally {
+      delete w.IntersectionObserver;
+    }
+  });
+});
+
+describe('Stepper, IconButton, Skeleton, TextArea', () => {
+  it('Stepper marks the current step and names every step for screen readers', () => {
+    const { container } = render(<Stepper steps={['Start', 'Age', 'Wish']} current={1} />);
+    const items = [...container.querySelectorAll('li')];
+    expect(items.map((li) => li.getAttribute('aria-current'))).toEqual([null, 'step', null]);
+    expect(items[1].textContent).toContain(`Step ${num(2, 'en')} of ${num(3, 'en')}: Age`);
+  });
+
+  it('IconButton has a spoken name and a 44 px square box', () => {
+    render(
+      <IconButton label="Search">
+        <svg />
+      </IconButton>,
+    );
+    const b = screen.getByRole('button', { name: 'Search' });
+    expect(b.className).toContain('h-11');
+    expect(b.className).toContain('w-11');
+    expect(b.getAttribute('type')).toBe('button');
+  });
+
+  it('Skeleton is announced as loading and never read as content', () => {
+    render(<Skeleton className="h-4 w-40" />);
+    expect(screen.getByRole('status').getAttribute('aria-label')).toBe('Loading…');
+  });
+
+  it('TextArea takes the Field wiring so its label, hint and error are announced', () => {
+    render(
+      <Field label="Anything else?" hint="No names." error="Too long.">
+        {(p) => <TextArea {...p} />}
+      </Field>,
+    );
+    const box = screen.getByRole('textbox', { name: 'Anything else?', description: 'No names. Too long.' });
+    expect(box.getAttribute('aria-invalid')).toBe('true');
+    expect(box.tagName).toBe('TEXTAREA');
   });
 });
