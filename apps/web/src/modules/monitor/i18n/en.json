@@ -1,3 +1,141 @@
 {
-  "placeholder": "Coming in phase 2"
+  "hub": {
+    "title": "Watch for copies",
+    "body": "Off unless you turn it on."
+  },
+  "title": "Monitoring",
+  "intro": "You choose whether DeepTrace watches. It stays off unless you turn it on.",
+  "mode": {
+    "label": "Monitoring mode",
+    "default": "Default",
+    "current": "Selected",
+    "manual": {
+      "title": "Manual",
+      "body": "Open the app when you want and add any new link or screenshot."
+    },
+    "opt_in": {
+      "title": "Opt-in monitoring",
+      "body": "For the time you choose, DeepTrace looks for potential matches; you review every one."
+    },
+    "evidence_only": {
+      "title": "Evidence only",
+      "body": "Evidence stays sealed; no monitoring, no notifications."
+    }
+  },
+  "optin": {
+    "title": "What to watch, and for how long",
+    "sources": "Sources",
+    "duration": "How long",
+    "notify": "Notifications",
+    "hashes": "Only your pictures' fingerprints go to the server, never the pictures.",
+    "start": "Start watching",
+    "failed": "Could not start now. Monitoring stays off.",
+    "started": "Monitoring is on."
+  },
+  "src": {
+    "link_watch": "Link watch: are your links still up",
+    "simulated_public_feed": "Public feed (simulated)"
+  },
+  "days": "{{n}} days",
+  "notify": {
+    "off": "Off",
+    "in_app": "In-app only",
+    "lock": "Nothing on the lock screen. No push notifications."
+  },
+  "active": {
+    "until": "Watching until {{date}}",
+    "paused": "Paused",
+    "sources": "Sources"
+  },
+  "pause": "Pause",
+  "resume": "Resume",
+  "stop": "Stop watching",
+  "stopConfirm": "Stop watching?",
+  "keep": "Stopping never deletes your sealed evidence.",
+  "stopDone": "Stopped. The server's watch list was deleted.",
+  "stopOffline": "Stopped. The server's list deletes itself by the end date.",
+  "notice": "You have an update in Notes",
+  "alerts": {
+    "title": "Potential matches",
+    "none": "No potential matches yet.",
+    "noneBody": "Anything found shows here. Nothing is added to your case without your approval.",
+    "reviewed": "Reviewed",
+    "open": "Review"
+  },
+  "band": {
+    "likely_same": "Likely the same image",
+    "possibly_same": "Possibly the same image"
+  },
+  "status": {
+    "approved": "Added to your case",
+    "dismissed": "Not mine"
+  },
+  "review": {
+    "title": "Potential match",
+    "url": "Link",
+    "channel": "Where",
+    "found": "Time observed",
+    "similarity": "Similarity",
+    "notProof": "This is a possible match, not proof. The decision is yours.",
+    "willDo": "If you tap \"Add to my case\":",
+    "do1": "The link is sealed, with no picture",
+    "do2": "It is added to the account list as \"Observed\"",
+    "do3": "It is added to your spread map",
+    "do4": "It is recorded in the custody log",
+    "never": "DeepTrace never accuses an account or reports anything on its own.",
+    "add": "Add to my case",
+    "notMine": "Not mine",
+    "added": "Added to your case",
+    "addedBody": "The link, the account list, the map and the custody log are updated.",
+    "dismissed": "Dismissed",
+    "dismissedBody": "Nothing was saved.",
+    "toMap": "See the map",
+    "toPlan": "Your plan",
+    "back": "Back to monitoring"
+  },
+  "links": {
+    "title": "Link watch",
+    "check": "Check my links",
+    "empty": "No links in your case yet.",
+    "failed": "Could not check now. Try again later.",
+    "live": "Still up",
+    "removed": "Removed",
+    "unknown": "Unknown",
+    "checked": "Checked {{time}}",
+    "note": "Status only; no content is downloaded."
+  },
+  "controls": {
+    "title": "Your controls",
+    "capability": "Capability",
+    "default": "Default",
+    "r1": {
+      "k": "Evidence preservation",
+      "v": "When you start it"
+    },
+    "r2": {
+      "k": "Encrypted evidence on your phone",
+      "v": "Only when you seal"
+    },
+    "r3": {
+      "k": "Background monitoring",
+      "v": "Off"
+    },
+    "r4": {
+      "k": "Notifications",
+      "v": "Off"
+    },
+    "r5": {
+      "k": "Adding a match to the case",
+      "v": "Needs your review and approval"
+    },
+    "r6": {
+      "k": "Platform and legal reporting",
+      "v": "You control it"
+    },
+    "r7": {
+      "k": "Monitoring duration",
+      "v": "You choose"
+    }
+  },
+  "limit": "The prototype checks a simulated feed. Real sources only with partner access; private groups are out of reach."
 }
