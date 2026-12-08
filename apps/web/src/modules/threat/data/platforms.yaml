@@ -1,0 +1,50 @@
+# Account-security checklist (FR-13.4, proposal 6.5 B4; risk 21: advice goes out of date, so it is versioned and dated).
+# A link appears only if the page was opened on the platform's own domain and its title matched the item (8 Dec 2026).
+# An item without its own link uses the platform's `help` page. Every link shows "To verify" until a person checks it
+# by hand on Thursday 10 Dec (Appendix A item 28); then set verified_by_hand: true.
+version: "2026-12-08.1"
+last_verified: "2026-12-08"
+verified_by_hand: false
+items: [password, twofactor, sessions, recovery, friends]
+platforms:
+  - id: facebook
+    name: Facebook
+    help: "https://www.facebook.com/help/211990645501187"
+    links:
+      password: "https://www.facebook.com/help/213395615347144"   # change or reset your password
+      twofactor: "https://www.facebook.com/help/148233965247823"  # how two-factor authentication works
+      sessions: "https://www.facebook.com/help/211990645501187"   # log out of Facebook on another device
+      recovery: "https://www.facebook.com/help/162801153783275"   # add or remove an email address
+      friends: "https://www.facebook.com/help/115450405225661"    # who can see your Friends section
+  - id: whatsapp
+    name: WhatsApp
+    help: "https://faq.whatsapp.com/"
+    links:
+      twofactor: "https://faq.whatsapp.com/1920866721452534"      # manage two-step verification
+      sessions: "https://faq.whatsapp.com/378279804439436"        # about linked devices
+  - id: telegram
+    name: Telegram
+    help: "https://telegram.org/faq"
+    links:
+      twofactor: "https://telegram.org/faq#q-how-does-2-step-verification-work"
+      sessions: "https://telegram.org/faq#q-how-do-i-log-out"
+      friends: "https://telegram.org/faq#q-who-can-see-my-phone-number"
+  - id: instagram
+    name: Instagram
+    help: "https://help.instagram.com/"                           # opens; the article pages could not be read, so none yet
+    links: {}
+  - id: messenger
+    name: Messenger
+    help: "https://www.facebook.com/help/messenger-app"
+    links: {}
+  - id: gmail
+    name: Gmail
+    help: "https://support.google.com/accounts/answer/6294825"   # secure a hacked or compromised Google Account
+    links:
+      password: "https://support.google.com/accounts/answer/41078"   # change or reset your password
+      twofactor: "https://support.google.com/accounts/answer/185839" # turn on 2-Step Verification
+      recovery: "https://support.google.com/accounts/answer/183723"  # set up recovery options
+  - id: imo
+    name: imo
+    help: "https://imo.im/"                                       # the official site; no help article confirmed yet
+    links: {}

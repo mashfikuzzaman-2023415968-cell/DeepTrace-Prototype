@@ -1,0 +1,80 @@
+// The threat module's own data, kept in `case.ext.threat` through caseStore (spec 4.1: module-owned free-form data).
+import type { EvidenceItem, Platform, RegistryEntry } from '@/core/contracts';
+import { useUi } from '@/core/state/ui';
+import { caseStore } from '@/core/store';
+
+/** What the survivor tapped in B1 (proposal 6.5). "I already paid or sent" is kept as `paid`, as the S4 seed writes it. */
+export type ThreatKind = 'share' | 'money' | 'more';
+
+/** Everything the threat path remembers. Nothing here is pre-filled: an absent field means "not answered". */
+export interface ThreatExt {
+  kinds?: ThreatKind[];
+  paid?: boolean;
+  /** B2: does the person live with the survivor or use her phone? */
+  closeBy?: 'yes' | 'no';
+  /** B4 ticks, keyed `platform.item`. */
+  checklist?: Record<string, true>;
+}
+
+/** The saved answers, or an empty object when there is no case, the vault is locked, or nothing was saved yet. */
+export async function loadThreat(): Promise<ThreatExt> {
+  try {
+    return (await caseStore.getExt<ThreatExt>('threat')) ?? {};
+  } catch {
+    return {};
+  }
+}
+
+// Saves run one after another: two quick taps each read-then-write the whole object, and must not lose each other.
+let queue: Promise<unknown> = Promise.resolve();
+
+/** Merges a change into `case.ext.threat`. Under 18 nothing is written (the child path stores nothing, proposal 8.4). */
+export function saveThreat(patch: Partial<ThreatExt>): Promise<ThreatExt> {
+  const run = queue.then(async () => {
+    const next = { ...(await loadThreat()), ...patch };
+    if (useUi.getState().under18) return next;
+    try {
+      await caseStore.setExt('threat', next);
+    } catch {
+      // no case yet: the answer lives on this screen only
+    }
+    return next;
+  });
+  queue = run;
+  return run;
+}
+
+/** One account named in sealed threats, with the evidence that shows it. */
+export interface ThreatAccount { platform: Platform; account: string; items: EvidenceItem[] }
+
+/** The accounts named in sealed threats, one per platform and account. */
+export function threatAccounts(evidence: EvidenceItem[]): ThreatAccount[] {
+  const out = new Map<string, ThreatAccount>();
+  for (const e of evidence) {
+    const { account, platform = 'other' } = e.context;
+    if (e.source !== 'threat' || !account) continue;
+    const key = `${platform}|${account}`;
+    const hit = out.get(key) ?? { platform, account, items: [] };
+    hit.items.push(e);
+    out.set(key, hit);
+  }
+  return [...out.values()];
+}
+
+/** Whether the registry already holds this account on this platform. */
+export const inRegistry = (registry: RegistryEntry[], platform: string, account: string) =>
+  registry.some((r) => r.platform === platform && r.username === account);
+
+/** B3: adds the account to the case's registry with exactly one label, Survivor-reported (FR-14.2). Not in any pack until chosen. */
+export function addSurvivorReported(a: ThreatAccount, money: boolean): Promise<RegistryEntry> {
+  const first = a.items.map((e) => e.context.firstSeenAt ?? e.sealedAt).sort()[0];
+  return caseStore.upsertRegistry({
+    username: a.account,
+    platform: a.platform,
+    observedAt: first,
+    incident: money ? 'money_demand' : 'threat',
+    label: 'survivor_reported',
+    evidenceIds: a.items.map((e) => e.id),
+    includeIn: [],
+  });
+}

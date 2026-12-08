@@ -1,3 +1,104 @@
 {
-  "placeholder": "Coming in phase 2"
+  "hub": {
+    "title": "Someone is threatening me",
+    "body": "Keep proof, secure your accounts, see what to do next."
+  },
+  "call": "Call {{n}}",
+  "leave": "Leave quickly",
+  "toVerify": "To verify",
+  "intake": {
+    "title": "What is happening?",
+    "subtitle": "Tap all that fit. You can change this later.",
+    "label": "What the person is doing",
+    "share": "They threaten to share pictures",
+    "money": "They want money",
+    "more": "They want more pictures",
+    "paid": "I already paid or sent something"
+  },
+  "paid": {
+    "fault": "It is not your fault. The decision is yours.",
+    "body": "Do not pay or send more. Keep what happened as proof.",
+    "bank": "If the money went through mobile banking (MFS), tell the Bangladesh Bank hotline."
+  },
+  "seal": {
+    "title": "Seal the threatening messages",
+    "body": "Do not delete the chat. Sealing a screenshot locks its time and fingerprint on this phone.",
+    "action": "Seal a threat",
+    "count_one": "{{n}} threat sealed",
+    "count_other": "{{n}} threats sealed",
+    "none": "Nothing sealed yet."
+  },
+  "registry": {
+    "title": "Add this account to your registry?",
+    "body": "Only you see it. It stays inside your case.",
+    "add": "Add as Survivor-reported",
+    "added": "In your registry",
+    "failed": "It could not be added. Try again."
+  },
+  "safety": {
+    "title": "Are you safe right now?",
+    "danger": "If you are in danger now, call 999.",
+    "women": "For women and children: 109",
+    "closeQ": "Does this person live with you or use your phone?",
+    "yes": "Yes",
+    "no": "No",
+    "closeYes": "We will put the steps that could alert them last, folded away. If they come near, press Leave quickly.",
+    "closeNo": "Every step stays in its usual order."
+  },
+  "accounts": {
+    "title": "Secure your accounts",
+    "subtitle": "Tick each one when it is done. Saved on this phone only.",
+    "progress": "{{done}} of {{total}} done",
+    "help": "Official help page",
+    "alertWarn": "Changing a password or signing out a device can alert the person who uses your phone. Do it only when it is safe.",
+    "checked": "Links last checked {{d}}. A person checks each one by hand before the demo."
+  },
+  "item": {
+    "password": "Change your password",
+    "twofactor": "Turn on two-factor authentication",
+    "sessions": "Sign out devices you do not know",
+    "recovery": "Check your recovery email and phone",
+    "friends": "Check who can see your friend list"
+  },
+  "prevent": {
+    "title": "What to do now",
+    "subtitle": "Rule-based advice, not written by AI.",
+    "noPromise": "We cannot promise that a threat stops or that a picture is never shared. We help you act early, keep proof and secure your accounts.",
+    "now": "Your steps",
+    "later": "Later, when it is safe",
+    "laterWarn": "These steps could alert the person who lives with you or uses your phone. Do them when they are not near.",
+    "legal": "The law and who can help",
+    "legalBody": "Threatening to share such pictures is itself an offence, even before anything is shared.",
+    "fallback": "The plan could not be made right now. These helplines can help.",
+    "helplines": "All helplines",
+    "open": "Open the site",
+    "go": "Go"
+  },
+  "step": {
+    "dont_pay": { "title": "Do not pay and do not send more", "body": "Whatever they ask, you do not have to give it." },
+    "bank": { "title": "Tell the Bangladesh Bank hotline", "body": "If money already moved through mobile banking. [12]" },
+    "keep_chat": { "title": "Keep the chat, stop replying", "body": "The chat is proof. Do not delete it." },
+    "seal": { "title": "Seal the threats", "body": "Screenshots of the messages, sealed on this phone." },
+    "block": { "title": "Block, but do not delete", "body": "Blocking stops new messages; the old ones stay as proof." },
+    "report": { "title": "Report the account in the app", "body": "Use the app's own report button on the profile or the chat." },
+    "secure": { "title": "Secure your accounts", "body": "Passwords, two-factor and unknown devices, one platform at a time." },
+    "stopncii": { "title": "Hash it on StopNCII before anything is shared", "body": "For adults with the original picture. The picture stays on your phone; only a fingerprint goes, so partner platforms can block uploads. [19]" },
+    "take_it_down": { "title": "Take It Down", "body": "A free service for pictures taken when you were under 18. Search for it by name. [19]" },
+    "child_line": { "title": "Child helpline 1098", "body": "For anyone under 18. Free." },
+    "women_children": { "title": "For women and children: 109", "body": "Someone to talk to, any time." },
+    "pcsw": { "title": "Police Cyber Support for Women (PCSW)", "body": "Women officers who take complaints about online abuse. [12]" },
+    "nlaso": { "title": "Legal aid: 16699", "body": "Free legal advice and a lawyer. [12]" }
+  },
+  "report": {
+    "title": "Report text, ready to paste",
+    "body": "Copy it into the platform's report form. Change anything you like.",
+    "text": "I am reporting the account {{account}} on {{platform}}. Since {{date}} this account has been threatening to share intimate pictures of me without my consent.{{money}} I have kept the messages as proof. Please remove this account and stop any sharing.",
+    "money": " It has also demanded money or more pictures.",
+    "someone": "this account",
+    "platform": "this platform",
+    "recently": "recently",
+    "copy": "Copy",
+    "copied": "Copied",
+    "prepared": "Prepared"
+  }
 }
