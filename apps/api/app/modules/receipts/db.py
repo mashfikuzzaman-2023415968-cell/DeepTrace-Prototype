@@ -3,4 +3,4 @@ import sqlite3
 
 
 def init(conn: sqlite3.Connection) -> None:
-    """Creates this module's tables. None yet."""
+    """Creates nothing. A receipt is checked by its signature (router.py), so the server stores no hash."""
