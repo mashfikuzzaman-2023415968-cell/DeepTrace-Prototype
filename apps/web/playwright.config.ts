@@ -2,6 +2,7 @@ import { defineConfig } from '@playwright/test';
 
 // Two projects (spec 9.2): a phone and a laptop. responsive.spec.ts (P5) adds 360, 430 and 768 itself.
 export default defineConfig({
+  workers: 2, // one Vite dev server: 8 browsers compiling the 4.6 MB seal model at once time out
   testDir: './e2e',
   timeout: 60_000,
   retries: process.env.CI ? 1 : 0,
