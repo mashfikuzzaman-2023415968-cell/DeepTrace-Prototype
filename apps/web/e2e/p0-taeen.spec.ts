@@ -1,4 +1,4 @@
-// p0-taeen: the spine. Neutral title, QuickExit, Back after QuickExit, every placeholder renders.
+// p0-taeen: the spine. Neutral title, QuickExit, Back after QuickExit, every route renders (placeholder or real page).
 import { expect, test, type Page } from '@playwright/test';
 import { ROUTES } from '../src/core/routes';
 import { goInApp, unlock } from './helpers';
@@ -6,7 +6,8 @@ import { goInApp, unlock } from './helpers';
 const OPEN = ['/app', '/app/start', '/app/danger', '/app/age', '/app/child', '/app/pin', '/app/unlock'];
 const isProtected = (r: (typeof ROUTES)[number]) => (r.shell === 'app' || r.shell === 'print') && !OPEN.includes(r.path);
 const concrete = (p: string) => p.replace(/\/:\w+\?$/, '').replace(/:\w+/g, 'x');
-const placeholder = (page: Page) => expect(page.getByRole('heading', { level: 1 })).toHaveText(/আসছে|Coming in phase/);
+/** A route has rendered: its page heading is on screen (a placeholder until the owning phase replaces it). */
+const rendered = (page: Page) => expect(page.getByRole('heading', { level: 1 }).first(), page.url()).toHaveText(/\S/, { timeout: 15_000 }); // heavy lazy pages (the seal model) on a cold dev server
 
 test.beforeEach(async ({ page }) => {
   // QuickExit leaves for a search page; answer it locally so the test never touches the internet.
@@ -43,23 +44,28 @@ test('a locked visitor to a protected or print page lands on /app (no PIN yet)',
 
 test('Esc twice exits', async ({ page }) => {
   await page.goto('/app/start');
-  await placeholder(page); // listeners are attached once the page has rendered
+  await rendered(page); // listeners are attached once the page has rendered
   await page.keyboard.press('Escape');
   await page.keyboard.press('Escape');
   await expect(page).toHaveURL(/google\.com/);
 });
 
-test('every placeholder route renders', async ({ page }) => {
+test('every route renders', async ({ page }) => {
   for (const r of ROUTES.filter((r) => !isProtected(r))) {
     await page.goto(concrete(r.path));
-    await placeholder(page);
+    await rendered(page);
   }
   await page.goto('/app');
   const vault = await unlock(page).then(() => true, () => false);
   test.skip(!vault, 'protected routes need the vault (p0-sara) to unlock');
+  await page.evaluate(async () => { // unlocked always means a case exists (the PIN screen creates it)
+    const path = '/src/core/store/index.ts';
+    const { caseStore } = await import(/* @vite-ignore */ path);
+    if (!(await caseStore.getActiveCase())) await caseStore.createCase('bn');
+  });
   for (const r of ROUTES.filter(isProtected)) {
     await goInApp(page, concrete(r.path));
     await expect(page).toHaveURL(new RegExp(`${concrete(r.path)}$`));
-    await placeholder(page);
+    await rendered(page);
   }
 });

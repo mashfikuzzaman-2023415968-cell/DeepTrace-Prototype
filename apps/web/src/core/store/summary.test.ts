@@ -32,10 +32,12 @@ afterEach(() => vi.unstubAllGlobals());
 describe('buildPackSummary (spec 4.2)', () => {
   it('S1 seed: the case code, the situations, the chosen fingerprints and the registry entry marked for the pack', async () => {
     const { link, shot, registry } = await s1();
+    // the legal module rebuilds the plan in the background on triage:updated; wait for it, then the summary must copy its rules
+    const plan = await vi.waitFor(async () => (await caseStore.getPlan()) ?? Promise.reject(new Error('no plan yet')));
     const summary = await buildPackSummary({ variant: 'pcsw', evidenceIds: [link.id, shot.id], registryIds: [registry[0].id], includeSignals: false });
     expect(summary.caseCode).toMatch(/^NT-[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{4}$/);
     expect(summary.situations).toEqual(['fake_image', 'image_online']);
-    expect(summary.firedRules).toEqual([]); // the seed stores no plan yet
+    expect(summary.firedRules).toEqual(plan.firedRules);
     expect(summary.evidence).toHaveLength(2);
     const context = { url: S1_PAGE_POST, platform: 'facebook', account: '@fake_profile_21', firstSeenAt: '2026-12-05T19:40:00.000Z' };
     expect(summary.evidence[0]).toEqual({ sealedAt: link.sealedAt, context }); // the link item has no fingerprint
