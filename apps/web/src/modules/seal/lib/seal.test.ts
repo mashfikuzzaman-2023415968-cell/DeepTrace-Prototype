@@ -141,6 +141,15 @@ describe('requestReceipt (FR-3.5)', () => {
     expect(await caseStore.verifyCustody()).toEqual({ ok: true });
   });
 
+  it('keeps the receipt an item already has: no second request and no second custody entry', async () => {
+    const id = await sealed();
+    const post = vi.fn(async () => ({ ok: true as const, status: 200, data: RECEIPT }));
+    await requestReceipt(id, SHA, post);
+    expect(await requestReceipt(id, SHA, post)).toEqual(RECEIPT); // asked again (a second tap, a second visit)
+    expect(post).toHaveBeenCalledTimes(1);
+    expect(await actions(id)).toEqual([['sealed', 'sha256 of file recorded'], ['receipt_attached', 'server time receipt']]);
+  });
+
   it('changes nothing when the server refuses, fails, or answers something that is not a receipt for this hash', async () => {
     const id = await sealed();
     const bad = [

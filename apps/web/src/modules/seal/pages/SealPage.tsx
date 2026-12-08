@@ -5,7 +5,7 @@ import { Check } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import type { EvidenceItem } from '@/core/contracts';
+import type { EvidenceItem, HashReceipt } from '@/core/contracts';
 import { useUi } from '@/core/state/ui';
 import { LockedError } from '@/core/store';
 import { BottomActionBar, Button, Card, date, PageHeader } from '@/core/ui';
@@ -45,7 +45,8 @@ export default function SealPage() {
   const latest = useRef(0); // the pick being worked on; an older pick that finishes late is ignored
   const [stage, setStage] = useState<Stage>({ name: 'pick' });
   const [context, setContext] = useState<ContextInput>(EMPTY);
-  const [receipt, setReceipt] = useState<'idle' | 'sending' | 'failed' | 'done'>('idle');
+  const [receipt, setReceipt] = useState<'idle' | 'sending' | 'failed'>('idle');
+  const [received, setReceived] = useState<HashReceipt | null>(null); // the receipt of the item just sealed, if any
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -105,8 +106,8 @@ export default function SealPage() {
     if (stage.name !== 'sealed' || !stage.item.sha256) return;
     setReceipt('sending');
     try {
-      await requestReceipt(stage.item.id, stage.item.sha256);
-      setReceipt('done');
+      setReceived(await requestReceipt(stage.item.id, stage.item.sha256)); // the item in the stage is a snapshot: keep the receipt here
+      setReceipt('idle');
       toast(t('seal.receiptOk'), 'success');
     } catch (e) {
       if (!(e instanceof LockedError)) setReceipt('failed'); // no usable answer: said on the page; the evidence is untouched
@@ -116,6 +117,7 @@ export default function SealPage() {
   const again = () => {
     setContext(EMPTY);
     setReceipt('idle');
+    setReceived(null);
     setStage({ name: 'pick' });
   };
   const leave = () => navigate('/app/home');
@@ -150,7 +152,7 @@ export default function SealPage() {
     body = (
       <div className="grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <Picture src={stage.url} safe={stage.prepared.nsfw === 'safe'} />
-        <Card>
+        <Card className="self-start">
           <details>
             <summary className="min-h-11 cursor-pointer list-none font-ui text-base font-semibold text-primary [&::-webkit-details-marker]:hidden">
               {t('seal.contextTitle')}
@@ -172,7 +174,7 @@ export default function SealPage() {
     );
   } else {
     const { item } = stage;
-    const received = `${t('seal.receiptOk')} ${item.receipt ? date(item.receipt.serverTime, lang, WHEN) : ''}`;
+    const receivedLine = `${t('seal.receiptOk')} ${received ? date(received.serverTime, lang, WHEN) : ''}`;
     body = (
       <>
         <Card className="flex flex-col items-center gap-4 p-6">
@@ -183,10 +185,10 @@ export default function SealPage() {
         {item.sha256 && ( // a receipt exists for a fingerprint; a link-only item has none
           <Card className="flex flex-col gap-3">
             <h2 className="font-display text-xl text-ink">{t('seal.receiptTitle')}</h2>
-            {receipt === 'done' && item.receipt ? (
+            {received ? (
               <p role="status" className="flex items-center gap-2 font-ui text-base font-semibold text-primary">
                 <Check aria-hidden size={20} />
-                {received}
+                {receivedLine}
               </p>
             ) : (
               <>
@@ -210,12 +212,12 @@ export default function SealPage() {
         subtitle={t('seal.privacy')}
         onBack={leave}
       />
+      {/* Hidden: the visible button opens it, so it needs no name and no tab stop of its own. */}
       <input
         ref={fileInput}
         type="file"
         accept="image/*"
-        tabIndex={-1}
-        className="sr-only"
+        hidden
         onChange={(e) => {
           const file = e.target.files?.[0];
           e.target.value = ''; // the same file can be picked again after a failure
@@ -223,19 +225,22 @@ export default function SealPage() {
         }}
       />
       {body}
+      {/* The keys keep each action its own button when the stage changes. Without them React would turn the
+          "Not now" button into the "Seal" button in place, and a finger or a focus resting on "Not now" would
+          suddenly be on "Seal". */}
       <BottomActionBar>
         {stage.name === 'sealed' ? (
           <>
-            <Button block onClick={() => navigate(`/app/evidence/${stage.item.id}`)}>{t('seal.viewEvidence')}</Button>
-            <Button block variant="ghost" onClick={again}>{t('seal.sealAnother')}</Button>
+            <Button key="view" block onClick={() => navigate(`/app/evidence/${stage.item.id}`)}>{t('seal.viewEvidence')}</Button>
+            <Button key="again" block variant="ghost" onClick={again}>{t('seal.sealAnother')}</Button>
           </>
         ) : filling ? (
           <>
-            <Button block onClick={seal} disabled={!canSeal}>{t('seal.seal')}</Button>
-            <Button block variant="ghost" onClick={leave}>{t('core:notNow')}</Button>
+            <Button key="seal" block onClick={seal} disabled={!canSeal}>{t('seal.seal')}</Button>
+            <Button key="not-now" block variant="ghost" onClick={leave}>{t('core:notNow')}</Button>
           </>
         ) : (
-          <Button block variant="ghost" onClick={leave}>{t('core:notNow')}</Button>
+          <Button key="not-now" block variant="ghost" onClick={leave}>{t('core:notNow')}</Button>
         )}
       </BottomActionBar>
     </main>

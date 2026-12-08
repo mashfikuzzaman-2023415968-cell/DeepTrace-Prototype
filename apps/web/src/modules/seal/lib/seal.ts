@@ -157,9 +157,12 @@ function isReceiptFor(x: unknown, sha256: Hex): x is HashReceipt {
 
 /**
  * Asks the server for its time for one fingerprint and attaches the receipt (FR-3.5). Sends `{ sha256 }` and nothing
- * else, only when the survivor taps. Throws `ReceiptError` when no usable receipt came back.
+ * else, only when the survivor taps. An item that already has its receipt for this hash keeps it: no second request
+ * and no second custody entry. Throws `ReceiptError` when no usable receipt came back.
  */
 export async function requestReceipt(evidenceId: string, sha256: Hex, post: Post = postJson): Promise<HashReceipt> {
+  const existing = (await caseStore.listEvidence()).find((e) => e.id === evidenceId)?.receipt;
+  if (existing && existing.sha256 === sha256) return existing;
   const r = await post('/receipts', { sha256 });
   if (!r.ok || !isReceiptFor(r.data, sha256)) throw new ReceiptError();
   await caseStore.updateEvidence(evidenceId, { receipt: r.data });

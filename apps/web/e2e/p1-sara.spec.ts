@@ -92,7 +92,9 @@ async function openInApp(page: Page, path: string) {
   await page.goto('/app');
   await loadScenario(page, 's1-fake-page');
   await goInApp(page, path);
-  await expect(page.getByRole('heading', { level: 1 }), 'the screen has rendered').toBeVisible();
+  // Generous: the seal screen starts loading the model at once, and in headless software rendering that keeps
+  // the main thread busy for seconds while two projects run in parallel.
+  await expect(page.getByRole('heading', { level: 1 }), 'the screen has rendered').toBeVisible({ timeout: 20_000 });
 }
 
 /** Picks a file the way a person does: the button opens the chooser, the chooser hands over the file. */
@@ -128,7 +130,10 @@ test('seal a fixture with the real model: the sealed chip with its time, 2 or mo
 
   // The time receipt is the one call to the server, and the survivor taps for it (FR-3.5).
   await page.getByRole('button', { name: /সময়ের রসিদ নিন|Get a time receipt/ }).click();
-  await expect(page.getByRole('status').filter({ hasText: /রসিদ পাওয়া গেছে|Receipt received/ })).toBeVisible({ timeout: 10_000 });
+  // The card itself confirms it, with the server time (the toast says the same in a second status region).
+  const confirmed = page.getByRole('status').filter({ hasText: /(?:[0-9]|[০-৯]):(?:[0-9]|[০-৯])/ });
+  await expect(confirmed, 'the card confirms it with the server time').toHaveCount(1, { timeout: 10_000 });
+  await expect(page.getByRole('button', { name: /সময়ের রসিদ নিন|Get a time receipt/ }), 'and no longer offers a second receipt').toHaveCount(0);
   expect(sent, 'exactly one request, and its whole body is the fingerprint').toHaveLength(1);
   expect(sent[0].method).toBe('POST');
   expect(sent[0].path).toBe('/api/receipts');
@@ -150,10 +155,11 @@ test('a file that is not a picture: the message is shown, nothing is sealed and 
   const noUpload = assertNoImageUpload(page);
   await openInApp(page, '/app/seal');
   await pickFile(page, { name: 'not-a-picture.png', mimeType: 'image/png', buffer: Buffer.from('this is not a picture at all') });
-  await expect(page.getByRole('alert')).toContainText(/পড়া যায়নি|could not read this file/);
+  await expect(page.getByRole('alert')).toContainText(/পড়া যায়নি|could not read this file/, { timeout: 20_000 }); // same reason as above
   await expect(page.getByRole('button', { name: SEAL })).toHaveCount(0); // there is nothing to seal
   await goInApp(page, '/app/evidence');
-  await expect(page.getByRole('list').getByRole('listitem'), 'only the four seeded items').toHaveCount(4);
+  // The model the seal screen started is still loading in the background here, so the list can be slow to render.
+  await expect(page.getByRole('list').getByRole('listitem'), 'only the four seeded items').toHaveCount(4, { timeout: 20_000 });
   noUpload();
 });
 

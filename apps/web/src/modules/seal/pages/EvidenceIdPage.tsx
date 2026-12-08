@@ -83,7 +83,7 @@ export default function EvidenceIdPage() {
         subtitle={c.platform ? `${t(`kind.${item.kind}`)} · ${t(`platform.${c.platform}`)}` : t(`kind.${item.kind}`)}
         onBack={() => navigate('/app/evidence')}
       />
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <Card>
           <Picture src={url} safe={item.nsfw === 'safe'} />
         </Card>
