@@ -1,3 +1,43 @@
 {
-  "placeholder": "Coming in phase 2"
+  "placeholder": "Coming in phase 2",
+  "title": "Signals (not a verdict)",
+  "subtitle": "Weak hints read from the file on this phone. Nothing is sent.",
+  "missing": "We could not find this item.",
+  "noFile": "This item is a link or a message, so there is no picture to check.",
+  "pick": {
+    "title": "Choose the same picture again",
+    "body": "Your picture is not kept on this phone, so we cannot check it from here. Choose the same file again: it is checked on this phone and not kept.",
+    "button": "Choose the file",
+    "mismatch": "This is a different file from the one you sealed. Choose the same file."
+  },
+  "state": {
+    "no_indicators": "No signs of editing were found by this check. This does not mean the picture is real.",
+    "indicators_found": "This check found some hints in the file. They do not show whether the picture is real or not.",
+    "cannot_assess": "We cannot assess this file. Everything else in Notes still works."
+  },
+  "band": {
+    "low": "Hint level: low",
+    "medium": "Hint level: medium"
+  },
+  "forwardedNote": "This file was re-saved or had its camera data removed. That happens to most pictures forwarded on messaging apps, real or not.",
+  "reasonsTitle": "What the check looked at",
+  "reason": {
+    "exif_present": "Camera information is still in the file.",
+    "exif_stripped": "Camera information was removed from the file.",
+    "recompressed": "The file was re-saved at a lower quality (about {{q}} of 100).",
+    "unsupported_format": "This type of file cannot be checked here.",
+    "provenance_marker_found": "A content credentials (C2PA) marker is in the file.",
+    "no_provenance_marker": "No content credentials (C2PA) marker was found."
+  },
+  "manifestNote": "Content credentials are only detected here, not read or checked.",
+  "disclaimer": "Whether the picture is real or fake, sharing it or threatening to share it can be an offence.",
+  "lawLink": "Read what the law says",
+  "weakHints": "These are weak hints, not proof. We publish no accuracy number for this check.",
+  "include": "Include this in my pack",
+  "includeHint": "Off unless you turn it on. You can change it any time.",
+  "expert": {
+    "button": "Ask an expert to review",
+    "title": "Expert review",
+    "body": "In the real service, a qualified technical expert can examine the file for a court case, because the law accepts an expert's opinion, not an app's. In this prototype no request is sent."
+  }
 }
