@@ -1,0 +1,9 @@
+{
+  "about": "Simulated link-watch statuses (proposal 6.7 source 1, FR-15.3): whether a case URL is still live. Status only; nothing is fetched or downloaded. Any URL not listed here is `unknown`.",
+  "status": {
+    "https://facebook.com/fake.page.demo/posts/101": "removed",
+    "https://facebook.com/groups/demo.classmates/posts/202": "live",
+    "https://facebook.com/groups/demo.campus.chat/posts/318": "live",
+    "https://facebook.com/groups/demo.campus.notice/posts/44": "live"
+  }
+}
