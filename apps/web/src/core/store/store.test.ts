@@ -86,6 +86,14 @@ describe('session', () => {
     await expect(session.setPin('13579')).rejects.toThrow();
   });
 
+  it('unlocking starts the idle lock by itself (no caller has to remember it)', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    await session.setPin(PIN); // setPin unlocks; the demo loader and the PIN screen both come in this way
+    expect(session.isUnlocked()).toBe(true);
+    vi.advanceTimersByTime(120_001);
+    expect(session.isUnlocked()).toBe(false);
+  });
+
   it('locks after 2 idle minutes, and activity restarts the timer', async () => {
     await session.setPin(PIN);
     vi.useFakeTimers();
