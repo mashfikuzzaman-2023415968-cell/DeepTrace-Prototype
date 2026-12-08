@@ -60,9 +60,18 @@ export function jpegInfo(b: Uint8Array): { exif: boolean; quality: number | null
  * match inside compressed image data from counting. The manifest itself is not read (FR-4.5 is roadmap).
  */
 export function hasProvenanceMarker(b: Uint8Array): boolean {
-  const text = new TextDecoder('latin1').decode(b);
-  return text.includes('jumb') && text.includes('c2pa');
+  return has(b, 'jumb') && has(b, 'c2pa');
 }
+
+/** Does the ASCII label occur in the bytes? Searched in place, without turning the whole file into a string. */
+function has(b: Uint8Array, label: string): boolean {
+  const c = [...label].map((x) => x.charCodeAt(0));
+  for (let i = b.indexOf(c[0]); i !== -1; i = b.indexOf(c[0], i + 1)) if (c.every((v, k) => b[i + k] === v)) return true;
+  return false;
+}
+
+/** The only reasons that count toward the band (spec 8.2). */
+const COUNTED: Reason['key'][] = ['exif_stripped', 'recompressed'];
 
 /**
  * The signal for one file. `decodable` comes from the browser (createImageBitmap): a file it cannot draw is
@@ -72,17 +81,13 @@ export function analyse(b: Uint8Array, decodable: boolean): Analysis {
   const format = sniff(b);
   if (!format || !decodable) return { state: 'cannot_assess', band: null, reasons: [{ key: 'unsupported_format' }] };
   const reasons: Reason[] = [];
-  let count = 0;
   if (format === 'jpeg') {
     const { exif, quality } = jpegInfo(b);
     reasons.push({ key: exif ? 'exif_present' : 'exif_stripped' });
-    if (!exif) count += 1;
-    if (quality !== null && quality < RECOMPRESSED_BELOW) {
-      reasons.push({ key: 'recompressed', detail: String(quality) });
-      count += 1;
-    }
+    if (quality !== null && quality < RECOMPRESSED_BELOW) reasons.push({ key: 'recompressed', detail: String(quality) });
   }
   reasons.push({ key: hasProvenanceMarker(b) ? 'provenance_marker_found' : 'no_provenance_marker' });
+  const count = reasons.filter((r) => COUNTED.includes(r.key)).length;
   if (count === 0) return { state: 'no_indicators', band: null, reasons };
   return { state: 'indicators_found', band: count === 1 ? 'low' : 'medium', reasons };
 }

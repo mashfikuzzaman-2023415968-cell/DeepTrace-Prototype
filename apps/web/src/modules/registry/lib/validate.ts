@@ -10,7 +10,8 @@ export type EntryError = 'identity' | 'url' | 'label' | 'authority' | 'platform'
 export const LABELS: RegistryLabel[] = ['observed', 'survivor_reported', 'reported', 'officially_verified'];
 export const INCIDENTS: IncidentType[] = ['threat', 'manipulated_image', 'distribution', 'money_demand'];
 export const PLATFORMS: Platform[] = ['facebook', 'telegram', 'whatsapp', 'imo', 'instagram', 'tiktok', 'x', 'website', 'other'];
-const PACKS: PackVariant[] = ['pcsw', 'lawyer'];
+/** The two packs an entry can go into. */
+export const PACKS: PackVariant[] = ['pcsw', 'lawyer'];
 const KEYS = new Set(['id', 'caseId', 'username', 'profileUrl', 'postUrl', 'platform', 'observedAt', 'incident', 'label',
   'labelEvidence', 'evidenceIds', 'reportStatus', 'includeIn']);
 

@@ -8,9 +8,7 @@ import type { PackVariant, Platform, RegistryEntry } from '@/core/contracts';
 import { caseStore } from '@/core/store';
 import { useUi } from '@/core/state/ui';
 import { Button, Card, date, EmptyState, EvidenceLabel, num, PageHeader, Skeleton, Toggle } from '@/core/ui';
-import { PLATFORMS } from '../lib/validate';
-
-const PACKS: PackVariant[] = ['pcsw', 'lawyer'];
+import { PACKS, PLATFORMS } from '../lib/validate';
 
 /** The name a person recognises: the username, else the profile link, else the post link. */
 const who = (e: Pick<RegistryEntry, 'username' | 'profileUrl' | 'postUrl'>) => e.username || e.profileUrl || e.postUrl || '';

@@ -1,6 +1,6 @@
 // `/app/signals/:id` S6: manipulation signals for one sealed picture (FR-4.1 to 4.4, 4.6; proposal 15.3).
 // Weak hints, never a verdict: three states, the reasons in plain words, a band but never a number.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import type { EvidenceItem, SignalResult } from '@/core/contracts';
@@ -14,9 +14,9 @@ type View = { kind: 'loading' } | { kind: 'missing' } | { kind: 'no_file' } | { 
   | { kind: 'done'; result: SignalResult };
 
 /** Can the browser draw these bytes? A file it cannot decode is `cannot_assess` (spec 8.2). */
-async function decodes(bytes: Uint8Array): Promise<boolean> {
+async function decodes(file: Blob): Promise<boolean> {
   try {
-    (await createImageBitmap(new Blob([bytes as BlobPart]))).close();
+    (await createImageBitmap(file)).close();
     return true;
   } catch {
     return false;
@@ -32,14 +32,29 @@ export default function SignalsIdPage() {
   const [item, setItem] = useState<EvidenceItem | null>(null);
   const [view, setView] = useState<View>({ kind: 'loading' });
   const [expert, setExpert] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
 
-  /** Analyses the bytes, saves the result on the item (pack inclusion keeps its earlier choice) and logs custody. */
-  const run = async (it: EvidenceItem, bytes: Uint8Array) => {
-    const result: SignalResult = { ...analyse(bytes, await decodes(bytes)), ranAt: new Date().toISOString(),
-      includeInPack: it.signals?.includeInPack ?? false };
+  /** Saves the result on the item and shows it. */
+  const save = async (it: EvidenceItem, result: SignalResult) => {
     await caseStore.updateEvidence(it.id, { signals: result });
-    await caseStore.appendCustody({ evidenceId: it.id, action: 'signal_run', detail: result.state });
     setView({ kind: 'done', result });
+  };
+
+  /** Analyses the file, saves the result (pack inclusion keeps its earlier choice) and logs custody. */
+  const run = async (it: EvidenceItem, file: Blob, bytes: Uint8Array) => {
+    const result: SignalResult = { ...analyse(bytes, await decodes(file)), ranAt: new Date().toISOString(),
+      includeInPack: it.signals?.includeInPack ?? false };
+    await caseStore.appendCustody({ evidenceId: it.id, action: 'signal_run', detail: result.state });
+    await save(it, result);
+  };
+
+  /** Checks the kept picture, or asks for the same file again when it is not kept. */
+  const check = async (it: EvidenceItem, live = () => true) => {
+    const blob = await caseStore.getBlob(it.id);
+    if (!live()) return;
+    // The seal module keeps the picture only when it is classified safe; otherwise the person picks it again.
+    if (blob) await run(it, blob, new Uint8Array(await blob.arrayBuffer()));
+    else setView({ kind: 'pick' });
   };
 
   useEffect(() => {
@@ -50,29 +65,22 @@ export default function SignalsIdPage() {
       if (!it) return setView({ kind: 'missing' });
       setItem(it);
       if (!it.sha256) return setView({ kind: 'no_file' }); // a link or a message: no picture to check
-      const blob = await caseStore.getBlob(it.id);
-      if (!live) return;
-      // The seal module keeps the picture only when it is classified safe; otherwise the person picks it again.
-      if (blob) await run(it, new Uint8Array(await blob.arrayBuffer()));
-      else setView({ kind: 'pick' });
+      // An earlier result is shown as saved: no decrypt and no new custody entry on every visit.
+      if (it.signals) return setView({ kind: 'done', result: it.signals });
+      await check(it, () => live);
     })().catch(() => live && setView({ kind: 'missing' })); // locked: the shell takes over; anything else: fail closed
     return () => { live = false; };
-  }, [id]); // `run` only writes; re-running when it changes would loop
+  }, [id]); // `check` only writes; re-running when it changes would loop
 
   /** The same file again: checked here against the sealed fingerprint, analysed in memory, never stored. */
   const pick = async (file: File | undefined) => {
     if (!file || !item) return;
     const bytes = new Uint8Array(await file.arrayBuffer());
     if ((await sha256Hex(bytes)) !== item.sha256) return setView({ kind: 'pick', mismatch: true });
-    await run(item, bytes);
+    await run(item, file, bytes);
   };
 
-  const include = async (on: boolean) => {
-    if (!item || view.kind !== 'done') return;
-    const result = { ...view.result, includeInPack: on };
-    await caseStore.updateEvidence(item.id, { signals: result });
-    setView({ kind: 'done', result });
-  };
+  const include = (on: boolean) => item && view.kind === 'done' && save(item, { ...view.result, includeInPack: on });
 
   const back = () => navigate(item ? `/app/evidence/${item.id}` : '/app/evidence');
   const header = <PageHeader title={t('title')} subtitle={t('subtitle')} onBack={back} />;
@@ -92,10 +100,10 @@ export default function SignalsIdPage() {
       <Card className="flex flex-col gap-3 p-5">
         <h2 className="font-display text-lg text-ink">{t('pick.title')}</h2>
         <p className="text-muted">{t('pick.body')}</p>
-        <label className="inline-flex min-h-11 cursor-pointer items-center justify-center self-start rounded-input bg-primary px-5 font-ui font-semibold text-paper">
-          {t('pick.button')}
-          <input type="file" accept="image/*" className="sr-only" onChange={(e) => void pick(e.target.files?.[0])} />
-        </label>
+        {/* Hidden: the visible button opens it (as in the seal module). */}
+        <input ref={fileInput} type="file" accept="image/*" hidden
+          onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; void pick(f); }} />
+        <Button className="self-start" onClick={() => fileInput.current?.click()}>{t('pick.button')}</Button>
         {view.mismatch && <p role="alert" className="text-danger">{t('pick.mismatch')}</p>}
       </Card>,
     );
@@ -130,7 +138,10 @@ export default function SignalsIdPage() {
 
       <Toggle checked={result.includeInPack} onCheckedChange={(on) => void include(on)} label={t('include')} description={t('includeHint')} />
 
-      <Button variant="secondary" className="self-start" onClick={() => setExpert(true)}>{t('expert.button')}</Button>
+      <div className="flex flex-wrap gap-3">
+        <Button variant="secondary" onClick={() => item && void check(item)}>{t('again')}</Button>
+        <Button variant="secondary" onClick={() => setExpert(true)}>{t('expert.button')}</Button>
+      </div>
       <Sheet open={expert} onOpenChange={setExpert} title={t('expert.title')}
         footer={<Button variant="secondary" block onClick={() => setExpert(false)}>{t('core:close')}</Button>}>
         <div className="flex flex-col gap-3">

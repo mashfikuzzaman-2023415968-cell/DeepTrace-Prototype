@@ -39,5 +39,6 @@
     "button": "Ask an expert to review",
     "title": "Expert review",
     "body": "In the real service, a qualified technical expert can examine the file for a court case, because the law accepts an expert's opinion, not an app's. In this prototype no request is sent."
-  }
+  },
+  "again": "Check again"
 }
