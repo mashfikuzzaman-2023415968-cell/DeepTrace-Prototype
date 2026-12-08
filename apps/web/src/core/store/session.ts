@@ -47,6 +47,7 @@ export const session = {
       { id: 'check', caseId: '', iv: check.iv, ct: check.ct },
     ]);
     key = k;
+    this.startIdleTimer(); // every way in starts the 2-minute lock (FR-1.5), the demo loader too
   },
 
   /** Unlocks with the PIN. Wrong PIN, no PIN, or within the 30 s wait: false, and nothing is revealed. */
@@ -64,12 +65,15 @@ export const session = {
     }
     misses = 0;
     key = k;
+    this.startIdleTimer();
     return true;
   },
 
   /** Drops the key. Data stays on the device, encrypted. */
   lock(): void {
     key = null;
+    stopIdle?.(); // a locked vault needs no activity listeners
+    stopIdle = undefined;
   },
 
   /** True while the key is in memory. */
