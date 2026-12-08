@@ -44,7 +44,7 @@
 
 ## Known issues
 - S2, S4 and S6 have no seeded evidence in the `phase-0` scenarios (their records are `null`, due in late P0), so their `seal_evidence` is not yet shown as done in the live app. T-SCEN passes evidence in, as table 5.1 assumes. Once Salwa's records land, the app will show it as done with no change on my side.
-- Every Bangla string is my draft. I read the cards aloud once; native-speaker and expert review is still due in P5.
+- Every Bangla string is a draft. **To do (Raisa): read each card, the family card and the plan steps aloud once** (acceptance item); native-speaker and expert review in P5.
 - Legal facts are not signed off by counsel (Appendix A items 1 to 9); the "why" sheet says so.
 
 ## Hand-off note for Phase 2
