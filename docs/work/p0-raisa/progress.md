@@ -36,3 +36,9 @@
 - Taeen's shells should mount `<Toaster />` and can use `PrototypeRibbon`.
 
 **Code review (low):** one finding, now fixed: PinPad did not handle an `onSubmit` that throws. It now fails closed: the PIN is cleared, the wrong-PIN message shows and the pad stays usable. A test covers it.
+
+## Tue 8 Dec 2026 (late P0, Raisa)
+
+**Done:** IconButton, Dialog, Stepper, EmptyState, Skeleton, Reveal, Accordion, Tabs, TextArea, Toggle in `core/ui`, each exported from `index.ts` and shown in `Gallery.tsx` in bn and en (with a "Jump to" index). Accordion open and close keyframes are in `tokens.css`; reduced motion shortens them to a blink.
+
+**Checks:** `npm run check` prints "check OK for p0-raisa": 107 vitest tests, with render tests for Dialog, Tabs, Toggle and Reveal, and 6 of 6 Playwright tests in `e2e/p0-raisa.spec.ts`. `npm run own` prints "ownership OK for p0-raisa".
