@@ -1,0 +1,167 @@
+# The routing rules R1 to R16 (spec 5.2, proposal 10.3). A plain table a lawyer can read and sign; not machine-learned.
+# `if` restates the condition coded in lib/route.ts; `cards` are the law cards a fired rule brings to the plan.
+# Refs [n] are the proposal's reference list (section 26). Nothing here is legal advice.
+version: "2026-12-08.1"
+last_verified: "2026-12-01"
+signed_off_by: "pending counsel review"
+rules:
+  - id: R1
+    if: "extras.danger is true (immediate danger or self-harm risk)"
+    then:
+      en: "Show 999 and 109 first; offer a caseworker call."
+      bn: "প্রথমে ৯৯৯ ও ১০৯ দেখানো হয়; কেসওয়ার্কারের সাথে কথা বলার প্রস্তাব।"
+    why:
+      en: "Safety comes first."
+      bn: "নিরাপত্তা সবার আগে।"
+    ref: "[12]"
+    cards: []
+  - id: R2
+    if: "extras.under18 is yes or unsure"
+    then:
+      en: "Child path only: 1098, 109, 999, PCSW and Take It Down. Nothing is stored."
+      bn: "শুধু শিশুদের পথ: ১০৯৮, ১০৯, ৯৯৯, পিসিএসডব্লিউ ও Take It Down। কিছুই সংরক্ষণ করা হয় না।"
+    why:
+      en: "Children get different protection; their data is never stored (PDPO, Children Act, CSA s.25)."
+      bn: "শিশুদের সুরক্ষা আলাদা; তাদের কোনো তথ্য রাখা হয় না (ব্যক্তিগত তথ্য সুরক্ষা অধ্যাদেশ, শিশু আইন, সাইবার সুরক্ষা আইন ধারা ২৫)।"
+    ref: "[3][8][9]"
+    cards: [child]
+  - id: R3
+    if: "wishes include remove"
+    then:
+      en: "Platform report guide; StopNCII hash if you have the original image; timings are logged."
+      bn: "প্ল্যাটফর্মে রিপোর্ট করার নির্দেশনা; মূল ছবি থাকলে StopNCII হ্যাশ; সময়গুলো লিখে রাখা হয়।"
+    why:
+      en: "You asked for the content to be removed; platforms are the fastest route."
+      bn: "আপনি কনটেন্ট সরাতে চেয়েছেন; প্ল্যাটফর্মই সবচেয়ে দ্রুত পথ।"
+    ref: "[19][28]"
+    cards: []
+  - id: R4
+    if: "situations include fake_image"
+    then:
+      en: "Family card; platform report; PCSW; a summary of CSA s.2 and s.25."
+      bn: "পরিবারের কার্ড; প্ল্যাটফর্মে রিপোর্ট; পিসিএসডব্লিউ; সাইবার সুরক্ষা আইন ধারা ২ ও ২৫-এর সারাংশ।"
+    why:
+      en: "The law covers AI-made and edited images too."
+      bn: "এআই দিয়ে বানানো বা এডিট করা ছবিও আইনের আওতায়।"
+    ref: "[3]"
+    cards: [csa-2, csa-25]
+  - id: R5
+    if: "situations include money_demand"
+    then:
+      en: "Sextortion mode: do not pay; keep the threats; PCSW; Bangladesh Bank 16236 if money has moved."
+      bn: "চাঁদাবাজি মোড: টাকা দেবেন না; হুমকিগুলো রেখে দিন; পিসিএসডব্লিউ; টাকা গিয়ে থাকলে বাংলাদেশ ব্যাংক ১৬২৩৬।"
+    why:
+      en: "CSA s.2 names sextortion; PCA s.8(2) covers extorting money through such images."
+      bn: "সাইবার সুরক্ষা আইন ধারা ২ সেক্সটর্শনকে চিহ্নিত করে; পর্নোগ্রাফি নিয়ন্ত্রণ আইন ধারা ৮(২) এমন ছবি দিয়ে টাকা আদায়কে অপরাধ বলে।"
+    ref: "[3][4]"
+    cards: [csa-2, pca-8]
+  - id: R6
+    if: "wishes include police"
+    then:
+      en: "PCSW pack; lawyer-ready summary."
+      bn: "পিসিএসডব্লিউ-এর জন্য প্যাক; আইনজীবীর জন্য সারাংশ।"
+    why:
+      en: "You asked to make a police complaint."
+      bn: "আপনি পুলিশে অভিযোগ করতে চেয়েছেন।"
+    ref: "[12][13]"
+    cards: [csa-25, evidence-65b]
+  - id: R7
+    if: "policeRefused is true"
+    then:
+      en: "s.40 route: complaint with an affidavit to the Cyber Tribunal; refusal log; NLASO 16699."
+      bn: "ধারা ৪০-এর পথ: হলফনামাসহ সরাসরি সাইবার ট্রাইব্যুনালে অভিযোগ; প্রত্যাখ্যানের রেকর্ড; আইনি সহায়তা ১৬৬৯৯।"
+    why:
+      en: "If the police station refuses, CSA s.40 allows a complaint directly to the tribunal."
+      bn: "থানা অভিযোগ না নিলে সাইবার সুরক্ষা আইনের ধারা ৪০ অনুযায়ী সরাসরি ট্রাইব্যুনালে অভিযোগ করা যায়।"
+    ref: "[3]"
+    cards: [csa-40]
+  - id: R8
+    if: "setting is university"
+    then:
+      en: "Offer the university committee route, in addition to police and platform."
+      bn: "পুলিশ ও প্ল্যাটফর্মের পাশাপাশি বিশ্ববিদ্যালয়ের কমিটির পথ।"
+    why:
+      en: "The 2009 High Court guideline requires complaint committees in universities."
+      bn: "২০০৯ সালের হাইকোর্টের নির্দেশনা অনুযায়ী বিশ্ববিদ্যালয়ে অভিযোগ কমিটি থাকতে হয়।"
+    ref: "[10]"
+    cards: []
+  - id: R9
+    if: "setting is factory"
+    then:
+      en: "Offer the anti-harassment committee and Amader Kotha, in addition to police."
+      bn: "পুলিশের পাশাপাশি কারখানার হয়রানিবিরোধী কমিটি ও আমাদের কথা।"
+    why:
+      en: "Labour Rules r.361Ka require a committee; ILO C190 is ratified."
+      bn: "শ্রম বিধিমালার বিধি ৩৬১ক অনুযায়ী কমিটি থাকতে হয়; আইএলও সি১৯০ অনুসমর্থিত।"
+    ref: "[11][25]"
+    cards: []
+  - id: R10
+    if: "situations include any of image_online, fake_image, threat_to_share, money_demand"
+    then:
+      en: "Never route to pre-case mediation."
+      bn: "কখনো মামলার আগের মধ্যস্থতায় পাঠানো হয় না।"
+    why:
+      en: "The Legal Aid Ordinance's mediation covers nine laws, not cyber or pornography offences."
+      bn: "আইনগত সহায়তা অধ্যাদেশের মধ্যস্থতা নয়টি আইনের জন্য; সাইবার বা পর্নোগ্রাফি অপরাধ এর মধ্যে নেই।"
+    ref: "[7]"
+    cards: [no-mediation]
+  - id: R11
+    if: "wishes include not_sure, or notReady is true"
+    then:
+      en: "Keep evidence safe; a gentle check-in or none; show the helpline."
+      bn: "প্রমাণ নিরাপদে রাখুন; চাইলে আলতো করে খোঁজ নেওয়া, না চাইলে নয়; হেল্পলাইন দেখানো হয়।"
+    why:
+      en: "You can decide later; many people fear what happens next."
+      bn: "আপনি পরে সিদ্ধান্ত নিতে পারেন; অনেকেই পরের ঘটনার ভয় পান।"
+    ref: "[25]"
+    cards: []
+  - id: R12
+    if: "helper is true"
+    then:
+      en: "Written authorisation template for s.40 filing."
+      bn: "ধারা ৪০-এ অভিযোগের জন্য লিখিত অনুমতিপত্রের নমুনা।"
+    why:
+      en: "Under CSA s.40 a helper may file only with written authorisation."
+      bn: "সাইবার সুরক্ষা আইনের ধারা ৪০ অনুযায়ী সাহায্যকারী শুধু লিখিত অনুমতি নিয়ে অভিযোগ করতে পারেন।"
+    ref: "[3]"
+    cards: [csa-40]
+  - id: R13
+    if: "survivorGender is man or other"
+    then:
+      en: "Same routes; the lawyer summary lists CSA s.25 (lower tier) and PCA s.8(2)."
+      bn: "একই পথ; আইনজীবীর সারাংশে সাইবার সুরক্ষা আইন ধারা ২৫ (নিম্ন স্তর) ও পর্নোগ্রাফি নিয়ন্ত্রণ আইন ধারা ৮(২)।"
+    why:
+      en: "The law protects everyone; inclusion."
+      bn: "আইন সবাইকে সুরক্ষা দেয়; সবার অন্তর্ভুক্তি।"
+    ref: "[3][4]"
+    cards: [csa-25, pca-8]
+  - id: R14
+    if: "wishes include talk, or wantsCounselling is true"
+    then:
+      en: "Partner psychosocial service; 109."
+      bn: "সহযোগী সংস্থার মানসিক সহায়তা; ১০৯।"
+    why:
+      en: "You asked to talk to someone."
+      bn: "আপনি কারও সাথে কথা বলতে চেয়েছেন।"
+    ref: "[12]"
+    cards: []
+  - id: R15
+    if: "situations include threat_to_share and not image_online"
+    then:
+      en: "Threat path: seal the threats; account-security checklist; StopNCII pre-emptive hash for adults with the original; PCSW."
+      bn: "হুমকির পথ: হুমকিগুলো সিল করুন; অ্যাকাউন্ট সুরক্ষার তালিকা; মূল ছবি থাকলে প্রাপ্তবয়স্কদের জন্য আগেভাগে StopNCII হ্যাশ; পিসিএসডব্লিউ।"
+    why:
+      en: "CSA s.25 covers threatening to publish."
+      bn: "প্রকাশের হুমকি দেওয়াও সাইবার সুরক্ষা আইন ধারা ২৫-এর আওতায়।"
+    ref: "[3][19]"
+    cards: [csa-25]
+  - id: R16
+    if: "extras.pendingMatch is true"
+    then:
+      en: "Show the possible match to you for review; never auto-accuse, auto-report or auto-file."
+      bn: "সম্ভাব্য মিল আপনাকে দেখানো হয়; নিজে থেকে কাউকে দোষ দেওয়া, রিপোর্ট বা অভিযোগ করা হয় না।"
+    why:
+      en: "You stay in control."
+      bn: "নিয়ন্ত্রণ আপনার হাতে।"
+    ref: "proposal 10.3"
+    cards: []

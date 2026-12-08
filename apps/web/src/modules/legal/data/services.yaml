@@ -1,0 +1,102 @@
+# Directory of services (FR-8.1, proposal 10.6). Numbers, emails and sites appear only as the proposal gives them [12][19][25].
+# A service with no number in the proposal is listed by name only. phone_verified stays false until Appendix A item 8 is done.
+# owner: who in the team keeps the entry checked (directory governance, proposal 10.6).
+services:
+  - id: emergency
+    number: "999"
+    owner: "DeepTrace team (Raisa)"
+    last_verified: "2026-12-01"
+    phone_verified: false
+    ref: "[12]"
+    name: { en: "National emergency 999", bn: "জাতীয় জরুরি সেবা ৯৯৯" }
+    what: { en: "If you are in danger now.", bn: "এখনই বিপদে থাকলে।" }
+    hours: { en: "24 hours", bn: "২৪ ঘণ্টা" }
+    cost: { en: "Free", bn: "বিনামূল্যে" }
+  - id: women-children
+    number: "109"
+    owner: "DeepTrace team (Raisa)"
+    last_verified: "2026-12-01"
+    phone_verified: false
+    ref: "[12]"
+    name: { en: "Helpline for women and children 109", bn: "নারী ও শিশুদের জন্য হেল্পলাইন ১০৯" }
+    what: { en: "Someone to talk to, and referral to help.", bn: "কথা বলার মানুষ, আর সাহায্যের জায়গায় যোগাযোগ।" }
+    hours: { en: "24 hours", bn: "২৪ ঘণ্টা" }
+    cost: { en: "Free", bn: "বিনামূল্যে" }
+  - id: child-helpline
+    number: "1098"
+    owner: "DeepTrace team (Raisa)"
+    last_verified: "2026-12-01"
+    phone_verified: false
+    ref: "[12]"
+    name: { en: "Child helpline 1098", bn: "শিশু হেল্পলাইন ১০৯৮" }
+    what: { en: "For anyone under 18.", bn: "১৮ বছরের কম বয়সী সবার জন্য।" }
+    hours: { en: "24 hours", bn: "২৪ ঘণ্টা" }
+    cost: { en: "Free", bn: "বিনামূল্যে" }
+  - id: pcsw
+    number: "01320000888"
+    email: "cybersupport.women@police.gov.bd"
+    owner: "DeepTrace team (Raisa)"
+    last_verified: "2026-12-01"
+    phone_verified: false
+    ref: "[12][13]"
+    name: { en: "Police Cyber Support for Women (PCSW)", bn: "পুলিশ সাইবার সাপোর্ট ফর উইমেন (পিসিএসডব্লিউ)" }
+    what: { en: "Women officers: complaints, legal and technical help, counselling.", bn: "নারী কর্মকর্তারা: অভিযোগ, আইনি ও প্রযুক্তিগত সাহায্য, কাউন্সেলিং।" }
+    hours: { en: "Hours not confirmed yet", bn: "সময় এখনও নিশ্চিত নয়" }
+    cost: { en: "Not confirmed yet", bn: "এখনও নিশ্চিত নয়" }
+  - id: nlaso
+    number: "16699"
+    owner: "DeepTrace team (Raisa)"
+    last_verified: "2026-12-01"
+    phone_verified: false
+    ref: "[12]"
+    name: { en: "Free legal aid (NLASO) 16699", bn: "বিনামূল্যে আইনি সহায়তা (জাতীয় আইনগত সহায়তা সংস্থা) ১৬৬৯৯" }
+    what: { en: "Free legal advice and a lawyer. It replaced 16430.", bn: "বিনামূল্যে আইনি পরামর্শ ও আইনজীবী। আগের নম্বর ১৬৪৩০-এর বদলে।" }
+    hours: { en: "24 hours", bn: "২৪ ঘণ্টা" }
+    cost: { en: "Free", bn: "বিনামূল্যে" }
+  - id: bangladesh-bank
+    number: "16236"
+    owner: "DeepTrace team (Raisa)"
+    last_verified: "2026-12-01"
+    phone_verified: false
+    ref: "[12]"
+    name: { en: "Bangladesh Bank hotline 16236", bn: "বাংলাদেশ ব্যাংক হটলাইন ১৬২৩৬" }
+    what: { en: "If money has already moved, for example through mobile banking.", bn: "টাকা চলে গিয়ে থাকলে, যেমন মোবাইল ব্যাংকিংয়ে।" }
+    hours: { en: "24 hours", bn: "২৪ ঘণ্টা" }
+    cost: { en: "Free", bn: "বিনামূল্যে" }
+  - id: stopncii
+    url: "https://stopncii.org"
+    owner: "DeepTrace team (Raisa)"
+    last_verified: "2026-12-01"
+    phone_verified: false
+    ref: "[19]"
+    name: { en: "StopNCII", bn: "StopNCII" }
+    what: { en: "For adults with the original picture: makes a fingerprint on your own device so partner platforms can block uploads.", bn: "মূল ছবি থাকা প্রাপ্তবয়স্কদের জন্য: আপনার নিজের ডিভাইসেই ফিঙ্গারপ্রিন্ট বানায়, যাতে সহযোগী প্ল্যাটফর্মগুলো আপলোড আটকাতে পারে।" }
+    hours: { en: "Online", bn: "অনলাইন" }
+    cost: { en: "Not confirmed yet", bn: "এখনও নিশ্চিত নয়" }
+  - id: take-it-down
+    owner: "DeepTrace team (Raisa)"
+    last_verified: "2026-12-01"
+    phone_verified: false
+    ref: "[19]"
+    name: { en: "Take It Down (NCMEC)", bn: "Take It Down (NCMEC)" }
+    what: { en: "The same approach as StopNCII, for pictures taken under 18.", bn: "StopNCII-এর মতোই, ১৮ বছরের কম বয়সে তোলা ছবির জন্য।" }
+    hours: { en: "Online", bn: "অনলাইন" }
+    cost: { en: "Not confirmed yet", bn: "এখনও নিশ্চিত নয়" }
+  - id: university-committee
+    owner: "DeepTrace team (Raisa)"
+    last_verified: "2026-12-01"
+    phone_verified: false
+    ref: "[10]"
+    name: { en: "Your university's complaint committee", bn: "আপনার বিশ্ববিদ্যালয়ের অভিযোগ কমিটি" }
+    what: { en: "Required by the 2009 High Court guideline; in addition to police and platform, not instead.", bn: "২০০৯ সালের হাইকোর্টের নির্দেশনা অনুযায়ী থাকতে হয়; পুলিশ ও প্ল্যাটফর্মের পাশাপাশি, বদলে নয়।" }
+    hours: { en: "Ask your university", bn: "আপনার বিশ্ববিদ্যালয়ে জিজ্ঞেস করুন" }
+    cost: { en: "Not confirmed yet", bn: "এখনও নিশ্চিত নয়" }
+  - id: amader-kotha
+    owner: "DeepTrace team (Raisa)"
+    last_verified: "2026-12-01"
+    phone_verified: false
+    ref: "[25]"
+    name: { en: "Amader Kotha (factory workers' helpline)", bn: "আমাদের কথা (কারখানা শ্রমিকদের হেল্পলাইন)" }
+    what: { en: "For garment and factory workers, alongside the factory's anti-harassment committee.", bn: "পোশাক ও কারখানা শ্রমিকদের জন্য, কারখানার হয়রানিবিরোধী কমিটির পাশাপাশি।" }
+    hours: { en: "Hours not confirmed yet", bn: "সময় এখনও নিশ্চিত নয়" }
+    cost: { en: "Not confirmed yet", bn: "এখনও নিশ্চিত নয়" }
