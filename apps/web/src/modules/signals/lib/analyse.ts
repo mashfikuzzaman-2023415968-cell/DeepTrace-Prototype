@@ -55,10 +55,13 @@ export function jpegInfo(b: Uint8Array): { exif: boolean; quality: number | null
   return { exif, quality };
 }
 
-/** A C2PA / JUMBF block leaves these ASCII labels in the file. The manifest itself is not read (FR-4.5 is roadmap). */
+/**
+ * A C2PA manifest sits in a JUMBF box, so the file carries both ASCII labels. Requiring both keeps a chance 4-byte
+ * match inside compressed image data from counting. The manifest itself is not read (FR-4.5 is roadmap).
+ */
 export function hasProvenanceMarker(b: Uint8Array): boolean {
   const text = new TextDecoder('latin1').decode(b);
-  return text.includes('jumb') || text.includes('c2pa');
+  return text.includes('jumb') && text.includes('c2pa');
 }
 
 /**

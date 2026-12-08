@@ -44,7 +44,12 @@ export default function RegistryEditIdPage() {
         if (!found) return navigate('/app/registry', { replace: true }); // unknown id: back to the list
         setForm({ ...EMPTY, ...found }); // caseId rides along; upsertRegistry always sets it to the active case
       })
-      .catch(() => live && setForm(EMPTY));
+      .catch(() => {
+        // an entry that cannot be read must never become a blank form (saving it would create a duplicate)
+        if (!live) return;
+        if (id) navigate('/app/registry', { replace: true });
+        else setForm(EMPTY);
+      });
     return () => { live = false; };
   }, [id, navigate]);
 

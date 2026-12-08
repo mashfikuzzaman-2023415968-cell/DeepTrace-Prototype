@@ -33,6 +33,8 @@ describe('T-SIGNALS', () => {
     const r = analyse(marked, true);
     expect(r.state).toBe('no_indicators');
     expect(keys(r)).toContain('provenance_marker_found');
+    // one label alone is not a marker (a chance match in compressed data)
+    expect(keys(analyse(new Uint8Array([...png, ...new TextEncoder().encode('c2pa')]), true))).toContain('no_provenance_marker');
   });
 
   it('unknown bytes or a file the browser cannot draw: cannot_assess, no band', () => {

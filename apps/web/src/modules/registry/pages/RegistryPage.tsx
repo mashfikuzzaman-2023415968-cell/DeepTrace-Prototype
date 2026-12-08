@@ -21,6 +21,7 @@ export default function RegistryPage() {
   const navigate = useNavigate();
   const lang = useUi((s) => s.lang);
   const [entries, setEntries] = useState<RegistryEntry[] | null>(null);
+  const [saving, setSaving] = useState<string | null>(null); // one save per entry at a time, so two taps never race
 
   useEffect(() => {
     let live = true;
@@ -30,9 +31,14 @@ export default function RegistryPage() {
 
   /** Adds or removes one pack for one entry; the store keeps the rest of the entry as it is. */
   const togglePack = async (e: RegistryEntry, p: PackVariant, on: boolean) => {
-    const includeIn = on ? [...e.includeIn, p] : e.includeIn.filter((x) => x !== p);
-    const saved = await caseStore.upsertRegistry({ ...e, includeIn });
-    setEntries((list) => list?.map((x) => (x.id === e.id ? saved : x)) ?? null);
+    setSaving(e.id);
+    try {
+      const includeIn = on ? [...e.includeIn, p] : e.includeIn.filter((x) => x !== p);
+      const saved = await caseStore.upsertRegistry({ ...e, includeIn });
+      setEntries((list) => list?.map((x) => (x.id === e.id ? saved : x)) ?? null);
+    } finally {
+      setSaving(null);
+    }
   };
 
   const groups = PLATFORMS.map((p) => [p, (entries ?? []).filter((e) => e.platform === p)] as [Platform, RegistryEntry[]])
@@ -66,7 +72,7 @@ export default function RegistryPage() {
               </p>
               <div className="flex flex-col gap-2 border-t border-edge pt-3">
                 {PACKS.map((p) => (
-                  <Toggle key={p} checked={e.includeIn.includes(p)} onCheckedChange={(on) => void togglePack(e, p, on)} label={t(`pack.${p}`)} />
+                  <Toggle key={p} checked={e.includeIn.includes(p)} onCheckedChange={(on) => void togglePack(e, p, on)} disabled={saving === e.id} label={t(`pack.${p}`)} />
                 ))}
               </div>
               <Button variant="ghost" className="self-start" onClick={() => navigate(`/app/registry/edit/${e.id}`)}>{t('edit')}</Button>
