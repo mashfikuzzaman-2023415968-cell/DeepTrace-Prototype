@@ -74,9 +74,14 @@ export async function prepare(file: Blob, load: ModelLoader, deps: Partial<Prepa
   } catch {
     throw new UnreadableFileError(); // a corrupt or non-picture file: nothing is sealed, nothing is sent
   }
-  const sha256 = await d.sha256Hex(bytes);
-  const phashValue = d.phash(bitmap);
-  return { blob: file, bytes: bytes.byteLength, sha256, phash: phashValue, width: bitmap.width, height: bitmap.height, nsfw: await d.check(bitmap) };
+  try {
+    const { width, height } = bitmap;
+    const phashValue = d.phash(bitmap);
+    const [sha256, nsfw] = await Promise.all([d.sha256Hex(bytes), d.check(bitmap)]); // independent: run together
+    return { blob: file, bytes: bytes.byteLength, sha256, phash: phashValue, width, height, nsfw };
+  } finally {
+    bitmap.close?.(); // a decoded 12 MP photo holds about 48 MB: free it now, not at the next garbage collection
+  }
 }
 
 /** What the survivor may type about where they saw it. Every field is optional: empty means "not given". */
@@ -158,14 +163,15 @@ function isReceiptFor(x: unknown, sha256: Hex): x is HashReceipt {
 /**
  * Asks the server for its time for one fingerprint and attaches the receipt (FR-3.5). Sends `{ sha256 }` and nothing
  * else, only when the survivor taps. An item that already has its receipt for this hash keeps it: no second request
- * and no second custody entry. Throws `ReceiptError` when no usable receipt came back.
+ * and no second custody entry. Throws `ReceiptError` when there is no fingerprint or no usable receipt came back.
  */
-export async function requestReceipt(evidenceId: string, sha256: Hex, post: Post = postJson): Promise<HashReceipt> {
-  const existing = (await caseStore.listEvidence()).find((e) => e.id === evidenceId)?.receipt;
-  if (existing && existing.sha256 === sha256) return existing;
+export async function requestReceipt(item: Pick<EvidenceItem, 'id' | 'sha256' | 'receipt'>, post: Post = postJson): Promise<HashReceipt> {
+  const { id, sha256, receipt } = item;
+  if (!sha256) throw new ReceiptError(); // a link item has no fingerprint to time
+  if (receipt && receipt.sha256 === sha256) return receipt;
   const r = await post('/receipts', { sha256 });
   if (!r.ok || !isReceiptFor(r.data, sha256)) throw new ReceiptError();
-  await caseStore.updateEvidence(evidenceId, { receipt: r.data });
-  await caseStore.appendCustody({ evidenceId, action: 'receipt_attached', detail: 'server time receipt' });
+  await caseStore.updateEvidence(id, { receipt: r.data });
+  await caseStore.appendCustody({ evidenceId: id, action: 'receipt_attached', detail: 'server time receipt' });
   return r.data;
 }

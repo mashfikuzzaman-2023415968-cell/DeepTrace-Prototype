@@ -8,7 +8,7 @@ import { isLink, type ContextInput } from '../lib/seal';
 
 const PLATFORMS: Platform[] = ['facebook', 'telegram', 'whatsapp', 'imo', 'instagram', 'tiktok', 'x', 'website', 'other'];
 /** The core text input's look, for the one control it does not cover (a longer text). */
-const INPUT = 'min-h-11 w-full rounded-input border border-edge bg-surface px-3 py-2 font-ui text-base text-ink';
+const INPUT = 'min-h-11 w-full rounded-input border border-edge bg-surface px-3 py-2 font-ui text-base text-ink aria-[invalid=true]:border-danger';
 
 /** A question above chips: the chips carry their own accessible name, so this is only its visible label. */
 function Group({ label, children }: { label: string; children: ReactNode }) {

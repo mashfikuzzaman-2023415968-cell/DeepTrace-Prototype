@@ -65,6 +65,14 @@ describe('prepare (T-FAILCLOSED)', () => {
   it('computes both fingerprints on the phone and reads the size', async () => {
     expect(await prepare(PNG, loader, deps())).toMatchObject({ sha256: SHA, phash: PHASH, bytes: 3, width: 960, height: 640, nsfw: 'safe' });
   });
+
+  it('frees the decoded picture when done, even when a step fails', async () => {
+    const close = vi.fn();
+    const decode = async () => ({ width: 960, height: 640, close }) as unknown as ImageBitmap;
+    await prepare(PNG, loader, deps({ decode }));
+    await expect(prepare(PNG, loader, deps({ decode, sha256Hex: async () => { throw new Error('digest failed'); } }))).rejects.toThrow();
+    expect(close).toHaveBeenCalledTimes(2);
+  });
 });
 
 describe('sealPicture and sealLink', () => {
@@ -127,14 +135,15 @@ describe('the details form', () => {
 });
 
 describe('requestReceipt (FR-3.5)', () => {
-  async function sealed(): Promise<string> {
-    return (await sealPicture(await prepare(PNG, loader, deps()), {}, 'survivor')).id;
+  async function sealed() {
+    return sealPicture(await prepare(PNG, loader, deps()), {}, 'survivor');
   }
 
   it('sends exactly { sha256 }, stores the receipt and appends custody `receipt_attached`', async () => {
-    const id = await sealed();
+    const item = await sealed();
+    const { id } = item;
     const post = vi.fn(async () => ({ ok: true as const, status: 200, data: RECEIPT }));
-    expect(await requestReceipt(id, SHA, post)).toEqual(RECEIPT);
+    expect(await requestReceipt(item, post)).toEqual(RECEIPT);
     expect(post.mock.calls).toEqual([['/receipts', { sha256: SHA }]]);
     expect((await caseStore.listEvidence())[0].receipt).toEqual(RECEIPT);
     expect(await actions(id)).toEqual([['sealed', 'sha256 of file recorded'], ['receipt_attached', 'server time receipt']]);
@@ -142,16 +151,19 @@ describe('requestReceipt (FR-3.5)', () => {
   });
 
   it('keeps the receipt an item already has: no second request and no second custody entry', async () => {
-    const id = await sealed();
+    const item = await sealed();
+    const { id } = item;
     const post = vi.fn(async () => ({ ok: true as const, status: 200, data: RECEIPT }));
-    await requestReceipt(id, SHA, post);
-    expect(await requestReceipt(id, SHA, post)).toEqual(RECEIPT); // asked again (a second tap, a second visit)
+    await requestReceipt(item, post);
+    const stored = (await caseStore.listEvidence()).find((e) => e.id === id)!; // the item as a later visit reads it
+    expect(await requestReceipt(stored, post)).toEqual(RECEIPT);
     expect(post).toHaveBeenCalledTimes(1);
     expect(await actions(id)).toEqual([['sealed', 'sha256 of file recorded'], ['receipt_attached', 'server time receipt']]);
   });
 
   it('changes nothing when the server refuses, fails, or answers something that is not a receipt for this hash', async () => {
-    const id = await sealed();
+    const item = await sealed();
+    const { id } = item;
     const bad = [
       { ok: false as const, error: 'network' as const },
       { ok: false as const, status: 422, error: 'http' as const, data: { detail: 'x' } },
@@ -159,16 +171,23 @@ describe('requestReceipt (FR-3.5)', () => {
       { ok: true as const, status: 200, data: { ...RECEIPT, sig: 'short' } },
       { ok: true as const, status: 200, data: { ...RECEIPT, serverTime: 'not a time' } },
     ];
-    for (const r of bad) await expect(requestReceipt(id, SHA, async () => r)).rejects.toBeInstanceOf(ReceiptError);
+    for (const r of bad) await expect(requestReceipt(item, async () => r)).rejects.toBeInstanceOf(ReceiptError);
     expect((await caseStore.listEvidence())[0].receipt).toBeUndefined();
     expect(await actions(id)).toEqual([['sealed', 'sha256 of file recorded']]);
   });
 
+  it('asks nothing for an item without a fingerprint (a link)', async () => {
+    const link = await sealLink({ url: 'https://t.me/demo_dhaka_gossip/412' }, 'survivor');
+    const post = vi.fn();
+    await expect(requestReceipt(link, post)).rejects.toBeInstanceOf(ReceiptError);
+    expect(post).not.toHaveBeenCalled();
+  });
+
   it('goes through the one API client, which refuses anything but small JSON', async () => {
-    const id = await sealed();
+    const item = await sealed();
     const post = vi.spyOn(api, 'post');
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
-    await expect(requestReceipt(id, SHA)).rejects.toBeInstanceOf(ReceiptError); // no network: { ok: false }
+    await expect(requestReceipt(item)).rejects.toBeInstanceOf(ReceiptError); // no network: { ok: false }
     expect(post.mock.calls).toEqual([['/receipts', { sha256: SHA }]]);
     expect(fetchSpy.mock.calls[0][1]?.body).toBe(JSON.stringify({ sha256: SHA })); // the body is that JSON text, and nothing else
   });

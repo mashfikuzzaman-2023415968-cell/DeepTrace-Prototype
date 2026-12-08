@@ -5,6 +5,8 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
+import { hamming } from '../src/core/hash';
+import { inBand, type Band, type Pair, type PairsFile } from '../src/modules/seal/fixtures/pairs';
 import { assertNoHorizontalScroll, assertNoImageUpload, assertOnlyLocalhost, goInApp, loadScenario } from './helpers';
 
 const FIXTURES = join(process.cwd(), 'src/modules/seal/fixtures'); // Playwright runs in apps/web
@@ -12,18 +14,7 @@ const PAIRS_FILE = join(FIXTURES, 'pairs.json');
 /** The five versions of one landscape, then four pictures that have nothing to do with it. */
 const FAMILY = ['original.png', 'reencode-q60.jpg', 'crop.png', 'crop-90.png', 'screenshot-of-screenshot.png'];
 const OTHERS = ['unrelated-1.png', 'unrelated-2.png', 'unrelated-3.png', 'unrelated-4.png'];
-/** What a pair must prove. `notRecognised` is a known limit: the same picture, outside what a pHash can see. */
-type Band = 'likely' | 'possible' | 'unrelated' | 'notRecognised';
-interface Pair {
-  a: string;
-  b: string;
-  hamming: number;
-  expect: Band;
-}
-interface PairsFile {
-  pictures: Record<string, string>;
-  pairs: Pair[];
-}
+const ALL = [...FAMILY, ...OTHERS];
 const EXPECT: [string, string, Band][] = [
   ['original.png', 'reencode-q60.jpg', 'likely'],
   ['original.png', 'crop.png', 'likely'],
@@ -32,11 +23,6 @@ const EXPECT: [string, string, Band][] = [
   ...OTHERS.map((o): [string, string, Band] => ['original.png', o, 'unrelated']),
   ...OTHERS.flatMap((a, i) => OTHERS.slice(i + 1).map((b): [string, string, Band] => [a, b, 'unrelated'])),
 ];
-
-/** Number of differing bits between two 16-hex pHashes (the same rule as core/hash, written here for Node). */
-function hamming(a: string, b: string): number {
-  return (BigInt(`0x${a}`) ^ BigInt(`0x${b}`)).toString(2).replace(/0/g, '').length;
-}
 
 /** Each fixture's pHash, computed in the page by the app's own hash module (the canvas path a live seal uses). */
 async function phashesInBrowser(page: Page, names: string[]): Promise<Record<string, string>> {
@@ -56,29 +42,24 @@ async function phashesInBrowser(page: Page, names: string[]): Promise<Record<str
 test('gen pairs', async ({ page }, info) => {
   test.skip(process.env.GEN_PAIRS !== '1', 'writes fixtures/pairs.json; run only with GEN_PAIRS=1');
   test.skip(info.project.name !== 'desktop', 'one writer is enough');
-  const pictures = await phashesInBrowser(page, [...FAMILY, ...OTHERS]);
+  const pictures = await phashesInBrowser(page, ALL);
   const pairs: Pair[] = EXPECT.map(([a, b, band]) => ({ a, b, expect: band, hamming: hamming(pictures[a], pictures[b]) }));
-  const file: PairsFile = {
-    pictures,
-    pairs,
-  };
+  const file: PairsFile = { pictures, pairs };
   writeFileSync(PAIRS_FILE, `${JSON.stringify(file, null, 2)}\n`);
 });
 
 test("T-PHASH live: the fixtures' pHashes recomputed in the browser equal pairs.json, and every pair is in its band", async ({ page }) => {
   test.skip(!existsSync(PAIRS_FILE), 'pairs.json not generated yet (GEN_PAIRS=1)');
   const file = JSON.parse(readFileSync(PAIRS_FILE, 'utf8')) as PairsFile;
-  const live = await phashesInBrowser(page, [...FAMILY, ...OTHERS]);
-  for (const name of [...FAMILY, ...OTHERS]) {
+  const live = await phashesInBrowser(page, ALL);
+  for (const name of ALL) {
     expect(live[name], name).toMatch(/^[0-9a-f]{16}$/);
     expect(live[name], `${name} recomputed`).toBe(file.pictures[name]);
   }
   for (const { a, b, hamming: measured, expect: band } of file.pairs) {
     const d = hamming(live[a], live[b]);
     expect(d, `${a} | ${b}`).toBe(measured);
-    if (band === 'likely') expect(d, `${a} | ${b} within 10`).toBeLessThanOrEqual(10);
-    else if (band === 'possible') expect(d, `${a} | ${b} between 11 and 14`).toBeGreaterThan(10);
-    else expect(d, `${a} | ${b} above 18`).toBeGreaterThan(18);
+    expect(inBand(d, band), `${a} | ${b}: ${d} is ${band}`).toBe(true);
   }
 });
 

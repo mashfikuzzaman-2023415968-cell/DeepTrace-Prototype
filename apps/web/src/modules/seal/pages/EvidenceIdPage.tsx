@@ -7,10 +7,12 @@ import { useNavigate, useParams } from 'react-router-dom';
 import type { CustodyEntry, EvidenceItem } from '@/core/contracts';
 import { useUi } from '@/core/state/ui';
 import { caseStore } from '@/core/store';
-import { BottomActionBar, Button, Card, date, PageHeader } from '@/core/ui';
+import { verifyChain } from '@/core/store/custody';
+import { BottomActionBar, Button, cx, date, Card, PageHeader } from '@/core/ui';
 import { CustodyLog } from '../components/CustodyLog';
 import { Fingerprint } from '../components/Fingerprint';
 import { Picture } from '../components/Picture';
+import { when } from '../lib/when';
 
 /** Everything the screen shows, read once from the store. */
 interface Loaded {
@@ -19,7 +21,23 @@ interface Loaded {
   custody: CustodyEntry[];
   chainOk: boolean;
 }
-const WHEN = { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false } as const;
+
+/** One label and its value, as the context and the receipt cards list them. */
+interface Row { label: string; value: ReactNode; mono?: boolean }
+
+/** A definition list of rows. */
+function Rows({ rows }: { rows: Row[] }) {
+  return (
+    <dl className="flex flex-col gap-3">
+      {rows.map(({ label, value, mono }) => (
+        <div key={label} className="flex flex-col gap-0.5">
+          <dt className="font-ui text-sm font-medium text-muted">{label}</dt>
+          <dd className={cx('text-ink', mono ? 'break-all font-mono text-sm' : 'break-words font-ui text-base')}>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
 /** `/app/evidence/:id`: the detail of one item. */
 export default function EvidenceIdPage() {
@@ -40,7 +58,9 @@ export default function EvidenceIdPage() {
       }
       const blob = item.blobId ? await caseStore.getBlob(item.id) : null;
       url = blob ? URL.createObjectURL(blob) : null;
-      const [chain, custody] = await Promise.all([caseStore.verifyCustody(), caseStore.listCustody()]);
+      // Read the log once and check that same copy (verifyCustody would read and decrypt it all again).
+      const custody = await caseStore.listCustody();
+      const chain = await verifyChain(custody);
       if (!live) return;
       setData({ item, url, custody: custody.filter((e) => e.evidenceId === id), chainOk: chain.ok });
     })().catch(() => {
@@ -69,7 +89,7 @@ export default function EvidenceIdPage() {
 
   const { item, url, custody, chainOk } = data;
   const c = item.context;
-  const rows: { label: string; value: ReactNode }[] = [];
+  const rows: Row[] = [];
   if (c.url) rows.push({ label: t('ctx.link'), value: c.url }); // shown as text: the app never opens it by itself
   if (c.platform) rows.push({ label: t('ctx.platform'), value: t(`platform.${c.platform}`) });
   if (c.account) rows.push({ label: t('ctx.account'), value: c.account });
@@ -100,14 +120,7 @@ export default function EvidenceIdPage() {
             {rows.length === 0 ? (
               <p className="font-ui text-base text-muted">{t('detail.nothing')}</p>
             ) : (
-              <dl className="flex flex-col gap-3">
-                {rows.map(({ label, value }) => (
-                  <div key={label} className="flex flex-col gap-0.5">
-                    <dt className="font-ui text-sm font-medium text-muted">{label}</dt>
-                    <dd className="break-words font-ui text-base text-ink">{value}</dd>
-                  </div>
-                ))}
-              </dl>
+              <Rows rows={rows} />
             )}
           </Card>
         </div>
@@ -119,16 +132,12 @@ export default function EvidenceIdPage() {
       {item.receipt && (
         <Card className="flex flex-col gap-3">
           <h2 className="font-display text-xl text-ink">{t('detail.receipt')}</h2>
-          <dl className="flex flex-col gap-3">
-            <div className="flex flex-col gap-0.5">
-              <dt className="font-ui text-sm font-medium text-muted">{t('detail.serverTime')}</dt>
-              <dd className="font-ui text-base text-ink">{date(item.receipt.serverTime, lang, WHEN)}</dd>
-            </div>
-            <div className="flex flex-col gap-0.5">
-              <dt className="font-ui text-sm font-medium text-muted">{t('detail.signature')}</dt>
-              <dd className="break-all font-mono text-sm text-ink">{item.receipt.sig}</dd>
-            </div>
-          </dl>
+          <Rows
+            rows={[
+              { label: t('detail.serverTime'), value: when(item.receipt.serverTime, lang) },
+              { label: t('detail.signature'), value: item.receipt.sig, mono: true },
+            ]}
+          />
         </Card>
       )}
       <BottomActionBar>

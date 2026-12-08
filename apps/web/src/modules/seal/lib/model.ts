@@ -43,7 +43,10 @@ function loadScript(): Promise<void> {
     script.type = 'module';
     script.src = CLASSIFIER_URL;
     script.onload = () => resolve();
-    script.onerror = () => reject(new Error('the classifier could not load')); // fail closed: the caller answers `unsure`
+    script.onerror = () => {
+      script.remove(); // a failed tag is taken away, so a later try adds a fresh one
+      reject(new Error('the classifier could not load')); // fail closed: the caller answers `unsure`
+    };
     document.head.appendChild(script);
   });
 }
@@ -61,7 +64,10 @@ export const loadModel: ModelLoader = () => {
       return classifier.load('MobileNetV2', { modelDefinitions: [classifier.MobileNetV2Model] });
     })
     .catch((e: unknown) => {
-      model = undefined; // a failed model load is not remembered: the next picture may try again
+      // A failure is not remembered: the next picture tries again. The script is fetched again only if it never
+      // ran (offline on first use, for example); a module that did run cannot run twice, and is kept.
+      model = undefined;
+      if (!(GLOBAL in globalThis)) script = undefined;
       throw e;
     });
   return model;

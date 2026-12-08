@@ -4,7 +4,8 @@ import { ShieldAlert, ShieldCheck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { CustodyEntry } from '@/core/contracts';
 import { useUi } from '@/core/state/ui';
-import { date, StatusBadge } from '@/core/ui';
+import { StatusBadge } from '@/core/ui';
+import { when } from '../lib/when';
 
 interface CustodyLogProps {
   /** The entries of this evidence, in order. */
@@ -12,8 +13,6 @@ interface CustodyLogProps {
   /** Whether the chain still verifies. */
   ok: boolean;
 }
-
-const WHEN = { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false } as const;
 
 /** The chain badge and the timeline under it. */
 export function CustodyLog({ entries, ok }: CustodyLogProps) {
@@ -38,7 +37,7 @@ export function CustodyLog({ entries, ok }: CustodyLogProps) {
             <span aria-hidden="true" className="mt-2 h-3 w-3 shrink-0 rounded-full bg-primary" />
             <div className="flex flex-col">
               <span className="font-ui text-base font-medium text-ink">{t(`action.${e.action}`)}</span>
-              <span className="font-ui text-sm text-muted">{date(e.at, lang, WHEN)}</span>
+              <span className="font-ui text-sm text-muted">{when(e.at, lang)}</span>
             </div>
           </li>
         ))}

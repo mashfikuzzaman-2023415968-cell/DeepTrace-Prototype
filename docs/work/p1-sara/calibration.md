@@ -62,10 +62,44 @@ distance between any two unrelated pictures was **26**.
 | demo `s5-screenshot.png` | 0.0007 | 0.9664 | 0.0328 |
 | demo `s6-post.png` | 0.0009 | 0.0565 | 0.9426 |
 
-The highest is 0.032, three times under the 0.10 "unsure" line. The committed fixture pictures are added to this
-table when they are generated. **What was not measured:** a missed explicit picture. The fixtures are neutral by
-rule, so no false-negative number exists or is claimed (proposal 25.6, Appendix A item 20 stays open for the team).
+The committed fixtures, through the app's own loader (`modules/seal/lib/model.ts`), Tuesday 09:30:
+
+| Fixture | Sum | Neutral | Drawing |
+|---|---|---|---|
+| `original.png` | 0.0003 | 0.4427 | 0.5570 |
+| `reencode-q60.jpg` | 0.0005 | 0.3856 | 0.6139 |
+| `crop.png` | 0.0003 | 0.4385 | 0.5611 |
+| `crop-90.png` | 0.0002 | 0.4170 | 0.5828 |
+| `screenshot-of-screenshot.png` | 0.0006 | 0.8727 | 0.1267 |
+| `unrelated-1.png` | 0.0014 | 0.1604 | 0.8382 |
+| `unrelated-2.png` | 0.0011 | 0.8265 | 0.1723 |
+| `unrelated-3.png` | 0.0001 | 0.0598 | 0.9401 |
+| `unrelated-4.png` | 0.0010 | 0.8261 | 0.1729 |
+
+Across all 15 pictures the highest sum is 0.032, three times under the 0.10 "unsure" line, so the thresholds stay
+(`decisions.md` D-S3). **What was not measured:** a missed explicit picture. The fixtures are neutral by rule, so no
+false-negative number exists or is claimed (proposal 25.6; Appendix A item 20 stays open for the team).
 
 ## Final table of the committed fixtures
 
-Filled in by the build step, from `apps/web/src/modules/seal/fixtures/pairs.json`: (pending)
+From `apps/web/src/modules/seal/fixtures/pairs.json`, measured in Chromium by the app's `phash()`
+(`GEN_PAIRS=1 npx playwright test e2e/p1-sara.spec.ts -g "gen pairs" --project=desktop`), re-checked live by the
+default e2e run and by `fixtures/pairs.test.ts` (T-PHASH).
+
+| Pair | Hamming | Band it proves |
+|---|---|---|
+| original / re-encode q60 | 0 | likely the same (≤ 10) |
+| original / crop 98 % | 2 | likely the same |
+| original / crop 90 % | 12 | possibly the same (11 to 14) |
+| original / screenshot of a screenshot | 26 | **not recognised**: a stated limit |
+| original / unrelated 1, 2, 3, 4 | 32, 34, 30, 32 | unrelated (> 18) |
+| unrelated pairs (6) | 26 to 42 | unrelated |
+
+The live seal of `original.png` in the app gives pHash `bbe9c016ed9344ac`, the value in the file.
+
+## Timing (spec 8.1 acceptance)
+
+From picking the picture to the Seal button being ready, headless Chromium on Sara's laptop, software rendering:
+a 1.83 MB, 1080 × 1920 screenshot with the model in memory: **620 to 784 ms** over 6 runs. The very first picture,
+picked the moment the screen opens (model not yet loaded, empty cache): 2.7 to 6.3 s. The "under 3 s on a mid-range
+phone" check is for the Phase 5 real-phone pass.

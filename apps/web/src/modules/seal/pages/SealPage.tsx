@@ -5,10 +5,10 @@ import { Check } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import type { EvidenceItem, HashReceipt } from '@/core/contracts';
+import type { EvidenceItem } from '@/core/contracts';
 import { useUi } from '@/core/state/ui';
 import { LockedError } from '@/core/store';
-import { BottomActionBar, Button, Card, date, PageHeader } from '@/core/ui';
+import { BottomActionBar, Button, Card, PageHeader } from '@/core/ui';
 import { ContextFields } from '../components/ContextFields';
 import { Loading } from '../components/Loading';
 import { Picture } from '../components/Picture';
@@ -18,6 +18,7 @@ import {
   isLink, prepare, requestReceipt, sealLink, sealPicture, toContext, UnreadableFileError,
   type ContextInput, type Prepared,
 } from '../lib/seal';
+import { when } from '../lib/when';
 
 /** Where the screen is. A picture is only ever held in memory (an object URL) until it is sealed. */
 type Stage =
@@ -30,7 +31,6 @@ type Stage =
   | { name: 'sealed'; item: EvidenceItem };
 
 const EMPTY: ContextInput = { url: '', platform: null, account: '', firstSeen: '', caption: '' };
-const WHEN = { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false } as const;
 
 /** `/app/seal`: sealing, step by step. One primary action at a time, in the bottom bar or as the two big choices. */
 export default function SealPage() {
@@ -45,8 +45,7 @@ export default function SealPage() {
   const latest = useRef(0); // the pick being worked on; an older pick that finishes late is ignored
   const [stage, setStage] = useState<Stage>({ name: 'pick' });
   const [context, setContext] = useState<ContextInput>(EMPTY);
-  const [receipt, setReceipt] = useState<'idle' | 'sending' | 'failed'>('idle');
-  const [received, setReceived] = useState<HashReceipt | null>(null); // the receipt of the item just sealed, if any
+  const [receipt, setReceipt] = useState<'idle' | 'sending' | 'failed'>('idle'); // once received, it is on the item
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -103,10 +102,11 @@ export default function SealPage() {
   };
 
   const getReceipt = async () => {
-    if (stage.name !== 'sealed' || !stage.item.sha256) return;
+    if (stage.name !== 'sealed') return;
+    const { item } = stage;
     setReceipt('sending');
     try {
-      setReceived(await requestReceipt(stage.item.id, stage.item.sha256)); // the item in the stage is a snapshot: keep the receipt here
+      setStage({ name: 'sealed', item: { ...item, receipt: await requestReceipt(item) } }); // the screen's copy gets it too
       setReceipt('idle');
       toast(t('seal.receiptOk'), 'success');
     } catch (e) {
@@ -117,7 +117,6 @@ export default function SealPage() {
   const again = () => {
     setContext(EMPTY);
     setReceipt('idle');
-    setReceived(null);
     setStage({ name: 'pick' });
   };
   const leave = () => navigate('/app/home');
@@ -128,14 +127,16 @@ export default function SealPage() {
   const choose = () => fileInput.current?.click();
 
   let body;
-  if (stage.name === 'pick' || stage.name === 'link') {
-    body = stage.name === 'pick' ? (
+  if (stage.name === 'pick') {
+    body = (
       <div className="flex flex-col gap-3">
         <Button block onClick={choose}>{t('seal.pick')}</Button>
         <Button block variant="secondary" onClick={() => setStage({ name: 'link' })}>{t('seal.linkOnly')}</Button>
         <p className="font-ui text-sm text-muted">{t('seal.pickHint')}</p>
       </div>
-    ) : (
+    );
+  } else if (stage.name === 'link') {
+    body = (
       <Card className="flex flex-col gap-5">
         <h2 className="font-display text-xl text-ink">{t('seal.linkOnly')}</h2>
         <ContextFields value={context} onChange={setContext} linkRequired />
@@ -174,7 +175,7 @@ export default function SealPage() {
     );
   } else {
     const { item } = stage;
-    const receivedLine = `${t('seal.receiptOk')} ${received ? date(received.serverTime, lang, WHEN) : ''}`;
+    const receivedLine = `${t('seal.receiptOk')} ${item.receipt ? when(item.receipt.serverTime, lang) : ''}`;
     body = (
       <>
         <Card className="flex flex-col items-center gap-4 p-6">
@@ -185,7 +186,7 @@ export default function SealPage() {
         {item.sha256 && ( // a receipt exists for a fingerprint; a link-only item has none
           <Card className="flex flex-col gap-3">
             <h2 className="font-display text-xl text-ink">{t('seal.receiptTitle')}</h2>
-            {received ? (
+            {item.receipt ? (
               <p role="status" className="flex items-center gap-2 font-ui text-base font-semibold text-primary">
                 <Check aria-hidden size={20} />
                 {receivedLine}

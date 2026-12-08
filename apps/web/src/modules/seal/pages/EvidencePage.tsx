@@ -23,19 +23,20 @@ export default function EvidencePage() {
     const made: string[] = []; // object URLs of this visit; all are released when the screen goes away
     (async () => {
       const list = await caseStore.listEvidence();
-      // Only a picture the check called safe can ever be shown, so only those are decrypted.
-      const urls: Record<string, string> = {};
-      for (const e of list) {
-        if (!e.blobId || e.nsfw !== 'safe') continue;
-        const blob = await caseStore.getBlob(e.id);
-        if (!blob) continue;
-        const url = URL.createObjectURL(blob);
-        urls[e.id] = url;
-        made.push(url);
-      }
       if (!live) return;
+      setItems([...list].sort((a, b) => b.sealedAt.localeCompare(a.sealedAt))); // the list first, the pictures after
+      // Only a picture the check called safe can ever be shown, so only those are decrypted, all at once.
+      const safe = list.filter((e) => e.blobId && e.nsfw === 'safe');
+      const blobs = await Promise.all(safe.map((e) => caseStore.getBlob(e.id)));
+      if (!live) return;
+      const urls: Record<string, string> = {};
+      safe.forEach((e, i) => {
+        const blob = blobs[i];
+        if (!blob) return;
+        urls[e.id] = URL.createObjectURL(blob);
+        made.push(urls[e.id]);
+      });
       setPictures(urls);
-      setItems([...list].sort((a, b) => b.sealedAt.localeCompare(a.sealedAt)));
     })().catch(() => {
       // locked, or no case yet: the shell takes the person on and there is nothing to show
     });

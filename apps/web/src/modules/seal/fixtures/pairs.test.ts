@@ -2,18 +2,12 @@
 // and each pair is in its band: a family within 10, unrelated above 18. The hashes were measured in a real browser
 // (`GEN_PAIRS=1 npx playwright test e2e/p1-sara.spec.ts -g "gen pairs"`); that spec re-checks them live on every run.
 import { describe, expect, it } from 'vitest';
-import { HAMMING_LIKELY, HAMMING_POSSIBLE, hamming } from '@/core/hash';
+import { HAMMING_POSSIBLE, hamming } from '@/core/hash';
 import json from './pairs.json';
+import { inBand, UNRELATED_ABOVE, type PairsFile } from './pairs';
 
-/** One measured pair: which pictures, their distance, and what it must prove. */
-interface Pair {
-  a: string;
-  b: string;
-  hamming: number;
-  expect: 'likely' | 'possible' | 'unrelated' | 'notRecognised';
-}
 // JSON types every `expect` as `string`; the file is ours and the cast names what it really holds.
-const file = json as unknown as { pictures: Record<string, string>; pairs: Pair[] };
+const file = json as unknown as PairsFile;
 
 describe('T-PHASH: the fixtures calibrate FR-5.1', () => {
   it('records a 16-hex pHash for each of the nine pictures', () => {
@@ -24,13 +18,7 @@ describe('T-PHASH: the fixtures calibrate FR-5.1', () => {
   it.each(file.pairs)('$a | $b is $expect ($hamming)', ({ a, b, hamming: measured, expect: band }) => {
     const d = hamming(file.pictures[a], file.pictures[b]);
     expect(d).toBe(measured); // the file tells the truth about its own hashes
-    if (band === 'likely') expect(d).toBeLessThanOrEqual(HAMMING_LIKELY);
-    else if (band === 'possible') {
-      expect(d).toBeGreaterThan(HAMMING_LIKELY);
-      expect(d).toBeLessThanOrEqual(HAMMING_POSSIBLE);
-    } else {
-      expect(d).toBeGreaterThan(18); // unrelated pictures, and the limit we state rather than hide
-    }
+    expect(inBand(d, band), `${d} is ${band}`).toBe(true);
   });
 
   it('keeps the constants honest: a re-encode is the same picture, and no unrelated pair falls inside the bands', () => {
@@ -44,6 +32,6 @@ describe('T-PHASH: the fixtures calibrate FR-5.1', () => {
   it('states the limit instead of hiding it: the screenshot of a screenshot is not recognised', () => {
     const limit = file.pairs.find((x) => x.expect === 'notRecognised');
     expect(limit).toMatchObject({ a: 'original.png', b: 'screenshot-of-screenshot.png' });
-    expect(limit!.hamming).toBeGreaterThan(18); // the same picture, outside what a 64-bit pHash can see
+    expect(limit!.hamming).toBeGreaterThan(UNRELATED_ABOVE); // the same picture, outside what a 64-bit pHash can see
   });
 });
