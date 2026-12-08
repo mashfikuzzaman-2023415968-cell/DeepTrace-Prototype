@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import type { CustodyEntry, EvidenceItem } from '@/core/contracts';
 import { useUi } from '@/core/state/ui';
-import { caseStore } from '@/core/store';
+import { caseStore, LockedError } from '@/core/store';
 import { verifyChain } from '@/core/store/custody';
 import { BottomActionBar, Button, cx, date, Card, PageHeader } from '@/core/ui';
 import { CustodyLog } from '../components/CustodyLog';
@@ -63,8 +63,10 @@ export default function EvidenceIdPage() {
       const chain = await verifyChain(custody);
       if (!live) return;
       setData({ item, url, custody: custody.filter((e) => e.evidenceId === id), chainOk: chain.ok });
-    })().catch(() => {
-      // locked: the shell takes the person on
+    })().catch((e: unknown) => {
+      // Locked: the shell takes the person to the PIN screen. Anything else (no active case, a broken row) must not
+      // leave an empty page: say the evidence is not here and offer the way back (fail closed, #19).
+      if (live && !(e instanceof LockedError)) setData('missing');
     });
     return () => {
       live = false;
