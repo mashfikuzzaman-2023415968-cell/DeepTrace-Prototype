@@ -48,7 +48,8 @@ export function refreshPlan(): Promise<Plan | null> {
 
 /** Marks one step done or not done ("I will do it"), keeping the rest of the plan as it is. */
 export async function setStepDone(stepId: string, done: boolean): Promise<void> {
-  const plan = await caseStore.getPlan();
+  // No case yet (the starting plan is only shown, not saved): there is nothing to mark.
+  const plan = await caseStore.getPlan().catch(() => null);
   if (!plan) return;
   const flip = <T extends { id: string; done: boolean }>(s: T): T => (s.id === stepId ? { ...s, done } : s);
   await caseStore.setPlan({ ...plan, steps: plan.steps.map(flip), more: plan.more.map(flip) });
