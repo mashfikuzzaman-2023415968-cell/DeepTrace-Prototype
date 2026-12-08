@@ -1,0 +1,13 @@
+- Age "Not sure" goes to the child path (the safer side, spec 8.1); age Skip continues as an adult.
+- Danger "Not sure" is not offered: Yes, No and Skip; Skip continues to the age question.
+- "I am helping someone" is the fifth situation chip; `helper` is derived from it (one tap, two fields).
+- `policeRefused` and `sharedPhone` are never asked at intake; existing values (seeds, ladder) are kept.
+- English avoids the banned words "your fault": "This is not something you caused." Bangla keeps Appendix C exactly.
+- Child path Bangla uses আপনি (deeptrace-ui voice rule); Raisa to judge তুমি vs আপনি for minors in the read-aloud.
+- Hub tiles come only from manifests' `hubTiles`; until other modules add theirs the hub says more tools are coming.
+- Hub tile icons (string names) are not rendered yet: a name-to-icon map would pull every lucide icon into the bundle.
+- The control rating's Skip hides it for this visit only; nothing is stored.
+- PIN is chosen twice (choose, confirm): there is no recovery, so a typo would lock the person out.
+- Lint needs CP-1 (`ignoreProps: true`); without it every Tailwind `className` in a module fails `react/jsx-no-literals`.
+- /simplify: shared `WipeSheet`, table-driven Situation questions, `afterUnlock` reuses `clearExitMark` and core's idle default, hub rating Skip uses a flag (no fake score). Skipped: extra decrypts on hub and intake load (a few ms), unifying tel-link styles.
+- Follow-up for a CP (core, not entry): `session.unlock`/`setPin` should start the idle timer themselves; `core/demo` unlocks without it, so a seeded demo never idle-locks, and `session.lock()` leaves the activity listeners attached.

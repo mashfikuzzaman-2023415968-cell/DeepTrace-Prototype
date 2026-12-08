@@ -1,3 +1,114 @@
 {
-  "placeholder": "Coming in phase 1"
+  "notes": {
+    "title": "Notes",
+    "empty": "No notes yet.",
+    "open": "Open"
+  },
+  "start": {
+    "title": "You are safe here",
+    "reassure": "This is not something you caused. The decision is yours.",
+    "langQ": "Which language do you prefer?",
+    "privacyTip": "For the most privacy, use a private (incognito) window and clear your browsing history afterwards. The Exit button at the top leaves this page at once.",
+    "dangerQ": "Is someone in danger right now?"
+  },
+  "danger": {
+    "title": "Get help now",
+    "body": "If you are in danger now, call 999.",
+    "call999": "Call 999 (emergency)",
+    "call109": "Call 109 (women and children)",
+    "callNote": "A call from this phone may show in its call history.",
+    "continue": "I am safe for now. Continue"
+  },
+  "age": {
+    "title": "One question first",
+    "q": "Are you under 18?",
+    "unsure": "Not sure",
+    "why": "We ask so we can show the right help. Your answer is not saved."
+  },
+  "child": {
+    "title": "You are not alone",
+    "body": "What happened is not something you caused. There are people whose job is to help young people, for free.",
+    "helpTitle": "Who can help",
+    "c1098": "Child Helpline 1098",
+    "c109": "Women and children 109",
+    "c999": "Emergency 999",
+    "pcsw": "Police Cyber Support for Women (PCSW)",
+    "takeItDown": "Take It Down: a free service that helps remove images of people under 18",
+    "trusted": "Is there an adult you trust, like a parent, aunt, teacher or counsellor? You can show them this screen.",
+    "notSaving": "We are not saving anything you tell us here.",
+    "leave": "Leave now"
+  },
+  "pin": {
+    "title": "Choose a PIN",
+    "body": "Your notes are locked with this PIN. Use 4 to 8 digits; 6 is safer. Nobody can recover it, not even us.",
+    "choose": "Choose a PIN",
+    "confirm": "Enter the same PIN again",
+    "mismatch": "The two PINs are different. Please start again.",
+    "codeTitle": "Your case code",
+    "codeBody": "You can write this code down. It is not your name, and nobody can find you with it.",
+    "continue": "Continue"
+  },
+  "unlock": {
+    "forgot": "Forgot PIN?",
+    "forgotTitle": "Delete everything?",
+    "forgotBody": "Without the PIN nobody can open these notes, not even us. You can delete everything on this phone and start again. This cannot be undone.",
+    "deleteAll": "Delete everything"
+  },
+  "situation": {
+    "title": "What is happening?",
+    "sub": "Tap all that fit. You can skip any question.",
+    "q": "What is happening?",
+    "image_online": "An image of me is online",
+    "fake_image": "Someone made a fake image of me",
+    "threat_to_share": "Someone threatens to share an image",
+    "money_demand": "Someone is asking for money",
+    "helping_someone": "I am helping someone else",
+    "settingQ": "Did it happen around a university or a workplace?",
+    "setting_none": "Neither",
+    "setting_university": "University",
+    "setting_factory": "Factory or workplace",
+    "genderQ": "How do you describe yourself? (optional)",
+    "gender_woman": "Woman",
+    "gender_man": "Man",
+    "gender_other": "Another identity",
+    "gender_prefer_not": "Prefer not to say",
+    "originalQ": "Do you still have the original photo?",
+    "original_yes": "Yes",
+    "original_no": "No",
+    "original_unknown": "Not sure",
+    "textLabel": "Anything else you want to note? (optional)",
+    "textHint": "Please do not write names or addresses."
+  },
+  "wish": {
+    "title": "What do you want first?",
+    "sub": "Tap in the order that matters most to you. You can change it later.",
+    "q": "What do you want first?",
+    "remove": "Take it down",
+    "keep_proof": "Keep proof",
+    "talk": "Talk to someone",
+    "police": "Report it to the police",
+    "not_sure": "I am not sure",
+    "notReady": "I am not ready to decide"
+  },
+  "home": {
+    "title": "Your case",
+    "code": "Case code {{code}}",
+    "nextTitle": "Your next step",
+    "seal": "Seal evidence",
+    "sealBody": "Keep a locked copy and its fingerprint on this phone.",
+    "open": "Open",
+    "tilesTitle": "What you can do",
+    "noTiles": "More tools arrive here as they are ready.",
+    "more": "More options",
+    "lock": "Lock now",
+    "deleteAll": "Delete everything on this phone",
+    "deleted": "Everything on this phone was deleted.",
+    "controlQ": "Right now, how much control do you feel you have?",
+    "controlHint": "1 = none, 5 = a lot. This stays on your phone.",
+    "controlThanks": "Thank you.",
+    "deleteBody": "This deletes your notes, evidence and plan from this phone. It cannot be undone.",
+    "dangerCard": "Need help right now? Call 999 or 109."
+  },
+  "yes": "Yes",
+  "no": "No"
 }

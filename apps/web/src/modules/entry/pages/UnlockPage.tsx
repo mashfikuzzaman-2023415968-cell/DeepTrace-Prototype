@@ -1,6 +1,40 @@
-import Placeholder from '@/core/shells/Placeholder';
+// `/app/unlock`: PIN entry. A wrong PIN shows nothing but "try again" (fail closed). Forgot PIN = delete everything.
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
+import { session } from '@/core/store';
+import { Button, PinPad } from '@/core/ui';
+import { Step } from '../components/Step';
+import { WipeSheet } from '../components/WipeSheet';
+import { afterUnlock } from '../lib/session';
 
-/** /app/unlock: placeholder until phase 1. Replace this file; keep the default export. */
+/** Unlocks and goes to the hub. Without a PIN on this device it goes to the start instead. */
 export default function UnlockPage() {
-  return <Placeholder />;
+  const { t } = useTranslation(['entry', 'core']);
+  const navigate = useNavigate();
+  const [error, setError] = useState<string>();
+  const [forgot, setForgot] = useState(false);
+
+  useEffect(() => {
+    session.hasPin().then((has) => { if (!has) navigate('/app', { replace: true }); });
+  }, [navigate]);
+
+  const submit = async (pin: string) => {
+    const ok = await session.unlock(pin);
+    if (!ok) {
+      setError(t('core:pin.wrong'));
+      return false;
+    }
+    afterUnlock();
+    navigate('/app/home', { replace: true });
+    return true;
+  };
+
+  return (
+    <Step title={t('notes.title')} back={false}>
+      <PinPad error={error} onSubmit={submit} />
+      <Button variant="ghost" onClick={() => setForgot(true)} className="self-center">{t('unlock.forgot')}</Button>
+      <WipeSheet open={forgot} onOpenChange={setForgot} description={t('unlock.forgotBody')} />
+    </Step>
+  );
 }
