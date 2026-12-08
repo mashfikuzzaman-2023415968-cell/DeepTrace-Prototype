@@ -10,6 +10,7 @@ export const EXIT_FLAG = 'dt.exit';
 const AWAY = 'https://www.google.com/search?q=weather';
 
 /** Leaves now. In-memory triage (danger, under18) dies with the page; a bfcache restore reloads (AppShell). */
+// eslint-disable-next-line react-refresh/only-export-components -- modules call quickExit directly (child path Leave); HMR cost only in dev
 export function quickExit() {
   bus.emit('session:locked', {});
   session.lock();

@@ -1,12 +1,16 @@
-// `/app/pin`: choose a PIN, confirm it, get a case code (FR-1.4). No name, no contact (default "none").
+// `/app/pin`: choose a PIN, confirm it, get a case code (FR-1.4). No name; an optional contact channel, default "none".
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import type { Case } from '@/core/contracts';
 import { caseStore, session } from '@/core/store';
 import { useUi } from '@/core/state/ui';
-import { Button, Card, PinPad } from '@/core/ui';
+import { Button, Card, ChoiceChips, Field, PinPad, TextInput } from '@/core/ui';
 import { Step } from '../components/Step';
 import { afterUnlock } from '../lib/session';
+
+type Channel = Case['contact']['channel'];
+const CHANNELS: Channel[] = ['none', 'sms', 'whatsapp', 'email'];
 
 /** Choose, confirm, then show the case code. A PIN that already exists sends the person to unlock instead. */
 export default function PinPage() {
@@ -16,6 +20,8 @@ export default function PinPage() {
   const [first, setFirst] = useState<string | null>(null);
   const [error, setError] = useState<string>();
   const [code, setCode] = useState<string | null>(null);
+  const [channel, setChannel] = useState<Channel>('none');
+  const [contact, setContact] = useState('');
 
   useEffect(() => {
     // A PIN already exists: this screen would only fail. Go on, or unlock first.
@@ -39,15 +45,37 @@ export default function PinPage() {
     return true;
   };
 
+  const finish = async () => {
+    // Saved only if the person chose a channel; the default stays "none" as createCase wrote it.
+    if (channel !== 'none') await caseStore.updateCase({ contact: { channel, value: contact.trim() || undefined } });
+    navigate('/app/situation', { replace: true });
+  };
+
   if (code) {
     return (
       <Step
         title={t('pin.codeTitle')}
         subtitle={t('pin.codeBody')}
         back={false}
-        actions={<Button block onClick={() => navigate('/app/situation', { replace: true })}>{t('pin.continue')}</Button>}
+        actions={<Button block onClick={finish}>{t('pin.continue')}</Button>}
       >
         <Card className="p-6 text-center font-display text-4xl tracking-wider text-ink">{code}</Card>
+        <section className="flex flex-col gap-3">
+          <h2 className="font-display text-lg text-ink">{t('pin.contactQ')}</h2>
+          <p className="text-sm text-muted">{t('pin.contactHint')}</p>
+          {/* "No contact" is the default and the skip */}
+          <ChoiceChips<Channel>
+            label={t('pin.contactQ')}
+            value={channel}
+            onChange={setChannel}
+            options={CHANNELS.map((v) => ({ value: v, label: t(`pin.contact_${v}`) }))}
+          />
+        </section>
+        {channel !== 'none' && (
+          <Field label={t('pin.contactValue')} hint={t('pin.contactValueHint')}>
+            {(c) => <TextInput {...c} value={contact} maxLength={100} autoComplete="off" onChange={(e) => setContact(e.target.value)} />}
+          </Field>
+        )}
       </Step>
     );
   }
