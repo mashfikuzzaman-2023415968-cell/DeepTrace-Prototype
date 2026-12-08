@@ -1,4 +1,4 @@
-// PageHeader: optional Back, the screen title, an optional line under it. Leaves room on the right for QuickExit.
+// PageHeader: optional Back, the screen title, an optional line under it. Full width: QuickExit lives in the shell's top bar.
 import { ArrowLeft } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -14,7 +14,7 @@ export interface PageHeaderProps {
 export function PageHeader({ title, subtitle, onBack }: PageHeaderProps) {
   const { t } = useTranslation('core');
   return (
-    <header className="pt-safe flex flex-col gap-2 pb-4 pr-36">
+    <header className="pt-safe flex flex-col gap-2 pb-4">
       {onBack && (
         <button
           type="button"
