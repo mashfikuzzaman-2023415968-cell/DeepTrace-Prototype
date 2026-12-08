@@ -3,4 +3,4 @@ import sqlite3
 
 
 def init(conn: sqlite3.Connection) -> None:
-    """Creates this module's tables. None yet."""
+    """Creates nothing. Lookups answer from fixtures and store neither links nor hashes (router.py)."""

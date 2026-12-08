@@ -1,1 +1,1 @@
-"""API module `telegram` (p2-sara: Telegram link resolve and related posts). Placeholder from P0."""
+"""API module `telegram` (p2-sara): public-link intake and case-anchored related posts, on fictional fixtures."""
