@@ -17,8 +17,10 @@
 - **Integration (scratch worktree, deleted afterwards):** `p0/sara` + `p0/salwa` + `p0/taeen` merged with **no conflicts**. All 64 core tests pass, including the demo seed of all six scenarios on this real encrypted store and Taeen's T-ROUTES. With the real `phash`, `gen hashes` and **T-HASHLOCK pass on both Playwright projects**.
 - Security review: no exploitable finding. Cross-case write protection was added after it (D-V7).
 
-## Left for late P0 (Tue 12:00, `git switch -C p0/sara origin/main`)
-- `core/store/summary.ts` `buildPackSummary`, with a test that its output has no `blobId` and no `data:` string.
+## Late P0 (Tue 8 Dec, by Sara; `git switch -C p0/sara origin/main`)
+- `core/store/summary.ts`: `buildPackSummary` (spec 4.2), what a partner may ever receive, built field by field from an allow-list so `blobId`, ids, mime, bytes, receipt and signals cannot leave with a pack (D-V9). Exported from `core/store/index.ts`.
+- `core/store/summary.test.ts`, 6 tests on the S1 seed through the real encrypted store: the exact summary; no `blobId` and no `data:` string although the sealed picture has a blob (a deliberate spread of the stored item makes 3 tests fail); caller order, repeated and unknown ids; nothing from another case; the `includeIn` rule per pack (FR-14.4); the signals rule (FR-4.4); `LockedError` while locked; `no active case`.
+- Checks: `npm run check` -> `check OK for p0-sara` (ESLint, tsc, Vitest 101 passed in 10 files); `npm run own` -> `ownership OK for p0-sara`; `code-review low`: no finding.
 
 ## Known issues and notes
 - PBKDF2 makes a single `unlock` take about 0.1 to 0.3 s on a laptop, and longer on a cheap phone. This is the intended cost of guessing; check it in the P5 real-phone pass.
