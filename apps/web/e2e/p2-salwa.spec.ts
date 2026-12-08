@@ -69,7 +69,8 @@ test('Stop asks first, says evidence stays, and returns to Manual', async ({ pag
   await page.getByRole('button', { name: bn.links.check }).click();
   await expect(page.locator('[data-links] li')).not.toHaveCount(0);
   await page.locator('[data-watch]').getByRole('button', { name: bn.stop }).click();
-  await expect(page.getByRole('alertdialog').or(page.getByRole('dialog'))).toContainText(bn.keep);
-  await page.getByRole('dialog').or(page.getByRole('alertdialog')).getByRole('button', { name: bn.stop }).click();
+  const confirm = page.getByRole('dialog');
+  await expect(confirm).toContainText(bn.keep);
+  await confirm.getByRole('button', { name: bn.stop }).click();
   await expect(page.locator('[data-mode="manual"]')).toHaveAttribute('aria-checked', 'true');
 });

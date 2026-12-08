@@ -95,12 +95,12 @@ export async function fetchAlerts(): Promise<number> {
   const [have, known] = await Promise.all([caseStore.listAlerts(), knownUrls()]);
   const seen = new Set(have.map((a) => a.id));
   const fresh = r.data.filter((a) => !seen.has(a.id) && !known.has(a.url) && HEX16.test(a.phash));
-  for (const a of fresh) await caseStore.upsertAlert({ ...a, caseId: s.caseId, status: 'pending_review', simulated: true });
+  await Promise.all(fresh.map((a) => caseStore.upsertAlert({ ...a, caseId: s.caseId, status: 'pending_review', simulated: true })));
   return fresh.length;
 }
 
 /** The platform of a public URL, from its host. */
-export function platformOf(url: string): Platform {
+function platformOf(url: string): Platform {
   let host = '';
   try { host = new URL(url).hostname.replace(/^www\./, ''); } catch { return 'other'; }
   if (host === 't.me' || host.endsWith('telegram.org')) return 'telegram';
@@ -132,7 +132,7 @@ async function anchorFor(phash: string): Promise<{ node: DistNode; distance: num
 }
 
 /** Thrown when an alert cannot be reviewed (unknown, or already decided). The page then shows nothing new. */
-export class AlertNotPending extends Error {}
+class AlertNotPending extends Error {}
 
 async function pending(alertId: string): Promise<MonitoringAlert> {
   const a = (await caseStore.listAlerts()).find((x) => x.id === alertId);

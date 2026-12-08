@@ -4,8 +4,9 @@ import { ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import type { MonitoringAlert } from '@/core/contracts';
-import { Card, date, EmptyState, SimulatedBadge, StatusBadge, time } from '@/core/ui';
+import { Card, EmptyState, SimulatedBadge, StatusBadge } from '@/core/ui';
 import { useUi } from '@/core/state/ui';
+import { foundWhen } from '../lib/format';
 
 /** The similarity band chip: "likely" in the info tone, "possibly" in the neutral tone. */
 export function BandChip({ band }: { band: MonitoringAlert['similarity'] }) {
@@ -19,7 +20,6 @@ export function AlertList({ alerts }: { alerts: MonitoringAlert[] }) {
   const lang = useUi((s) => s.lang);
   const open = alerts.filter((a) => a.status === 'pending_review');
   const done = alerts.filter((a) => a.status !== 'pending_review');
-  const when = (a: MonitoringAlert) => `${date(a.foundAt, lang)} · ${time(a.foundAt, lang)}`;
   return (
     <section className="flex flex-col gap-3" aria-labelledby="alerts-title">
       <h2 id="alerts-title" className="font-display text-2xl font-semibold text-ink">{t('alerts.title')}</h2>
@@ -30,7 +30,7 @@ export function AlertList({ alerts }: { alerts: MonitoringAlert[] }) {
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <div className="flex flex-wrap items-center gap-2"><BandChip band={a.similarity} /><SimulatedBadge /></div>
               <p className="truncate font-ui text-base font-semibold text-ink">{a.channel ?? a.url}</p>
-              <p className="text-sm text-muted">{when(a)}</p>
+              <p className="text-sm text-muted">{foundWhen(a, lang)}</p>
             </div>
             <span className="sr-only">{t('alerts.open')}</span>
             <ChevronRight aria-hidden className="shrink-0 text-muted" />

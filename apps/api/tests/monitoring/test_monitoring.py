@@ -137,3 +137,13 @@ def test_linkwatch_statuses_from_fixtures(client):
 def test_every_feed_key_resolves_through_the_lock_file():
     assert len(_feed()) == 10
     assert all(p["phash"] in H.values() for p in _feed())
+
+
+def test_bands_match_the_web_constants():
+    """The two bands are mirrored from core/hash/constants.ts (shared/ is frozen); fail if either side changes alone."""
+    from pathlib import Path
+    from app.modules.monitoring.router import HAMMING_LIKELY
+
+    ts = (Path(__file__).resolve().parents[3] / "web/src/core/hash/constants.ts").read_text(encoding="utf-8")
+    assert f"HAMMING_LIKELY = {HAMMING_LIKELY};" in ts
+    assert f"HAMMING_POSSIBLE = {HAMMING_POSSIBLE};" in ts

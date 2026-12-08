@@ -12,13 +12,15 @@ const MODES: { id: Mode; icon: typeof Hand }[] = [
 /** Props: the current mode and what to do when the survivor picks one (the page decides, e.g. opens the sheet). */
 export function ModeCards({ value, onPick }: { value: Mode; onPick: (m: Mode) => void }) {
   const { t } = useTranslation('monitor');
-  // Arrow keys move between the cards, as in any radio group.
+  // Arrow keys only move focus between the cards; Space or Enter picks. Picking by arrow would open the opt-in
+  // sheet just by passing over that card.
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (!['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(e.key)) return;
     e.preventDefault();
+    const cards = [...e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]')];
     const step = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1;
-    const i = (MODES.findIndex((m) => m.id === value) + step + MODES.length) % MODES.length;
-    onPick(MODES[i].id);
+    const i = cards.indexOf(document.activeElement as HTMLButtonElement);
+    cards[(i + step + cards.length) % cards.length]?.focus();
   };
   return (
     <div role="radiogroup" aria-label={t('mode.label')} onKeyDown={onKey} className="flex flex-col gap-3">

@@ -26,7 +26,7 @@ export default function MonitorPage() {
   const [alerts, setAlerts] = useState<MonitoringAlert[]>([]);
   const [notice, setNotice] = useState(false);
   const [sheet, setSheet] = useState(false);
-  const [leaving, setLeaving] = useState<Exclude<Mode, 'opt_in'> | null>(null); // a quiet mode waiting for "stop?"
+  const [leaving, setLeaving] = useState<Exclude<Mode, 'opt_in'> | null>(null); // where "Stop?" leads once confirmed
 
   const reload = useCallback(async () => {
     const [s, m, a] = await Promise.all([caseStore.getMonitoring(), getMode(), caseStore.listAlerts()]);
@@ -88,11 +88,10 @@ export default function MonitorPage() {
         <>
           <ModeCards value={mode} onPick={pick} />
           {settings.enabled && (
-            <ActiveWatch settings={settings} onPause={(p) => void setPaused(p).then(poll)} onStop={() => void onStop()} />
+            <ActiveWatch settings={settings} onPause={(p) => void setPaused(p).then(poll)} onStop={() => setLeaving('manual')} />
           )}
           <p className="-mt-4 text-base font-semibold text-ink">{t('keep')}</p>
-          {settings.enabled && <AlertList alerts={alerts} />}
-          {!settings.enabled && alerts.length > 0 && <AlertList alerts={alerts} />}
+          {(settings.enabled || alerts.length > 0) && <AlertList alerts={alerts} />}
           {settings.sources.includes('link_watch') && <LinkWatchList />}
           <ControlsTable />
           <p className="text-sm text-muted">{t('limit')}</p>

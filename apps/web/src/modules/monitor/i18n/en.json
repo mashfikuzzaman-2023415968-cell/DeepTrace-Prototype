@@ -8,7 +8,6 @@
   "mode": {
     "label": "Monitoring mode",
     "default": "Default",
-    "current": "Selected",
     "manual": {
       "title": "Manual",
       "body": "Open the app when you want and add any new link or screenshot."
@@ -44,8 +43,7 @@
   },
   "active": {
     "until": "Watching until {{date}}",
-    "paused": "Paused",
-    "sources": "Sources"
+    "paused": "Paused"
   },
   "pause": "Pause",
   "resume": "Resume",
@@ -137,5 +135,5 @@
       "v": "You choose"
     }
   },
-  "limit": "The prototype checks a simulated feed. Real sources only with partner access; private groups are out of reach."
+  "limit": "The prototype checks a simulated feed. Other sources come only with partner access; private groups are out of reach."
 }
