@@ -1,0 +1,15 @@
+{
+  "about": "Simulated public feed for opt-in monitoring (spec 5.3, proposal 6.7). Fictional, non-explicit, public-style posts. `phash` is a key of shared/demo-hashes.lock.json, resolved when the file loads; no hash is typed in here.",
+  "posts": [
+    { "id": "f01", "url": "https://facebook.com/groups/demo.dhaka.talk/posts/905", "channel": "demo.dhaka.talk", "phash": "feed_A_match" },
+    { "id": "f02", "url": "https://t.me/demo_city_updates/1402", "channel": "demo_city_updates", "phash": "feed_B_possible" },
+    { "id": "f03", "url": "https://facebook.com/groups/demo.classmates/posts/202", "channel": "demo.classmates", "phash": "A_copy1" },
+    { "id": "f04", "url": "https://facebook.com/groups/demo.campus.chat/posts/318", "channel": "demo.campus.chat", "phash": "A_copy2" },
+    { "id": "f05", "url": "https://t.me/demo_night_feed/71", "channel": "demo_night_feed", "phash": "U_unrelated1" },
+    { "id": "f06", "url": "https://facebook.com/demo.recipes.bd/posts/12", "channel": "demo.recipes.bd", "phash": "U_unrelated1" },
+    { "id": "f07", "url": "https://t.me/demo_cricket_talk/530", "channel": "demo_cricket_talk", "phash": "U_unrelated1" },
+    { "id": "f08", "url": "https://facebook.com/groups/demo.travel.dhaka/posts/88", "channel": "demo.travel.dhaka", "phash": "U_unrelated2" },
+    { "id": "f09", "url": "https://t.me/demo_market_news/2041", "channel": "demo_market_news", "phash": "U_unrelated2" },
+    { "id": "f10", "url": "https://facebook.com/demo.weather.bd/posts/301", "channel": "demo.weather.bd", "phash": "U_unrelated2" }
+  ]
+}
