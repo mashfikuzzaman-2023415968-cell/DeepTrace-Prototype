@@ -70,7 +70,9 @@ export default function SignalsIdPage() {
       await check(it, () => live);
     })().catch(() => live && setView({ kind: 'missing' })); // locked: the shell takes over; anything else: fail closed
     return () => { live = false; };
-  }, [id]); // `check` only writes; re-running when it changes would loop
+    // `check` is rebuilt each render and only writes; listing it would re-run the check in a loop.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id]);
 
   /** The same file again: checked here against the sealed fingerprint, analysed in memory, never stored. */
   const pick = async (file: File | undefined) => {
