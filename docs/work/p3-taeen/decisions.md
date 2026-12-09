@@ -6,3 +6,4 @@
 - Preview writes custody `included_in_pack` per item; "Save as PDF" writes `exported` then calls `window.print()`.
 - Bangla never uses ভুক্তভোগী ("victim"): the watermark says "the person whose case this is" (যাঁর কেস, তিনি নিজে ...).
 - No recipient name: the watermark names the pack type ("For PCSW or police only"); the cover omits the "For" row.
+- Demo: `demo.contribute` saves a fictional PCSW choice (all sealed items, accounts marked for PCSW; no signals, no note) so demo beat 6 opens `/app/pack/print` directly. A real case starts with nothing chosen.
