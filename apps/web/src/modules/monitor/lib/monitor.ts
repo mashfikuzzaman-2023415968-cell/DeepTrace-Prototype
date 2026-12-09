@@ -146,8 +146,10 @@ type RegistryApi = { validateEntry(e: Omit<RegistryEntry, 'id' | 'caseId'>): str
 
 /** Thrown when the registry refuses the entry a match would create; nothing has been written. */
 export class RegistryRejected extends Error {
-  constructor(readonly errors: string[]) {
+  readonly errors: string[];
+  constructor(errors: string[]) {
     super(`registry refused the entry: ${errors.join(', ')}`);
+    this.errors = errors;
   }
 }
 
