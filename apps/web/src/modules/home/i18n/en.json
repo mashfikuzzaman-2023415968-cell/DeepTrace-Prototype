@@ -72,34 +72,40 @@
   "how": {
     "title": "How it works",
     "intro": "The first ten minutes, step by step. You can stop at any step and come back later.",
-    "preview": "Screen preview",
     "s1": {
       "title": "Safe entry",
-      "body": "A neutral screen called \"Notes\", a quick exit on every screen, and the danger question first."
+      "body": "A neutral screen called \"Notes\", a quick exit on every screen, and the danger question first.",
+      "alt": "App screen: \"Get help now\", with emergency call buttons and \"I am safe now, continue\"."
     },
     "s2": {
       "title": "What is happening",
-      "body": "Tap what fits. No typing, no name."
+      "body": "Tap what fits. No typing, no name.",
+      "alt": "App screen: \"What is happening?\", with tap-to-choose answers and Skip."
     },
     "s3": {
       "title": "Seal on your phone",
-      "body": "The picture is blurred and fingerprinted on your phone; it never leaves it."
+      "body": "The picture is blurred and fingerprinted on your phone; it never leaves it.",
+      "alt": "App screen: a sealed screenshot, its fingerprint and a \"Hide picture\" control."
     },
     "s4": {
       "title": "Signals",
-      "body": "An optional check that gives signals, not a verdict."
+      "body": "An optional check that gives signals, not a verdict.",
+      "alt": "App screen: \"Signals (not a verdict)\", saying no indicators were found and what that does not mean."
     },
     "s5": {
       "title": "Your plan",
-      "body": "Three to five steps in order; for each one you decide whether to do it or hand it over."
+      "body": "Three to five steps in order; for each one you decide whether to do it or hand it over.",
+      "alt": "App screen: \"Your plan\", with numbered steps and a button to do each one yourself."
     },
     "s6": {
       "title": "Pack and hand-over",
-      "body": "A court-oriented evidence pack and, only if you choose, a warm hand-over to a partner."
+      "body": "A court-oriented evidence pack and, only if you choose, a warm hand-over to a partner.",
+      "alt": "App screen: choosing who can receive the hand-over; nothing is chosen for you."
     },
     "s7": {
       "title": "Follow-up",
-      "body": "Check-ins at 24 hours, 72 hours, 7 and 14 days, through the channel you pick, or none."
+      "body": "Check-ins at 24 hours, 72 hours, 7 and 14 days, through the channel you pick, or none.",
+      "alt": "App screen: \"What happens next\", four steps with time checks."
     }
   },
   "spread": {
