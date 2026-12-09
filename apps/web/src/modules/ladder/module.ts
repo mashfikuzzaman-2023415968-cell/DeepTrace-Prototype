@@ -7,6 +7,8 @@ const manifest: ModuleManifest = {
     { path: '/app/ladder', shell: 'app', load: () => import('./pages/LadderPage') },
   ],
   i18n: { en: () => import('./i18n/en.json'), bn: () => import('./i18n/bn.json') },
+  // "What happens next": the escalation ladder and check-ins after a report (proposal 10.4).
+  hubTiles: [{ order: 30, route: '/app/ladder', icon: 'Route', titleKey: 'hub.title', bodyKey: 'hub.body' }],
 };
 
 export default manifest;
