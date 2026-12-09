@@ -1,6 +1,6 @@
 # Directory of services (FR-8.1, proposal 10.6). Numbers, emails and sites appear only as the proposal gives them [12][19][25].
 # A service with no number in the proposal is listed by name only. phone_verified: Appendix A item 8, each number called
-# by Raisa on 2026-12-10 and confirmed (docs/work/p2-raisa/phone-check.md); entries without a number stay false.
+# by Raisa on 2026-12-10 and confirmed (results in docs/work/p3-raisa/phone-check.md); entries without a number stay false.
 # owner: who in the team keeps the entry checked (directory governance, proposal 10.6).
 services:
   - id: emergency

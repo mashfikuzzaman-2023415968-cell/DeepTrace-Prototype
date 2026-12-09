@@ -6,14 +6,11 @@ answered as described. Nothing is flipped before that.
 
 | # | Number | What it is | Source | Called on | Result |
 |---|---|---|---|---|---|
-| 1 | 999 | National emergency service | [12] | 2026-12-10 | confirmed by Raisa |
-| 2 | 109 | Helpline for women and children | [12] | 2026-12-10 | confirmed by Raisa |
-| 3 | 1098 | Child helpline (under 18) | [12] | 2026-12-10 | confirmed by Raisa |
-| 4 | 01320000888 | Police Cyber Support for Women (PCSW); also email cybersupport.women@police.gov.bd | [12][13] | 2026-12-10 | confirmed by Raisa |
-| 5 | 16699 | NLASO free legal aid (replaced 16430, Nov 2025: check 16430 no longer answers) | [12] | 2026-12-10 | confirmed by Raisa |
-| 6 | 16236 | Bangladesh Bank hotline (money moved, for example through mobile banking) | [12] | 2026-12-10 | confirmed by Raisa |
+| 1 | 999 | National emergency service | [12] | | |
+| 2 | 109 | Helpline for women and children | [12] | | |
+| 3 | 1098 | Child helpline (under 18) | [12] | | |
+| 4 | 01320000888 | Police Cyber Support for Women (PCSW); also email cybersupport.women@police.gov.bd | [12][13] | | |
+| 5 | 16699 | NLASO free legal aid (replaced 16430, Nov 2025: check 16430 no longer answers) | [12] | | |
+| 6 | 16236 | Bangladesh Bank hotline (money moved, for example through mobile banking) | [12] | | |
 
 Also to note while calling: the hours and the cost of each line (PCSW's are "not confirmed yet" in the data).
-
-All six confirmed by Raisa on 2026-12-10; `phone_verified: true` set for these six in `services.yaml`. The links in
-`threat/data/platforms.yaml` were opened by Raisa the same day (`verified_by_hand: true`).

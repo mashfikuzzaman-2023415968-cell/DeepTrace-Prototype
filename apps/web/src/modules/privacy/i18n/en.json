@@ -46,6 +46,7 @@
     "title": "Delete everything",
     "body": "This deletes everything on this phone: answers, evidence, plan, lists and steps. It cannot be undone.",
     "type": "To confirm, type DELETE or মুছুন",
-    "button": "Delete everything"
+    "button": "Delete everything",
+    "failed": "Deleting did not finish. Try again."
   }
 }

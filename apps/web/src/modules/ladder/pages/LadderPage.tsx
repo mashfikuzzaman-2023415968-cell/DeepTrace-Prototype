@@ -46,7 +46,9 @@ export default function LadderPage() {
 
   useEffect(() => {
     let live = true;
-    const load = () => void read().then((d) => live && setData(d));
+    // A store error still shows the ladder (unsaved defaults), never a blank screen.
+    const fallback: Data = { kase: null, steps: withDefaults([]), checkIns: [] };
+    const load = () => void read().catch(() => fallback).then((d) => live && setData(d));
     load();
     const off = bus.on('ladder:updated', load);
     return () => {
@@ -60,7 +62,7 @@ export default function LadderPage() {
   const next = offered(steps);
   // Saved only when there is a case; without one the ladder is shown, never stored.
   const save = async (s: LadderStep[]) => {
-    setData({ ...data, steps: s });
+    setData((d) => d && { ...d, steps: s }); // functional: a reload in between cannot be overwritten
     if (kase) await caseStore.setLadder(s);
   };
   const refuse = async () => {
@@ -97,7 +99,7 @@ export default function LadderPage() {
       </div>
 
       <CheckIns checkIns={data.checkIns} />
-      {kase && <Control kase={kase} onSaved={(c) => setData({ ...data, kase: c })} />}
+      {kase && <Control kase={kase} onSaved={(c) => setData((d) => d && { ...d, kase: c })} />}
 
       <Sheet open={editing !== null} onOpenChange={(o) => !o && setEditing(null)} title={t('updateTitle')}>
         {editing && (
@@ -142,7 +144,10 @@ function StepCard({ step, n, isNext, onUpdate, onRefused }: {
   const done = step.status === 'done';
   // A check time only means something while the step is still open.
   const open = step.status === 'not_started' || step.status === 'in_progress';
-  const legalAid = getModuleApi<{ service: (id: string) => { number?: string } | undefined }>('legal')?.service('nlaso')?.number;
+  // Only step 4 offers legal aid; the number comes from the legal directory, never typed here.
+  const legalAid = step.id === 's40_tribunal'
+    ? getModuleApi<{ service: (id: string) => { number?: string } | undefined }>('legal')?.service('nlaso')?.number
+    : undefined;
   return (
     <Card data-testid={`ladder-${step.id}`} className={cx('flex flex-col gap-3 p-4 md:p-5', isNext && 'ring-2 ring-primary')}>
       <div className="flex items-start gap-3">
@@ -161,10 +166,10 @@ function StepCard({ step, n, isNext, onUpdate, onRefused }: {
           <p className="font-ui text-base text-ink">{t(`step.${step.id}.body`)}</p>
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <StatusBadge tone={TONE[step.status]}>{t(`status.${step.status}`)}</StatusBadge>
-            {open && step.checkAt ? (
-              <span className="font-ui text-sm text-muted">{t('checkBy', { d: date(step.checkAt, lang) })}</span>
-            ) : (
-              check && open && <span className="font-ui text-sm text-muted">{t(`check.${check}`)}</span>
+            {open && (step.checkAt || check) && (
+              <span className="font-ui text-sm text-muted">
+                {step.checkAt ? t('checkBy', { d: date(step.checkAt, lang) }) : t(`check.${check}`)}
+              </span>
             )}
           </div>
           {step.note === 'police_refused' && <p className="font-ui text-sm text-muted">{t('refusedNote')}</p>}

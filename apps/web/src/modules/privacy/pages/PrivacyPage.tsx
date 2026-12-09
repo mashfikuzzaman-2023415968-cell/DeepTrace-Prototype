@@ -4,12 +4,11 @@ import { Ban, Check, KeyRound, Server, Smartphone, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { getModuleApi } from '@/core/module';
 import { useUi } from '@/core/state/ui';
 import { caseStore } from '@/core/store';
 import { Button, Card, Field, num, Sheet, StatusBadge, TextInput } from '@/core/ui';
 import { Layer, Page } from '../components/bits';
-import { deleteEverything, isConfirmWord, withdrawWatch } from '../lib/privacy';
+import { isConfirmWord, withdrawWatch } from '../lib/privacy';
 
 const ON_PHONE = ['answers', 'evidence', 'plan', 'registry', 'ladder'] as const;
 const NEVER = ['pictures', 'pin', 'names', 'location'] as const;
@@ -30,11 +29,11 @@ export default function PrivacyPage() {
     let live = true;
     // Locked or no case: nothing is on the server for this phone, so both read as "none".
     void Promise.all([
-      getModuleApi<{ getMode: () => Promise<string> }>('monitor')?.getMode().catch(() => 'manual') ?? Promise.resolve('manual'),
+      caseStore.getMonitoring().then((m) => m.enabled, () => false), // the watch list exists only while monitoring is on
       caseStore.listHandovers().catch(() => []),
-    ]).then(([mode, h]) => {
+    ]).then(([on, h]) => {
       if (!live) return;
-      setWatching(mode === 'opt_in');
+      setWatching(on);
       setHandovers(h.length);
     });
     return () => {
@@ -50,8 +49,13 @@ export default function PrivacyPage() {
   };
   const wipe = async () => {
     setBusy(true);
-    await deleteEverything();
-    navigate('/app', { replace: true }); // like QuickExit: no way Back into the deleted case
+    try {
+      await caseStore.wipeAll(); // every table of this phone's vault, the tab's storage, and the lock
+      navigate('/app', { replace: true }); // like QuickExit: no way Back into the deleted case
+    } catch {
+      setBusy(false);
+      toast(t('delete.failed'), 'error');
+    }
   };
 
   return (

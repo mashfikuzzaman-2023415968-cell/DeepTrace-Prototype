@@ -9,7 +9,8 @@ import { caseStore } from '@/core/store';
  */
 export async function withdrawWatch(): Promise<boolean> {
   const s = await caseStore.getMonitoring();
-  const told = s.watchId ? (await api.del(`/monitoring/watch/${encodeURIComponent(s.watchId)}`)).ok : true;
+  // A network error counts as "not told": monitoring is still turned off here below.
+  const told = s.watchId ? await api.del(`/monitoring/watch/${encodeURIComponent(s.watchId)}`).then((r) => r.ok, () => false) : true;
   await caseStore.setMonitoring({ caseId: s.caseId, enabled: false, sources: [], paused: false, notifications: 'off' });
   return told;
 }
@@ -18,9 +19,4 @@ export async function withdrawWatch(): Promise<boolean> {
 export function isConfirmWord(s: string): boolean {
   const w = s.trim();
   return w.toUpperCase() === 'DELETE' || w === 'মুছুন';
-}
-
-/** Deletes every table of this phone's vault and the tab's storage, and locks (caseStore.wipeAll). */
-export function deleteEverything(): Promise<void> {
-  return caseStore.wipeAll();
 }

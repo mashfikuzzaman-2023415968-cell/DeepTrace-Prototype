@@ -7,10 +7,22 @@
   "subtitle": "Four steps, one after another. You decide each one.",
   "design": "These time checks are our design, not legal deadlines.",
   "step": {
-    "platform_report": { "title": "Report to the platform", "body": "Use the platform's own report form, with our guide." },
-    "stopncii": { "title": "StopNCII hash", "body": "For adults with the original picture: partner platforms can block copies." },
-    "pcsw_complaint": { "title": "PCSW or police complaint", "body": "Take your evidence pack to Police Cyber Support for Women or a police station." },
-    "s40_tribunal": { "title": "Complaint to the Cyber Tribunal (s.40)", "body": "If the police do not register the complaint, it can go straight to the tribunal with an affidavit, through a lawyer or legal aid." }
+    "platform_report": {
+      "title": "Report to the platform",
+      "body": "Use the platform's own report form, with our guide."
+    },
+    "stopncii": {
+      "title": "StopNCII hash",
+      "body": "For adults with the original picture: partner platforms can block copies."
+    },
+    "pcsw_complaint": {
+      "title": "PCSW or police complaint",
+      "body": "Take your evidence pack to Police Cyber Support for Women or a police station."
+    },
+    "s40_tribunal": {
+      "title": "Complaint to the Cyber Tribunal (s.40)",
+      "body": "If the police do not register the complaint, it can go straight to the tribunal with an affidavit, through a lawyer or legal aid."
+    }
   },
   "check": {
     "24h": "Check after 24 hours",
@@ -36,8 +48,7 @@
     "ask": "Police refused?",
     "title": "Did the police refuse to take your complaint?",
     "body": "Then you can go straight to the Cyber Tribunal (s.40), with a lawyer or free legal aid. We will mark this step and help you prepare the written authorisation.",
-    "yes": "Yes, they refused",
-    "done": "Prepare the authorisation"
+    "yes": "Yes, they refused"
   },
   "reply": {
     "simulate": "Simulate partner reply",

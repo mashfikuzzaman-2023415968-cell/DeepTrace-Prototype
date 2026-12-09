@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { db } from '@/core/store/db';
 import { caseStore, session } from '@/core/store';
-import { deleteEverything, isConfirmWord } from './privacy';
+import { isConfirmWord } from './privacy';
 
 describe('T-WIPE', () => {
   it('Delete everything leaves every one of the 14 tables empty', async () => {
@@ -20,7 +20,7 @@ describe('T-WIPE', () => {
     await caseStore.setMonitoring({ caseId: c.id, enabled: false, sources: [], paused: false, notifications: 'off' });
     expect(await db.table('evidence').count()).toBeGreaterThan(0);
 
-    await deleteEverything();
+    await caseStore.wipeAll(); // what Delete everything calls
 
     for (const t of db.tables) expect(await t.count(), t.name).toBe(0);
     expect(db.tables).toHaveLength(14);
