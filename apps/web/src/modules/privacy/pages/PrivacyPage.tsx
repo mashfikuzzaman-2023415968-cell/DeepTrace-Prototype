@@ -17,7 +17,7 @@ const NEVER = ['pictures', 'pin', 'names', 'location'] as const;
 
 /** `/app/privacy`. */
 export default function PrivacyPage() {
-  const { t } = useTranslation(['privacy', 'core']);
+  const { t } = useTranslation(['privacy', 'core', 'partner']);
   const lang = useUi((s) => s.lang);
   const toast = useUi((s) => s.toast);
   const navigate = useNavigate();
@@ -25,6 +25,7 @@ export default function PrivacyPage() {
   const [handovers, setHandovers] = useState<Handover[]>([]);
   const [withdrawn, setWithdrawn] = useState<Record<string, string>>({});
   const [pulling, setPulling] = useState<Handover | null>(null);
+  const [pullBusy, setPullBusy] = useState(false);
   const [asking, setAsking] = useState(false);
   const [word, setWord] = useState('');
   const [busy, setBusy] = useState(false);
@@ -55,8 +56,11 @@ export default function PrivacyPage() {
   };
   const pull = async (h: Handover) => {
     setPulling(null);
-    if (await withdrawHandover(h.id)) {
-      setWithdrawn((w) => ({ ...w, [h.id]: new Date().toISOString() }));
+    setPullBusy(true); // one withdraw at a time: each rewrites ext.partner
+    const at = await withdrawHandover(h.id);
+    setPullBusy(false);
+    if (at) {
+      setWithdrawn((w) => ({ ...w, [h.id]: at }));
       toast(t('server.handoverDone'), 'success');
     } else {
       toast(t('server.handoverFailed'), 'error');
@@ -101,12 +105,12 @@ export default function PrivacyPage() {
                   {handovers.map((h) => (
                     <li key={h.id} className="flex flex-wrap items-center justify-between gap-2 rounded-input border border-line px-3 py-2">
                       <span className="text-ink">
-                        {t(`recipient.${h.recipient}`)} · {date(h.createdAt, lang)}
+                        {t(`partner:recipient.${h.recipient}`)} · {date(h.createdAt, lang)}
                       </span>
                       {withdrawn[h.id] ? (
                         <StatusBadge tone="neutral">{t('server.handoverWithdrawn')}</StatusBadge>
                       ) : (
-                        <Button variant="secondary" onClick={() => setPulling(h)}>{t('server.handoverWithdraw')}</Button>
+                        <Button variant="secondary" disabled={pullBusy} onClick={() => setPulling(h)}>{t('server.handoverWithdraw')}</Button>
                       )}
                     </li>
                   ))}

@@ -2,7 +2,7 @@
 
 ## Built
 - **Fixes in my modules (no open issues existed for legal, threat, ladder or privacy):**
-  - **Privacy, withdraw each hand-over:** `/app/privacy` lists every hand-over (recipient, date). Withdraw asks for confirmation, then calls Sara's `DELETE /api/referral/handovers/{id}` (404 counts as already gone). The withdrawn id is kept in `case.ext.privacy` and the row shows "Withdrawn". The note "We cannot recall what a recipient already holds" stays.
+  - **Privacy, withdraw each hand-over:** `/app/privacy` lists every hand-over (recipient, date). Withdraw asks for confirmation, then calls Sara's `DELETE /api/referral/handovers/{id}` (404 counts as already gone). The withdrawn id is kept in the partner record `case.ext.partner.withdrawn`, so this screen and the hand-over card agree, and the row shows "Withdrawn". The note "We cannot recall what a recipient already holds" stays.
   - **Ladder:** the hub tile moves from order 30 to 35 (no tie with spread).
   - **Threat Bangla:** the add button now says "আপনার জানানো", the same as the core `survivor_reported` label.
 - **Journeys (Playwright, mobile 390 and desktop 1440):**

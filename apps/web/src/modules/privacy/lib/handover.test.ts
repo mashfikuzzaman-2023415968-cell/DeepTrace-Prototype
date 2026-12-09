@@ -15,19 +15,19 @@ beforeEach(async () => {
 describe('withdrawHandover', () => {
   it('deletes the server copy and records the withdrawal', async () => {
     const del = vi.spyOn(api, 'del').mockResolvedValue({ ok: true, status: 204, data: undefined });
-    expect(await withdrawHandover('h/1')).toBe(true);
+    expect(await withdrawHandover('h/1')).toEqual(expect.any(String));
     expect(del).toHaveBeenCalledWith('/referral/handovers/h%2F1');
     expect(Object.keys(await withdrawnHandovers())).toEqual(['h/1']);
   });
 
   it('404 (already gone) counts as withdrawn', async () => {
     vi.spyOn(api, 'del').mockResolvedValue({ ok: false, status: 404, error: 'http' });
-    expect(await withdrawHandover('h2')).toBe(true);
+    expect(await withdrawHandover('h2')).toEqual(expect.any(String));
   });
 
   it('a server that cannot be reached records nothing', async () => {
     vi.spyOn(api, 'del').mockResolvedValue({ ok: false, error: 'network' });
-    expect(await withdrawHandover('h3')).toBe(false);
+    expect(await withdrawHandover('h3')).toBeNull();
     expect(await withdrawnHandovers()).toEqual({});
   });
 });

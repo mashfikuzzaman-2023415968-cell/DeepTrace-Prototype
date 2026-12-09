@@ -21,22 +21,25 @@ export function isConfirmWord(s: string): boolean {
   return w.toUpperCase() === 'DELETE' || w === 'মুছুন';
 }
 
-/** What the privacy module keeps on the case: when each hand-over was withdrawn from here. */
-interface PrivacyExt { withdrawn?: Record<string, string> }
+// Hand-over withdrawals live in the partner module's record (`case.ext.partner.withdrawn`, id → time), so this screen
+// and the hand-over card agree. Read and written through core's caseStore; other fields of that record are kept.
+interface PartnerExt { withdrawn?: Record<string, string> }
 
-/** The hand-overs withdrawn from this screen, by id, with the time. */
+/** The withdrawn hand-overs, by id, with the time. */
 export async function withdrawnHandovers(): Promise<Record<string, string>> {
-  return ((await caseStore.getExt<PrivacyExt>('privacy')) ?? {}).withdrawn ?? {};
+  return (await caseStore.getExt<PartnerExt>('partner'))?.withdrawn ?? {};
 }
 
 /**
  * Withdraws consent for one hand-over: the server deletes its copy (`DELETE /api/referral/handovers/{id}`; 404 means
  * it is already gone, which is what was asked). What the recipient already read cannot be recalled; the screen says so.
- * False when the server could not be reached: nothing is marked, so the person can try again.
+ * Returns the recorded time, or null when the server could not be reached: nothing is marked, so it can be tried again.
  */
-export async function withdrawHandover(id: string): Promise<boolean> {
+export async function withdrawHandover(id: string): Promise<string | null> {
   const r = await api.del(`/referral/handovers/${encodeURIComponent(id)}`).catch(() => null);
-  if (!r || (!r.ok && r.status !== 404)) return false;
-  await caseStore.setExt<PrivacyExt>('privacy', { withdrawn: { ...(await withdrawnHandovers()), [id]: new Date().toISOString() } });
-  return true;
+  if (!r || (!r.ok && r.status !== 404)) return null;
+  const ext = (await caseStore.getExt<PartnerExt>('partner')) ?? {};
+  const at = new Date().toISOString();
+  await caseStore.setExt<PartnerExt>('partner', { ...ext, withdrawn: { ...ext.withdrawn, [id]: at } });
+  return at;
 }

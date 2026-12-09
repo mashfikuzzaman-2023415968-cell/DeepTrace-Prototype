@@ -52,11 +52,5 @@
     "type": "To confirm, type DELETE or মুছুন",
     "button": "Delete everything",
     "failed": "Deleting did not finish. Try again."
-  },
-  "recipient": {
-    "pcsw": "PCSW",
-    "nlaso": "Legal aid (NLASO)",
-    "university_committee": "University committee",
-    "ngo": "NGO"
   }
 }
