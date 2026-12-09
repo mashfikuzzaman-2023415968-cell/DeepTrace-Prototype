@@ -55,3 +55,31 @@ test('"How in control do you feel now?" is saved as controlAfter, beside control
   await expect(page.getByTestId('control')).toContainText(/4|৪/);
   await assertNoHorizontalScroll(page);
 });
+
+test('privacy: three layers, then Delete everything (typed) returns to the neutral /app with an empty store', async ({ page }) => {
+  await page.goto('/app');
+  await loadScenario(page, 's1-fake-page');
+  await goInApp(page, '/app/home');
+  await goInApp(page, '/app/privacy');
+  for (const l of ['layer-phone', 'layer-server', 'layer-never']) await expect(page.getByTestId(l)).toBeVisible();
+  await assertNoHorizontalScroll(page);
+
+  const button = page.getByRole('button', { name: /^(Delete everything|সব মুছে ফেলুন)$/ });
+  await expect(button).toBeDisabled(); // nothing pre-filled: the word must be typed
+  await page.getByTestId('delete-word').fill('DEL');
+  await expect(button).toBeDisabled();
+  await page.getByTestId('delete-word').fill('DELETE');
+  await button.click();
+
+  await expect(page).toHaveURL(/\/app$/);
+  const empty = await page.evaluate(async () => {
+    const path = '/src/core/store/db.ts'; // a variable, so TypeScript does not resolve this browser-side import
+    const { db } = await import(/* @vite-ignore */ path);
+    const counts = await Promise.all(db.tables.map((t: { count: () => Promise<number> }) => t.count()));
+    return { tables: counts.length, rows: counts.reduce((a: number, b: number) => a + b, 0), storage: localStorage.length };
+  });
+  expect(empty).toEqual({ tables: 14, rows: 0, storage: 0 });
+
+  await page.goBack(); // history was replaced: Back never lands on the deleted case's privacy screen
+  await expect(page).not.toHaveURL(/\/app\/privacy$/);
+});

@@ -140,6 +140,8 @@ function StepCard({ step, n, isNext, onUpdate, onRefused }: {
   const lang = useUi((s) => s.lang);
   const check = STEPS.find((s) => s.id === step.id)?.check;
   const done = step.status === 'done';
+  // A check time only means something while the step is still open.
+  const open = step.status === 'not_started' || step.status === 'in_progress';
   const legalAid = getModuleApi<{ service: (id: string) => { number?: string } | undefined }>('legal')?.service('nlaso')?.number;
   return (
     <Card data-testid={`ladder-${step.id}`} className={cx('flex flex-col gap-3 p-4 md:p-5', isNext && 'ring-2 ring-primary')}>
@@ -159,10 +161,10 @@ function StepCard({ step, n, isNext, onUpdate, onRefused }: {
           <p className="font-ui text-base text-ink">{t(`step.${step.id}.body`)}</p>
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <StatusBadge tone={TONE[step.status]}>{t(`status.${step.status}`)}</StatusBadge>
-            {step.checkAt ? (
+            {open && step.checkAt ? (
               <span className="font-ui text-sm text-muted">{t('checkBy', { d: date(step.checkAt, lang) })}</span>
             ) : (
-              check && !done && <span className="font-ui text-sm text-muted">{t(`check.${check}`)}</span>
+              check && open && <span className="font-ui text-sm text-muted">{t(`check.${check}`)}</span>
             )}
           </div>
           {step.note === 'police_refused' && <p className="font-ui text-sm text-muted">{t('refusedNote')}</p>}

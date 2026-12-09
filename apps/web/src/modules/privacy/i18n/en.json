@@ -1,3 +1,51 @@
 {
-  "placeholder": "Coming in phase 3"
+  "hub": {
+    "title": "Your privacy",
+    "body": "What is kept where, and deleting everything."
+  },
+  "title": "Your privacy",
+  "subtitle": "In plain words: what is kept where, and what you can do about it.",
+  "phone": {
+    "title": "On this phone, locked with your PIN",
+    "answers": "Your answers to the first questions",
+    "evidence": "Sealed evidence: fingerprints and details; a picture only if it was marked safe",
+    "plan": "Your plan and law cards",
+    "registry": "Your list of accounts",
+    "ladder": "Your steps and check-ins"
+  },
+  "server": {
+    "title": "On the server",
+    "receipts": "Time receipts",
+    "receiptsBody": "The server signs the time for a fingerprint and keeps nothing.",
+    "handovers": "Hand-over summaries",
+    "handoversCount_one": "{{n}} sent. No pictures in any of them.",
+    "handoversCount_other": "{{n}} sent. No pictures in any of them.",
+    "handoversNone": "None sent.",
+    "handoversNote": "Withdrawing a hand-over is not available in this prototype yet. We cannot recall what a recipient already holds.",
+    "watch": "Monitoring watch list",
+    "watchOn": "On: fingerprints of your pictures only, until you stop it.",
+    "watchOff": "Off: nothing is kept.",
+    "withdraw": "Withdraw the watch list",
+    "withdrawTitle": "Withdraw the watch list?",
+    "withdrawBody": "The server deletes its list and monitoring stops. Your sealed evidence stays.",
+    "withdrawDone": "Withdrawn. The server's list was deleted.",
+    "withdrawOffline": "Monitoring stopped. The server's list deletes itself by the end date."
+  },
+  "never": {
+    "title": "Never collected",
+    "pictures": "Your pictures",
+    "pin": "Your PIN",
+    "names": "Names or addresses",
+    "location": "Your location"
+  },
+  "pin": {
+    "title": "About your PIN",
+    "body": "A short PIN can be guessed by someone who holds this phone's data. 6 digits or more is safer."
+  },
+  "delete": {
+    "title": "Delete everything",
+    "body": "This deletes everything on this phone: answers, evidence, plan, lists and steps. It cannot be undone.",
+    "type": "To confirm, type DELETE or মুছুন",
+    "button": "Delete everything"
+  }
 }
