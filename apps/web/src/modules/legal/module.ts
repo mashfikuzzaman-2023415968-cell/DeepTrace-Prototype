@@ -7,6 +7,8 @@ import { route } from './lib/route';
 // The plan follows the answers and the evidence: rebuild it whenever either changes (spec 8.1).
 bus.on('triage:updated', () => void refreshPlan());
 bus.on('evidence:sealed', () => void refreshPlan());
+// A new monitoring alert waits for review (R16): show it in the plan at once (p2-salwa hand-off).
+bus.on('monitoring:changed', () => void refreshPlan());
 
 /** Manifest of the legal module (built in phase 1). Routes must match core/routes.ts exactly. */
 const manifest: ModuleManifest = {
