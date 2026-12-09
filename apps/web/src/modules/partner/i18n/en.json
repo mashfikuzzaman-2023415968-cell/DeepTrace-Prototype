@@ -1,3 +1,197 @@
 {
-  "placeholder": "Coming in phase 3"
+  "hub": {
+    "title": "Send to someone who can help",
+    "body": "Send a summary, with your consent and without pictures."
+  },
+  "handover": {
+    "title": "Send to someone who can help",
+    "intro": "See who receives what before anything is sent. You decide.",
+    "noCase": "Your case could not be opened. Please try again."
+  },
+  "recipient": {
+    "question": "Who should receive it?",
+    "pcsw": "PCSW",
+    "nlaso": "NLASO",
+    "university_committee": "University committee",
+    "ngo": "NGO"
+  },
+  "recipientBody": {
+    "pcsw": "The police's online help desk for women",
+    "nlaso": "Free legal aid",
+    "university_committee": "Your university's complaints committee",
+    "ngo": "A support organisation"
+  },
+  "fictional": "Fictional in this demo",
+  "receive": {
+    "title": "They will receive",
+    "code": "Your case code {{code}}",
+    "situations": "What happened, as you chose to describe it",
+    "fingerprints": "Fingerprints of {{n}} saved items, with when each was saved",
+    "links": "{{n}} links and where they were seen",
+    "accounts": "{{n}} accounts you chose to include, each with its label",
+    "rules": "Which {{n}} steps of your plan apply",
+    "notes": "The captions and notes you wrote on {{n}} items"
+  },
+  "notReceive": {
+    "title": "They will NOT receive",
+    "pictures": "Your pictures or screenshots",
+    "pin": "Your PIN",
+    "name": "Your name or phone number",
+    "location": "Where you are",
+    "other": "Anything else on this phone"
+  },
+  "expiry": {
+    "title": "How long may the link open?",
+    "h": "{{n}} hours"
+  },
+  "consent": {
+    "label": "I agree to send this summary to {{recipient}}",
+    "hint": "You can withdraw it later."
+  },
+  "send": "Send",
+  "sending": "Sending…",
+  "notNow": "Not now",
+  "error": {
+    "offline": "Could not reach the server. Nothing was sent. Please try again.",
+    "refused": "This summary could not be sent. Nothing was sent."
+  },
+  "sent": {
+    "title": "Sent to {{recipient}}",
+    "at": "Sent {{date}}"
+  },
+  "link": {
+    "title": "One-time link for the partner",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "copyFailed": "Could not copy. Select the link and copy it yourself.",
+    "expires": "The link opens until {{date}}"
+  },
+  "status": {
+    "waiting": "Waiting for partner",
+    "acknowledged": "Acknowledged",
+    "not_usable": "The partner could not use it",
+    "expired": "Expired",
+    "withdrawn": "Withdrawn",
+    "offline": "Cannot check right now"
+  },
+  "ack": {
+    "title": "{{by}} has acknowledged",
+    "at": "{{date}}"
+  },
+  "notUsableBody": "The partner said they cannot use this summary. You can send it to someone else, or look at your plan.",
+  "noReply": {
+    "button": "Simulate no reply",
+    "title": "No reply from {{recipient}} yet",
+    "body": "You do not have to wait. The next best route:",
+    "plan": "See your plan",
+    "other": "Send to someone else"
+  },
+  "withdraw": {
+    "button": "Withdraw",
+    "title": "Withdraw this hand-over?",
+    "body": "The copy on the server is deleted and the link stops working. What {{recipient}} has already seen cannot be recalled.",
+    "confirm": "Withdraw",
+    "keep": "Keep it",
+    "done": "Withdrawn. The server copy is deleted.",
+    "failed": "Could not reach the server. Nothing changed."
+  },
+  "history": {
+    "title": "Your hand-overs"
+  },
+  "inbox": {
+    "title": "Partner inbox",
+    "intro": "Case summaries sent to you with the survivor's consent. All data is fictional.",
+    "empty": "No hand-overs yet",
+    "emptyBody": "When someone sends you a summary, it appears here.",
+    "open": "Open",
+    "code": "Case code",
+    "received": "Received {{date}}",
+    "expires": "Expires {{date}}",
+    "failed": "Could not load the inbox."
+  },
+  "retry": "Try again",
+  "pstatus": {
+    "waiting": "New",
+    "acknowledged": "Acknowledged",
+    "not_usable": "Not usable",
+    "expired": "Expired"
+  },
+  "view": {
+    "back": "Back to the inbox",
+    "title": "Case {{code}}",
+    "for": "For {{recipient}}",
+    "noImages": "No images are ever sent. A fingerprint shows that a file has not changed, not who made it.",
+    "situations": "What happened",
+    "items": "Saved items ({{n}})",
+    "sha": "SHA-256",
+    "phash": "Picture fingerprint",
+    "sealed": "Saved {{date}}",
+    "seenOn": "Seen on {{platform}}",
+    "caption": "Caption",
+    "note": "Note",
+    "accounts": "Accounts ({{n}})",
+    "rules": "Steps that apply",
+    "none": "None",
+    "expired": "This link has expired. The survivor can send a new one if they wish.",
+    "gone": "This hand-over no longer exists. It may have been withdrawn.",
+    "offline": "Could not load this hand-over.",
+    "answered": "This hand-over has already been answered."
+  },
+  "pack": {
+    "ack": {
+      "title": "Acknowledge",
+      "field": "Your first name or role",
+      "hint": "The survivor sees only this. Not your full name.",
+      "note": "Note (optional)",
+      "submit": "Acknowledge",
+      "error": "Write a first name or role (up to 40 characters).",
+      "done": "You acknowledged this on {{date}}."
+    }
+  },
+  "notUsable": {
+    "button": "Pack not usable",
+    "question": "Why can it not be used?",
+    "reason": {
+      "missing_information": "Information is missing",
+      "unreadable": "It cannot be read",
+      "wrong_office": "Sent to the wrong office",
+      "other": "Another reason"
+    },
+    "submit": "Send the reason",
+    "done": "You said this pack is not usable."
+  },
+  "outcome": {
+    "title": "Record outcome",
+    "intro": "Anonymous: only the case type, outcome, office and week are counted.",
+    "caseType": "Case type",
+    "outcome": "Outcome",
+    "submit": "Record",
+    "done": "Recorded as an anonymous count.",
+    "value": {
+      "removed": "Removed",
+      "complaint_registered": "Complaint registered",
+      "referred": "Referred",
+      "closed_by_survivor": "Closed by the survivor",
+      "no_response": "No response"
+    }
+  },
+  "failed": "That did not work. Please try again.",
+  "situation": {
+    "image_online": "An image is online",
+    "fake_image": "Someone made an altered image",
+    "threat_to_share": "A threat to share an image",
+    "money_demand": "A demand for money",
+    "helping_someone": "Helping someone else"
+  },
+  "platform": {
+    "facebook": "Facebook",
+    "telegram": "Telegram",
+    "whatsapp": "WhatsApp",
+    "imo": "imo",
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "x": "X",
+    "website": "Website",
+    "other": "Other"
+  }
 }
