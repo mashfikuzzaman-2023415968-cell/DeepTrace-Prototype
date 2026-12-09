@@ -75,4 +75,6 @@ file being chosen to "Seal" being enabled (the on-device check), then from Seal 
   - Vite re-optimises dependencies on its first lazy import and reloads the page, which locks the vault.
   - The S5 spec warms the map module first.
   - Any new spec that opens the seal or map screens on a cold cache should do the same.
+  - The root fix is in the frozen `apps/web/vite.config.ts` (`optimizeDeps.include: ['@xyflow/react']`), so it is a
+    contract-patch request for Taeen. Once it lands, the warm-ups in `p2-sara.spec.ts` and `scenario-s5.spec.ts` can go.
 - **The real-phone pass:** time a cold seal there and compare it with the numbers above.

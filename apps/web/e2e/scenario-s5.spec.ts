@@ -81,9 +81,9 @@ test('S5: the map of the spread, the s.40 route, the authorisation and a hand-ov
   const nodes = page.getByTestId('map-node');
   await expect(nodes).toHaveCount(5, { timeout: 20_000 });
   await expect(page.getByTestId('map-edge')).toHaveCount(4);
-  await expect(page.locator('[data-testid=map-edge][data-label=observed_forward]')).toHaveCount(2);
-  await expect(page.locator('[data-testid=map-edge][data-label=matching_copy]')).toHaveCount(1);
-  await expect(page.locator('[data-testid=map-edge][data-label=survivor_reported]')).toHaveCount(1);
+  for (const [label, n] of Object.entries({ observed_forward: 2, matching_copy: 1, survivor_reported: 1 })) {
+    await expect(page.locator(`[data-testid=map-edge][data-label=${label}]`), label).toHaveCount(n);
+  }
   await expect(page.locator('[data-testid=map-node][data-label="demo_city_updates/1311"]')).toHaveCount(1);
   await expect(page.locator('[data-testid=map-node][data-label*="demo_night_feed"]')).toHaveCount(0);
   const width = page.viewportSize()!.width;
