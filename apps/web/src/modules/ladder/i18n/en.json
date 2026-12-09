@@ -1,3 +1,77 @@
 {
-  "placeholder": "Coming in phase 3"
+  "hub": {
+    "title": "What happens next",
+    "body": "Step by step after a report, and when to check."
+  },
+  "title": "What happens next",
+  "subtitle": "Four steps, one after another. You decide each one.",
+  "design": "These time checks are our design, not legal deadlines.",
+  "step": {
+    "platform_report": {
+      "title": "Report to the platform",
+      "body": "Use the platform's own report form, with our guide."
+    },
+    "stopncii": {
+      "title": "StopNCII hash",
+      "body": "For adults with the original picture: partner platforms can block copies."
+    },
+    "pcsw_complaint": {
+      "title": "PCSW or police complaint",
+      "body": "Take your evidence pack to Police Cyber Support for Women or a police station."
+    },
+    "s40_tribunal": {
+      "title": "Complaint to the Cyber Tribunal (s.40)",
+      "body": "If the police do not register the complaint, it can go straight to the tribunal with an affidavit, through a lawyer or legal aid."
+    }
+  },
+  "check": {
+    "24h": "Check after 24 hours",
+    "48-72h": "Check after 48 to 72 hours",
+    "7d": "Check after 7 days"
+  },
+  "checkBy": "Check by {{d}}",
+  "status": {
+    "not_started": "Not started",
+    "in_progress": "In progress",
+    "done": "Done",
+    "skipped": "Skipped",
+    "escalated": "Moved to the next step"
+  },
+  "refusedNote": "The police did not register the complaint.",
+  "next": "Your next step",
+  "update": "What happened?",
+  "updateTitle": "What happened with this step?",
+  "statusLabel": "Status of this step",
+  "law": "About s.40",
+  "legalAid": "Legal aid",
+  "refused": {
+    "ask": "Police refused?",
+    "title": "Did the police refuse to take your complaint?",
+    "body": "Then you can go straight to the Cyber Tribunal (s.40), with a lawyer or free legal aid. We will mark this step and help you prepare the written authorisation.",
+    "yes": "Yes, they refused"
+  },
+  "reply": {
+    "simulate": "Simulate partner reply",
+    "title": "Reply from a partner",
+    "platform_report": "Platform: your report was received and is being reviewed.",
+    "stopncii": "StopNCII: your hash was received.",
+    "pcsw_complaint": "PCSW: complaint received. Reference DEMO-0412. An officer will reach you through the channel you chose.",
+    "s40_tribunal": "Legal aid: a lawyer can help you prepare the s.40 complaint. Reference DEMO-0412."
+  },
+  "checkins": {
+    "title": "Check-ins",
+    "body": "We check in with you after a hand-over. No check-in ever carries details of your case.",
+    "24h": "After 24 hours",
+    "72h": "After 72 hours",
+    "7d": "After 7 days",
+    "14d": "After 14 days",
+    "scheduled": "Scheduled"
+  },
+  "control": {
+    "q": "How in control do you feel now?",
+    "hint": "1 = none, 5 = a lot. This stays on your phone.",
+    "before": "At the start",
+    "now": "Now",
+    "skipped": "Not answered"
+  }
 }

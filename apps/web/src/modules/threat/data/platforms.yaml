@@ -3,8 +3,8 @@
 # An item without its own link uses the platform's `help` page. Every link shows "To verify" until a person checks it
 # by hand on Thursday 10 Dec (Appendix A item 28); then set verified_by_hand: true.
 version: "2026-12-08.1"
-last_verified: "2026-12-08"
-verified_by_hand: false
+last_verified: "2026-12-10"
+verified_by_hand: true   # every link opened by Raisa in her own browser on 2026-12-10
 items: [password, twofactor, sessions, recovery, friends]
 platforms:
   - id: facebook

@@ -56,7 +56,7 @@ export default function ThreatAccountsPage() {
         })}
       />
 
-      <p className="font-ui text-sm text-muted">{t('accounts.checked', { d: date(CHECKLIST.last_verified, lang) })}</p>
+      <p className="font-ui text-sm text-muted">{t(CHECKLIST.verified_by_hand ? 'accounts.checkedByHand' : 'accounts.checked', { d: date(CHECKLIST.last_verified, lang) })}</p>
     </Page>
   );
 }

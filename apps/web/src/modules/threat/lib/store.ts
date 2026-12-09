@@ -1,5 +1,6 @@
 // The threat module's own data, kept in `case.ext.threat` through caseStore (spec 4.1: module-owned free-form data).
 import type { EvidenceItem, Platform, RegistryEntry, TriageAnswers } from '@/core/contracts';
+import { getModuleApi } from '@/core/module';
 import { useUi } from '@/core/state/ui';
 import { caseStore } from '@/core/store';
 
@@ -74,9 +75,24 @@ export function threatAccounts(evidence: EvidenceItem[]): ThreatAccount[] {
 export const inRegistry = (registry: RegistryEntry[], platform: string, account: string) =>
   registry.some((r) => r.platform === platform && r.username === account);
 
-/** B3: adds the account to the case's registry with exactly one label, Survivor-reported (FR-14.2). Not in any pack until chosen. */
-export function addSurvivorReported(a: ThreatAccount, money: boolean): Promise<RegistryEntry> {
-  return caseStore.upsertRegistry({
+/** The registry module's guard, read through its public api (spec 4.3). An empty list means the entry may be saved. */
+type RegistryApi = { validateEntry: (draft: Omit<RegistryEntry, 'id' | 'caseId'>) => string[] };
+
+/** Thrown when the registry's guard refuses an entry; nothing is saved. */
+export class RegistryRefused extends Error {
+  readonly errors: string[];
+  constructor(errors: string[]) {
+    super(`registry refused: ${errors.join(', ')}`);
+    this.errors = errors;
+  }
+}
+
+/**
+ * B3: adds the account to the case's registry with exactly one label, Survivor-reported (FR-14.2). Not in any pack
+ * until chosen. The registry's own rules run first; a refused entry is never saved.
+ */
+export async function addSurvivorReported(a: ThreatAccount, money: boolean): Promise<RegistryEntry> {
+  const draft: Omit<RegistryEntry, 'id' | 'caseId'> = {
     username: a.account,
     platform: a.platform,
     observedAt: a.firstSeen,
@@ -84,5 +100,8 @@ export function addSurvivorReported(a: ThreatAccount, money: boolean): Promise<R
     label: 'survivor_reported',
     evidenceIds: a.items.map((e) => e.id),
     includeIn: [],
-  });
+  };
+  const errors = getModuleApi<RegistryApi>('registry')?.validateEntry(draft) ?? [];
+  if (errors.length) throw new RegistryRefused(errors);
+  return caseStore.upsertRegistry(draft);
 }
