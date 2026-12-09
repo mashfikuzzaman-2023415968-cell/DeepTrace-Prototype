@@ -90,7 +90,8 @@
     "toMap": "See the map",
     "toPlan": "Your plan",
     "back": "Back to monitoring",
-    "failed": "Could not add it now. Nothing was saved."
+    "failed": "Could not add it now. Nothing was saved.",
+    "error": "Something went wrong. Open your case to see what was saved."
   },
   "links": {
     "title": "Link watch",

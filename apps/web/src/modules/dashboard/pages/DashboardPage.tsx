@@ -27,13 +27,9 @@ export default function DashboardPage() {
   const lang = useUi((s) => s.lang);
   const [rows, setRows] = useState<StatsRow[] | null | 'loading'>('loading');
 
-  const load = useCallback(async () => {
-    setRows('loading');
-    setRows(await fetchStats());
-  }, []);
-  useEffect(() => {
-    (async () => setRows(await fetchStats()))().catch(() => setRows(null));
-  }, []);
+  const fill = useCallback(() => fetchStats().then(setRows, () => setRows(null)), []);
+  useEffect(() => { void fill(); }, [fill]);
+  const retry = () => { setRows('loading'); void fill(); };
 
   const caseType = (k: string) => t(`caseType.${k}`);
   const outcome = (k: string) => t(`outcome.${k}`);
@@ -59,7 +55,7 @@ export default function DashboardPage() {
       {rows === null && (
         <Card className="flex flex-col items-start gap-3">
           <p className="text-base text-ink">{t('failed')}</p>
-          <Button variant="secondary" onClick={() => void load()}>{t('retry')}</Button>
+          <Button variant="secondary" onClick={retry}>{t('retry')}</Button>
         </Card>
       )}
 

@@ -43,7 +43,7 @@ def test_the_seeded_group_of_seven_is_never_returned(client):
 
 def test_every_group_is_at_least_k_and_holds_only_type_outcome_and_count(client):
     body = stats(client)
-    assert body and all(set(row) == {"caseType", "outcome", "n"} and row["n"] >= 10 for row in body)
+    assert body and all(set(row) == {"caseType", "outcome", "n"} and row["n"] >= K_MIN for row in body)
 
 
 def test_read_only(client):

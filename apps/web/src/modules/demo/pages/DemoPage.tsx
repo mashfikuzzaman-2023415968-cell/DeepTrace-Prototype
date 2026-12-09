@@ -1,5 +1,5 @@
 import { Play, RotateCcw } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import type { ScenarioId } from '@/core/contracts';
@@ -24,22 +24,25 @@ export default function DemoPage() {
   const [resetOpen, setResetOpen] = useState(false);
 
   // A client-side route change keeps the vault unlocked; a full page load would lock it again.
+  const running = useRef(false); // a ref, so `go` (and the key listener) stays stable while busy changes
   const go = useCallback(async (key: string, step: Step) => {
-    if (busy) return;
+    if (running.current) return;
+    running.current = true;
     setBusy(key);
     try {
       navigate(await launch(step));
     } catch {
       toast(t('scenarios.failed'), 'error');
+      running.current = false;
       setBusy(null);
     }
-  }, [busy, navigate, toast, t]);
+  }, [navigate, toast, t]);
 
   // Keys 1 to 7 start a beat's first step (cut line: drop this effect if time runs out).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null;
-      if (e.ctrlKey || e.metaKey || e.altKey || el?.closest('input, textarea, [contenteditable="true"]')) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || el?.closest('input, textarea, [contenteditable="true"], [role="dialog"], [role="alertdialog"]')) return; // never behind the Reset dialog
       const beat = BEATS.find((b) => String(b.n) === e.key);
       if (beat) void go(`b${beat.n}-0`, beat.steps[0]);
     };

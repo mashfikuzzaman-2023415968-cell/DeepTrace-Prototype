@@ -1,13 +1,10 @@
 // The institution dashboard's data (FR-10.2): anonymised counts from GET /api/stats/anonymised. The server already
 // leaves out every group under 10; this file only sums what it was given, so a hidden group can never reappear.
 import { api } from '@/core/api';
-import type { Situation } from '@/core/contracts';
+import type { OutcomeRow } from '@/core/contracts';
 
-/** The outcomes the server counts (apps/api/app/core/contracts.py `Outcome`). */
-export const OUTCOMES = ['removed', 'complaint_registered', 'referred', 'closed_by_survivor', 'no_response'] as const;
-export type Outcome = (typeof OUTCOMES)[number];
 /** One visible group; `n` is always at least 10. */
-export interface StatsRow { caseType: Situation; outcome: Outcome; n: number }
+export type StatsRow = Pick<OutcomeRow, 'caseType' | 'outcome'> & { n: number };
 
 /** The visible groups, or null when the server cannot be reached. */
 export async function fetchStats(): Promise<StatsRow[] | null> {

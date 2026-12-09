@@ -2,7 +2,7 @@
 // Off by default. Only pHashes go to the server. A potential match is added to the case only on the survivor's tap
 // (rule R16), and stopping deletes the server's watchlist but never any sealed evidence.
 import { api } from '@/core/api';
-import type { DistNode, LinkWatchResult, MonitoringAlert, MonitoringSettings, Platform } from '@/core/contracts';
+import type { DistNode, LinkWatchResult, MonitoringAlert, MonitoringSettings, Platform, RegistryEntry } from '@/core/contracts';
 import { bus } from '@/core/events';
 import { hamming, HAMMING_POSSIBLE } from '@/core/hash';
 import { getModuleApi } from '@/core/module';
@@ -142,7 +142,7 @@ async function pending(alertId: string): Promise<MonitoringAlert> {
 }
 
 /** The registry module's read-only api, as far as approve uses it. */
-type RegistryApi = { validateEntry(e: Record<string, unknown>): string[] };
+type RegistryApi = { validateEntry(e: Omit<RegistryEntry, 'id' | 'caseId'>): string[] };
 
 /** Thrown when the registry refuses the entry a match would create; nothing has been written. */
 export class RegistryRejected extends Error {
@@ -163,7 +163,7 @@ export async function approve(alertId: string): Promise<string> {
   const platform = platformOf(a.url);
   // The registry's own guard runs before anything is written: if it refuses the entry, none of the five items is
   // written and the alert stays pending (all or nothing).
-  const draft = { postUrl: a.url, platform, observedAt: a.foundAt, incident: 'distribution' as const, label: 'observed' as const, evidenceIds: [] as string[], includeIn: ['pcsw' as const] };
+  const draft: Omit<RegistryEntry, 'id' | 'caseId'> = { postUrl: a.url, platform, observedAt: a.foundAt, incident: 'distribution', label: 'observed', evidenceIds: [], includeIn: ['pcsw'] };
   const errors = getModuleApi<RegistryApi>('registry')?.validateEntry(draft) ?? [];
   if (errors.length > 0) throw new RegistryRejected(errors);
   await caseStore.upsertAlert({ ...a, status: 'approved' });
