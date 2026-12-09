@@ -1,3 +1,143 @@
 {
-  "placeholder": "Coming in phase 2"
+  "hub": {
+    "title": "Where it has spread",
+    "body": "See copies and where the link was shared."
+  },
+  "spread": {
+    "title": "Where it has spread",
+    "intro": "Only what you sealed and the links you added. We never crawl the web or search faces.",
+    "groupsTitle": "Likely the same image",
+    "group": "Likely the same image · {{n}} copies",
+    "alone": "On their own",
+    "ungroup": "Not the same, take this out",
+    "regroup": "Group it again",
+    "takenOut": "Taken out by you",
+    "firstSeen": "First seen",
+    "lastSeen": "Last seen",
+    "limit": "Heavy crops and screenshots of a whole post may not group.",
+    "empty": "Nothing here yet",
+    "emptyBody": "Seal a picture or add a public link.",
+    "addLink": "Add a public link",
+    "seeMap": "See the map",
+    "reports": "Prepare reports",
+    "link": "Link",
+    "picture": "Picture",
+    "seenOn": "Seen {{date}}",
+    "loadFailed": "This case could not be read on this phone.",
+    "loadFailedBody": "Go back and open it again. Your sealed evidence has not changed.",
+    "stepFailed": "That did not work. Please try again."
+  },
+  "child": {
+    "toggle": "This involves someone under 18",
+    "hint": "Turning this on stops everything here; nothing is sent."
+  },
+  "link": {
+    "title": "Add a public link",
+    "intro": "Paste a public post link. We look only at that post and the channels already in your case.",
+    "field": "Public Telegram link",
+    "hint": "Like t.me/channel/123. Never a private group.",
+    "lookup": "Look it up",
+    "looking": "Looking…",
+    "badShape": "Paste a link like t.me/channel/123",
+    "notFound": "We could not find this post in the fictional channels.",
+    "offline": "No answer right now. Nothing was added.",
+    "fictional": "Fictional channels",
+    "post": "Post {{n}}",
+    "posted": "Posted",
+    "forwarded": "Forwarded from {{channel}}",
+    "seal": "Seal this link and add it to the map",
+    "onMap": "On the map",
+    "relatedTitle": "Related posts",
+    "related": "Find related posts in the channels linked to this case",
+    "relatedChannels": "Only in these channels: {{list}}",
+    "relatedNone": "Nothing new was found.",
+    "relatedAdded_one": "{{n}} new post added to the map.",
+    "relatedAdded_other": "{{n}} new posts added to the map.",
+    "needPicture": "Seal a screenshot first; only its fingerprint is sent.",
+    "noChannels": "Add a Telegram link first.",
+    "manualTitle": "A link you saw yourself",
+    "manualHint": "Any public link, for example a Facebook page. It is added as a link you reported.",
+    "manualField": "Link",
+    "manualBad": "This does not look like a link.",
+    "where": "Where did you see it?",
+    "manualAdd": "Add to the map",
+    "manualAdded": "Added to the map.",
+    "seeMap": "See the map"
+  },
+  "map": {
+    "title": "Map of the spread",
+    "intro": "Where the content was seen, in the order first seen.",
+    "earliest": "Earliest seen",
+    "legend": "What the lines mean",
+    "edge": {
+      "observed_forward": "Observed forward",
+      "matching_copy": "Matching copy",
+      "survivor_reported": "Survivor-reported link"
+    },
+    "edgeHelp": {
+      "observed_forward": "The platform itself shows \"forwarded from\".",
+      "matching_copy": "The fingerprints are close: likely the same image, never proof.",
+      "survivor_reported": "A link you added; not matched yet."
+    },
+    "likely": "likely the same",
+    "note": "This map shows where the content was seen. It never claims who created the image.",
+    "order": "In the order first seen",
+    "empty": "Nothing on the map yet",
+    "emptyBody": "Add a public link to start the map.",
+    "openNode": "Open {{label}}",
+    "page": "Page",
+    "region": "Map of the spread",
+    "pair": "{{a}} · {{b}}"
+  },
+  "sheet": {
+    "link": "Link",
+    "channel": "Channel",
+    "posted": "Posted",
+    "seen": "First seen",
+    "views": "Views",
+    "edges": "Connections",
+    "from": "From {{label}}",
+    "to": "To {{label}}",
+    "registry": "In your list",
+    "notListed": "Not in your list"
+  },
+  "platform": {
+    "facebook": "Facebook",
+    "telegram": "Telegram",
+    "whatsapp": "WhatsApp",
+    "imo": "imo",
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "x": "X",
+    "website": "Website",
+    "other": "Other"
+  },
+  "reports": {
+    "title": "Prepare reports",
+    "intro": "Text you can copy into each platform's own report form. The app sends nothing.",
+    "tabs": "Platforms",
+    "copy": "Copy text",
+    "copied": "Copied.",
+    "copyFailed": "Could not copy.",
+    "submit": "Mark as submitted",
+    "submittedNow": "Marked as submitted.",
+    "status": {
+      "not_started": "Not reported yet",
+      "submitted": "Submitted"
+    },
+    "how": {
+      "telegram": "Use Telegram's in-app report on each message, channel or bot.",
+      "facebook": "On each post or page, open the \"…\" menu and choose \"Report\".",
+      "instagram": "On each post or account, open the \"…\" menu and choose \"Report\".",
+      "other": "Use the site's own report or contact form."
+    },
+    "none": "No links on this platform yet.",
+    "links": "Links in this report",
+    "text": {
+      "telegram": "I am reporting content shared without my consent. It uses my image in a sexual way and harms me. Please remove it and stop it being shared again.\n\nWhere it is:\n{{links}}\n\nI have kept a record of these posts.",
+      "facebook": "I am reporting content shared without my consent. It uses my image in a sexual way and harms me. Please remove it.\n\nWhere it is:\n{{links}}\n\nI have kept a record of these posts.",
+      "instagram": "I am reporting content shared without my consent. It uses my image in a sexual way and harms me. Please remove it.\n\nWhere it is:\n{{links}}",
+      "other": "I am reporting content shared without my consent. It uses my image in a sexual way and harms me. Please remove it.\n\nWhere it is:\n{{links}}"
+    }
+  }
 }

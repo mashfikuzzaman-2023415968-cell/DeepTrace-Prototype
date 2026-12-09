@@ -1,0 +1,11 @@
+{
+  "_about": "Fictional public-style Telegram posts for demo beat 3 (spec 5.3). The channel names are obviously fictional. No picture exists anywhere: each post has only a pHash KEY, resolved from shared/demo-hashes.lock.json when the fixtures load. demo_night_feed is never linked in beat 3, so its posts must never be returned there (T-ANCHOR).",
+  "posts": [
+    { "channel": "demo_dhaka_gossip", "post": 412, "postedAt": "2026-11-02T18:20:00.000Z", "views": 1840, "forwardedFrom": null, "phash": "B_origin" },
+    { "channel": "demo_campus_talk", "post": 77, "postedAt": "2026-11-02T21:05:00.000Z", "views": 920, "forwardedFrom": "demo_dhaka_gossip", "phash": "B_origin" },
+    { "channel": "demo_city_updates", "post": 1305, "postedAt": "2026-11-03T07:40:00.000Z", "views": 2210, "forwardedFrom": "demo_campus_talk", "phash": "B_copy1" },
+    { "channel": "demo_city_updates", "post": 1311, "postedAt": "2026-11-05T11:00:00.000Z", "views": 410, "forwardedFrom": null, "phash": "B_copy2" },
+    { "channel": "demo_night_feed", "post": 58, "postedAt": "2026-11-04T23:15:00.000Z", "views": 640, "forwardedFrom": null, "phash": "B_copy2" },
+    { "channel": "demo_night_feed", "post": 61, "postedAt": "2026-11-04T23:40:00.000Z", "views": 75, "forwardedFrom": null, "phash": "U_unrelated1" }
+  ]
+}

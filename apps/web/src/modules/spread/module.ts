@@ -9,6 +9,7 @@ const manifest: ModuleManifest = {
     { path: '/app/spread/map', shell: 'app', load: () => import('./pages/SpreadMapPage') },
     { path: '/app/reports', shell: 'app', load: () => import('./pages/ReportsPage') },
   ],
+  hubTiles: [{ order: 30, route: '/app/spread', icon: 'Share2', titleKey: 'hub.title', bodyKey: 'hub.body' }],
   i18n: { en: () => import('./i18n/en.json'), bn: () => import('./i18n/bn.json') },
 };
 
