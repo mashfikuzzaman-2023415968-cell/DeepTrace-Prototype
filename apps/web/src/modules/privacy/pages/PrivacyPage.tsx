@@ -1,26 +1,31 @@
 // /app/privacy (FR-12.1; proposal 9.6, 8.2): layered consent in plain words (this phone, the server, never collected),
-// withdraw the one server item that can be withdrawn, an honest PIN note, and Delete everything with a typed confirmation.
+// withdraw what the server holds (the monitoring watch list, each hand-over), an honest PIN note, and Delete everything
+// with a typed confirmation.
 import { Ban, Check, KeyRound, Server, Smartphone, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useUi } from '@/core/state/ui';
 import { caseStore } from '@/core/store';
-import { Button, Card, Field, num, Sheet, StatusBadge, TextInput } from '@/core/ui';
+import type { Handover } from '@/core/contracts';
+import { Button, Card, date, Field, Sheet, StatusBadge, TextInput } from '@/core/ui';
 import { Layer, Page } from '../components/bits';
-import { isConfirmWord, withdrawWatch } from '../lib/privacy';
+import { isConfirmWord, withdrawHandover, withdrawnHandovers, withdrawWatch } from '../lib/privacy';
 
 const ON_PHONE = ['answers', 'evidence', 'plan', 'registry', 'ladder'] as const;
 const NEVER = ['pictures', 'pin', 'names', 'location'] as const;
 
 /** `/app/privacy`. */
 export default function PrivacyPage() {
-  const { t } = useTranslation(['privacy', 'core']);
+  const { t } = useTranslation(['privacy', 'core', 'partner']);
   const lang = useUi((s) => s.lang);
   const toast = useUi((s) => s.toast);
   const navigate = useNavigate();
   const [watching, setWatching] = useState(false);
-  const [handovers, setHandovers] = useState(0);
+  const [handovers, setHandovers] = useState<Handover[]>([]);
+  const [withdrawn, setWithdrawn] = useState<Record<string, string>>({});
+  const [pulling, setPulling] = useState<Handover | null>(null);
+  const [pullBusy, setPullBusy] = useState(false);
   const [asking, setAsking] = useState(false);
   const [word, setWord] = useState('');
   const [busy, setBusy] = useState(false);
@@ -31,10 +36,12 @@ export default function PrivacyPage() {
     void Promise.all([
       caseStore.getMonitoring().then((m) => m.enabled, () => false), // the watch list exists only while monitoring is on
       caseStore.listHandovers().catch(() => []),
-    ]).then(([on, h]) => {
+      withdrawnHandovers().catch(() => ({})),
+    ]).then(([on, h, w]) => {
       if (!live) return;
       setWatching(on);
-      setHandovers(h.length);
+      setHandovers(h);
+      setWithdrawn(w);
     });
     return () => {
       live = false;
@@ -46,6 +53,18 @@ export default function PrivacyPage() {
     const told = await withdrawWatch().catch(() => false);
     setWatching(false);
     toast(told ? t('server.withdrawDone') : t('server.withdrawOffline'), told ? 'success' : 'info');
+  };
+  const pull = async (h: Handover) => {
+    setPulling(null);
+    setPullBusy(true); // one withdraw at a time: each rewrites ext.partner
+    const at = await withdrawHandover(h.id);
+    setPullBusy(false);
+    if (at) {
+      setWithdrawn((w) => ({ ...w, [h.id]: at }));
+      toast(t('server.handoverDone'), 'success');
+    } else {
+      toast(t('server.handoverFailed'), 'error');
+    }
   };
   const wipe = async () => {
     setBusy(true);
@@ -79,9 +98,24 @@ export default function PrivacyPage() {
           </div>
           <div className="flex flex-col gap-1">
             <dt className="font-semibold text-ink">{t('server.handovers')}</dt>
-            <dd className="text-muted">
-              {handovers ? t('server.handoversCount', { count: handovers, n: num(handovers, lang) }) : t('server.handoversNone')}{' '}
-              {t('server.handoversNote')}
+            <dd className="flex flex-col gap-2 text-muted">
+              <span>{handovers.length ? t('server.handoversNote') : t('server.handoversNone')}</span>
+              {handovers.length > 0 && (
+                <ul className="flex flex-col gap-2" data-testid="handover-list">
+                  {handovers.map((h) => (
+                    <li key={h.id} className="flex flex-wrap items-center justify-between gap-2 rounded-input border border-line px-3 py-2">
+                      <span className="text-ink">
+                        {t(`partner:recipient.${h.recipient}`)} · {date(h.createdAt, lang)}
+                      </span>
+                      {withdrawn[h.id] ? (
+                        <StatusBadge tone="neutral">{t('server.handoverWithdrawn')}</StatusBadge>
+                      ) : (
+                        <Button variant="secondary" disabled={pullBusy} onClick={() => setPulling(h)}>{t('server.handoverWithdraw')}</Button>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </dd>
           </div>
           <div className="flex flex-col items-start gap-2">
@@ -135,6 +169,19 @@ export default function PrivacyPage() {
           {t('delete.button')}
         </Button>
       </Card>
+
+      <Sheet
+        open={pulling !== null}
+        onOpenChange={(o) => !o && setPulling(null)}
+        title={t('server.handoverTitle')}
+        description={t('server.handoverBody')}
+        footer={
+          <>
+            <Button block onClick={() => pulling && void pull(pulling)}>{t('server.handoverWithdraw')}</Button>
+            <Button block variant="ghost" onClick={() => setPulling(null)}>{t('core:notNow')}</Button>
+          </>
+        }
+      />
 
       <Sheet
         open={asking}

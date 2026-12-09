@@ -20,3 +20,26 @@ export function isConfirmWord(s: string): boolean {
   const w = s.trim();
   return w.toUpperCase() === 'DELETE' || w === 'মুছুন';
 }
+
+// Hand-over withdrawals live in the partner module's record (`case.ext.partner.withdrawn`, id → time), so this screen
+// and the hand-over card agree. Read and written through core's caseStore; other fields of that record are kept.
+interface PartnerExt { withdrawn?: Record<string, string> }
+
+/** The withdrawn hand-overs, by id, with the time. */
+export async function withdrawnHandovers(): Promise<Record<string, string>> {
+  return (await caseStore.getExt<PartnerExt>('partner'))?.withdrawn ?? {};
+}
+
+/**
+ * Withdraws consent for one hand-over: the server deletes its copy (`DELETE /api/referral/handovers/{id}`; 404 means
+ * it is already gone, which is what was asked). What the recipient already read cannot be recalled; the screen says so.
+ * Returns the recorded time, or null when the server could not be reached: nothing is marked, so it can be tried again.
+ */
+export async function withdrawHandover(id: string): Promise<string | null> {
+  const r = await api.del(`/referral/handovers/${encodeURIComponent(id)}`).catch(() => null);
+  if (!r || (!r.ok && r.status !== 404)) return null;
+  const ext = (await caseStore.getExt<PartnerExt>('partner')) ?? {};
+  const at = new Date().toISOString();
+  await caseStore.setExt<PartnerExt>('partner', { ...ext, withdrawn: { ...ext.withdrawn, [id]: at } });
+  return at;
+}

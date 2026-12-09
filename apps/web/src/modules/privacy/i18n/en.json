@@ -18,10 +18,8 @@
     "receipts": "Time receipts",
     "receiptsBody": "The server signs the time for a fingerprint and keeps nothing.",
     "handovers": "Hand-over summaries",
-    "handoversCount_one": "{{n}} sent. No pictures in any of them.",
-    "handoversCount_other": "{{n}} sent. No pictures in any of them.",
     "handoversNone": "None sent.",
-    "handoversNote": "Withdrawing a hand-over is not available in this prototype yet. We cannot recall what a recipient already holds.",
+    "handoversNote": "Withdrawing one deletes the server's copy. We cannot recall what a recipient already holds.",
     "watch": "Monitoring watch list",
     "watchOn": "On: fingerprints of your pictures only, until you stop it.",
     "watchOff": "Off: nothing is kept.",
@@ -29,7 +27,13 @@
     "withdrawTitle": "Withdraw the watch list?",
     "withdrawBody": "The server deletes its list and monitoring stops. Your sealed evidence stays.",
     "withdrawDone": "Withdrawn. The server's list was deleted.",
-    "withdrawOffline": "Monitoring stopped. The server's list deletes itself by the end date."
+    "withdrawOffline": "Monitoring stopped. The server's list deletes itself by the end date.",
+    "handoverWithdraw": "Withdraw",
+    "handoverWithdrawn": "Withdrawn",
+    "handoverTitle": "Withdraw this hand-over?",
+    "handoverBody": "The server deletes its copy and the link stops working. What the recipient already read or saved cannot be recalled.",
+    "handoverDone": "Withdrawn. The server's copy was deleted.",
+    "handoverFailed": "Could not reach the server. Nothing changed; try again."
   },
   "never": {
     "title": "Never collected",
