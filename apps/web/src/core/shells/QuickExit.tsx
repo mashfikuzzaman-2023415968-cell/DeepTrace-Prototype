@@ -22,7 +22,7 @@ export function quickExit() {
 /** Esc pressed twice within a second also exits. */
 function useEscTwice() {
   useEffect(() => {
-    let last = 0;
+    let last = -Infinity; // not 0: event time counts from page load, so one Esc in the first second would exit
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
       if (e.timeStamp - last < 1000) quickExit();
