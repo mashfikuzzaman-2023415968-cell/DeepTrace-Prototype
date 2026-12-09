@@ -1,12 +1,13 @@
 # Directory of services (FR-8.1, proposal 10.6). Numbers, emails and sites appear only as the proposal gives them [12][19][25].
-# A service with no number in the proposal is listed by name only. phone_verified stays false until Appendix A item 8 is done.
+# A service with no number in the proposal is listed by name only. phone_verified: Appendix A item 8, each number called
+# by Raisa on 2026-12-10 and confirmed (docs/work/p2-raisa/phone-check.md); entries without a number stay false.
 # owner: who in the team keeps the entry checked (directory governance, proposal 10.6).
 services:
   - id: emergency
     number: "999"
     owner: "DeepTrace team (Raisa)"
-    last_verified: "2026-12-01"
-    phone_verified: false
+    last_verified: "2026-12-10"
+    phone_verified: true
     ref: "[12]"
     name: { en: "National emergency 999", bn: "জাতীয় জরুরি সেবা ৯৯৯" }
     what: { en: "If you are in danger now.", bn: "এখনই বিপদে থাকলে।" }
@@ -15,8 +16,8 @@ services:
   - id: women-children
     number: "109"
     owner: "DeepTrace team (Raisa)"
-    last_verified: "2026-12-01"
-    phone_verified: false
+    last_verified: "2026-12-10"
+    phone_verified: true
     ref: "[12]"
     name: { en: "Helpline for women and children 109", bn: "নারী ও শিশুদের জন্য হেল্পলাইন ১০৯" }
     what: { en: "Someone to talk to, and referral to help.", bn: "কথা বলার মানুষ, আর সাহায্যের জায়গায় যোগাযোগ।" }
@@ -25,8 +26,8 @@ services:
   - id: child-helpline
     number: "1098"
     owner: "DeepTrace team (Raisa)"
-    last_verified: "2026-12-01"
-    phone_verified: false
+    last_verified: "2026-12-10"
+    phone_verified: true
     ref: "[12]"
     name: { en: "Child helpline 1098", bn: "শিশু হেল্পলাইন ১০৯৮" }
     what: { en: "For anyone under 18.", bn: "১৮ বছরের কম বয়সী সবার জন্য।" }
@@ -36,8 +37,8 @@ services:
     number: "01320000888"
     email: "cybersupport.women@police.gov.bd"
     owner: "DeepTrace team (Raisa)"
-    last_verified: "2026-12-01"
-    phone_verified: false
+    last_verified: "2026-12-10"
+    phone_verified: true
     ref: "[12][13]"
     name: { en: "Police Cyber Support for Women (PCSW)", bn: "পুলিশ সাইবার সাপোর্ট ফর উইমেন (পিসিএসডব্লিউ)" }
     what: { en: "Women officers: complaints, legal and technical help, counselling.", bn: "নারী কর্মকর্তারা: অভিযোগ, আইনি ও প্রযুক্তিগত সাহায্য, কাউন্সেলিং।" }
@@ -46,8 +47,8 @@ services:
   - id: nlaso
     number: "16699"
     owner: "DeepTrace team (Raisa)"
-    last_verified: "2026-12-01"
-    phone_verified: false
+    last_verified: "2026-12-10"
+    phone_verified: true
     ref: "[12]"
     name: { en: "Free legal aid (NLASO) 16699", bn: "বিনামূল্যে আইনি সহায়তা (জাতীয় আইনগত সহায়তা সংস্থা) ১৬৬৯৯" }
     what: { en: "Free legal advice and a lawyer. It replaced 16430.", bn: "বিনামূল্যে আইনি পরামর্শ ও আইনজীবী। আগের নম্বর ১৬৪৩০-এর বদলে।" }
@@ -56,8 +57,8 @@ services:
   - id: bangladesh-bank
     number: "16236"
     owner: "DeepTrace team (Raisa)"
-    last_verified: "2026-12-01"
-    phone_verified: false
+    last_verified: "2026-12-10"
+    phone_verified: true
     ref: "[12]"
     name: { en: "Bangladesh Bank hotline 16236", bn: "বাংলাদেশ ব্যাংক হটলাইন ১৬২৩৬" }
     what: { en: "If money has already moved, for example through mobile banking.", bn: "টাকা চলে গিয়ে থাকলে, যেমন মোবাইল ব্যাংকিংয়ে।" }

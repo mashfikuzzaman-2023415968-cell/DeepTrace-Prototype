@@ -51,7 +51,8 @@
     "progress": "{{done}} of {{total}} done",
     "help": "Official help page",
     "alertWarn": "Changing a password or signing out a device can alert the person who uses your phone. Do it only when it is safe.",
-    "checked": "Links last checked {{d}}. A person checks each one by hand before the demo."
+    "checked": "Links last checked {{d}}. A person checks each one by hand before the demo.",
+    "checkedByHand": "Every link was opened and checked by hand on {{d}}."
   },
   "item": {
     "password": "Change your password",
