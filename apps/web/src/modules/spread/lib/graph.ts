@@ -74,6 +74,22 @@ export function channelOf(n: DistNode): string | undefined {
   return m ? lower(m[1]) : undefined;
 }
 
+/**
+ * How a node is named on a small card: the platform, the main line (a Telegram post's number, or the last part of a
+ * page's address) and the subtitle (the channel; empty for a page, whose kind the screen says in words).
+ */
+export function nodeParts(n: DistNode): { platform: Platform; main: string; sub: string } {
+  const channel = channelOf(n);
+  if (channel && n.url) return { platform: n.platform, main: n.url.split('/').pop()!, sub: channel };
+  try {
+    const u = new URL(n.url ?? '');
+    const last = u.pathname.split('/').filter(Boolean).pop();
+    return { platform: n.platform, main: last ?? u.hostname.replace(/^www\./, ''), sub: '' };
+  } catch {
+    return { platform: n.platform, main: n.label, sub: '' };
+  }
+}
+
 /** When a node was observed: the platform's own post time when known, else when the survivor first saw it. */
 export function observedAt(n: DistNode): string {
   return n.postedAt ?? n.firstSeenAt;
@@ -88,6 +104,13 @@ export function byObserved(a: DistNode, b: DistNode): number {
 export function earliest(nodes: DistNode[]): DistNode | undefined {
   return [...nodes].sort(byObserved)[0];
 }
+
+/** Line style and colour of each edge label, shared by the map and its legend (never colour alone: words too). */
+export const EDGE_STYLE: Record<EdgeLabel, { stroke: string; dash?: string }> = {
+  observed_forward: { stroke: 'var(--primary)' }, // solid: the platform itself shows the forward
+  matching_copy: { stroke: 'var(--accent-ink)', dash: '7 5' }, // dashed: fingerprints are close
+  survivor_reported: { stroke: 'var(--ink-muted)', dash: '2 5' }, // dotted: added by the person
+};
 
 /** One edge. The id is derived from its ends and label, so writing it twice never makes two edges. */
 export function edge(caseId: string, from: string, to: string, label: EdgeLabel, hammingBits?: number): DistEdge {
