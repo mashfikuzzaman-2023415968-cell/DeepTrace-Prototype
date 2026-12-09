@@ -202,7 +202,7 @@ def test_bad_outcome_is_422(client, app, over):
     assert outcome_count(app) == before
 
 
-def test_concurrent_requests_never_fail(client):
+    """Two tabs polling at once never fail: before CP-6, core `get_db` gave a 500 here (a connection crossing threads)."""
     """Two tabs polling at once: a connection must not be refused for crossing threads (it was a 500 under load)."""
     from concurrent.futures import ThreadPoolExecutor
 
