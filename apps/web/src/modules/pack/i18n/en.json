@@ -1,3 +1,124 @@
 {
-  "placeholder": "Coming in phase 3"
+  "hub": {
+    "title": "Prepare a pack",
+    "body": "A printable record of your evidence, for PCSW, police or a lawyer. No pictures."
+  },
+  "title": "Prepare your pack",
+  "subtitle": "Choose what goes in. Nothing is chosen until you choose it.",
+  "variant": {
+    "q": "Who is it for?",
+    "pcsw": "PCSW or police",
+    "lawyer": "A lawyer",
+    "coming": "University committee and platform packs are coming."
+  },
+  "recipient": {
+    "label": "Recipient's name (optional)",
+    "hint": "It is printed on every page: \"for this person only\"."
+  },
+  "evidence": {
+    "q": "Which sealed items?",
+    "all": "Select all",
+    "none": "You have not sealed anything yet. Seal something first, then come back."
+  },
+  "registry": {
+    "q": "Accounts from your registry",
+    "hint": "Only the accounts you marked for this pack are shown.",
+    "none": "No accounts are marked for this pack. You can mark them in your registry."
+  },
+  "signals": {
+    "label": "Add the signal results",
+    "hint": "Weak hints only, printed with their disclaimer."
+  },
+  "story": {
+    "label": "Add the note you wrote",
+    "hint": "Only if you want this person to read it."
+  },
+  "preview": "Preview the pack",
+  "seal": "Seal something",
+  "print": {
+    "save": "Save as PDF",
+    "back": "Back",
+    "noChoice": "Choose what goes in the pack first.",
+    "watermark": "Prepared by the survivor with DeepTrace · For {{recipient}} only · Case {{code}} · Not an official document",
+    "recipientFallback": {
+      "pcsw": "PCSW or police",
+      "lawyer": "the lawyer"
+    },
+    "cover": {
+      "title": "Evidence pack",
+      "case": "Case",
+      "date": "Prepared on",
+      "for": "For",
+      "variant": "Pack type",
+      "note": "This pack lists fingerprints, times and a custody log. It contains no images. The survivor keeps the originals."
+    },
+    "s2": "What happened",
+    "s2Story": "In the survivor's words",
+    "s3": "Evidence",
+    "col": {
+      "n": "No.",
+      "kind": "Item",
+      "sha": "SHA-256",
+      "phash": "pHash",
+      "sealed": "Sealed (device time)",
+      "receipt": "Receipt (server time)",
+      "context": "Where"
+    },
+    "noReceipt": "none",
+    "noneChosen": "No items were chosen.",
+    "kind": {
+      "image": "Picture",
+      "screenshot": "Screenshot",
+      "link": "Link",
+      "message": "Message"
+    },
+    "s4": "Chain of custody",
+    "chainOk": "The log is intact: every entry is linked to the one before it.",
+    "chainBroken": "The log has a break. Show the original phone to the official.",
+    "item": "item {{n}}",
+    "caseWide": "whole case",
+    "action": {
+      "sealed": "Sealed",
+      "context_added": "Context added",
+      "receipt_attached": "Server receipt attached",
+      "signal_run": "Signals checked",
+      "included_in_pack": "Included in a pack",
+      "excluded_from_pack": "Left out of a pack",
+      "exported": "Pack saved",
+      "match_approved": "Copy added on approval",
+      "deleted": "Deleted"
+    },
+    "s5": "Accounts (each with its one label)",
+    "noRegistry": "No accounts were included.",
+    "seen": "seen {{date}}",
+    "s6": "Where it spread",
+    "posts": "Posts and pages on the map: {{n}}",
+    "earliest": "Earliest seen: {{label}} ({{date}}). This is the earliest one recorded, not proof of who made or first posted it.",
+    "noMap": "No map was made for this case.",
+    "edge": {
+      "observed_forward": "Observed forward",
+      "matching_copy": "Matching copy",
+      "survivor_reported": "Survivor-reported link"
+    },
+    "s7": "Signals (not a verdict)",
+    "s8": "Legal summary",
+    "s8Pcsw": "Ready for a complaint: the steps chosen for this case",
+    "s8Lawyer": "Law cards that apply (legal information, not advice)",
+    "r13": "Rule R13: the lawyer summary lists CSA s.25 (the lower tier) and PCA s.8(2) [3][4].",
+    "noPlan": "No plan was made yet.",
+    "s9": "Certificate under the Evidence Act, s.65B(4)",
+    "s9Intro": "To be completed by a responsible official (a partner organisation, PCSW or a forensic examiner), not by DeepTrace and not by an algorithm [5].",
+    "s9Honest": "The custody log supports s.85B. s.88A does not presume who sent a message. This pack supports, and does not replace, the certificate.",
+    "field": {
+      "name": "Name of the official",
+      "position": "Position and organisation",
+      "device": "Device or system that produced the record",
+      "items": "Items covered (by number)",
+      "statement": "Statement",
+      "place": "Place",
+      "date": "Date",
+      "sign": "Signature and seal"
+    },
+    "row": "{{n}}. {{kind}}"
+  }
 }
