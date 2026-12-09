@@ -51,14 +51,14 @@ file being chosen to "Seal" being enabled (the on-device check), then from Seal 
 - **Fixed in my modules:**
   - CP-6 carry-over: `referral` uses core `get_db` again (commit `P4: referral: back to core get_db (CP-6)`). All API
     tests pass, including the 80 parallel polls.
-  - D-P8 is marked as resolved by CP-6.
+  - D-P8 is resolved by CP-6 (D-Q2 in `decisions.md`).
 - **Issues:** none open for `seal`, `spread` or `partner` today (only #19, closed in P2).
 - **Opened for others:** none. The morning walk of `/demo` (7 beats, 9 steps, at 1440 px) landed every step with no
   console error.
 - **Noticed, not filed:** in beat 7, `/app/monitor` opens on "Manual". The "three months later" alert presumably
   needs opt-in monitoring first; that is for its owner's S6 spec and the P5 demo run to confirm.
 
-## Prototype limits (documented, not built; D-P5 and D-P10)
+## Prototype limits (documented, not built; D-P5, D-P10, D-Q3)
 - **No partner login.** Prototype limit: anyone who opens `/partner` sees every hand-over. In a pilot, only verified
   partner staff would sign in and see only their office's cases (proposal 14.4), and no real case is sent before
   that.
