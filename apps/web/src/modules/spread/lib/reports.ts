@@ -41,12 +41,9 @@ export function labelAfterReport(label: RegistryLabel): RegistryLabel {
 /** Marks every registry entry of the tab as submitted (simulated: the app cannot see the platform). */
 export async function markSubmitted(key: ReportKey, now = new Date().toISOString()): Promise<RegistryEntry[]> {
   const registry = await caseStore.listRegistry();
-  for (const r of registry.filter((e) => reportKey(e.platform) === key)) {
-    await caseStore.upsertRegistry({
-      ...r,
-      label: labelAfterReport(r.label),
-      reportStatus: { platform: r.platform, state: 'submitted', updatedAt: now, simulated: true },
-    });
-  }
-  return caseStore.listRegistry();
+  return Promise.all(registry.map((r) => (reportKey(r.platform) !== key ? r : caseStore.upsertRegistry({
+    ...r,
+    label: labelAfterReport(r.label),
+    reportStatus: { platform: r.platform, state: 'submitted', updatedAt: now, simulated: true },
+  }))));
 }

@@ -6,7 +6,7 @@
  * Every edge carries one evidence label: Observed forward (the platform itself shows "forwarded from"), Matching copy
  * (a pHash within HAMMING_LIKELY: "likely the same image", never proof) or Survivor-reported link (added by hand).
  */
-import type { DistEdge, DistNode, EdgeLabel, Hex, Platform } from '@/core/contracts';
+import type { DistEdge, DistNode, EdgeLabel, Hex, Platform, RegistryEntry } from '@/core/contracts';
 import { HAMMING_LIKELY, hamming } from '@/core/hash';
 
 /** A public post as `/api/telegram/resolve` and `/related` answer it (fictional fixtures, always simulated). */
@@ -67,11 +67,20 @@ export function linkNode(caseId: string, url: string, seenAt: string, evidenceId
   };
 }
 
+/** The channel of a public Telegram post link (the one shape the server accepts, spec 4.5), lower-cased; else undefined. */
+export function tgChannel(url: string): string | undefined {
+  const m = /^https:\/\/t\.me\/([A-Za-z0-9_]{4,32})\/\d+$/.exec(url);
+  return m ? lower(m[1]) : undefined;
+}
+
 /** The Telegram channel a node belongs to, or undefined for anything else. */
 export function channelOf(n: DistNode): string | undefined {
-  if (n.platform !== 'telegram' || !n.url) return undefined;
-  const m = /^https:\/\/t\.me\/([A-Za-z0-9_]{4,32})\/\d+$/.exec(n.url);
-  return m ? lower(m[1]) : undefined;
+  return n.platform === 'telegram' && n.url ? tgChannel(n.url) : undefined;
+}
+
+/** The registry entry that lists a Telegram channel (matched without case), if any. */
+export function registryFor(channel: string, registry: RegistryEntry[]): RegistryEntry | undefined {
+  return registry.find((r) => r.platform === 'telegram' && r.username !== undefined && lower(r.username) === lower(channel));
 }
 
 /**
@@ -144,12 +153,13 @@ export function forwardEdges(caseId: string, nodes: DistNode[], node: DistNode, 
 export function matchingEdge(caseId: string, nodes: DistNode[], node: DistNode, phashOf: (n: DistNode) => Hex | undefined): DistEdge | undefined {
   const mine = phashOf(node);
   if (!mine) return undefined;
-  const close = nodes
-    .filter((n) => n.id !== node.id)
-    .map((n) => ({ n, h: phashOf(n) }))
-    .filter((x): x is { n: DistNode; h: Hex } => x.h !== undefined && hamming(x.h, mine) <= HAMMING_LIKELY);
-  const from = earliest(close.map((x) => x.n));
-  return from ? edge(caseId, from.id, node.id, 'matching_copy', hamming(phashOf(from)!, mine)) : undefined;
+  const close = nodes.flatMap((n) => {
+    const h = n.id === node.id ? undefined : phashOf(n);
+    const d = h === undefined ? Infinity : hamming(h, mine);
+    return d <= HAMMING_LIKELY ? [{ n, d }] : [];
+  });
+  const from = [...close].sort((a, b) => byObserved(a.n, b.n))[0];
+  return from ? edge(caseId, from.n.id, node.id, 'matching_copy', from.d) : undefined;
 }
 
 /** Related posts that are not on the map yet (spec 5.3: the client drops results already present as nodes). */

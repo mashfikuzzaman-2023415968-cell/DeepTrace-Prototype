@@ -2,23 +2,27 @@
 // lazy (it brings @xyflow/react); the legend, the honest note and the same nodes as a list are always on the page,
 // so the meaning never depends on the drawing.
 import { ChevronRight, Share2 } from 'lucide-react';
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import type { DistEdge, DistNode, RegistryEntry } from '@/core/contracts';
 import { useUi } from '@/core/state/ui';
 import { caseStore } from '@/core/store';
 import { BottomActionBar, Button, Card, EmptyState, PageHeader, Skeleton } from '@/core/ui';
-import { useChildStop } from '../lib/useChildStop';
+import { LoadFailed } from '../components/LoadFailed';
 import { MapLegend } from '../components/MapLegend';
 import { NodeSheet } from '../components/NodeSheet';
 import { byObserved, earliest, nodeParts, observedAt } from '../lib/graph';
+import { useCaseLoad } from '../lib/useCaseLoad';
+import { useChildStop } from '../lib/useChildStop';
 import { when } from '../lib/when';
 
 const MapView = lazy(() => import('../components/MapView'));
 
-/** The map, read once from the store. */
-interface Loaded { nodes: DistNode[]; edges: DistEdge[]; registry: RegistryEntry[] }
+/** The map and the registry, read once from the store. */
+async function load() {
+  const [{ nodes, edges }, registry] = await Promise.all([caseStore.getGraph(), caseStore.listRegistry()]);
+  return { nodes, edges, registry };
+}
 
 /** `/app/spread/map`. */
 export default function SpreadMapPage() {
@@ -26,16 +30,9 @@ export default function SpreadMapPage() {
   const { t } = useTranslation(['spread', 'core']);
   const navigate = useNavigate();
   const lang = useUi((s) => s.lang);
-  const [data, setData] = useState<Loaded | null>(null);
+  const [state] = useCaseLoad(load);
   const [open, setOpen] = useState<string | null>(null);
-
-  useEffect(() => {
-    let live = true;
-    Promise.all([caseStore.getGraph(), caseStore.listRegistry()])
-      .then(([g, registry]) => live && setData({ nodes: g.nodes, edges: g.edges, registry }))
-      .catch(() => live && setData({ nodes: [], edges: [], registry: [] })); // locked: the shell takes over; else an empty map
-    return () => { live = false; };
-  }, []);
+  const data = state === 'failed' ? null : state;
 
   const ordered = data ? [...data.nodes].sort(byObserved) : [];
   const first = data ? earliest(data.nodes) : undefined;
@@ -43,7 +40,9 @@ export default function SpreadMapPage() {
   return (
     <main className="mx-auto flex max-w-app flex-col gap-6 px-4 pb-8 pt-2">
       <PageHeader title={t('map.title')} subtitle={t('map.intro')} onBack={() => navigate('/app/spread')} />
-      {!data ? (
+      {state === 'failed' ? (
+        <LoadFailed />
+      ) : !data ? (
         <Skeleton className="h-72 w-full" />
       ) : data.nodes.length === 0 ? (
         <Card>

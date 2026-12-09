@@ -89,6 +89,17 @@ describe('beat 3 through the store', () => {
     expect((await caseStore.getGraph()).nodes).toHaveLength(3);
   });
 
+  it('gives a pasted post the same lines as a found one (1311 pasted, not found, still gets its Matching copy)', async () => {
+    stubServer();
+    await pasteAll();
+    await sealPost(P1311);
+    const { edges } = await caseStore.getGraph();
+    const copy = edges.find((e) => e.label === 'matching_copy');
+    expect(copy && { from: copy.from.endsWith('demo_dhaka_gossip-412'), to: copy.to.endsWith('demo_city_updates-1311'), hamming: copy.hamming })
+      .toEqual({ from: true, to: true, hamming: 6 });
+    expect(edges.map((e) => e.label).sort()).toEqual(['matching_copy', 'observed_forward', 'observed_forward']);
+  });
+
   it('finds nothing to send without a sealed picture or a linked channel', async () => {
     const server = stubServer();
     expect(await findRelated()).toEqual({ ok: false, reason: 'noChannels' });

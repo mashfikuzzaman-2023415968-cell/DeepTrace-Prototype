@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { DistEdge, DistNode, RegistryEntry } from '@/core/contracts';
 import { useUi } from '@/core/state/ui';
 import { EvidenceLabel, num, Sheet, SimulatedBadge } from '@/core/ui';
-import { channelOf } from '../lib/graph';
+import { channelOf, registryFor } from '../lib/graph';
 import { when } from '../lib/when';
 
 /** Props: the node (or none, closed), the whole map for its connections, and the case's registry. */
@@ -19,8 +19,7 @@ export interface NodeSheetProps {
 /** The registry entry that lists this node: its post link, or its channel or page. */
 function entryFor(n: DistNode, registry: RegistryEntry[]): RegistryEntry | undefined {
   const channel = channelOf(n);
-  return registry.find((r) => r.postUrl === n.url || r.profileUrl === n.url)
-    ?? (channel ? registry.find((r) => r.platform === 'telegram' && r.username?.toLowerCase() === channel) : undefined);
+  return registry.find((r) => r.postUrl === n.url || r.profileUrl === n.url) ?? (channel ? registryFor(channel, registry) : undefined);
 }
 
 /** Details of one node in a sheet from the bottom. */

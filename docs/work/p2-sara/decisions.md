@@ -24,5 +24,15 @@ One line each. D-P1 to D-P6 were approved with the plan (plan.md, section 0); th
   sealed pictures. The map is where links and posts are connected.
 - **D-P11 Reports tabs.** Telegram and Facebook always; Instagram and "other" appear only when the case has a link
   there. This is within the 13:00 cut line.
+- **D-P13 One edge rule.** From /simplify: a post joining the map gets Observed forward when the platform names its
+  source, else a Matching copy from the earliest node within HAMMING_LIKELY, whether pasted or found. Before, a pasted
+  1311 had no line. Beat 3 is unchanged (test in lib/spread.test.ts).
+- **D-P14 Fail closed on load.** A spread screen that cannot read the case (for any reason but a locked vault) says
+  so, instead of "nothing here yet"; a failed step says "That did not work" instead of failing silently. Same rule as #19.
+- **D-P15 Left for a contract patch, not asked for.**
+  - `optimizeDeps.include: ['@xyflow/react']` in vite.config.ts would remove the D-P8 warm-up.
+  - The /related limits could live in the core request model (they are checked in the router).
+  - HAMMING_LIKELY could be shared by web and API (the router has its own 10, with a comment).
+  None blocks the demo.
 - **D-P12 No Telegram address.** The proposal gives none, so the Telegram text and the how-to line say "use Telegram's
   in-app report" and no address is shown.

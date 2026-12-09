@@ -3,13 +3,15 @@
  * map, find related posts **only in the channels this case already links**, add a link by hand. Reads and writes
  * only through `caseStore`; talks to the server only through `core/api.ts`, with links, channel names and pHashes.
  * The child stop (FR-5.9) runs before every step: with an under-18 answer, nothing is looked up or written.
+ * Each step reads every store table it needs once (the store decrypts on every read).
  */
 import { api } from '@/core/api';
-import type { DistEdge, DistNode, EvidenceItem, Hex, RegistryEntry } from '@/core/contracts';
+import type { Case, DistEdge, DistNode, EvidenceItem, Hex, RegistryEntry } from '@/core/contracts';
 import { useUi } from '@/core/state/ui';
 import { caseStore } from '@/core/store';
 import {
-  channelOf, earliest, edge, forwardEdges, linkNode, linkNodeId, matchingEdge, notOnMap, postNode, postNodeId, type TgPost,
+  channelOf, earliest, edge, forwardEdges, linkNode, linkNodeId, matchingEdge, notOnMap, postNode, postNodeId,
+  registryFor, tgChannel, type TgPost,
 } from './graph';
 
 /** What the spread module keeps in `case.ext.spread` (spec 3.2: module data lives in the case's ext slot). */
@@ -33,19 +35,27 @@ function childStop(): void {
   if (useUi.getState().under18) throw new ChildStop();
 }
 
-/** The module's own data in the case, with defaults for a case that has none yet. */
-export async function readExt(): Promise<SpreadExt> {
-  return { ...EMPTY, ...(await caseStore.getExt<Partial<SpreadExt>>('spread')) };
+/** The module's data in a case already read, with defaults for a case that has none yet. */
+function extOf(c: Case): SpreadExt {
+  const own = (c.ext.spread ?? {}) as Partial<SpreadExt>;
+  return { nodePhash: { ...own.nodePhash }, forwardedFrom: { ...own.forwardedFrom }, ungrouped: [...(own.ungrouped ?? EMPTY.ungrouped)] };
 }
 
-/** Writes a change to the module's own data. */
-async function patchExt(patch: Partial<SpreadExt>): Promise<void> {
-  await caseStore.setExt<SpreadExt>('spread', { ...(await readExt()), ...patch });
+/** The active case, or an error: every write needs one. */
+async function activeCase(): Promise<Case> {
+  const c = await caseStore.getActiveCase();
+  if (!c) throw new Error('no active case');
+  return c;
+}
+
+/** The module's own data in the active case. */
+export async function readExt(): Promise<SpreadExt> {
+  return extOf(await activeCase());
 }
 
 /** True for a public Telegram post link, the shape the server accepts (spec 4.5). */
 export function isTelegramPost(url: string): boolean {
-  return /^https:\/\/t\.me\/[A-Za-z0-9_]{4,32}\/\d+$/.test(url.trim());
+  return tgChannel(url.trim()) !== undefined;
 }
 
 /** True for any public web link (the "add by hand" field). */
@@ -75,47 +85,62 @@ function phashFinder(ext: SpreadExt, evidence: EvidenceItem[]) {
   return (n: DistNode): Hex | undefined => ext.nodePhash[n.id] ?? evidence.find((e) => e.id === n.evidenceId)?.phash;
 }
 
-/** Adds an `observed` registry entry for a channel the case has not listed yet (spec 8.2; FR-14.2 one label). */
-async function registerChannel(channel: string, postUrl: string, observedAt: string, evidenceIds: string[]): Promise<void> {
-  const known = (await caseStore.listRegistry()).some((r) => r.platform === 'telegram' && r.username?.toLowerCase() === channel.toLowerCase());
-  if (known) return;
-  await caseStore.upsertRegistry({
+/**
+ * The registry entry for a channel the case has not listed yet (`observed`, spec 8.2; FR-14.2 one label), or nothing.
+ * `known` is the registry as read, plus what this step already added.
+ */
+function channelEntry(known: RegistryEntry[], channel: string, postUrl: string, observedAt: string, evidenceIds: string[]) {
+  if (registryFor(channel, known)) return undefined;
+  const entry: Omit<RegistryEntry, 'caseId' | 'id'> = {
     username: channel, profileUrl: `https://t.me/${channel}`, postUrl, platform: 'telegram', observedAt,
     incident: 'distribution', label: 'observed', evidenceIds, includeIn: [],
-  });
+  };
+  known.push({ ...entry, id: '', caseId: '' }); // only for the check above; the store gives the real ids
+  return entry;
 }
 
-/** Writes new nodes and edges, keeping edges only when both ends are on the map. */
+/** Writes new nodes and edges. */
 async function save(nodes: DistNode[], edges: DistEdge[]): Promise<void> {
-  if (nodes.length) await caseStore.upsertNodes(nodes);
-  if (edges.length) await caseStore.upsertEdges(edges);
+  await Promise.all([nodes.length && caseStore.upsertNodes(nodes), edges.length && caseStore.upsertEdges(edges)]);
+}
+
+/**
+ * The edges of a post joining the map: Observed forward from what the platform says, else a Matching copy from the
+ * earliest-observed node within HAMMING_LIKELY. The same rule wherever the post comes from (pasted or found).
+ */
+function postEdges(caseId: string, map: DistNode[], node: DistNode, ext: SpreadExt, evidence: EvidenceItem[]): DistEdge[] {
+  const forwards = forwardEdges(caseId, [...map, node], node, ext.forwardedFrom);
+  if (forwards.some((e) => e.to === node.id)) return forwards;
+  const copy = matchingEdge(caseId, map, node, phashFinder(ext, evidence));
+  return copy ? [copy, ...forwards] : forwards;
 }
 
 /**
  * "Seal this link and add it to the map": a link-only evidence item (custody `sealed`, no pixels), the post's node,
- * the Observed forward edges its "forwarded from" gives, and an `observed` registry entry for a new channel.
- * Pasting a post that is already on the map changes nothing and returns its node.
+ * its edges, and an `observed` registry entry for a new channel. Pasting a post already on the map changes nothing
+ * and returns its node.
  */
 export async function sealPost(post: TgPost): Promise<DistNode> {
   childStop();
-  const c = await caseStore.getActiveCase();
-  if (!c) throw new Error('no active case');
-  const { nodes } = await caseStore.getGraph();
+  const [c, { nodes }, evidence, registry] = await Promise.all([
+    activeCase(), caseStore.getGraph(), caseStore.listEvidence(), caseStore.listRegistry(),
+  ]);
   const existing = nodes.find((n) => n.id === postNodeId(c.id, post.channel, post.post));
   if (existing) return existing;
 
   const url = `https://t.me/${post.channel}/${post.post}`;
-  const now = new Date().toISOString();
   const item = await caseStore.addEvidence({
     kind: 'link', source: 'link_intake', nsfw: 'not_run',
     context: { url, platform: 'telegram', account: post.channel, firstSeenAt: post.postedAt },
   });
-  const node = postNode(c.id, post, now, item.id);
-  const ext = await readExt();
-  const forwardedFrom = post.forwardedFrom ? { ...ext.forwardedFrom, [node.id]: post.forwardedFrom } : ext.forwardedFrom;
-  await patchExt({ nodePhash: { ...ext.nodePhash, [node.id]: post.phash }, forwardedFrom });
-  await save([node], forwardEdges(c.id, [...nodes, node], node, forwardedFrom));
-  await registerChannel(post.channel, url, post.postedAt, [item.id]);
+  const node = postNode(c.id, post, new Date().toISOString(), item.id);
+  const ext = extOf(c);
+  ext.nodePhash[node.id] = post.phash;
+  if (post.forwardedFrom) ext.forwardedFrom[node.id] = post.forwardedFrom;
+  const entry = channelEntry(registry, post.channel, url, post.postedAt, [item.id]);
+  await caseStore.setExt('spread', ext);
+  await save([node], postEdges(c.id, nodes, node, ext, evidence));
+  if (entry) await caseStore.upsertRegistry(entry);
   return node;
 }
 
@@ -124,54 +149,57 @@ export type Related =
   | { ok: true; added: DistNode[] }
   | { ok: false; reason: 'needPicture' | 'noChannels' | 'offline' };
 
-/** The channels the case already links to: its Telegram posts on the map and its sealed Telegram links. */
+/** The channels a case links to: its Telegram posts on the map and its sealed Telegram links. */
+export function channelsOf(nodes: DistNode[], evidence: EvidenceItem[]): string[] {
+  const all = [...nodes.flatMap((n) => channelOf(n) ?? []), ...evidence.flatMap((e) => tgChannel(e.context.url ?? '') ?? [])];
+  return [...new Set(all)].sort();
+}
+
+/** The channels the active case already links to. */
 export async function linkedChannels(): Promise<string[]> {
   const [{ nodes }, evidence] = await Promise.all([caseStore.getGraph(), caseStore.listEvidence()]);
-  const fromEvidence = evidence.flatMap((e) => {
-    const m = /^https:\/\/t\.me\/([A-Za-z0-9_]{4,32})\/\d+$/.exec(e.context.url ?? '');
-    return m ? [m[1].toLowerCase()] : [];
-  });
-  return [...new Set([...nodes.flatMap((n) => channelOf(n) ?? []), ...fromEvidence])].sort();
+  return channelsOf(nodes, evidence);
 }
 
 /**
  * "Find related posts in the channels linked to this case" (`POST /api/telegram/related`). Sends only the case's own
- * sealed pHashes and the channels it already links (the anchor: nothing is crawled). New posts join the map with a
- * Matching copy edge from the earliest-observed node within HAMMING_LIKELY, plus any Observed forward edge.
+ * sealed pHashes and the channels it already links (the anchor: nothing is crawled). New posts join the map with the
+ * same edge rule as a pasted post.
  */
 export async function findRelated(): Promise<Related> {
   childStop();
-  const c = await caseStore.getActiveCase();
-  if (!c) throw new Error('no active case');
-  const evidence = await caseStore.listEvidence();
+  const [c, { nodes }, evidence, registry] = await Promise.all([
+    activeCase(), caseStore.getGraph(), caseStore.listEvidence(), caseStore.listRegistry(),
+  ]);
   const phashes = [...new Set(evidence.flatMap((e) => (e.phash ? [e.phash] : [])))];
   if (!phashes.length) return { ok: false, reason: 'needPicture' };
-  const channels = await linkedChannels();
+  const channels = channelsOf(nodes, evidence);
   if (!channels.length) return { ok: false, reason: 'noChannels' };
 
   const r = await api.post<TgPost[]>('/telegram/related', { phashes, channels });
   if (!r.ok) return { ok: false, reason: 'offline' };
   childStop(); // the answer may arrive after the person said someone under 18 is involved: write nothing then
 
-  const { nodes } = await caseStore.getGraph();
-  const ext = await readExt();
+  // Single person, single tab: the map read above is still the map (the screen waits for this step to finish).
+  const ext = extOf(c);
   const now = new Date().toISOString();
   const map = [...nodes];
   const added: DistNode[] = [];
   const edges: DistEdge[] = [];
+  const entries: Omit<RegistryEntry, 'caseId' | 'id'>[] = [];
   for (const post of notOnMap(c.id, r.data, nodes)) {
     const node = postNode(c.id, post, now); // found, not sealed: no evidence item until the person seals the link
     ext.nodePhash[node.id] = post.phash;
     if (post.forwardedFrom) ext.forwardedFrom[node.id] = post.forwardedFrom;
-    const copy = matchingEdge(c.id, map, node, phashFinder(ext, evidence));
-    if (copy) edges.push(copy);
-    edges.push(...forwardEdges(c.id, [...map, node], node, ext.forwardedFrom));
+    edges.push(...postEdges(c.id, map, node, ext, evidence));
+    const entry = channelEntry(registry, post.channel, node.url!, post.postedAt, []);
+    if (entry) entries.push(entry);
     map.push(node);
     added.push(node);
   }
-  await patchExt({ nodePhash: ext.nodePhash, forwardedFrom: ext.forwardedFrom });
+  await caseStore.setExt('spread', ext);
   await save(added, edges);
-  for (const n of added) await registerChannel(channelOf(n)!, n.url!, n.postedAt ?? now, []);
+  for (const e of entries) await caseStore.upsertRegistry(e);
   return { ok: true, added };
 }
 
@@ -182,9 +210,7 @@ export async function findRelated(): Promise<Related> {
 export async function addByHand(url: string, fromId?: string): Promise<DistNode> {
   childStop();
   if (!isWebLink(url)) throw new Error('not a web link');
-  const c = await caseStore.getActiveCase();
-  if (!c) throw new Error('no active case');
-  const { nodes } = await caseStore.getGraph();
+  const [c, { nodes }] = await Promise.all([activeCase(), caseStore.getGraph()]);
   const id = linkNodeId(c.id, url);
   const existing = nodes.find((n) => n.id === id);
   if (existing) return existing;
@@ -197,11 +223,10 @@ export async function addByHand(url: string, fromId?: string): Promise<DistNode>
   const node = { ...draft, evidenceId: item.id };
   const from = nodes.find((n) => n.id === fromId) ?? earliest(nodes);
   await save([node], from ? [edge(c.id, from.id, node.id, 'survivor_reported')] : []);
-  const entry: Omit<RegistryEntry, 'caseId' | 'id'> = {
+  await caseStore.upsertRegistry({
     platform: node.platform, observedAt: now, incident: 'distribution', label: 'observed', evidenceIds: [item.id], includeIn: [],
     ...(node.kind === 'page' ? { profileUrl: node.url } : { postUrl: node.url }),
-  };
-  await caseStore.upsertRegistry(entry);
+  });
   return node;
 }
 
@@ -209,6 +234,6 @@ export async function addByHand(url: string, fromId?: string): Promise<DistNode>
 export async function setUngrouped(evidenceId: string, out: boolean): Promise<string[]> {
   const ext = await readExt();
   const ungrouped = out ? [...new Set([...ext.ungrouped, evidenceId])] : ext.ungrouped.filter((id) => id !== evidenceId);
-  await patchExt({ ungrouped });
+  await caseStore.setExt('spread', { ...ext, ungrouped });
   return ungrouped;
 }

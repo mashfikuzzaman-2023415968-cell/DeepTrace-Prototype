@@ -3,19 +3,27 @@
 // nothing to any platform and cannot see what happens there). Telegram has no abuse address in the proposal, so the
 // text says to use Telegram's in-app report.
 import { Check, Copy } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import type { DistNode, RegistryEntry } from '@/core/contracts';
 import { useUi } from '@/core/state/ui';
-import { caseStore } from '@/core/store';
+import { caseStore, LockedError } from '@/core/store';
 import { Button, Card, PageHeader, SimulatedBadge, Skeleton, StatusBadge, Tabs } from '@/core/ui';
+import { LoadFailed } from '../components/LoadFailed';
 import { byObserved } from '../lib/graph';
 import { ALWAYS, isSubmitted, markSubmitted, REPORT_KEYS, reportLinks, type ReportKey } from '../lib/reports';
+import { useCaseLoad } from '../lib/useCaseLoad';
 import { useChildStop } from '../lib/useChildStop';
 
-/** The map's nodes (first seen first) and the registry. */
+/** What a report tab is built from: the map's nodes (first seen first) and the registry. */
 interface Loaded { nodes: DistNode[]; registry: RegistryEntry[] }
+
+/** Reads the map and the registry once. */
+async function load(): Promise<Loaded> {
+  const [{ nodes }, registry] = await Promise.all([caseStore.getGraph(), caseStore.listRegistry()]);
+  return { nodes: [...nodes].sort(byObserved), registry };
+}
 
 /** `/app/reports`. */
 export default function ReportsPage() {
@@ -23,16 +31,9 @@ export default function ReportsPage() {
   const { t } = useTranslation(['spread', 'core']);
   const navigate = useNavigate();
   const toast = useUi((s) => s.toast);
-  const [data, setData] = useState<Loaded | null>(null);
+  const [state, setState] = useCaseLoad(load);
   const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    let live = true;
-    Promise.all([caseStore.getGraph(), caseStore.listRegistry()])
-      .then(([g, registry]) => live && setData({ nodes: [...g.nodes].sort(byObserved), registry }))
-      .catch(() => live && setData({ nodes: [], registry: [] })); // locked: the shell takes over
-    return () => { live = false; };
-  }, []);
+  const data = state === 'failed' ? null : state;
 
   const copy = async (text: string) => {
     try {
@@ -47,10 +48,10 @@ export default function ReportsPage() {
     setBusy(true);
     markSubmitted(key)
       .then((registry) => {
-        setData((d) => (d ? { ...d, registry } : d));
+        setState((d) => (d && d !== 'failed' ? { ...d, registry } : d));
         toast(t('reports.submittedNow'), 'success');
       })
-      .catch(() => {}) // locked: the shell takes over
+      .catch((e: unknown) => { if (!(e instanceof LockedError)) toast(t('spread.stepFailed'), 'error'); }) // locked: the shell takes over
       .finally(() => setBusy(false));
   };
 
@@ -96,7 +97,9 @@ export default function ReportsPage() {
   return (
     <main className="mx-auto flex max-w-app flex-col gap-6 px-4 pb-8 pt-2">
       <PageHeader title={t('reports.title')} subtitle={t('reports.intro')} onBack={() => navigate('/app/spread/map')} />
-      {!data ? (
+      {state === 'failed' ? (
+        <LoadFailed />
+      ) : !data ? (
         <Skeleton className="h-48 w-full" />
       ) : (
         <Tabs

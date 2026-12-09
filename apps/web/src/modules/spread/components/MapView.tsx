@@ -12,7 +12,7 @@ import type { DistEdge, DistNode, EdgeLabel } from '@/core/contracts';
 import { EDGE_STYLE, layers, nodeParts } from '../lib/graph';
 
 type CardData = { node: DistNode; earliest: boolean; width: number };
-type LineData = { label: EdgeLabel; hamming?: number; width: number };
+type LineData = { label: EdgeLabel; width: number };
 type CardNode = Node<CardData, 'card'>;
 type LineEdge = Edge<LineData, 'line'>;
 
@@ -116,7 +116,7 @@ export default function MapView({ nodes, edges, earliestId, onOpen }: MapViewPro
   );
   const flowEdges: LineEdge[] = useMemo(
     () => edges.map((e) => ({
-      id: e.id, source: e.from, target: e.to, type: 'line' as const, data: { label: e.label, hamming: e.hamming, width: card },
+      id: e.id, source: e.from, target: e.to, type: 'line' as const, data: { label: e.label, width: card },
       markerEnd: { type: MarkerType.ArrowClosed, color: EDGE_STYLE[e.label].stroke, width: 16, height: 16 },
     })),
     [edges, card],

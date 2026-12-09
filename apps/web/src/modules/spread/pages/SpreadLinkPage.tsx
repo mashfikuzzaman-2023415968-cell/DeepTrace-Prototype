@@ -10,15 +10,22 @@ import { useUi } from '@/core/state/ui';
 import { caseStore, LockedError } from '@/core/store';
 import { BottomActionBar, Button, Card, ChoiceChips, Field, num, PageHeader, SimulatedBadge, StatusBadge, TextInput } from '@/core/ui';
 import { ChildStopToggle } from '../components/ChildStop';
-import { useChildStop } from '../lib/useChildStop';
+import { LoadFailed } from '../components/LoadFailed';
 import { byObserved, earliest, postNodeId, type TgPost } from '../lib/graph';
-import { addByHand, ChildStop, findRelated, isWebLink, linkedChannels, lookUp, sealPost, type Lookup } from '../lib/spread';
+import { addByHand, channelsOf, ChildStop, findRelated, isWebLink, lookUp, sealPost, type Lookup } from '../lib/spread';
+import { useChildStop } from '../lib/useChildStop';
 import { when } from '../lib/when';
 
 type Notice = { tone: 'ok' | 'error'; text: string } | null;
 
-/** What the page shows: the active case, its map and the channels it links. */
-const load = () => Promise.all([caseStore.getActiveCase(), caseStore.getGraph(), linkedChannels()]);
+/** What the page shows: the active case, its map and the channels it links (each table read once). */
+async function load() {
+  const [c, { nodes }, evidence] = await Promise.all([caseStore.getActiveCase(), caseStore.getGraph(), caseStore.listEvidence()]);
+  return { caseId: c?.id ?? '', nodes: [...nodes].sort(byObserved), channels: channelsOf(nodes, evidence) };
+}
+
+/** The link fields: a URL keyboard, nothing corrected or remembered. */
+const URL_INPUT = { type: 'url', inputMode: 'url', autoCapitalize: 'off', autoComplete: 'off', spellCheck: false } as const;
 
 /** `/app/spread/link`. */
 export default function SpreadLinkPage() {
@@ -37,25 +44,29 @@ export default function SpreadLinkPage() {
   const [from, setFrom] = useState<string | null>(null);
   const [manualNote, setManualNote] = useState<Notice>(null);
 
-  const show = useCallback(([c, g, ch]: Awaited<ReturnType<typeof load>>) => {
-    setCaseId(c?.id ?? '');
-    setNodes([...g.nodes].sort(byObserved));
-    setChannels(ch);
+  const [failed, setFailed] = useState(false);
+  const toast = useUi((s) => s.toast);
+
+  const show = useCallback((d: Awaited<ReturnType<typeof load>>) => {
+    setCaseId(d.caseId);
+    setNodes(d.nodes);
+    setChannels(d.channels);
   }, []);
   const refresh = async () => show(await load());
 
   useEffect(() => {
-    load().then(show).catch(() => {}); // locked: the shell takes the person to the PIN screen
+    // Locked: the shell takes the person to the PIN screen. Anything else: say so (fail closed).
+    load().then(show).catch((e: unknown) => { if (!(e instanceof LockedError)) setFailed(true); });
   }, [show]);
 
-  /** Runs one step; the child stop leaves for the child path, a locked vault is left to the shell. */
+  /** Runs one step; the child stop leaves for the child path, a locked vault is left to the shell, else it says so. */
   const run = async (step: typeof busy, work: () => Promise<void>) => {
     setBusy(step);
     try {
       await work();
     } catch (e) {
       if (e instanceof ChildStop) navigate('/app/child', { replace: true });
-      else if (!(e instanceof LockedError)) throw e;
+      else if (!(e instanceof LockedError)) toast(t('spread.stepFailed'), 'error');
     } finally {
       setBusy(null);
     }
@@ -92,6 +103,7 @@ export default function SpreadLinkPage() {
   return (
     <main className="mx-auto flex max-w-app flex-col gap-6 px-4 pb-8 pt-2">
       <PageHeader title={t('link.title')} subtitle={t('link.intro')} onBack={() => navigate('/app/spread')} />
+      {failed && <LoadFailed />}
 
       <Card className="flex flex-col gap-4">
         <Field
@@ -102,11 +114,7 @@ export default function SpreadLinkPage() {
           {(p) => (
             <TextInput
               {...p}
-              type="url"
-              inputMode="url"
-              autoCapitalize="off"
-              autoComplete="off"
-              spellCheck={false}
+              {...URL_INPUT}
               placeholder="https://t.me/channel/123"
               value={url}
               onChange={(e) => { setUrl(e.target.value); setFound(null); }}
@@ -167,11 +175,7 @@ export default function SpreadLinkPage() {
           {(p) => (
             <TextInput
               {...p}
-              type="url"
-              inputMode="url"
-              autoCapitalize="off"
-              autoComplete="off"
-              spellCheck={false}
+              {...URL_INPUT}
               value={manual}
               onChange={(e) => { setManual(e.target.value); setManualNote(null); }}
             />

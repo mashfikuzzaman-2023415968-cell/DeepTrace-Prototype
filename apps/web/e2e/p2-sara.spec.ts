@@ -2,6 +2,7 @@
 // posts in the case's channels only, add the Facebook page by hand. The map must have exactly 5 nodes and 4 edges with
 // the right labels, demo_city_updates/1311 found by its pHash, and demo_night_feed/58 never (T-ANCHOR: nothing is
 // crawled outside the case's channels). Only localhost is ever contacted.
+import { existsSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { assertNoHorizontalScroll, assertOnlyLocalhost, goInApp, loadScenario } from './helpers';
 
@@ -16,6 +17,7 @@ const MANUAL_ADD = /^(ম্যাপে যোগ করুন|Add to the map)$
 const SEE_MAP = /^(ম্যাপ দেখুন|See the map)$/;
 const LEGEND = /^(রেখাগুলোর অর্থ|What the lines mean)$/;
 
+const MAP_VIEW = 'src/modules/spread/components/MapView.tsx'; // Playwright runs in apps/web
 const LINKS = ['https://t.me/demo_dhaka_gossip/412', 'https://t.me/demo_campus_talk/77', 'https://t.me/demo_city_updates/1305'];
 
 /** Pastes one public post link, looks it up, and seals it onto the map. */
@@ -30,6 +32,8 @@ test('beat 3: three links, related posts and a link by hand make the 5-node map'
   const offsite = assertOnlyLocalhost(page);
   // Dev server only: the first import of the lazy map makes Vite optimise @xyflow/react and reload the page, which
   // locks the vault mid-flow. Import it once up front so any reload happens before the scenario is loaded.
+  // The import itself may die with the reload (that is the point), so its error is ignored; the path is checked here.
+  expect(existsSync(MAP_VIEW), 'the warm-up imports the real map module').toBe(true);
   await page.goto('/app');
   await page.evaluate((p) => import(/* @vite-ignore */ p), '/src/modules/spread/components/MapView.tsx').catch(() => {});
   await page.waitForLoadState('load');
