@@ -34,6 +34,7 @@ export default defineConfig({
       },
     }),
   ],
+  optimizeDeps: { include: ['@xyflow/react'] }, // pre-bundled: else the first map load on a fresh dev server reloads the page and locks the vault
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: { port: 5173, proxy: { '/api': 'http://localhost:8000' } },
   test: {
