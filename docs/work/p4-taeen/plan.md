@@ -1,0 +1,5 @@
+# p4-taeen plan: Journeys S1 and S3, fixes (spec 8.4). No new features.
+1. 09:30 first full `npm run check:all` on `main`; post a bug list per owner as `bug(<module>)` issues.
+2. `e2e/scenario-s1.spec.ts`: the Mitu table of spec 1.2. Part 1, minutes 0 to 4, by taps only (Notes, no danger, adult, PIN 2468, two situations, three wishes, seal the S1 screenshot with the real model). Part 2, minutes 5 to 9, on the seeded S1 case (map 3 nodes and 2 edges with no "origin"; plan R3, R4, R6, R10 with 4 steps, the mediation banner and the "why" sheet; family card; pack print with the s.65B(4) page and no images; hand-over will and will not receive; ladder check-ins at 24 h, 72 h, 7 d and 14 d).
+3. `e2e/scenario-s3.spec.ts`: the child path for "Yes" and "Not sure" shows 1098, 109 and 999, has no upload and no text box, and leaves every IndexedDB store empty with no age answer in web storage; loading S3 creates no case.
+4. Fixes in my modules: the pack hub tile from order 50 to 55 (it tied with partner); anything the scenarios find.

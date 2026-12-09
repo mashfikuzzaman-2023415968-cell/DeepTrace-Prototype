@@ -10,7 +10,7 @@ const manifest: ModuleManifest = {
     { path: '/app/pack/print', shell: 'print', load: () => import('./pages/PackPrintPage') },
   ],
   i18n: { en: () => import('./i18n/en.json'), bn: () => import('./i18n/bn.json') },
-  hubTiles: [{ order: 50, route: '/app/pack', icon: 'FileText', titleKey: 'hub.title', bodyKey: 'hub.body' }],
+  hubTiles: [{ order: 55, route: '/app/pack', icon: 'FileText', titleKey: 'hub.title', bodyKey: 'hub.body' }],
   // Demo beat 6 opens the print page directly, so a scenario comes with a fictional PCSW choice: every sealed item and
   // the accounts already marked for PCSW; signals and the note stay out. A real case always starts with nothing chosen.
   demo: {
