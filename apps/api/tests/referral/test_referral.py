@@ -200,3 +200,17 @@ def test_bad_outcome_is_422(client, app, over):
     before = outcome_count(app)
     assert client.post("/api/referral/outcomes", json={**OUTCOME, **over}).status_code == 422
     assert outcome_count(app) == before
+
+
+def test_concurrent_requests_never_fail(client):
+    """Two tabs polling at once: a connection must not be refused for crossing threads (it was a 500 under load)."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    ids = [create(client)["id"] for _ in range(4)]
+
+    def poll(i: int) -> int:
+        return client.get(f"/api/referral/handovers/{ids[i % 4]}").status_code
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        codes = list(pool.map(poll, range(80)))
+    assert set(codes) == {200}

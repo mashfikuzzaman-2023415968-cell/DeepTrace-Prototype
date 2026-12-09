@@ -12,13 +12,15 @@ import json
 import re
 import secrets
 import sqlite3
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from typing import Any, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, HTTPException, Request, Response
 
 from app.core.contracts import Ack, AckRequest, HandoverCreate, HandoverCreated, HandoverStatus, OutcomeRow, Strict
-from app.core.db import get_db
+from app.core.db import connect
 from app.core.outcomes import INSTITUTIONS
 
 router = APIRouter()
@@ -85,6 +87,23 @@ def _ack(row: sqlite3.Row) -> Ack | None:
     return Ack(at=row["ack_at"], by=row["ack_by"], note=row["ack_note"]) if row["ack_at"] else None
 
 
+@contextmanager
+def _db(request: Request) -> Iterator[sqlite3.Connection]:
+    """A connection opened, committed and closed inside the endpoint itself, never in a yield-dependency.
+
+    Why not core `get_db`: under load FastAPI can run a sync yield-dependency and the sync endpoint on different
+    threads, and sqlite3 refuses a connection from a second thread (ProgrammingError, a 500, with two tabs polling).
+    And a commit left for the dependency's teardown keeps a lock while core's audit middleware writes from the event
+    loop: that write waits up to SQLite's 5 s busy timeout and stalls every request. Here no lock outlives the endpoint.
+    """
+    conn = connect(request.app.state.settings.db_path)
+    try:
+        yield conn
+        conn.commit()
+    finally:
+        conn.close()
+
+
 def _row(conn: sqlite3.Connection, column: Literal["id", "token"], value: str) -> sqlite3.Row:
     """The hand-over, or 404 if there is none (never made, or withdrawn), or 410 once it has expired."""
     row = conn.execute(f"SELECT * FROM referral_handover WHERE {column} = ?", (value,)).fetchone()
@@ -96,86 +115,96 @@ def _row(conn: sqlite3.Connection, column: Literal["id", "token"], value: str) -
 
 
 @router.post("/handovers", status_code=201, response_model=HandoverCreated)
-def create(body: HandoverCreate, conn: sqlite3.Connection = Depends(get_db)) -> HandoverCreated:
+def create(body: HandoverCreate, request: Request) -> HandoverCreated:
     """Stores the summary text and returns the one-time, expiring link values."""
-    _check_summary(body)
-    now = _now()
-    created = HandoverCreated(id=secrets.token_urlsafe(24), token=secrets.token_urlsafe(24),
-                              expiresAt=_iso(now + timedelta(hours=body.expiresInHours)))
-    conn.execute(
-        "INSERT INTO referral_handover (id, token, case_code, recipient, summary, created_at, expires_at)"
-        " VALUES (?, ?, ?, ?, ?, ?, ?)",
-        (created.id, created.token, body.caseCode, body.recipient, body.summary.model_dump_json(), _iso(now),
-         created.expiresAt),
-    )
-    return created
+    with _db(request) as conn:
+        _check_summary(body)
+        now = _now()
+        created = HandoverCreated(id=secrets.token_urlsafe(24), token=secrets.token_urlsafe(24),
+                                  expiresAt=_iso(now + timedelta(hours=body.expiresInHours)))
+        conn.execute(
+            "INSERT INTO referral_handover (id, token, case_code, recipient, summary, created_at, expires_at)"
+            " VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (created.id, created.token, body.caseCode, body.recipient, body.summary.model_dump_json(), _iso(now),
+             created.expiresAt),
+        )
+        return created
 
 
 @router.get("/handovers/{handover_id}", response_model=HandoverStatus, response_model_exclude_none=True)
-def status(handover_id: str, conn: sqlite3.Connection = Depends(get_db)) -> HandoverStatus:
+def status(handover_id: str, request: Request) -> HandoverStatus:
     """What the survivor's phone polls: waiting, acknowledged (with the ack) or not_usable."""
-    row = _row(conn, "id", handover_id)
-    return HandoverStatus(status=row["status"], ack=_ack(row))
+    with _db(request) as conn:
+        row = _row(conn, "id", handover_id)
+        return HandoverStatus(status=row["status"], ack=_ack(row))
 
 
 @router.delete("/handovers/{handover_id}", status_code=204)
-def withdraw(handover_id: str, conn: sqlite3.Connection = Depends(get_db)) -> Response:
+def withdraw(handover_id: str, request: Request) -> Response:
     """Withdraws consent: the row is deleted, not hidden. Works after expiry too, so nothing is left behind."""
-    if conn.execute("DELETE FROM referral_handover WHERE id = ?", (handover_id,)).rowcount == 0:
-        raise HTTPException(404, "No such hand-over")
-    return Response(status_code=204)
+    with _db(request) as conn:
+        if conn.execute("DELETE FROM referral_handover WHERE id = ?", (handover_id,)).rowcount == 0:
+            raise HTTPException(404, "No such hand-over")
+        return Response(status_code=204)
 
 
 @router.get("/partner/inbox")
-def inbox(conn: sqlite3.Connection = Depends(get_db)) -> list[dict[str, str]]:
+def inbox(request: Request) -> list[dict[str, str]]:
     """The partner's list, newest first: code, recipient, received, expires and status. No summary body here."""
-    rows = conn.execute("SELECT * FROM referral_handover ORDER BY created_at DESC").fetchall()
-    return [{"id": r["id"], "token": r["token"], "caseCode": r["case_code"], "recipient": r["recipient"],
-             "createdAt": r["created_at"], "expiresAt": r["expires_at"],
-             "status": "expired" if _expired(r) else r["status"]} for r in rows]
+    with _db(request) as conn:
+        rows = conn.execute("SELECT * FROM referral_handover ORDER BY created_at DESC").fetchall()
+        return [{"id": r["id"], "token": r["token"], "caseCode": r["case_code"], "recipient": r["recipient"],
+                 "createdAt": r["created_at"], "expiresAt": r["expires_at"],
+                 "status": "expired" if _expired(r) else r["status"]} for r in rows]
 
 
 @router.get("/partner/handovers/by-token/{token}")
-def by_token(token: str, conn: sqlite3.Connection = Depends(get_db)) -> dict[str, Any]:
+def by_token(token: str, request: Request) -> dict[str, Any]:
     """One hand-over with its summary, for the partner's link."""
-    row = _row(conn, "token", token)
-    ack = _ack(row)
-    return {"id": row["id"], "caseCode": row["case_code"], "recipient": row["recipient"],
-            "summary": json.loads(row["summary"]), "createdAt": row["created_at"], "expiresAt": row["expires_at"],
-            "status": row["status"], **({"ack": ack.model_dump()} if ack else {})}
+    with _db(request) as conn:
+        row = _row(conn, "token", token)
+        ack = _ack(row)
+        return {"id": row["id"], "caseCode": row["case_code"], "recipient": row["recipient"],
+                "summary": json.loads(row["summary"]), "createdAt": row["created_at"], "expiresAt": row["expires_at"],
+                "status": row["status"], **({"ack": ack.model_dump()} if ack else {})}
 
 
 @router.post("/partner/handovers/{handover_id}/ack")
-def acknowledge(handover_id: str, body: AckRequest, conn: sqlite3.Connection = Depends(get_db)) -> dict[str, Ack]:
+def acknowledge(handover_id: str, body: AckRequest, request: Request) -> dict[str, Ack]:
     """The partner's acknowledgement (simulated in the prototype). Only one; a second is 409."""
-    by, note = body.by.strip(), body.note.strip()
-    if not by or len(by) > MAX_BY or len(note) > MAX_NOTE:
-        raise HTTPException(422, f"`by` is 1 to {MAX_BY} characters, `note` at most {MAX_NOTE}")
-    row = _row(conn, "id", handover_id)
-    if row["status"] != "waiting":
-        raise HTTPException(409, "This hand-over has already been answered")
-    ack = Ack(at=_iso(_now()), by=by, note=note)
-    conn.execute("UPDATE referral_handover SET status = 'acknowledged', ack_at = ?, ack_by = ?, ack_note = ?"
-                 " WHERE id = ?", (ack.at, ack.by, ack.note, handover_id))
-    return {"ack": ack}
+    with _db(request) as conn:
+        by, note = body.by.strip(), body.note.strip()
+        if not by or len(by) > MAX_BY or len(note) > MAX_NOTE:
+            raise HTTPException(422, f"`by` is 1 to {MAX_BY} characters, `note` at most {MAX_NOTE}")
+        row = _row(conn, "id", handover_id)
+        if row["status"] != "waiting":
+            raise HTTPException(409, "This hand-over has already been answered")
+        ack = Ack(at=_iso(_now()), by=by, note=note)
+        if not conn.execute("UPDATE referral_handover SET status = 'acknowledged', ack_at = ?, ack_by = ?, ack_note = ?"
+                            " WHERE id = ? AND status = 'waiting'", (ack.at, ack.by, ack.note, handover_id)).rowcount:
+            raise HTTPException(409, "This hand-over has already been answered")  # another answer won the race
+        return {"ack": ack}
 
 
 @router.post("/partner/handovers/{handover_id}/not-usable", response_model=NotUsable)
-def not_usable(handover_id: str, body: NotUsableRequest, conn: sqlite3.Connection = Depends(get_db)) -> NotUsable:
+def not_usable(handover_id: str, body: NotUsableRequest, request: Request) -> NotUsable:
     """"Pack not usable" with a reason, instead of an acknowledgement. Only while waiting; otherwise 409."""
-    row = _row(conn, "id", handover_id)
-    if row["status"] != "waiting":
-        raise HTTPException(409, "This hand-over has already been answered")
-    conn.execute("UPDATE referral_handover SET status = 'not_usable', reason = ? WHERE id = ?",
-                 (body.reason, handover_id))
-    return NotUsable(status="not_usable")
+    with _db(request) as conn:
+        row = _row(conn, "id", handover_id)
+        if row["status"] != "waiting":
+            raise HTTPException(409, "This hand-over has already been answered")
+        if not conn.execute("UPDATE referral_handover SET status = 'not_usable', reason = ?"
+                            " WHERE id = ? AND status = 'waiting'", (body.reason, handover_id)).rowcount:
+            raise HTTPException(409, "This hand-over has already been answered")
+        return NotUsable(status="not_usable")
 
 
 @router.post("/outcomes", status_code=201, response_model=OutcomeRow)
-def record_outcome(body: OutcomeRow, conn: sqlite3.Connection = Depends(get_db)) -> OutcomeRow:
+def record_outcome(body: OutcomeRow, request: Request) -> OutcomeRow:
     """Adds one content-free row to the core `outcome` table (FR-10.2): case type, outcome, institution, week."""
-    if body.institution not in INSTITUTIONS or not _WEEK.match(body.week):
-        raise HTTPException(422, "Unknown institution or week")
-    conn.execute("INSERT INTO outcome (case_type, outcome, institution, week) VALUES (?, ?, ?, ?)",
-                 (body.caseType, body.outcome, body.institution, body.week))
-    return body
+    with _db(request) as conn:
+        if body.institution not in INSTITUTIONS or not _WEEK.match(body.week):
+            raise HTTPException(422, "Unknown institution or week")
+        conn.execute("INSERT INTO outcome (case_type, outcome, institution, week) VALUES (?, ?, ?, ?)",
+                     (body.caseType, body.outcome, body.institution, body.week))
+        return body
