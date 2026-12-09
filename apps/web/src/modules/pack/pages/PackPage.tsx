@@ -23,7 +23,8 @@ export default function PackPage() {
     let live = true;
     Promise.all([caseStore.getActiveCase(), caseStore.listEvidence(), caseStore.listRegistry(), caseStore.getExt<PackChoice>('pack')])
       .then(([c, evidence, registry, saved]) => {
-        if (!live || !c) return;
+        if (!live) return;
+        if (!c) return navigate('/app/home', { replace: true }); // no case yet: the hub starts one
         setData({ c, evidence, registry });
         if (saved) setChoice(saved); // coming back from the preview keeps what was chosen
       })
