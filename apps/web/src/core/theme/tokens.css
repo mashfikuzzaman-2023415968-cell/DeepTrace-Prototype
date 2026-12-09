@@ -17,8 +17,8 @@
   --warn-bg: #fbefd5;
   --danger-bg: #fbe9e7;
 
-  --font-display: 'Source Serif 4 Variable', Georgia, serif;
-  --font-ui: 'Inter', system-ui, sans-serif;
+  --font-display: 'Source Serif 4 Variable', 'Noto Serif Bengali', Georgia, serif; /* Bangla words in English mode (the language switch) still get a Bangla face */
+  --font-ui: 'Inter', 'Hind Siliguri', system-ui, sans-serif;
   --leading-body: 1.55;
 
   color-scheme: light;
