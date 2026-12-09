@@ -1,6 +1,71 @@
-import Placeholder from '@/core/shells/Placeholder';
+// /app/threat/safety, B2 (FR-13.2, proposal 6.5): danger first (999, 109), then whether the person lives with the
+// survivor or uses her phone. "Yes" folds the alerting steps away at the end of the plan and makes the exit large.
+import { ShieldCheck } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
+import { getModuleApi } from '@/core/module';
+import { Button, Card, ChoiceChips } from '@/core/ui';
+import { CallButton, LeaveNow, Note, Page } from '../components/bits';
+import type { LegalApi } from '../lib/plan';
+import { useThreat } from '../lib/useThreat';
 
-/** /app/threat/safety: placeholder until phase 2. Replace this file; keep the default export. */
+/** `/app/threat/safety`. */
 export default function ThreatSafetyPage() {
-  return <Placeholder />;
+  const { t } = useTranslation(['threat', 'core']);
+  const navigate = useNavigate();
+  const { data, save } = useThreat();
+  if (!data) return null;
+
+  const legal = getModuleApi<LegalApi>('legal');
+  // Numbers come from the legal directory only; a number missing there is simply not shown.
+  const lines = [
+    { id: 'emergency', label: t('safety.danger') },
+    { id: 'women-children', label: t('safety.women') },
+  ].flatMap((l) => {
+    const n = legal?.service(l.id)?.number;
+    return n ? [{ ...l, n }] : [];
+  });
+  const closeBy = data.ext.closeBy ?? null;
+
+  return (
+    <Page
+      title={t('safety.title')}
+      actions={
+        <>
+          <Button block onClick={() => navigate('/app/threat/accounts')}>{t('core:next')}</Button>
+          <Button block variant="ghost" onClick={() => navigate('/app/threat/prevent')}>{t('core:notNow')}</Button>
+        </>
+      }
+    >
+      <Card className="flex flex-col gap-3 p-4 md:p-5">
+        {lines.map((l) => (
+          <div key={l.id} className="flex flex-col gap-2">
+            <p className="font-ui text-base text-ink">{l.label}</p>
+            <CallButton number={l.n} variant={l.id === 'emergency' ? 'primary' : 'secondary'} />
+          </div>
+        ))}
+      </Card>
+
+      {/* The chips' own label is for screen readers only; the question must be seen. */}
+      <h2 className="font-display text-xl font-semibold leading-snug text-ink">{t('safety.closeQ')}</h2>
+      <ChoiceChips<'yes' | 'no'>
+        label={t('safety.closeQ')}
+        value={closeBy}
+        onChange={(v) => void save({ closeBy: v })}
+        onSkip={() => void save({ closeBy: undefined })}
+        options={[
+          { value: 'yes', label: t('safety.yes') },
+          { value: 'no', label: t('safety.no') },
+        ]}
+      />
+
+      {closeBy === 'yes' && (
+        <div className="flex flex-col gap-3">
+          <Note icon={<ShieldCheck aria-hidden size={22} className="mt-0.5 shrink-0" />}>{t('safety.closeYes')}</Note>
+          <LeaveNow />
+        </div>
+      )}
+      {closeBy === 'no' && <p className="font-ui text-base text-muted">{t('safety.closeNo')}</p>}
+    </Page>
+  );
 }

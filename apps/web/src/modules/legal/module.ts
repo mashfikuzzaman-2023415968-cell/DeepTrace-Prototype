@@ -1,6 +1,6 @@
 import { bus } from '@/core/events';
 import type { ModuleManifest } from '@/core/module';
-import { legalCardTitle } from './lib/data';
+import { legalCardTitle, SERVICES } from './lib/data';
 import { refreshPlan } from './lib/plan';
 import { route } from './lib/route';
 
@@ -23,8 +23,9 @@ const manifest: ModuleManifest = {
   hubTiles: [{ order: 20, route: '/app/plan', icon: 'ListChecks', titleKey: 'hub.title', bodyKey: 'hub.body' }],
   // The seed adds the evidence after the answers, so the plan is rebuilt once everything is in (seal_evidence done).
   demo: { contribute: async () => void (await refreshPlan()) },
-  // Read-only functions for other modules (spec 4.3): the threat module routes with the same engine.
-  api: { route, legalCardTitle },
+  // Read-only functions for other modules (spec 4.3): the threat module routes with the same engine and takes its
+  // phone numbers and sites from the same directory, so no number is ever typed twice.
+  api: { route, legalCardTitle, service: (id: string) => SERVICES.find((s) => s.id === id) },
 };
 
 export default manifest;
