@@ -11,7 +11,7 @@ import { caseStore } from '@/core/store';
 import { BottomActionBar, Button, Card, PageHeader, SimulatedBadge, Skeleton } from '@/core/ui';
 import { BandChip } from '../components/AlertList';
 import { foundWhen } from '../lib/format';
-import { approve, dismiss } from '../lib/monitor';
+import { approve, dismiss, RegistryRejected } from '../lib/monitor';
 
 const DO = ['do1', 'do2', 'do3', 'do4'] as const;
 
@@ -21,6 +21,7 @@ export default function MonitorReviewAlertIdPage() {
   const { alertId = '' } = useParams();
   const navigate = useNavigate();
   const lang = useUi((s) => s.lang);
+  const toast = useUi((s) => s.toast);
   const [alert, setAlert] = useState<MonitoringAlert | null>(null);
   const [done, setDone] = useState<'approved' | 'dismissed' | null>(null);
   const [busy, setBusy] = useState(false);
@@ -44,6 +45,9 @@ export default function MonitorReviewAlertIdPage() {
       if (what === 'approved') await approve(alert.id);
       else await dismiss(alert.id);
       setDone(what);
+    } catch (e) {
+      // Only a refused registry entry is known to have written nothing; any other failure says so honestly.
+      toast(t(e instanceof RegistryRejected ? 'review.failed' : 'review.error'), 'error');
     } finally {
       setBusy(false);
     }

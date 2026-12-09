@@ -1,3 +1,39 @@
 {
-  "placeholder": "Coming in phase 3"
+  "title": "Outcomes across partner institutions",
+  "subtitle": "How cases ended, counted by case type and outcome. No case or person can be identified.",
+  "mock": "Mock data",
+  "kBanner": "Groups under 10 are hidden to protect privacy (k at least 10).",
+  "loading": "Loading the numbers",
+  "failed": "Could not load the numbers. Check that the local server is running.",
+  "retry": "Try again",
+  "numbers": "Totals of the groups shown",
+  "big": {
+    "cases": "cases in the groups shown",
+    "groups": "groups shown",
+    "types": "case types shown"
+  },
+  "byType": "By case type",
+  "byOutcome": "By outcome",
+  "cases": "{{n}} cases",
+  "table": {
+    "title": "Case type × outcome",
+    "type": "Case type",
+    "outcome": "Outcome",
+    "n": "Cases"
+  },
+  "caseType": {
+    "image_online": "Image shared online",
+    "fake_image": "Edited or fake-made image",
+    "threat_to_share": "Threat to share",
+    "money_demand": "Money demand",
+    "helping_someone": "Helping someone else"
+  },
+  "outcome": {
+    "removed": "Removed",
+    "complaint_registered": "Complaint registered",
+    "referred": "Referred",
+    "closed_by_survivor": "Closed by the survivor",
+    "no_response": "No response yet"
+  },
+  "footnote": "Fictional pilot data, September to December 2026, from four made-up institutions. Totals count only the groups shown."
 }

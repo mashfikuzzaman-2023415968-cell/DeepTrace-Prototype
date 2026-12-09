@@ -3,8 +3,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { api } from '@/core/api';
 import type { MonitoringAlert } from '@/core/contracts';
 import { bus } from '@/core/events';
+import { manifests } from '@/core/module';
 import { caseStore, session } from '@/core/store';
-import { approve, dismiss, fetchAlerts, getMode, setPaused, setQuietMode, startWatch, stop } from './monitor';
+import { approve, dismiss, RegistryRejected, fetchAlerts, getMode, setPaused, setQuietMode, startWatch, stop } from './monitor';
 
 const A = 'fa6a856678c84357'; // A_origin of the demo lock file
 const MATCH = 'ba6a856678c84b57'; // two bits from A, as feed_A_match is
@@ -156,6 +157,15 @@ describe('T-MON-APPROVE', () => {
     await dismiss(ALERT.id);
     expect(await snapshot()).toEqual(before);
     expect(((await caseStore.listAlerts())[0] as MonitoringAlert).status).toBe('dismissed');
+  });
+
+  it('when the registry refuses the entry, nothing at all is written and the alert stays pending', async () => {
+    const before = await withAlert();
+    const registry = manifests.find((m) => m.id === 'registry')!.api as { validateEntry: () => string[] };
+    vi.spyOn(registry, 'validateEntry').mockReturnValue(['url']);
+    await expect(approve(ALERT.id)).rejects.toBeInstanceOf(RegistryRejected);
+    expect(await snapshot()).toEqual(before);
+    expect((await caseStore.listAlerts())[0].status).toBe('pending_review');
   });
 
   it('a post already in the case never comes back as an alert', async () => {

@@ -2,9 +2,10 @@
 // Off by default. Only pHashes go to the server. A potential match is added to the case only on the survivor's tap
 // (rule R16), and stopping deletes the server's watchlist but never any sealed evidence.
 import { api } from '@/core/api';
-import type { DistNode, LinkWatchResult, MonitoringAlert, MonitoringSettings, Platform } from '@/core/contracts';
+import type { DistNode, LinkWatchResult, MonitoringAlert, MonitoringSettings, Platform, RegistryEntry } from '@/core/contracts';
 import { bus } from '@/core/events';
 import { hamming, HAMMING_POSSIBLE } from '@/core/hash';
+import { getModuleApi } from '@/core/module';
 import { caseStore } from '@/core/store';
 
 /** The three modes of proposal 6.7. Manual is the default. */
@@ -140,23 +141,39 @@ async function pending(alertId: string): Promise<MonitoringAlert> {
   return a;
 }
 
+/** The registry module's read-only api, as far as approve uses it. */
+type RegistryApi = { validateEntry(e: Omit<RegistryEntry, 'id' | 'caseId'>): string[] };
+
+/** Thrown when the registry refuses the entry a match would create; nothing has been written. */
+export class RegistryRejected extends Error {
+  readonly errors: string[];
+  constructor(errors: string[]) {
+    super(`registry refused the entry: ${errors.join(', ')}`);
+    this.errors = errors;
+  }
+}
+
 /**
- * "Add to my case" (rule R16), only ever called from the survivor's tap. Writes, in this order:
+ * "Add to my case" (rule R16), only ever called from the survivor's tap. First the registry checks the entry (throws
+ * `RegistryRejected`, writing nothing, if it refuses). Then it writes, in this order:
  * the alert as approved (so the plan rebuilt by `evidence:sealed` no longer asks for a review), a link-only evidence
  * item (no picture), a registry entry labelled Observed, a map node and a Matching copy edge, and custody
  * `match_approved`. Then announces `alert:approved`. Returns the new evidence id.
  */
 export async function approve(alertId: string): Promise<string> {
   const a = await pending(alertId);
-  await caseStore.upsertAlert({ ...a, status: 'approved' });
   const platform = platformOf(a.url);
+  // The registry's own guard runs before anything is written: if it refuses the entry, none of the five items is
+  // written and the alert stays pending (all or nothing).
+  const draft: Omit<RegistryEntry, 'id' | 'caseId'> = { postUrl: a.url, platform, observedAt: a.foundAt, incident: 'distribution', label: 'observed', evidenceIds: [], includeIn: ['pcsw'] };
+  const errors = getModuleApi<RegistryApi>('registry')?.validateEntry(draft) ?? [];
+  if (errors.length > 0) throw new RegistryRejected(errors);
+  await caseStore.upsertAlert({ ...a, status: 'approved' });
   const ev = await caseStore.addEvidence({
     kind: 'link', phash: a.phash, nsfw: 'not_run', source: 'monitoring',
     context: { url: a.url, platform, firstSeenAt: a.foundAt },
   });
-  const reg = await caseStore.upsertRegistry({
-    postUrl: a.url, platform, observedAt: a.foundAt, incident: 'distribution', label: 'observed', evidenceIds: [ev.id], includeIn: ['pcsw'],
-  });
+  const reg = await caseStore.upsertRegistry({ ...draft, evidenceIds: [ev.id] });
   const anchor = await anchorFor(a.phash);
   const node: DistNode = {
     id: crypto.randomUUID(), caseId: a.caseId, kind: 'post', platform, label: labelOf(a.url), url: a.url,
