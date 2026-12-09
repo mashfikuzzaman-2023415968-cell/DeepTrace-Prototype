@@ -5,12 +5,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useUi } from '@/core/state/ui';
-import { Button, Card, EmptyState, Skeleton, StatusBadge, type BadgeTone } from '@/core/ui';
+import { Button, Card, EmptyState, Skeleton, StatusBadge } from '@/core/ui';
 import { PartnerHeader } from '../components/PartnerHeader';
-import { inbox, type InboxItem, type PartnerStatus } from '../lib/partner';
+import { inbox, STATUS_TONE, type InboxItem } from '../lib/partner';
 import { when } from '../lib/when';
-
-const TONE: Record<PartnerStatus, BadgeTone> = { waiting: 'info', acknowledged: 'success', not_usable: 'warn', expired: 'neutral' };
 
 /** `/partner`. */
 export default function PartnerPage() {
@@ -44,7 +42,7 @@ export default function PartnerPage() {
                     <p className="font-ui text-sm text-muted">{t('inbox.code')}</p>
                     <p className="break-all font-mono text-lg font-semibold text-ink">{it.caseCode}</p>
                   </div>
-                  <StatusBadge tone={TONE[it.status]}>{t(`pstatus.${it.status}`)}</StatusBadge>
+                  <StatusBadge tone={STATUS_TONE[it.status]}>{t(`pstatus.${it.status}`)}</StatusBadge>
                 </div>
                 <p className="font-ui text-base text-ink">{t('view.for', { recipient: t(`recipient.${it.recipient}`) })}</p>
                 <div className="flex flex-col font-ui text-sm text-muted">

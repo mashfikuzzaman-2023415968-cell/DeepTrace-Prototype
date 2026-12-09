@@ -214,3 +214,11 @@ def test_concurrent_requests_never_fail(client):
     with ThreadPoolExecutor(max_workers=8) as pool:
         codes = list(pool.map(poll, range(80)))
     assert set(codes) == {200}
+
+
+def test_expired_summary_text_is_emptied(client, app, later):
+    h = create(client, expiresInHours=24)
+    later(25)
+    assert client.get(f"/api/referral/handovers/{h['id']}").status_code == 410  # still 410, not 404
+    (row,) = rows(app)
+    assert row["summary"] == "{}" and "sha256" not in row["summary"]

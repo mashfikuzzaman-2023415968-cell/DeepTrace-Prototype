@@ -3,6 +3,7 @@
 // vault: everything comes from the referral API.
 import { api, type ApiResult } from '@/core/api';
 import type { Handover, OutcomeRow, PackSummary } from '@/core/contracts';
+import type { BadgeTone } from '@/core/ui';
 import type { Recipient } from './handover';
 
 /** Where a hand-over stands, as the partner sees it. */
@@ -18,6 +19,9 @@ export interface PartnerHandover {
   id: string; caseCode: string; recipient: Recipient; summary: PackSummary; createdAt: string; expiresAt: string;
   status: Exclude<PartnerStatus, 'expired'>; ack?: NonNullable<Handover['ack']>;
 }
+
+/** The badge tone of each partner status. */
+export const STATUS_TONE: Record<PartnerStatus, BadgeTone> = { waiting: 'info', acknowledged: 'success', not_usable: 'warn', expired: 'neutral' };
 
 /** Why a partner call failed: expired (410), gone (404: never made, or withdrawn), already answered (409), or else. */
 export type PartnerFail = 'expired' | 'gone' | 'answered' | 'offline';
@@ -61,9 +65,9 @@ export function byToken(token: string): Promise<PartnerResult<PartnerHandover>> 
   return call(() => api.get<PartnerHandover>(`/referral/partner/handovers/by-token/${encodeURIComponent(token)}`));
 }
 
-/** `POST …/{id}/ack {by, note}`: by is a first name or role only. A second answer is 409 ("answered"). */
+/** `POST …/{id}/ack {by, note}` (the server trims both): by is a first name or role only. A second answer is 409 ("answered"). */
 export function acknowledge(id: string, by: string, note: string): Promise<PartnerResult<{ ack: NonNullable<Handover['ack']> }>> {
-  return call(() => api.post(`/referral/partner/handovers/${encodeURIComponent(id)}/ack`, { by: by.trim(), note: note.trim() }));
+  return call(() => api.post(`/referral/partner/handovers/${encodeURIComponent(id)}/ack`, { by, note }));
 }
 
 /** `POST …/{id}/not-usable {reason}` (proposal 10.6). */

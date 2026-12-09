@@ -2,7 +2,7 @@
 // reads in plain words what they will and will NOT receive, picks how long the link may open, and agrees. Nothing is
 // pre-selected and nothing is sent before Send. Below the form: every hand-over sent, each with its live status.
 import { Ban, Check } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import type { Handover, PackSummary } from '@/core/contracts';
@@ -15,56 +15,45 @@ import {
 } from '../lib/handover';
 import { useChildStop } from '../lib/useChildStop';
 
-/** "They will receive": each line only when the summary holds it. */
-function ReceiveList({ summary }: { summary: PackSummary }) {
-  const { t } = useTranslation('partner');
-  const lang = useUi((s) => s.lang);
-  const f = summaryFacts(summary);
-  const n = (k: number) => num(k, lang);
-  const lines = [
-    t('receive.code', { code: summary.caseCode }),
-    ...(summary.situations.length ? [`${t('receive.situations')}: ${summary.situations.map((s) => t(`situation.${s}`)).join(', ')}`] : []),
-    ...(f.fingerprints ? [t('receive.fingerprints', { count: f.fingerprints, n: n(f.fingerprints) })] : []),
-    ...(f.links ? [t('receive.links', { count: f.links, n: n(f.links) })] : []),
-    ...(f.accounts ? [t('receive.accounts', { count: f.accounts, n: n(f.accounts) })] : []),
-    ...(f.rules ? [t('receive.rules', { count: f.rules, n: n(f.rules) })] : []),
-    ...(f.notes ? [t('receive.notes', { count: f.notes, n: n(f.notes) })] : []),
-  ];
+/** One of the two consent lists: a title and its lines, each with the list's icon. */
+function FactList({ title, lines, icon, testId }: { title: string; lines: string[]; icon: ReactNode; testId: string }) {
   return (
-    <Card className="flex flex-col gap-3" data-testid="will-receive">
-      <h2 className="font-display text-lg font-semibold text-ink">{t('receive.title')}</h2>
+    <Card className="flex flex-col gap-3" data-testid={testId}>
+      <h2 className="font-display text-lg font-semibold text-ink">{title}</h2>
       <ul className="flex flex-col gap-2">
-        {lines.map((l) => (
-          <li key={l} className="flex items-start gap-2 font-ui text-base text-ink">
-            <Check size={18} aria-hidden className="mt-0.5 shrink-0 text-primary" />{l}
-          </li>
-        ))}
+        {lines.map((l) => <li key={l} className="flex items-start gap-2 font-ui text-base text-ink">{icon}{l}</li>)}
       </ul>
     </Card>
   );
 }
 
-/** "They will NOT receive". */
-function NotReceiveList() {
+const COUNTED = ['fingerprints', 'links', 'accounts', 'rules', 'notes'] as const;
+const NOT_RECEIVED = ['pictures', 'pin', 'name', 'location', 'other'] as const;
+
+/** "They will receive" (each line only when the summary holds it) and "They will NOT receive". */
+function ConsentLists({ summary }: { summary: PackSummary }) {
   const { t } = useTranslation('partner');
+  const lang = useUi((s) => s.lang);
+  const f = summaryFacts(summary);
+  const receive = [
+    t('receive.code', { code: summary.caseCode }),
+    ...(summary.situations.length ? [`${t('receive.situations')}: ${summary.situations.map((s) => t(`situation.${s}`)).join(', ')}`] : []),
+    ...COUNTED.filter((k) => f[k]).map((k) => t(`receive.${k}`, { count: f[k], n: num(f[k], lang) })),
+  ];
   return (
-    <Card className="flex flex-col gap-3" data-testid="will-not-receive">
-      <h2 className="font-display text-lg font-semibold text-ink">{t('notReceive.title')}</h2>
-      <ul className="flex flex-col gap-2">
-        {(['pictures', 'pin', 'name', 'location', 'other'] as const).map((k) => (
-          <li key={k} className="flex items-start gap-2 font-ui text-base text-ink">
-            <Ban size={18} aria-hidden className="mt-0.5 shrink-0 text-danger" />{t(`notReceive.${k}`)}
-          </li>
-        ))}
-      </ul>
-    </Card>
+    <div className="grid gap-4 md:grid-cols-2">
+      <FactList title={t('receive.title')} lines={receive} testId="will-receive"
+        icon={<Check size={18} aria-hidden className="mt-0.5 shrink-0 text-primary" />} />
+      <FactList title={t('notReceive.title')} lines={NOT_RECEIVED.map((k) => t(`notReceive.${k}`))} testId="will-not-receive"
+        icon={<Ban size={18} aria-hidden className="mt-0.5 shrink-0 text-danger" />} />
+    </div>
   );
 }
 
 /** `/app/handover`. */
 export default function HandoverPage() {
   useChildStop();
-  const { t } = useTranslation(['partner', 'core']);
+  const { t } = useTranslation('partner');
   const navigate = useNavigate();
   const toast = useUi((s) => s.toast);
   const lang = useUi((s) => s.lang);
@@ -95,23 +84,25 @@ export default function HandoverPage() {
     return () => { live = false; };
   }, [recipient]);
 
+  const clearForm = () => { setRecipient(null); setBuilt(null); setHours(null); setConsent(false); };
   const reset = () => {
-    setRecipient(null); setBuilt(null); setHours(null); setConsent(false);
+    clearForm();
     top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const ready = !!recipient && !!hours && consent && summary !== null && summary !== 'failed' && !sending;
+  // Everything Send needs, or null while something is missing (consent included).
+  const sendable = recipient && hours && consent && summary && summary !== 'failed' && !sending ? { recipient, hours, summary } : null;
   const onSend = async () => {
-    if (!ready || !recipient || !hours || !summary || summary === 'failed') return;
+    if (!sendable) return;
     setSending(true);
-    const r = await send(recipient, summary, hours).catch(() => ({ ok: false as const, reason: 'offline' as const }));
+    const r = await send(sendable.recipient, sendable.summary, sendable.hours).catch(() => ({ ok: false as const, reason: 'offline' as const }));
     setSending(false);
     if (!r.ok) {
       if (r.reason !== 'child') toast(t(`error.${r.reason}`), 'error');
       return;
     }
     setSent((s) => (s && s !== 'failed' ? { ...s, list: [r.handover, ...s.list] } : s));
-    setRecipient(null); setBuilt(null); setHours(null); setConsent(false);
+    clearForm();
   };
 
   const recipientLabel = recipient ? t(`recipient.${recipient}`) : '';
@@ -139,10 +130,7 @@ export default function HandoverPage() {
             {summary === 'failed' ? (
               <p role="alert" className="font-ui text-base text-danger">{t('handover.noCase')}</p>
             ) : summary ? (
-              <div className="grid gap-4 md:grid-cols-2">
-                <ReceiveList summary={summary} />
-                <NotReceiveList />
-              </div>
+              <ConsentLists summary={summary} />
             ) : (
               <Skeleton className="h-40 w-full" />
             )}
@@ -179,7 +167,7 @@ export default function HandoverPage() {
       {recipient && (
         <BottomActionBar>
           <div className="mx-auto flex max-w-app flex-col gap-2 pb-3">
-            <Button block disabled={!ready} onClick={() => void onSend()}>{sending ? t('sending') : t('send')}</Button>
+            <Button block disabled={!sendable} onClick={() => void onSend()}>{sending ? t('sending') : t('send')}</Button>
             <Button block variant="ghost" onClick={reset}>{t('notNow')}</Button>
           </div>
         </BottomActionBar>

@@ -2,7 +2,7 @@
 // the answer cannot change), the partner's acknowledgement (first name or role only, Simulated), "Simulate no reply"
 // with the next best route, and Withdraw, which says plainly what cannot be recalled.
 import { CheckCircle2, Clock, Copy } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import type { Handover } from '@/core/contracts';
@@ -20,20 +20,22 @@ function useLiveStatus(initial: Handover, withdrawn: boolean) {
   const [h, setH] = useState(initial);
   const [status, setStatus] = useState<LiveStatus>(() =>
     withdrawn ? 'withdrawn' : initial.ack ? 'acknowledged' : Date.parse(initial.expiresAt) <= Date.now() ? 'expired' : 'waiting');
+  const latest = useRef(initial); // the hand-over as last saved, read by the poller without restarting it
+  const final = isFinal(status);
   useEffect(() => {
-    if (isFinal(status)) return;
+    if (final) return;
     let live = true;
     const tick = () => {
       if (document.visibilityState !== 'visible') return; // a hidden tab asks nothing
-      checkStatus(h)
-        .then((r) => { if (live) { setH(r.handover); setStatus(r.status); } })
+      checkStatus(latest.current)
+        .then((r) => { if (live) { latest.current = r.handover; setH(r.handover); setStatus(r.status); } })
         .catch(() => {}); // locked meanwhile: the shell shows the PIN screen
     };
     tick();
     const id = setInterval(tick, POLL_MS);
     document.addEventListener('visibilitychange', tick);
     return () => { live = false; clearInterval(id); document.removeEventListener('visibilitychange', tick); };
-  }, [status, h]);
+  }, [final]); // set up once, stopped once: a waiting/offline flip does not restart it
   return { h, status, setStatus };
 }
 
@@ -41,7 +43,7 @@ function useLiveStatus(initial: Handover, withdrawn: boolean) {
 export function HandoverCard({ handover, withdrawn, onSendOther }: {
   handover: Handover; withdrawn: boolean; onSendOther: () => void;
 }) {
-  const { t } = useTranslation(['partner', 'core']);
+  const { t } = useTranslation('partner');
   const lang = useUi((s) => s.lang);
   const toast = useUi((s) => s.toast);
   const { h, status, setStatus } = useLiveStatus(handover, withdrawn);

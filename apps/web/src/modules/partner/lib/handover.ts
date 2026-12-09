@@ -19,7 +19,7 @@ export type ExpiryHours = (typeof EXPIRY_HOURS)[number];
 export const POLL_MS = 4_000;
 
 /** What the partner module keeps on the case: when each withdrawn hand-over was withdrawn. */
-export interface PartnerExt { withdrawn: Record<string, string> }
+interface PartnerExt { withdrawn: Record<string, string> }
 
 /** The lawyer pack for NLASO (legal aid); the PCSW pack for the others. */
 export function variantFor(r: Recipient): PackVariant {
@@ -29,7 +29,7 @@ export function variantFor(r: Recipient): PackVariant {
 /** The partner module's part of the active case (an empty one if nothing is stored yet). */
 export async function readExt(): Promise<PartnerExt> {
   const ext = await caseStore.getExt<Partial<PartnerExt>>('partner');
-  return { withdrawn: { ...(ext?.withdrawn ?? {}) } };
+  return { withdrawn: ext?.withdrawn ?? {} };
 }
 
 /**
@@ -44,7 +44,7 @@ export async function summaryFor(r: Recipient): Promise<PackSummary> {
 }
 
 /** The counts the consent screen turns into plain words. */
-export interface SummaryFacts { fingerprints: number; links: number; accounts: number; rules: number; notes: number }
+interface SummaryFacts { fingerprints: number; links: number; accounts: number; rules: number; notes: number }
 
 /** Counts what a summary holds, so "They will receive" can say it in plain words. */
 export function summaryFacts(s: PackSummary): SummaryFacts {

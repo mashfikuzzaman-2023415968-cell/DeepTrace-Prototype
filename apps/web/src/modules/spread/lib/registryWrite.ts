@@ -5,7 +5,7 @@ import { getModuleApi } from '@/core/module';
 import { caseStore } from '@/core/store';
 
 /** What spread hands to the store: an entry without the ids the store assigns. */
-export type RegistryDraft = Omit<RegistryEntry, 'caseId' | 'id'> & { id?: string };
+type RegistryDraft = Omit<RegistryEntry, 'caseId' | 'id'> & { id?: string };
 type RegistryApi = { validateEntry: (e: Record<string, unknown>) => unknown[] };
 
 /**

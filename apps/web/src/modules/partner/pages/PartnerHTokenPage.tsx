@@ -11,11 +11,12 @@ import { useUi } from '@/core/state/ui';
 import { Button, Card, ChoiceChips, EvidenceLabel, Field, num, SimulatedBadge, Skeleton, StatusBadge, TextArea, TextInput } from '@/core/ui';
 import { PartnerHeader } from '../components/PartnerHeader';
 import {
-  acknowledge, byToken, institutionFor, isoWeek, MAX_BY, MAX_NOTE, NOT_USABLE_REASONS, notUsable, OUTCOMES, recordOutcome,
+  acknowledge, byToken, institutionFor, STATUS_TONE, isoWeek, MAX_BY, MAX_NOTE, NOT_USABLE_REASONS, notUsable, OUTCOMES, recordOutcome,
   webLink, type NotUsableReason, type PartnerFail, type PartnerHandover,
 } from '../lib/partner';
 import { when } from '../lib/when';
 
+const PAGE = 'mx-auto flex max-w-site flex-col gap-6 px-4 pb-10 pt-6';
 const SITUATIONS: Situation[] = ['image_online', 'fake_image', 'threat_to_share', 'money_demand', 'helping_someone'];
 
 /** A titled light card on the dark page. */
@@ -101,7 +102,7 @@ function Answer({ h, onAnswered }: { h: PartnerHandover; onAnswered: (next: Part
   const [reason, setReason] = useState<NotUsableReason | null>(null);
   const [showReasons, setShowReasons] = useState(false);
 
-  const failed = (why: PartnerFail) => toast(t(why === 'answered' ? 'view.answered' : why === 'offline' ? 'failed' : `view.${why}`), 'error');
+  const failed = (why: PartnerFail) => toast(t(why === 'offline' ? 'failed' : `view.${why}`), 'error');
 
   const onAck = async () => {
     const name = by.trim();
@@ -225,27 +226,26 @@ export default function PartnerHTokenPage() {
   );
 
   if (!state) {
-    return <main className="mx-auto flex max-w-site flex-col gap-6 px-4 pb-10 pt-6">{back}<Skeleton className="h-64 w-full" /></main>;
+    return <main className={PAGE}>{back}<Skeleton className="h-64 w-full" /></main>;
   }
   if (typeof state === 'string') {
-    const msg = state === 'expired' ? 'view.expired' : state === 'gone' ? 'view.gone' : 'view.offline';
     return (
-      <main className="mx-auto flex max-w-site flex-col gap-6 px-4 pb-10 pt-6">
+      <main className={PAGE}>
         {back}
         <PartnerHeader title={t('inbox.title')} />
-        <Card><p role="alert" className="font-ui text-base text-ink">{t(msg)}</p></Card>
+        <Card><p role="alert" className="font-ui text-base text-ink">{t(`view.${state}`)}</p></Card>
       </main>
     );
   }
   const h = state;
   return (
-    <main className="mx-auto flex max-w-site flex-col gap-6 px-4 pb-10 pt-6" data-testid="partner-handover">
+    <main className={PAGE} data-testid="partner-handover">
       {back}
       <PartnerHeader title={t('view.title', { code: h.caseCode })} intro={t('view.for', { recipient: t(`recipient.${h.recipient}`) })} />
       <div className="flex flex-wrap gap-2 font-ui text-sm text-night-muted">
         <span>{t('inbox.received', { date: when(h.createdAt, lang) })}</span><span aria-hidden>·</span>
         <span>{t('inbox.expires', { date: when(h.expiresAt, lang) })}</span>
-        <StatusBadge tone={h.status === 'waiting' ? 'info' : h.status === 'acknowledged' ? 'success' : 'warn'}>{t(`pstatus.${h.status}`)}</StatusBadge>
+        <StatusBadge tone={STATUS_TONE[h.status]}>{t(`pstatus.${h.status}`)}</StatusBadge>
       </div>
       <p className="rounded-input border border-night-muted px-3 py-2 font-ui text-base text-paper">{t('view.noImages')}</p>
       <SummaryView s={h.summary} />
