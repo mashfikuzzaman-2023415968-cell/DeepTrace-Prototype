@@ -39,34 +39,41 @@ function fail(status?: number): PartnerFail {
   return status === 410 ? 'expired' : status === 404 ? 'gone' : status === 409 ? 'answered' : 'offline';
 }
 
-async function call<T>(p: Promise<ApiResult<T>>): Promise<PartnerResult<T>> {
-  const r = await p;
+/** Runs one API call. core/api throws (before sending) for a body with image data or over 64 KB: that is a failure
+ *  too, never a stuck button. */
+async function call<T>(send: () => Promise<ApiResult<T>>): Promise<PartnerResult<T>> {
+  let r: ApiResult<T>;
+  try {
+    r = await send();
+  } catch {
+    return { ok: false, reason: 'offline' };
+  }
   return r.ok ? { ok: true, data: r.data } : { ok: false, reason: fail(r.status) };
 }
 
 /** `GET /api/referral/partner/inbox`. */
 export function inbox(): Promise<PartnerResult<InboxItem[]>> {
-  return call(api.get<InboxItem[]>('/referral/partner/inbox'));
+  return call(() => api.get<InboxItem[]>('/referral/partner/inbox'));
 }
 
 /** `GET /api/referral/partner/handovers/by-token/{token}`. */
 export function byToken(token: string): Promise<PartnerResult<PartnerHandover>> {
-  return call(api.get<PartnerHandover>(`/referral/partner/handovers/by-token/${encodeURIComponent(token)}`));
+  return call(() => api.get<PartnerHandover>(`/referral/partner/handovers/by-token/${encodeURIComponent(token)}`));
 }
 
 /** `POST …/{id}/ack {by, note}`: by is a first name or role only. A second answer is 409 ("answered"). */
 export function acknowledge(id: string, by: string, note: string): Promise<PartnerResult<{ ack: NonNullable<Handover['ack']> }>> {
-  return call(api.post(`/referral/partner/handovers/${encodeURIComponent(id)}/ack`, { by: by.trim(), note: note.trim() }));
+  return call(() => api.post(`/referral/partner/handovers/${encodeURIComponent(id)}/ack`, { by: by.trim(), note: note.trim() }));
 }
 
 /** `POST …/{id}/not-usable {reason}` (proposal 10.6). */
 export function notUsable(id: string, reason: NotUsableReason): Promise<PartnerResult<{ status: 'not_usable' }>> {
-  return call(api.post(`/referral/partner/handovers/${encodeURIComponent(id)}/not-usable`, { reason }));
+  return call(() => api.post(`/referral/partner/handovers/${encodeURIComponent(id)}/not-usable`, { reason }));
 }
 
 /** `POST /api/referral/outcomes` with one content-free row. */
 export function recordOutcome(row: OutcomeRow): Promise<PartnerResult<OutcomeRow>> {
-  return call(api.post<OutcomeRow>('/referral/outcomes', row));
+  return call(() => api.post<OutcomeRow>('/referral/outcomes', row));
 }
 
 /** The fictional institution code of a recipient, as in the seeded outcome rows (apps/api core/outcomes.py). */
@@ -74,9 +81,10 @@ export function institutionFor(r: Recipient): string {
   return { pcsw: 'demo-police-desk', nlaso: 'demo-legal-aid', university_committee: 'demo-university', ngo: 'demo-ngo' }[r];
 }
 
-/** The ISO week of a date, as "2026-W50" (weeks start on Monday; week 1 holds the year's first Thursday). */
+/** The ISO week of a date's local day, as "2026-W50" (weeks start on Monday; week 1 holds the year's first
+ *  Thursday). Local, so a Monday morning in Dhaka (UTC+6) is not counted in the week before. */
 export function isoWeek(d: Date): string {
-  const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
   t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7)); // the Thursday of this week decides the year
   const yearStart = Date.UTC(t.getUTCFullYear(), 0, 1);
   const week = Math.ceil(((t.getTime() - yearStart) / 86_400_000 + 1) / 7);

@@ -6,7 +6,7 @@ import { api, type ApiResult } from '@/core/api';
 import { useUi } from '@/core/state/ui';
 import { buildPackSummary, caseStore, session } from '@/core/store';
 import { checkStatus, readExt, send, summaryFacts, summaryFor, variantFor, withdraw } from './handover';
-import { institutionFor, isoWeek } from './partner';
+import { acknowledge, institutionFor, isoWeek } from './partner';
 
 const CREATED = { id: 'id-1', token: 'tok-1', expiresAt: '2026-12-13T10:00:00.000Z' };
 const ok = <T,>(data: T, status = 200) => ({ ok: true, status, data }) as ApiResult<never>;
@@ -119,6 +119,16 @@ describe('outcome row helpers', () => {
     expect(isoWeek(new Date('2026-01-01T12:00:00Z'))).toBe('2026-W01');
     expect(isoWeek(new Date('2027-01-01T12:00:00Z'))).toBe('2026-W53');
     expect(isoWeek(new Date('2024-12-30T12:00:00Z'))).toBe('2025-W01');
+  });
+
+  it('uses the local day, so a Monday just after midnight is its own week', () => {
+    expect(isoWeek(new Date(2026, 11, 14, 0, 30))).toBe('2026-W51'); // Monday 14 Dec 2026, 00:30 local
+    expect(isoWeek(new Date(2026, 11, 13, 23, 30))).toBe('2026-W50');
+  });
+
+  it('a partner call that core/api refuses (it throws for image data) fails, without throwing', async () => {
+    vi.spyOn(api, 'post').mockImplementation(() => { throw new Error('image data'); });
+    expect(await acknowledge('id', 'Caseworker', 'data:image/png;base64,iVBORw0KGgo=')).toEqual({ ok: false, reason: 'offline' });
   });
 
   it('maps each recipient to its fictional institution code', () => {
