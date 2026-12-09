@@ -71,7 +71,7 @@ export default function SpreadLinkPage() {
   const findMore = () => run('related', async () => {
     const r = await findRelated();
     if (r.ok) {
-      setRelated({ tone: 'ok', text: r.added.length ? t('link.relatedAdded', { count: r.added.length }) : t('link.relatedNone') });
+      setRelated({ tone: 'ok', text: r.added.length ? t('link.relatedAdded', { count: r.added.length, n: num(r.added.length, lang) }) : t('link.relatedNone') });
       await refresh();
     } else {
       setRelated({ tone: 'error', text: t(`link.${r.reason}`) });
