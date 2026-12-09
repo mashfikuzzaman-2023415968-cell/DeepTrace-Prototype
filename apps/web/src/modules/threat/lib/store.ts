@@ -80,8 +80,10 @@ type RegistryApi = { validateEntry: (draft: Omit<RegistryEntry, 'id' | 'caseId'>
 
 /** Thrown when the registry's guard refuses an entry; nothing is saved. */
 export class RegistryRefused extends Error {
-  constructor(readonly errors: string[]) {
+  readonly errors: string[];
+  constructor(errors: string[]) {
     super(`registry refused: ${errors.join(', ')}`);
+    this.errors = errors;
   }
 }
 
