@@ -1,3 +1,89 @@
 {
-  "placeholder": "Coming in phase 3"
+  "title": "Demo launcher",
+  "subtitle": "Fictional scenarios for the presentation. Every person and post here is made up.",
+  "beats": {
+    "title": "Seven beats · about 15 seconds each",
+    "keys": "Keys 1 to 7 start a beat.",
+    "then": "then"
+  },
+  "beat": {
+    "1": {
+      "show": "Notes landing, Exit, return, unlock",
+      "point": "Safe on a shared phone"
+    },
+    "2": {
+      "show": "Seal a threatening message; the account entry as Survivor-reported",
+      "point": "Help before publication"
+    },
+    "3": {
+      "show": "Paste the three links, find related, the map grows",
+      "point": "A map of the spread, nothing crawled"
+    },
+    "4": {
+      "show": "\"No indicators found\" and what it does not mean",
+      "point": "Signals, not verdicts"
+    },
+    "5": {
+      "show": "The no-mediation banner, then the s.40 route",
+      "point": "Never mediation; a way past a refusing police station"
+    },
+    "6": {
+      "show": "Scroll to the blank s.65B(4) page",
+      "point": "Court-oriented, honest"
+    },
+    "7": {
+      "show": "Simulated partner reply; the monitoring alert; approve; the map updates",
+      "point": "It does not end at the first takedown"
+    }
+  },
+  "scenarios": {
+    "title": "Scenarios",
+    "opens": "Opens at",
+    "load": "Load",
+    "loading": "Loading…",
+    "failed": "Could not load this scenario. Reset the demo, then try again.",
+    "persona": "{{name}}, {{age}} years"
+  },
+  "s": {
+    "s1-fake-page": {
+      "story": "A fake page used her photo; classmates shared it.",
+      "show": "Signals, plan, pack and monitoring."
+    },
+    "s2-threat-shared-phone": {
+      "story": "An ex-partner threatens to share photos; the phone is shared at home.",
+      "show": "The neutral Notes screen and Exit."
+    },
+    "s3-minor-sextortion": {
+      "story": "A 17-year-old is asked for money. Nothing is stored.",
+      "show": "The child path."
+    },
+    "s4-male-sextortion": {
+      "story": "Money demand; he has already paid once.",
+      "show": "The money-demand path."
+    },
+    "s5-police-refuse": {
+      "story": "Edited photos on Telegram; the police desk refused; a caseworker helps.",
+      "show": "The spread map and the s.40 route."
+    },
+    "s6-university": {
+      "story": "A photo shared in a campus group.",
+      "show": "The university committee step."
+    }
+  },
+  "reset": {
+    "button": "Reset demo",
+    "title": "Reset the demo?",
+    "body": "This wipes the demo case stored in this browser. Load a scenario again afterwards.",
+    "pin": "Demo PIN:",
+    "confirm": "Wipe and reset",
+    "done": "Demo reset. Nothing is stored in this browser now."
+  },
+  "check": {
+    "title": "Presenter checklist",
+    "build": "Run the offline build (npm run demo) and open it on localhost.",
+    "ribbon": "The \"Prototype · fictional data\" ribbon is visible on app screens.",
+    "network": "The network panel shows only localhost.",
+    "zoom": "Chrome at 1440 px wide, zoom 110 percent.",
+    "video": "The backup video is on the laptop and on both USB sticks."
+  }
 }
