@@ -10,7 +10,7 @@ if (!out) throw new Error('usage: capture_screens.mjs <outDir>');
 const BASE = 'http://localhost:5173';
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
 await page.goto(`${BASE}/app`);
 await page.evaluate(() => localStorage.setItem('dt.lang', 'bn'));
 await page.reload();
@@ -39,7 +39,7 @@ for (const [step, path] of SCREENS) {
   // Client-side navigation keeps the vault unlocked (a full load would lock it again).
   await page.evaluate((p) => { history.pushState(null, '', p); dispatchEvent(new PopStateEvent('popstate')); }, path);
   await page.getByRole('heading', { level: 1 }).first().waitFor({ timeout: 20_000 });
-  await page.waitForTimeout(1500); // let entrance motion and lazy chunks settle
+  await page.waitForLoadState('networkidle'); // lazy chunks and fonts loaded; reduced motion means no entrance animation
   await page.screenshot({ path: `${out}/${step}.png` });
   console.log(step, path);
 }

@@ -137,8 +137,8 @@ test('S6: committee route, hand-over to the committee, a monitoring match added 
   const groups = dash.locator('[data-group]');
   await expect(groups.first()).toBeVisible();
   await expect(dash.locator('[data-group="money_demand:closed_by_survivor"]')).toHaveCount(0);
-  for (const n of await groups.locator('td:last-child').allTextContents()) {
-    expect(Number(n.replace(/[০-৯]/g, (d) => String('০১২৩৪৫৬৭৮৯'.indexOf(d))))).toBeGreaterThanOrEqual(10);
+  for (const n of await groups.evaluateAll((rows) => rows.map((r) => Number(r.getAttribute('data-count'))))) {
+    expect(n).toBeGreaterThanOrEqual(10); // the raw count, whatever digits the page shows
   }
   await assertNoHorizontalScroll(dash);
   checkPartner();

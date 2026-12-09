@@ -84,7 +84,7 @@ export default function DashboardPage() {
               </thead>
               <tbody>
                 {rows.map((r) => (
-                  <tr key={`${r.caseType}-${r.outcome}`} data-group={`${r.caseType}:${r.outcome}`} className="border-b border-line">
+                  <tr key={`${r.caseType}-${r.outcome}`} data-group={`${r.caseType}:${r.outcome}`} data-count={r.n} className="border-b border-line">
                     <td className="py-2 pr-3">{caseType(r.caseType)}</td>
                     <td className="py-2 pr-3">{outcome(r.outcome)}</td>
                     <td className="py-2 text-right font-ui font-semibold">{num(r.n, lang)}</td>
