@@ -89,7 +89,8 @@
     "dismissedBody": "Nothing was saved.",
     "toMap": "See the map",
     "toPlan": "Your plan",
-    "back": "Back to monitoring"
+    "back": "Back to monitoring",
+    "failed": "Could not add it now. Nothing was saved."
   },
   "links": {
     "title": "Link watch",

@@ -21,6 +21,7 @@ export default function MonitorReviewAlertIdPage() {
   const { alertId = '' } = useParams();
   const navigate = useNavigate();
   const lang = useUi((s) => s.lang);
+  const toast = useUi((s) => s.toast);
   const [alert, setAlert] = useState<MonitoringAlert | null>(null);
   const [done, setDone] = useState<'approved' | 'dismissed' | null>(null);
   const [busy, setBusy] = useState(false);
@@ -44,6 +45,8 @@ export default function MonitorReviewAlertIdPage() {
       if (what === 'approved') await approve(alert.id);
       else await dismiss(alert.id);
       setDone(what);
+    } catch {
+      toast(t('review.failed'), 'error'); // nothing was written; the alert stays pending
     } finally {
       setBusy(false);
     }
