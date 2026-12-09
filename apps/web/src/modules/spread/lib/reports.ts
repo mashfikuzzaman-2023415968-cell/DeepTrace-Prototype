@@ -5,6 +5,7 @@
  */
 import type { DistNode, Platform, RegistryEntry, RegistryLabel } from '@/core/contracts';
 import { caseStore } from '@/core/store';
+import { saveRegistryEntry } from './registryWrite';
 
 /** The report tabs. `other` collects every platform without its own tab. */
 export type ReportKey = 'telegram' | 'facebook' | 'instagram' | 'other';
@@ -41,9 +42,9 @@ export function labelAfterReport(label: RegistryLabel): RegistryLabel {
 /** Marks every registry entry of the tab as submitted (simulated: the app cannot see the platform). */
 export async function markSubmitted(key: ReportKey, now = new Date().toISOString()): Promise<RegistryEntry[]> {
   const registry = await caseStore.listRegistry();
-  return Promise.all(registry.map((r) => (reportKey(r.platform) !== key ? r : caseStore.upsertRegistry({
+  return Promise.all(registry.map(async (r) => (reportKey(r.platform) !== key ? r : (await saveRegistryEntry({
     ...r,
     label: labelAfterReport(r.label),
     reportStatus: { platform: r.platform, state: 'submitted', updatedAt: now, simulated: true },
-  }))));
+  })) ?? r))); // an entry the registry guard refuses stays as it was
 }

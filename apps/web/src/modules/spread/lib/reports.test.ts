@@ -3,6 +3,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { DistNode } from '@/core/contracts';
 import { caseStore, session } from '@/core/store';
+import { saveRegistryEntry } from './registryWrite';
 import { isSubmitted, markSubmitted, reportKey, reportLinks } from './reports';
 
 const node = (platform: DistNode['platform'], url: string): DistNode => ({
@@ -29,7 +30,7 @@ describe('reports', () => {
 
   it('marks a tab submitted, simulated, and never downgrades officially_verified', async () => {
     await caseStore.upsertRegistry({ ...base, platform: 'telegram', label: 'observed', username: 'a' });
-    await caseStore.upsertRegistry({ ...base, platform: 'telegram', label: 'officially_verified', username: 'b' });
+    await caseStore.upsertRegistry({ ...base, platform: 'telegram', label: 'officially_verified', labelEvidence: 'Demo office letter (fictional)', username: 'b' });
     await caseStore.upsertRegistry({ ...base, platform: 'facebook', label: 'survivor_reported', username: 'c' });
     const after = await markSubmitted('telegram', '2026-12-09T10:00:00.000Z');
     const by = (u: string) => after.find((r) => r.username === u)!;
@@ -39,5 +40,15 @@ describe('reports', () => {
     expect(by('c').label).toBe('survivor_reported'); // another tab is untouched
     expect(isSubmitted('telegram', after)).toBe(true);
     expect(isSubmitted('facebook', after)).toBe(false);
+  });
+
+  it('does not save an entry the registry guard refuses (an unknown key)', async () => {
+    const stored = await caseStore.upsertRegistry({ ...base, platform: 'telegram', label: 'observed', username: 'd',
+      notes: 'lives near the station' } as never); // written straight to the store, as an older build might have
+    const after = await markSubmitted('telegram', '2026-12-09T10:00:00.000Z');
+    expect(after.find((r) => r.id === stored.id)).toEqual(stored); // returned unchanged
+    expect((await caseStore.listRegistry()).find((r) => r.id === stored.id)?.reportStatus).toBeUndefined();
+    expect(await saveRegistryEntry({ ...base, platform: 'telegram', label: 'observed', username: 'e', notes: 'x' } as never)).toBeNull();
+    expect((await caseStore.listRegistry()).some((r) => r.username === 'e')).toBe(false);
   });
 });

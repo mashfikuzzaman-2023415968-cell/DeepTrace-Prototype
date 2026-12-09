@@ -9,6 +9,7 @@ import { api } from '@/core/api';
 import type { Case, DistEdge, DistNode, EvidenceItem, Hex, RegistryEntry } from '@/core/contracts';
 import { useUi } from '@/core/state/ui';
 import { caseStore } from '@/core/store';
+import { saveRegistryEntry } from './registryWrite';
 import {
   channelOf, earliest, edge, forwardEdges, linkNode, linkNodeId, matchingEdge, notOnMap, postNode, postNodeId,
   registryFor, tgChannel, type TgPost,
@@ -140,7 +141,7 @@ export async function sealPost(post: TgPost): Promise<DistNode> {
   const entry = channelEntry(registry, post.channel, url, post.postedAt, [item.id]);
   await caseStore.setExt('spread', ext);
   await save([node], postEdges(c.id, nodes, node, ext, evidence));
-  if (entry) await caseStore.upsertRegistry(entry);
+  if (entry) await saveRegistryEntry(entry);
   return node;
 }
 
@@ -199,7 +200,7 @@ export async function findRelated(): Promise<Related> {
   }
   await caseStore.setExt('spread', ext);
   await save(added, edges);
-  for (const e of entries) await caseStore.upsertRegistry(e);
+  for (const e of entries) await saveRegistryEntry(e);
   return { ok: true, added };
 }
 
@@ -223,7 +224,7 @@ export async function addByHand(url: string, fromId?: string): Promise<DistNode>
   const node = { ...draft, evidenceId: item.id };
   const from = nodes.find((n) => n.id === fromId) ?? earliest(nodes);
   await save([node], from ? [edge(c.id, from.id, node.id, 'survivor_reported')] : []);
-  await caseStore.upsertRegistry({
+  await saveRegistryEntry({
     platform: node.platform, observedAt: now, incident: 'distribution', label: 'observed', evidenceIds: [item.id], includeIn: [],
     ...(node.kind === 'page' ? { profileUrl: node.url } : { postUrl: node.url }),
   });
