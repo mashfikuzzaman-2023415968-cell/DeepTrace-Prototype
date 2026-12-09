@@ -24,11 +24,11 @@ function ReceiveList({ summary }: { summary: PackSummary }) {
   const lines = [
     t('receive.code', { code: summary.caseCode }),
     ...(summary.situations.length ? [`${t('receive.situations')}: ${summary.situations.map((s) => t(`situation.${s}`)).join(', ')}`] : []),
-    ...(f.fingerprints ? [t('receive.fingerprints', { n: n(f.fingerprints) })] : []),
-    ...(f.links ? [t('receive.links', { n: n(f.links) })] : []),
-    ...(f.accounts ? [t('receive.accounts', { n: n(f.accounts) })] : []),
-    ...(f.rules ? [t('receive.rules', { n: n(f.rules) })] : []),
-    ...(f.notes ? [t('receive.notes', { n: n(f.notes) })] : []),
+    ...(f.fingerprints ? [t('receive.fingerprints', { count: f.fingerprints, n: n(f.fingerprints) })] : []),
+    ...(f.links ? [t('receive.links', { count: f.links, n: n(f.links) })] : []),
+    ...(f.accounts ? [t('receive.accounts', { count: f.accounts, n: n(f.accounts) })] : []),
+    ...(f.rules ? [t('receive.rules', { count: f.rules, n: n(f.rules) })] : []),
+    ...(f.notes ? [t('receive.notes', { count: f.notes, n: n(f.notes) })] : []),
   ];
   return (
     <Card className="flex flex-col gap-3" data-testid="will-receive">
@@ -120,7 +120,8 @@ export default function HandoverPage() {
       <main className="mx-auto flex max-w-app flex-col gap-6 px-4 pb-8 pt-2">
         <div ref={top}><PageHeader title={t('handover.title')} subtitle={t('handover.intro')} onBack={() => navigate('/app/home')} /></div>
 
-        <section className="flex flex-col gap-2">
+        <section className="flex flex-col gap-3">
+          <h2 className="font-display text-lg font-semibold text-ink">{t('recipient.question')}</h2>
           <ChoiceChips
             label={t('recipient.question')}
             options={RECIPIENTS.map((r) => ({ value: r, label: t(`recipient.${r}`) }))}
@@ -146,6 +147,7 @@ export default function HandoverPage() {
               <Skeleton className="h-40 w-full" />
             )}
 
+            <h2 className="-mb-3 font-display text-lg font-semibold text-ink">{t('expiry.title')}</h2>
             <ChoiceChips
               label={t('expiry.title')}
               options={EXPIRY_HOURS.map((h) => ({ value: String(h) as `${ExpiryHours}`, label: t('expiry.h', { n: num(h, lang) }) }))}

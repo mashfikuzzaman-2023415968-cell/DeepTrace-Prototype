@@ -97,7 +97,7 @@ export function HandoverCard({ handover, withdrawn, onSendOther }: {
         </div>
       )}
 
-      {(noReply || status === 'not_usable') && (
+      {((noReply && open) || status === 'not_usable') && (
         <div className="flex flex-col gap-2 rounded-input border border-line bg-paper p-3">
           {noReply && <p className="font-ui text-base font-semibold text-ink">{t('noReply.title', { recipient })}</p>}
           <p className="font-ui text-base text-ink">{t('noReply.body')}</p>

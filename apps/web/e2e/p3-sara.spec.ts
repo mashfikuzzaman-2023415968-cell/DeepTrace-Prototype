@@ -1,6 +1,7 @@
 // p3-sara (spec 8.3, FR-8.2 to 8.4): the hand-over round trip at both viewports. S1 → consent screen (nothing
 // pre-selected) → hand over to PCSW for 72 h → the partner opens the one-time link in a second tab and acknowledges →
-// the first tab shows the acknowledgement (first name or role only, Simulated) by polling, within 30 s. No request
+// the first tab shows the acknowledgement (first name or role only, Simulated) by polling, within 30 s; then
+// Withdraw deletes the server copy, so the test leaves nothing behind. No request
 // from either tab carries an image or leaves localhost, and the partner page shows no picture at all.
 import { expect, test, type Page } from '@playwright/test';
 import { assertNoHorizontalScroll, assertNoImageUpload, assertOnlyLocalhost, goInApp, loadScenario } from './helpers';
@@ -11,6 +12,7 @@ const SEND = /^(পাঠান|Send)$/;
 const WAITING = /অংশীদারের উত্তরের অপেক্ষায়|Waiting for partner/;
 const BY_FIELD = /^(আপনার নামের প্রথম অংশ বা পদ|Your first name or role)/;
 const ACK = /^(পেয়েছি জানান|Acknowledge)$/;
+const WITHDRAW = /^(ফিরিয়ে নিন|Withdraw)$/;
 
 /** Watches a page for image uploads and off-site requests; returns one function that checks both. */
 function watch(page: Page) {
@@ -69,6 +71,17 @@ test('hand-over to PCSW, acknowledged in a second tab, shown in the first', asyn
   await expect(ack).toContainText('Caseworker Mitu', { timeout: 15_000 });
   await expect(ack.getByText(/সিমুলেটেড|Simulated/)).toBeVisible();
   expect(Date.now() - started, 'the round trip takes under 30 s').toBeLessThan(30_000);
+
+  // Withdraw: the server copy is deleted (204), the card says so, and the partner's link now finds nothing.
+  await card.getByRole('button', { name: WITHDRAW }).click();
+  const dialog = page.getByRole('alertdialog');
+  await expect(dialog).toContainText(/ফেরানো যায় না|cannot be recalled/);
+  const deleted = page.waitForResponse((r) => r.request().method() === 'DELETE' && r.url().includes('/api/referral/handovers/'));
+  await dialog.getByRole('button', { name: WITHDRAW }).click();
+  expect((await deleted).status()).toBe(204);
+  await expect(card.getByRole('status')).toHaveText(/ফিরিয়ে নেওয়া হয়েছে|Withdrawn/);
+  await partner.reload();
+  await expect(partner.getByRole('alert')).toHaveText(/আর নেই|no longer exists/);
 
   checkSurvivor();
   checkPartner();

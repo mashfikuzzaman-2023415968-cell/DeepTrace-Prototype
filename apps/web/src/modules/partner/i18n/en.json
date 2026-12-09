@@ -26,11 +26,16 @@
     "title": "They will receive",
     "code": "Your case code {{code}}",
     "situations": "What happened, as you chose to describe it",
-    "fingerprints": "Fingerprints of {{n}} saved items, with when each was saved",
-    "links": "{{n}} links and where they were seen",
-    "accounts": "{{n}} accounts you chose to include, each with its label",
-    "rules": "Which {{n}} steps of your plan apply",
-    "notes": "The captions and notes you wrote on {{n}} items"
+    "fingerprints_one": "Fingerprints of {{n}} saved item, with when it was saved",
+    "fingerprints_other": "Fingerprints of {{n}} saved items, with when each was saved",
+    "links_one": "{{n}} link and where it was seen",
+    "links_other": "{{n}} links and where they were seen",
+    "accounts_one": "{{n}} account you chose to include, with its label",
+    "accounts_other": "{{n}} accounts you chose to include, each with its label",
+    "rules_one": "Which {{n}} step of your plan applies",
+    "rules_other": "Which {{n}} steps of your plan apply",
+    "notes_one": "The caption and note you wrote on {{n}} item",
+    "notes_other": "The captions and notes you wrote on {{n}} items"
   },
   "notReceive": {
     "title": "They will NOT receive",

@@ -150,6 +150,7 @@ function Answer({ h, onAnswered }: { h: PartnerHandover; onAnswered: (next: Part
           <Button variant="secondary" onClick={() => setShowReasons(true)} className="self-start">{t('notUsable.button')}</Button>
         ) : (
           <>
+            <p className="font-ui text-base font-medium text-ink">{t('notUsable.question')}</p>
             <ChoiceChips
               label={t('notUsable.question')}
               options={NOT_USABLE_REASONS.map((r) => ({ value: r, label: t(`notUsable.reason.${r}`) }))}
@@ -191,8 +192,10 @@ function OutcomeForm({ h }: { h: PartnerHandover }) {
         <p role="status" className="font-ui text-base text-ink">{t('outcome.done')}</p>
       ) : (
         <>
+          <p className="font-ui text-base font-medium text-ink">{t('outcome.caseType')}</p>
           <ChoiceChips label={t('outcome.caseType')} options={types.map((s) => ({ value: s, label: t(`situation.${s}`) }))}
             value={caseType} onChange={setCaseType} onSkip={() => setCaseType(null)} />
+          <p className="font-ui text-base font-medium text-ink">{t('outcome.outcome')}</p>
           <ChoiceChips label={t('outcome.outcome')} options={OUTCOMES.map((o) => ({ value: o, label: t(`outcome.value.${o}`) }))}
             value={outcome} onChange={setOutcome} onSkip={() => setOutcome(null)} />
           <Button disabled={!caseType || !outcome || busy} onClick={() => void onRecord()} className="self-start">{t('outcome.submit')}</Button>
