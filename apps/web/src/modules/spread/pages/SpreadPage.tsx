@@ -35,7 +35,7 @@ function ItemRow({ item, action }: { item: EvidenceItem; action?: ReactNode }) {
               : t(item.kind === 'link' ? 'spread.link' : 'spread.picture')}
           </p>
           {where && <p className="break-all font-ui text-sm text-ink">{where}</p>}
-          <p className="font-ui text-sm text-muted">{t('spread.sealedOn', { date: when(seenAt(item), lang) })}</p>
+          <p className="font-ui text-sm text-muted">{t('spread.seenOn',{ date: when(seenAt(item), lang) })}</p>
         </div>
       </div>
       {action}

@@ -22,7 +22,7 @@
     "reports": "Prepare reports",
     "link": "Link",
     "picture": "Picture",
-    "sealedOn": "Sealed {{date}}"
+    "seenOn": "Seen {{date}}"
   },
   "child": {
     "toggle": "This involves someone under 18",
@@ -41,7 +41,6 @@
     "fictional": "Fictional channels",
     "post": "Post {{n}}",
     "posted": "Posted",
-    "views": "{{n}} views",
     "forwarded": "Forwarded from {{channel}}",
     "seal": "Seal this link and add it to the map",
     "added": "Sealed and added to the map.",

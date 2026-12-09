@@ -9,16 +9,15 @@ import '@xyflow/react/dist/style.css';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { DistEdge, DistNode, EdgeLabel } from '@/core/contracts';
-import { layers, nodeParts } from '../lib/graph';
-import { EDGE_STYLE } from '../lib/graph';
+import { EDGE_STYLE, layers, nodeParts } from '../lib/graph';
 
 type CardData = { node: DistNode; earliest: boolean; width: number };
-type LineData = { label: EdgeLabel; hamming?: number };
+type LineData = { label: EdgeLabel; hamming?: number; width: number };
 type CardNode = Node<CardData, 'card'>;
 type LineEdge = Edge<LineData, 'line'>;
 
 const GAP = 12; // between cards in a row
-const ROW = 136; // between rows: room for the card and the ribbon above the next one
+const ROW = 164; // between rows: room for the card, an edge label of two lines and the ribbon above the next one
 const SIDE = 12; // inner margin of the map frame
 
 /** One post or page on the map. The handles are invisible: nothing can be connected by hand. */
@@ -44,10 +43,14 @@ function Card({ data }: NodeProps<CardNode>) {
   );
 }
 
-/** One edge: its line style and colour, and its words in a small label at the middle. */
+/**
+ * One edge: its line style and colour, and its words in a small label just above the arrow it points to. Labels sit by
+ * their target, not at the middle, so the edges that fan out of one node never stack their words on each other; a label
+ * wraps within its card's width.
+ */
 function Line({ id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, data, markerEnd }: EdgeProps<LineEdge>) {
   const { t } = useTranslation('spread');
-  const [path, x, y] = getBezierPath({ sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition });
+  const [path] = getBezierPath({ sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition });
   const label = data!.label;
   const s = EDGE_STYLE[label];
   return (
@@ -55,8 +58,8 @@ function Line({ id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPo
       <BaseEdge id={id} path={path} markerEnd={markerEnd} style={{ stroke: s.stroke, strokeWidth: 2.5, strokeDasharray: s.dash }} />
       <EdgeLabelRenderer>
         <span
-          style={{ transform: `translate(-50%, -50%) translate(${x}px, ${y}px)`, borderColor: s.stroke }}
-          className="pointer-events-none absolute rounded-full border bg-paper px-2 py-0.5 font-ui text-xs font-semibold text-ink"
+          style={{ transform: `translate(-50%, -100%) translate(${targetX}px, ${targetY - 16}px)`, borderColor: s.stroke, maxWidth: data!.width }}
+          className="pointer-events-none absolute rounded-input border bg-paper px-2 py-0.5 text-center font-ui text-xs font-semibold leading-tight text-ink"
         >
           {label === 'matching_copy' ? t('map.likely') : t(`map.edge.${label}`)}
         </span>
@@ -113,10 +116,10 @@ export default function MapView({ nodes, edges, earliestId, onOpen }: MapViewPro
   );
   const flowEdges: LineEdge[] = useMemo(
     () => edges.map((e) => ({
-      id: e.id, source: e.from, target: e.to, type: 'line' as const, data: { label: e.label, hamming: e.hamming },
+      id: e.id, source: e.from, target: e.to, type: 'line' as const, data: { label: e.label, hamming: e.hamming, width: card },
       markerEnd: { type: MarkerType.ArrowClosed, color: EDGE_STYLE[e.label].stroke, width: 16, height: 16 },
     })),
-    [edges],
+    [edges, card],
   );
 
   return (

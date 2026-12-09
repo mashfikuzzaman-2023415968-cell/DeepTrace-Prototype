@@ -127,7 +127,7 @@ export default function SpreadLinkPage() {
           </div>
           <div className="flex flex-col gap-1">
             <p className="break-all font-display text-xl text-ink">{post.channel}</p>
-            <p className="font-ui text-base text-ink">{t('link.post', { n: num(post.post, lang) })}</p>
+            <p className="font-ui text-base text-ink">{t('link.post', { n: num(post.post, lang, { useGrouping: false }) })}</p>
           </div>
           <dl className="grid grid-cols-2 gap-3">
             <div className="flex flex-col gap-0.5">
@@ -136,7 +136,7 @@ export default function SpreadLinkPage() {
             </div>
             <div className="flex flex-col gap-0.5">
               <dt className="font-ui text-sm text-muted">{t('sheet.views')}</dt>
-              <dd className="font-ui text-base text-ink">{t('link.views', { n: num(post.views, lang) })}</dd>
+              <dd className="font-ui text-base text-ink">{num(post.views, lang)}</dd>
             </div>
           </dl>
           {post.forwardedFrom && <p className="break-all font-ui text-base text-ink">{t('link.forwarded', { channel: post.forwardedFrom })}</p>}
