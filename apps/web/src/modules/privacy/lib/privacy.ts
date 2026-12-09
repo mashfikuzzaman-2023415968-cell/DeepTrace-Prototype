@@ -20,3 +20,23 @@ export function isConfirmWord(s: string): boolean {
   const w = s.trim();
   return w.toUpperCase() === 'DELETE' || w === 'মুছুন';
 }
+
+/** What the privacy module keeps on the case: when each hand-over was withdrawn from here. */
+interface PrivacyExt { withdrawn?: Record<string, string> }
+
+/** The hand-overs withdrawn from this screen, by id, with the time. */
+export async function withdrawnHandovers(): Promise<Record<string, string>> {
+  return ((await caseStore.getExt<PrivacyExt>('privacy')) ?? {}).withdrawn ?? {};
+}
+
+/**
+ * Withdraws consent for one hand-over: the server deletes its copy (`DELETE /api/referral/handovers/{id}`; 404 means
+ * it is already gone, which is what was asked). What the recipient already read cannot be recalled; the screen says so.
+ * False when the server could not be reached: nothing is marked, so the person can try again.
+ */
+export async function withdrawHandover(id: string): Promise<boolean> {
+  const r = await api.del(`/referral/handovers/${encodeURIComponent(id)}`).catch(() => null);
+  if (!r || (!r.ok && r.status !== 404)) return false;
+  await caseStore.setExt<PrivacyExt>('privacy', { withdrawn: { ...(await withdrawnHandovers()), [id]: new Date().toISOString() } });
+  return true;
+}
