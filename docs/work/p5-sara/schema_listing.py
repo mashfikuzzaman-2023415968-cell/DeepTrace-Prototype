@@ -7,7 +7,7 @@ import sqlite3
 import sys
 
 path = sys.argv[1] if len(sys.argv) > 1 else "apps/api/deeptrace.db"
-conn = sqlite3.connect(path)
+conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True)  # read-only: a wrong path fails instead of creating an empty db
 lines = [f"Tables and columns of {path}", "(Python sqlite3: PRAGMA table_info; values counted with typeof() = 'blob')", ""]
 blob_columns = blob_values = 0
 for (table,) in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name"):
