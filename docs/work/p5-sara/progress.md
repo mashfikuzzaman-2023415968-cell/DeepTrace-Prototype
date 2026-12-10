@@ -28,6 +28,15 @@ were also shown to fail:
 
 Neither change was committed (decisions D-R4).
 
+## Full suite (`npm run check:all`)
+- `npm run check` → `check OK for p5-sara`; `npm run own` → `ownership OK for p5-sara`.
+- `check:all` stops at its first step on Windows ("The command line is too long": all `src` files are passed to
+  eslint, 8406 characters). It does the same on `main`; the script is frozen, so I opened #39.
+- The same steps run by hand: `npx eslint src` exit 0, `npx tsc -b` exit 0, vitest 38 files and 316 tests passed,
+  pytest all passed.
+- Every e2e spec, both projects: 127 passed, 4 skipped, 1 failed. The failure was `p0-taeen` "every route renders"
+  on desktop: a 5 s URL wait timed out under the full run's load. It passed twice when run alone.
+
 ## Jury screenshots (`img/`)
 - `sqlite-schema.png` (+ `.txt`): the real output of `schema_listing.py`. 4 tables (audit, monitoring_watch,
   outcome, referral_handover), every column TEXT or INTEGER; BLOB or untyped columns: 0; BLOB values: 0.
@@ -66,6 +75,7 @@ Results: (only the numbers and observations Sara gives)
   (rows are `min-h-10` with no padding).
 - **Opened for others:** #38, `bug(core)`: the API test `test_no_blob_column_anywhere` passes an untyped column
   (SQLite gives it BLOB affinity).
+- **Opened for others:** #39, `bug(core)`: `npm run check:all` fails on Windows at eslint (command line too long).
 - **Morning walk:** `/demo`, 7 beats and 9 steps, at 390 and 1440 px. Every step landed, with no console error and
   no horizontal scroll.
 
