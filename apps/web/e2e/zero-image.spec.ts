@@ -4,13 +4,14 @@
 // each run the phone's database is read raw: every row is ciphertext, and no stored picture is readable as an image
 // without the PIN. A last test lists the server's database: no table has a BLOB column or holds a BLOB value.
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { assertNoImageUpload, assertOnlyLocalhost, goInApp, loadScenario } from './helpers';
 
 const WEB = process.cwd(); // Playwright runs in apps/web
-const IMG = (name: string) => join(WEB, 'src/core/demo/img', name);
+const IMG_DIR = join(WEB, 'src/core/demo/img');
+const IMG = (name: string) => join(IMG_DIR, name);
 const LAZY = ['src/modules/spread/components/MapView.tsx', 'src/modules/seal/pages/SealPage.tsx'];
 
 // Names the screens already use (bn | en), as in the scenario specs.
@@ -32,6 +33,40 @@ function watch(page: Page) {
   return () => { noImage(); local(); };
 }
 
+/** Watches every request of every tab of the context for the demo pictures' own bytes: raw, base64 or base64url,
+ *  anywhere in the body. The helpers above only see image content types and bodies over 64 KB; these pictures are
+ *  1.6 to 3.4 KB, so a leak of one inside a small JSON body would pass them. Returns the check. */
+function watchPictureBytes(context: BrowserContext) {
+  const needles: { name: string; what: string; bytes: Buffer }[] = [];
+  for (const name of readdirSync(IMG_DIR)) {
+    const file = readFileSync(IMG(name));
+    for (const at of [0, file.length >> 1, file.length - 32]) needles.push({ name, what: 'raw bytes', bytes: file.subarray(at, at + 32) });
+    for (const shift of [0, 1, 2]) { // a picture inside a larger base64 text is encoded from one of 3 byte alignments
+      const b64 = file.subarray(shift).toString('base64').slice(8, 52);
+      needles.push({ name, what: 'base64', bytes: Buffer.from(b64) });
+      needles.push({ name, what: 'base64url', bytes: Buffer.from(b64.replace(/\+/g, '-').replace(/\//g, '_')) });
+    }
+  }
+  const found: string[] = [];
+  context.on('request', (r) => {
+    const body = r.postDataBuffer();
+    if (!body) return;
+    for (const n of needles) if (body.includes(n.bytes)) found.push(`${r.method()} ${r.url()}: ${n.what} of ${n.name}`);
+  });
+  expect(needles.length, 'the demo pictures are there to look for').toBeGreaterThan(0);
+  return () => expect(found, 'no request carries a demo picture\'s bytes').toEqual([]);
+}
+
+type Column = [name: string, type: string, blobValues: number, blobAffinity: boolean];
+/** The API's database, listed read-only by docs/work/p5-sara/schema_listing.py (the one definition of the check,
+ *  also behind img/sqlite-schema.png), with Python's sqlite3 through the project's Python (scripts/py.mjs). */
+function serverDatabase(): Record<string, Column[]> {
+  const dbPath = process.env.DEEPTRACE_DB ?? join(WEB, '../api/deeptrace.db');
+  expect(existsSync(dbPath), dbPath).toBe(true);
+  const listing = join(WEB, '../../docs/work/p5-sara/schema_listing.py');
+  return JSON.parse(execFileSync('node', [join(WEB, '../../scripts/py.mjs'), listing, '--json', dbPath], { encoding: 'utf8' }));
+}
+
 /** Dev server only: a first compile of a lazy screen can make Vite reload the page, which locks the vault mid-run.
  *  Import those screens once before any state exists (the error of the import is that reload itself). */
 async function warmUp(page: Page) {
@@ -39,6 +74,7 @@ async function warmUp(page: Page) {
   await page.goto('/app');
   for (const p of LAZY) await page.evaluate((x) => import(/* @vite-ignore */ x), '/' + p).catch(() => {});
   await page.waitForLoadState('load');
+  await page.goto('/app'); // a fresh landing, whatever state a late reload of the warm-up left
 }
 
 /** Seals a picture through the real file chooser and the real on-device check. */
@@ -72,6 +108,9 @@ async function handOver(page: Page, context: BrowserContext) {
   await partner.getByLabel(BY_FIELD).fill('Caseworker');
   await partner.getByRole('button', { name: ACK }).click();
   await expect(page.getByTestId('ack')).toContainText('Caseworker', { timeout: 15_000 });
+  await partner.close(); // its requests are already collected by `watch`
+  // While the row is on the server (it is deleted on withdraw), none of its values is a BLOB.
+  for (const [name, , blobValues] of serverDatabase().referral_handover) expect(blobValues, `referral_handover.${name}`).toBe(0);
 
   await card.getByRole('button', { name: WITHDRAW }).click();
   const deleted = page.waitForResponse((r) => r.request().method() === 'DELETE' && r.url().includes('/api/referral/handovers/'));
@@ -81,53 +120,70 @@ async function handOver(page: Page, context: BrowserContext) {
 }
 
 /** Reads the phone's database `notes` raw, with the browser's own IndexedDB API (not the app's code), and checks
- *  that it holds ciphertext only. As a control, one stored picture is decrypted through the app and does decode:
- *  so the pictures are there, and unreadable without the PIN. Only the first bytes are tested for image headers:
- *  random ciphertext can contain such bytes by chance further in. */
+ *  that it holds ciphertext only: plain fields, iv lengths, image headers, decoding, and the bytes of one picture
+ *  decrypted with the PIN (the control: the pictures are there, and unreadable without it). Only the first bytes are
+ *  tested for image headers: random ciphertext can contain such bytes by chance further in. */
 async function assertCiphertextOnly(page: Page) {
   const r = await page.evaluate(async () => {
     const req = <T,>(q: IDBRequest<T>) => new Promise<T>((ok, fail) => { q.onsuccess = () => ok(q.result); q.onerror = () => fail(q.error); });
     const bytes = (v: unknown) => v instanceof ArrayBuffer ? new Uint8Array(v)
       : ArrayBuffer.isView(v) ? new Uint8Array(v.buffer, v.byteOffset, v.byteLength) : null;
+    const contains = (hay: Uint8Array, needle: Uint8Array) => {
+      outer: for (let i = 0; i + needle.length <= hay.length; i++) {
+        for (let j = 0; j < needle.length; j++) if (hay[i + j] !== needle[j]) continue outer;
+        return true;
+      }
+      return false;
+    };
+    // Its own list of image headers, not the app's (signals `sniff`): the checker never trusts the code it checks.
     const starts = (b: Uint8Array, sig: number[], at = 0) => sig.every((x, i) => b[at + i] === x);
     const isImage = (b: Uint8Array) => starts(b, [0xff, 0xd8, 0xff]) || starts(b, [0x89, 0x50, 0x4e, 0x47])
       || starts(b, [0x47, 0x49, 0x46, 0x38]) || (starts(b, [0x52, 0x49, 0x46, 0x46]) && starts(b, [0x57, 0x45, 0x42, 0x50], 8));
 
+    // The control: one stored picture, decrypted through the app with the PIN, is an image; its bytes are then
+    // looked for in every stored iv and ct, so "ciphertext only" is tested against the real plaintext.
+    const path = '/src/core/store/index.ts'; // a variable, so TypeScript does not resolve this browser-side import
+    const { caseStore } = await import(/* @vite-ignore */ path);
+    const firstPicture = async () => {
+      for (const e of await caseStore.listEvidence() as { id: string }[]) {
+        const picture = await caseStore.getBlob(e.id) as Blob | null;
+        if (!picture) continue;
+        const bm = await createImageBitmap(picture);
+        const width = bm.width; // read before close(): a closed bitmap reports 0
+        bm.close();
+        return width > 0 ? new Uint8Array(await picture.arrayBuffer()) : null;
+      }
+      return null;
+    };
+    const plain = await firstPicture();
+    const windows = plain ? [0, plain.length >> 1, plain.length - 32].map((at) => plain.subarray(at, at + 32)) : [];
+
     const db = await req(indexedDB.open('notes'));
     const bad: string[] = [];
-    let rows = 0;
     let blobs = 0;
     for (const store of Array.from(db.objectStoreNames)) {
       for (const row of await req(db.transaction(store).objectStore(store).getAll()) as Record<string, unknown>[]) {
-        rows++;
         const where = `${store}/${String(row.id)}`;
         const extra = Object.keys(row).filter((k) => !['id', 'caseId', 'iv', 'ct'].includes(k));
         if (extra.length) bad.push(`${where}: plain fields ${extra.join(', ')}`);
         for (const v of Object.values(row)) if (typeof v === 'string' && /data:image|blob:/.test(v)) bad.push(`${where}: an image in text`);
-        if (row.ct === undefined) continue; // the `salt` row: random bytes only, needed before any key exists
+        const iv = bytes(row.iv);
+        const salt = store === 'kv' && row.id === 'salt'; // random bytes in `iv`, needed before any key exists
+        if (iv?.length !== (salt ? 16 : 12)) bad.push(`${where}: iv is not ${salt ? 16 : 12} bytes`);
+        if (iv && windows.some((w) => contains(iv, w))) bad.push(`${where}: iv holds picture bytes`);
+        if (salt) continue;
         const ct = bytes(row.ct);
         if (!ct) { bad.push(`${where}: ct is not bytes`); continue; }
         if (isImage(ct)) bad.push(`${where}: starts like an image file`);
+        if (windows.some((w) => contains(ct, w))) bad.push(`${where}: holds the decrypted picture's bytes`);
         if (store !== 'blobs') continue;
         blobs++;
-        const decoded = await createImageBitmap(new Blob([ct])).then((bm) => { bm.close(); return true; }, () => false);
+        const decoded = await createImageBitmap(new Blob([ct.slice()])).then((bm) => { bm.close(); return true; }, () => false);
         if (decoded) bad.push(`${where}: decodes as an image`);
       }
     }
     db.close();
-
-    const path = '/src/core/store/index.ts'; // a variable, so TypeScript does not resolve this browser-side import
-    const { caseStore } = await import(/* @vite-ignore */ path);
-    let control = false;
-    for (const e of await caseStore.listEvidence() as { id: string }[]) {
-      const picture = await caseStore.getBlob(e.id) as Blob | null;
-      if (!picture) continue;
-      const bm = await createImageBitmap(picture);
-      control = bm.width > 0;
-      bm.close();
-      break;
-    }
-    return { bad, rows, blobs, control };
+    return { bad, blobs, control: plain !== null };
   });
   expect(r.bad, 'every stored row is ciphertext').toEqual([]);
   expect(r.blobs, 'at least one stored picture was checked').toBeGreaterThan(0);
@@ -139,10 +195,10 @@ test.describe('zero image', () => {
 
   test('S1 Mitu: intake, a real seal, the map, the pack and a hand-over send no image; the phone keeps ciphertext', async ({ page, context }) => {
     const check = watch(page);
+    const checkBytes = watchPictureBytes(context);
     await warmUp(page);
 
     // Her own first minutes (scenario-s1): Notes, no danger, adult, PIN, situations, wishes, a sealed screenshot.
-    await page.goto('/app');
     await page.getByRole('button', { name: /^(খুলুন|Open)$/ }).click();
     await page.getByRole('radio', { name: /^(না|No)$/ }).click();
     await page.getByRole('radio', { name: /^(না|No)$/ }).click();
@@ -175,11 +231,13 @@ test.describe('zero image', () => {
     await assertCiphertextOnly(page);
     check();
     checkPartner();
+    checkBytes();
   });
 
-  test('S2 Shathi: sealing a threat and the registry send no image; the phone keeps ciphertext', async ({ page }) => {
+  test('S2 Shathi: sealing a threat and the registry send no image; the phone keeps ciphertext', async ({ page, context }) => {
     // QuickExit is left out on purpose: it leaves for a search page by design (scenario-s2 tests it).
     const check = watch(page);
+    const checkBytes = watchPictureBytes(context);
     await warmUp(page);
     await loadScenario(page, 's2-threat-shared-phone');
     await goInApp(page, '/app/threat/prevent');
@@ -198,10 +256,12 @@ test.describe('zero image', () => {
 
     await assertCiphertextOnly(page);
     check();
+    checkBytes();
   });
 
   test('S5 Joya: the map of the spread, the plan and a hand-over send no image; the phone keeps ciphertext', async ({ page, context }) => {
     const check = watch(page);
+    const checkBytes = watchPictureBytes(context);
     await warmUp(page);
     await loadScenario(page, 's5-police-refuse');
 
@@ -231,30 +291,15 @@ test.describe('zero image', () => {
     await assertCiphertextOnly(page);
     check();
     checkPartner();
+    checkBytes();
   });
 
   test('the server database has no BLOB column and holds no BLOB value', () => {
-    // Python's sqlite3 module, through the project's Python (scripts/py.mjs), on the API's database file.
-    const dbPath = process.env.DEEPTRACE_DB ?? join(WEB, '../api/deeptrace.db');
-    expect(existsSync(dbPath), dbPath).toBe(true);
-    const code = [
-      'import json, sqlite3, sys',
-      'c = sqlite3.connect(sys.argv[1])',
-      'out = {}',
-      'for (t,) in c.execute("SELECT name FROM sqlite_master WHERE type = \'table\' ORDER BY name"):',
-      '    cols = c.execute(f\'PRAGMA table_info("{t}")\').fetchall()',
-      '    out[t] = [[n, ty, c.execute(f\'SELECT count(*) FROM "{t}" WHERE typeof("{n}") = \\\'blob\\\'\').fetchone()[0]] for (_, n, ty, *_rest) in cols]',
-      'print(json.dumps(out))',
-    ].join('\n');
-    const schema = JSON.parse(execFileSync('node', [join(WEB, '../../scripts/py.mjs'), '-c', code, dbPath], { encoding: 'utf8' })) as
-      Record<string, [string, string, number][]>;
-    test.info().annotations.push({ type: 'tables', description: Object.entries(schema)
-      .map(([t, cols]) => `${t}(${cols.map(([n, ty]) => `${n} ${ty}`).join(', ')})`).join('; ') });
-
+    const schema = serverDatabase();
     expect(Object.keys(schema)).toContain('referral_handover');
     for (const [t, cols] of Object.entries(schema)) {
-      for (const [name, type, blobValues] of cols) {
-        expect(type, `${t}.${name} declared type`).not.toMatch(/^$|BLOB/i); // an untyped column would take BLOBs too
+      for (const [name, type, blobValues, blobAffinity] of cols) {
+        expect(blobAffinity, `${t}.${name} is ${type || 'untyped'}, so it could hold BLOBs`).toBe(false);
         expect(blobValues, `${t}.${name} BLOB values`).toBe(0);
       }
     }
