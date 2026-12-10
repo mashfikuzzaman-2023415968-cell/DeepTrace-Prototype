@@ -119,7 +119,19 @@
     "controlHint": "1 = none, 5 = a lot. This stays on your phone.",
     "controlThanks": "Thank you.",
     "deleteBody": "This deletes your notes, evidence and plan from this phone. It cannot be undone.",
-    "dangerCard": "Need help right now? Call 999 or 109."
+    "dangerCard": "Need help right now? Call 999 or 109.",
+    "where": "Where you are",
+    "guideTitle": "New here? See how this works",
+    "guideBody": "The three stages, and what stays on this phone.",
+    "moreGroup": "Also here",
+    "st": {
+      "sealed": "{{n}} sealed",
+      "none": "Not started",
+      "posts": "{{n}} posts mapped",
+      "pack": "Pack ready",
+      "noPlan": "No plan yet",
+      "steps": "{{done}} of {{total}} steps done"
+    }
   },
   "yes": "Yes",
   "no": "No"

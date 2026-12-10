@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { session } from '../store';
 import { LanguageToggle, PrototypeRibbon, Toaster } from '../ui';
+import { AppNav } from './AppNav';
+import { Guide } from './Guide';
 import { EXIT_FLAG, QuickExit } from './QuickExit';
 import { useHead } from './head';
 
@@ -38,25 +40,32 @@ function Guarded() {
   return redirect === 'wait' ? null : redirect ? <Navigate to={redirect} replace /> : <Outlet />;
 }
 
-/** `/app/*`: looks like "Notes", QuickExit everywhere, lock guard, no back-forward-cache ghosts. */
+/** `/app/*`: looks like "Notes", QuickExit everywhere, lock guard, no back-forward-cache ghosts. After the PIN, laptops
+ * also get the sidebar; intake screens never show it, so the app still looks like plain notes until unlocked. */
 export function AppShell() {
   useHead('Notes', '/icons/notes.svg');
+  const { pathname } = useLocation();
   useEffect(() => {
     // A page restored from the back-forward cache could show old in-memory state: reload it instead.
     const onShow = (e: PageTransitionEvent) => { if (e.persisted) location.reload(); };
     window.addEventListener('pageshow', onShow);
     return () => window.removeEventListener('pageshow', onShow);
   }, []);
+  const nav = !OPEN.includes(pathname.replace(/\/$/, '')) && session.isUnlocked();
   return (
-    <div className="min-h-dvh bg-paper text-ink">
-      <header className="sticky top-0 z-40 bg-paper pt-[env(safe-area-inset-top)]">
-        <PrototypeRibbon />
-        <div className="mx-auto flex max-w-app items-center justify-between gap-2 px-3 py-2">
-          <LanguageToggle />
-          <QuickExit />
-        </div>
-      </header>
-      <Guarded />
+    <div className="flex min-h-dvh bg-paper text-ink">
+      {nav && <AppNav />}
+      <div className="min-w-0 flex-1">
+        <header className="sticky top-0 z-40 bg-paper pt-[env(safe-area-inset-top)]">
+          <PrototypeRibbon />
+          <div className="mx-auto flex max-w-app items-center justify-between gap-2 px-3 py-2">
+            <LanguageToggle />
+            <QuickExit />
+          </div>
+        </header>
+        <Guarded />
+      </div>
+      {nav && <Guide />}
       <Toaster />
     </div>
   );

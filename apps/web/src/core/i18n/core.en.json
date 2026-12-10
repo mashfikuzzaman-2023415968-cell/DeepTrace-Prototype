@@ -101,5 +101,30 @@
     "toggle": "Toggle",
     "toggleLabel": "Include in the pack",
     "toggleBody": "You decide. Nothing is included unless you turn this on."
+  },
+  "nav": {
+    "label": "Case navigation",
+    "case": "Your case",
+    "home": "Overview",
+    "evidence": "Evidence",
+    "evidenceBody": "Everything you have sealed, with its fingerprint and time.",
+    "services": "Get help now",
+    "guide": "How this works",
+    "lock": "Lock now",
+    "stage": {
+      "seal": "Seal it",
+      "prove": "Prove it",
+      "help": "Get help"
+    }
+  },
+  "guide": {
+    "title": "How this works",
+    "intro": "Three stages. Take them in any order, at your own pace. Nothing leaves this phone unless you choose to send it.",
+    "seal": "Keep a locked copy and a fingerprint of each picture or screenshot, with the time it was sealed. The picture itself never leaves this phone.",
+    "prove": "See where copies were shared, watch for new copies if you choose, and print a pack for PCSW, police or a lawyer. The pack never contains pictures.",
+    "help": "Follow your plan step by step, send a summary to someone who can help, with your consent, and know what happens next.",
+    "safeTitle": "Leaving fast",
+    "safe": "Exit, at the top right, leaves at once; pressing Esc twice does too. The app locks itself after 2 minutes without use.",
+    "start": "Go to my next step"
   }
 }
