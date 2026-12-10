@@ -1,50 +1,63 @@
-// Section 2, hero (spec 7): a full-bleed rounded art card (kantha SVG until photographs are approved), the promise
-// as the page's only h1, the decision line, two CTAs and the trust row.
+// Section 2, hero (spec 7): a wide photo card (Dhaka at dusk, slow Ken Burns drift), then the promise as the page's
+// only h1 in large type, the decision line, the sub line, two CTAs and the trust row, rising in one after another.
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { useMotion } from '@/core/theme/motion';
 import { ButtonLink } from './ButtonLink';
-import { KanthaPattern } from './KanthaPattern';
+import { Photo, PhotoCredit } from './Photo';
 
 const TRUST = ['noName', 'noInstall', 'free', 'bangla'] as const;
+const HERO = 'dhaka-lake-dusk.webp';
 
-/** The hero card. The art scales 1.04 to 1.0 on load, unless the reader asked for reduced motion. */
+/** The hero: photo card on top, headline block below. */
 export function HeroImageCard() {
   const { t } = useTranslation('home');
   const m = useMotion();
   return (
-    <section id="hero" data-section="hero" aria-labelledby="hero-title" className="px-2 pt-2 md:px-4">
-      <div className="relative mx-auto flex min-h-[72svh] max-w-[1440px] overflow-hidden rounded-hero md:min-h-[88svh]">
-        <motion.div
-          className="absolute inset-0"
-          initial={m.reduced ? false : { scale: 1.04 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <KanthaPattern className="h-full w-full" />
-        </motion.div>
-        {/* dark-green gradient so white text keeps its contrast over any art */}
-        <div aria-hidden="true" className="absolute inset-0" style={{ background: 'linear-gradient(to top, var(--primary-hover) 30%, transparent 95%)' }} />
-        <div className="relative mt-auto flex w-full max-w-site flex-col gap-4 p-5 text-surface md:p-12 lg:mx-auto">
-          <p className="text-base font-medium text-primary-soft">{t('hero.overline')}</p>
-          <h1 id="hero-title" className="max-w-4xl font-display text-[38px] font-bold leading-[1.1] md:text-[72px]">
+    <section id="hero" data-section="hero" aria-labelledby="hero-title" className="px-3 pt-3 md:px-6 md:pt-6">
+      <motion.div
+        className="relative mx-auto h-[44svh] max-w-[1280px] overflow-hidden rounded-hero bg-night md:h-[62svh]"
+        initial={m.reduced ? false : { opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <Photo file={HERO} eager kenBurns />
+        <PhotoCredit file={HERO} className="absolute bottom-3 right-3 rounded-full bg-night px-3 py-1 text-surface opacity-80" />
+      </motion.div>
+
+      <motion.div
+        className="mx-auto grid max-w-site gap-8 px-1 pb-6 pt-10 md:px-6 md:pt-14 lg:grid-cols-[1fr_auto] lg:items-end lg:px-8"
+        variants={m.stagger}
+        initial="hidden"
+        animate="show"
+      >
+        <div className="flex flex-col gap-4">
+          <motion.p variants={m.reveal} className="font-display text-xl font-semibold text-ink md:text-2xl">
+            {t('hero.overline')}
+          </motion.p>
+          <motion.h1
+            variants={m.reveal}
+            id="hero-title"
+            className="max-w-[12ch] font-ui text-[48px] font-bold leading-[0.98] tracking-tight text-primary md:text-[96px]"
+          >
             {t('hero.title')}
-          </h1>
-          <p className="font-display text-2xl text-accent md:text-3xl">{t('hero.decision')}</p>
-          <p className="max-w-2xl text-lg text-primary-soft">{t('hero.sub')}</p>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <ButtonLink to="/app" look="light" className="w-full sm:w-auto">{t('nav.start')}</ButtonLink>
-            <ButtonLink href="#how" look="outlineLight" className="w-full sm:w-auto">{t('hero.see')}</ButtonLink>
-          </div>
-          <ul aria-label={t('hero.trust.label')} className="flex flex-wrap gap-2 pt-2">
+          </motion.h1>
+          <motion.p variants={m.reveal} className="pt-2 font-display text-2xl text-accent-ink md:text-3xl">{t('hero.decision')}</motion.p>
+          <motion.p variants={m.reveal} className="max-w-2xl text-lg text-muted md:text-xl">{t('hero.sub')}</motion.p>
+          <motion.ul variants={m.reveal} aria-label={t('hero.trust.label')} className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-sm text-muted">
             {TRUST.map((k) => (
-              <li key={k} className="rounded-full border border-primary-soft px-3 py-1 text-sm text-surface">
+              <li key={k} className="flex items-center gap-2">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
                 {t(`hero.trust.${k}`)}
               </li>
             ))}
-          </ul>
+          </motion.ul>
         </div>
-      </div>
+        <motion.div variants={m.reveal} className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+          <ButtonLink to="/app" look="primary" className="w-full sm:w-auto">{t('nav.start')}</ButtonLink>
+          <ButtonLink href="#how" look="outline" className="w-full sm:w-auto">{t('hero.see')}</ButtonLink>
+        </motion.div>
+      </motion.div>
     </section>
   );
 }

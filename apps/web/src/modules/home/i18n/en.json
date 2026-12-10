@@ -321,5 +321,6 @@
     "bb": "Bangladesh Bank hotline",
     "start": "Start your private record",
     "back": "Back to home"
-  }
+  },
+  "photoCredit": "Photo: {{author}}, {{licence}}"
 }

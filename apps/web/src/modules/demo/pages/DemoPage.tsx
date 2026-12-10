@@ -33,6 +33,8 @@ export default function DemoPage() {
       navigate(await launch(step));
     } catch {
       toast(t('scenarios.failed'), 'error');
+    } finally {
+      // always clear: Back pressed before the next screen appears returns to this same launcher, still mounted
       running.current = false;
       setBusy(null);
     }
