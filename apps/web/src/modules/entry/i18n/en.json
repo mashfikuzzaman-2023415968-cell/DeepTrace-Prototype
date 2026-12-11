@@ -1,8 +1,44 @@
 {
   "notes": {
     "title": "Notes",
-    "empty": "No notes yet.",
-    "open": "Open"
+    "open": "Open",
+    "count": "{{n}} notes",
+    "search": "Search notes",
+    "folders": "Folders",
+    "none": "No notes match.",
+    "folder": {
+      "all": "All",
+      "home": "Home",
+      "study": "Study"
+    },
+    "locked": "Private",
+    "lockedHint": "Locked note",
+    "items": {
+      "bazar": {
+        "title": "Bazar list",
+        "body": "Rice 5 kg\nMoshur dal 1 kg\nOnion, garlic, ginger\nEggs (1 dozen)\nSoybean oil 2 L\nTea leaves\nBiscuits for guests"
+      },
+      "routine": {
+        "title": "Class routine",
+        "body": "Sun 10:00 Accounting\nMon 11:30 Statistics\nTue 9:00 English\nWed 2:00 Lab\nThu: library, finish the assignment"
+      },
+      "khichuri": {
+        "title": "Khichuri (Ammu's way)",
+        "body": "1 cup rice, 1/2 cup moong dal, roast the dal first.\nOnion, ginger, turmeric, green chilli.\n4 cups water, low heat 25 min.\nGhee and fried onion on top."
+      },
+      "bills": {
+        "title": "Bills this month",
+        "body": "Electricity: before the 15th\nInternet: 700 tk\nGas: paid\nMobile recharge on Friday"
+      },
+      "books": {
+        "title": "Books to read",
+        "body": "Padma Nadir Majhi\nLalsalu\nThe Alchemist\nAtomic Habits (borrow from Nadia)"
+      },
+      "gift": {
+        "title": "Gift ideas for Abbu",
+        "body": "Panjabi (size L)\nReading glasses case\nA good umbrella before the rains"
+      }
+    }
   },
   "start": {
     "title": "You are safe here",
