@@ -37,6 +37,7 @@
   "seal": "Seal something",
   "print": {
     "save": "Save as PDF",
+    "warn": "Before you print or save: anyone who finds a printed or saved copy can read it. Keep it somewhere private, and give it only to the person named on it.",
     "back": "Back",
     "noChoice": "Choose what goes in the pack first.",
     "watermark": "Prepared by the survivor with DeepTrace · For {{recipient}} only · Case {{code}} · Not an official document",

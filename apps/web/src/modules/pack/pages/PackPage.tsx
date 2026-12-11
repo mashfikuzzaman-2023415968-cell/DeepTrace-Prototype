@@ -8,6 +8,7 @@ import { caseStore } from '@/core/store';
 import { useUi } from '@/core/state/ui';
 import { BottomActionBar, Button, ChoiceChips, date, EmptyState, EvidenceLabel, Field, PageHeader, Skeleton, TextInput, Toggle } from '@/core/ui';
 import type { PackChoice } from '../lib/model';
+import { LayeredPages } from '@/core/graphics';
 
 const VARIANTS: PackVariant[] = ['pcsw', 'lawyer'];
 
@@ -53,7 +54,7 @@ export default function PackPage() {
 
   return (
     <main className="mx-auto flex max-w-app flex-col gap-6 px-4 pb-40 pt-2">
-      <PageHeader title={t('title')} subtitle={t('subtitle')} onBack={() => navigate('/app/home')} />
+      <PageHeader title={t('title')} subtitle={t('subtitle')} onBack={() => navigate('/app/home')} art={<LayeredPages assemble className="h-full w-full" />} />
 
       <section className="flex flex-col gap-2">
         <h2 className="font-ui text-base font-medium text-ink">{t('variant.q')}</h2>

@@ -9,6 +9,7 @@ import { caseStore } from '@/core/store';
 import { useUi } from '@/core/state/ui';
 import { Button, date, EvidenceLabel, num, Skeleton, time } from '@/core/ui';
 import { buildPackModel, type PackChoice, type PackModel } from '../lib/model';
+import { TriangleAlert } from 'lucide-react';
 
 type LegalApi = { legalCardTitle?: (id: string, lang: Lang) => string };
 
@@ -46,6 +47,11 @@ export default function PackPrintPage() {
   return (
     <main className="mx-auto flex max-w-[210mm] flex-col gap-8 px-5 py-6 text-ink print:max-w-none print:p-0">
       <style>{PAGE_CSS}</style>
+      {/* Said before the copy exists, on screen only: paper and files travel further than this phone. */}
+      <p role="note" className="flex items-start gap-3 rounded-card border border-warning/30 bg-warning-bg p-4 text-base text-warning print:hidden">
+        <TriangleAlert aria-hidden size={20} className="mt-0.5 shrink-0" />
+        {t('print.warn')}
+      </p>
       <div className="flex flex-wrap gap-3 print:hidden">
         <Button onClick={() => void save()}>{t('print.save')}</Button>
         <Button variant="secondary" onClick={() => navigate('/app/pack')}>{t('print.back')}</Button>

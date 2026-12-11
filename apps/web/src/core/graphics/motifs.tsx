@@ -261,3 +261,39 @@ export function KanthaStitch({ className, tone = 'coral' }: { className?: string
     </svg>
   );
 }
+
+/* ------------------------------------------------------------------------------------------------------------ */
+/* Layered Pages: three soft pages, offset like a file being put together (legal guidance, the evidence pack).   */
+/* ------------------------------------------------------------------------------------------------------------ */
+
+/**
+ * Three pages on an Embrace glow. `assemble` slides them into one neat stack once, as the screen opens; with
+ * reduced motion (or without `assemble`) they sit stacked. Decorative: the screen's words carry the meaning.
+ */
+export function LayeredPages({ className, assemble = false }: { className?: string; assemble?: boolean }) {
+  const id = svgId(useId());
+  const PAGES: [number, number, number][] = [[-14, 8, -6], [10, -4, 5], [0, 0, 0]]; // dx, dy, rotate when loose
+  return (
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 180 120" className={className}>
+      <defs>
+        <radialGradient id={`${id}-g`} cx="50%" cy="55%" r="55%">
+          <stop offset="0" style={{ stopColor: 'var(--peach)', stopOpacity: 0.95 }} />
+          <stop offset="0.6" style={{ stopColor: 'var(--lilac)', stopOpacity: 0.5 }} />
+          <stop offset="1" style={{ stopColor: 'var(--lilac)', stopOpacity: 0 }} />
+        </radialGradient>
+      </defs>
+      <ellipse cx="90" cy="66" rx="86" ry="54" fill={`url(#${id}-g)`} />
+      {PAGES.map(([dx, dy, r], i) => (
+        <motion.g
+          key={i}
+          style={{ transformOrigin: '90px 60px', transformBox: 'view-box' }}
+          initial={assemble ? { x: dx * 2.2, y: dy * 2.2 + 10, rotate: r * 2, opacity: 0 } : false}
+          animate={{ x: dx, y: dy, rotate: r, opacity: 1 }}
+          transition={{ duration: 0.9, ease: EASE_DAWN, delay: 0.12 * i }}
+        >
+          <DocumentGlyph x={62} y={14} w={56} h={74} lines={3} sealed={i === PAGES.length - 1} />
+        </motion.g>
+      ))}
+    </svg>
+  );
+}

@@ -8,6 +8,7 @@ import { PageHeader } from '@/core/ui';
 import { Disclaimer, Page, StaleChip } from '../components/bits';
 import { useLang } from '../lib/lang';
 import { CARDS, type LawCard } from '../lib/data';
+import { LayeredPages } from '@/core/graphics';
 
 /** `/app/law`. */
 export default function LawPage() {
@@ -31,7 +32,7 @@ export default function LawPage() {
   const rest = CARDS.filter((c) => !mine.includes(c.id));
   return (
     <Page>
-      <PageHeader title={t('law.title')} subtitle={t('law.subtitle')} />
+      <PageHeader title={t('law.title')} subtitle={t('law.subtitle')} art={<LayeredPages className="h-full w-full" />} />
       <Disclaimer />
       {forYou.length > 0 && <CardList title={t('law.forYou')} cards={forYou} />}
       <CardList title={forYou.length > 0 ? t('law.all') : null} cards={rest} />

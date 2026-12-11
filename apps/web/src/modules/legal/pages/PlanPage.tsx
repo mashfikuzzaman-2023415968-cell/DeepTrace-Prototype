@@ -11,6 +11,7 @@ import { useLang } from '../lib/lang';
 import { legalCardTitle, RULES } from '../lib/data';
 import { refreshPlan, setStepDone } from '../lib/plan';
 import { route } from '../lib/route';
+import { LayeredPages } from '@/core/graphics';
 
 type Shown = Pick<Plan, 'firedRules' | 'steps' | 'more' | 'legalCardIds' | 'rulesVersion'>;
 
@@ -55,7 +56,7 @@ export default function PlanPage() {
   const noMediation = plan.firedRules.includes('R10');
   return (
     <Page>
-      <PageHeader title={t('plan.title')} subtitle={t('plan.count', { count: plan.steps.length, n: num(plan.steps.length, lang) })} />
+      <PageHeader title={t('plan.title')} subtitle={t('plan.count', { count: plan.steps.length, n: num(plan.steps.length, lang) })} art={<LayeredPages className="h-full w-full" />} />
 
       {noMediation && (
         // R10, said calmly (green, never red): image abuse is never sent to pre-case mediation.
