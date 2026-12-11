@@ -111,7 +111,7 @@ export default function EvidenceIdPage() {
         </Card>
         <div className="flex flex-col gap-6">
           {(item.sha256 || item.phash) && (
-            <Card className="flex flex-col gap-4">
+            <Card tone="clarity" className="flex flex-col gap-4">
               <h2 className="font-display text-xl text-ink">{t('detail.fingerprints')}</h2>
               {item.sha256 && <Fingerprint label="SHA-256" value={item.sha256} copyLabel={t('detail.copySha')} />}
               {item.phash && <Fingerprint label="pHash" value={item.phash} copyLabel={t('detail.copyPhash')} />}

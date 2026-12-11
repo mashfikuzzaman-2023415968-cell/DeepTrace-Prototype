@@ -1,7 +1,9 @@
 import type { Config } from 'tailwindcss';
 
 // Colours are CSS variables defined in src/core/theme/tokens.css (spec 6.1). Never use raw hex in modules.
-const v = (name: string) => `var(--${name})`;
+// Colours are CSS variables (core/theme/tokens.css). `<alpha-value>` lets opacity modifiers such as `bg-surface/80`
+// work on them: Tailwind fills it with 1, or with the modifier, and color-mix applies it.
+const v = (name: string) => `color-mix(in srgb, var(--${name}) calc(<alpha-value> * 100%), transparent)`;
 
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
