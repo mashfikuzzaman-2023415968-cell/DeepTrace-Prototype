@@ -54,7 +54,7 @@ export default function HelpPage() {
           </ol>
         </section>
 
-        <ButtonLink to="/app" block>{t('help.start')}</ButtonLink>
+        <ButtonLink to="/app" look="outline" block>{t('help.start')}</ButtonLink>
       </div>
     </SiteShell>
   );

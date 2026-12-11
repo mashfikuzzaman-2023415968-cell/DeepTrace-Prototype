@@ -23,7 +23,7 @@ export function LanguageToggle({ className }: { className?: string }) {
           onClick={() => void setLang(l)}
           className={cx(
             'min-h-11 min-w-11 rounded-[8px] px-3 font-ui text-base',
-            lang === l ? 'bg-primary text-surface' : 'text-primary',
+            lang === l ? 'bg-primary-soft font-semibold text-primary' : 'text-muted hover:text-primary',
           )}
         >
           {t(NAME_KEY[l])}

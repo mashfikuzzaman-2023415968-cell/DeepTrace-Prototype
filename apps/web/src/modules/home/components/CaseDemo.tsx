@@ -13,6 +13,7 @@ import { sha256Hex } from '@/core/hash';
 import { useMotion } from '@/core/theme/motion';
 import { Button, ChoiceChips, cx, date, SimulatedBadge, StatusBadge, time } from '@/core/ui';
 import { useUi } from '@/core/state/ui';
+import { SoftButton } from './SoftButton';
 
 type Stage = 'seal' | 'prove' | 'help';
 type Who = 'pcsw' | 'nlaso';
@@ -123,7 +124,7 @@ export function CaseDemo() {
                     aria-hidden="true"
                     className={cx(
                       'flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-sm',
-                      done[s] ? 'bg-primary text-surface' : stage === s ? 'border-2 border-primary text-primary' : 'border border-edge text-muted',
+                      done[s] ? 'border border-primary bg-primary-soft text-primary' : stage === s ? 'border-2 border-primary text-primary' : 'border border-edge text-muted',
                     )}
                   >
                     {done[s] ? <Check size={14} strokeWidth={3} /> : i + 1}
@@ -153,9 +154,9 @@ export function CaseDemo() {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <p className="flex min-w-0 items-center gap-2 break-all font-semibold text-ink"><FileImage aria-hidden size={18} className="shrink-0 text-muted" />{t('demo.seal.file')}</p>
                   {sealed ? (
-                    <Button onClick={() => go('prove')}>{t('demo.seal.next')}<ArrowRight aria-hidden size={18} /></Button>
+                    <SoftButton onClick={() => go('prove')}>{t('demo.seal.next')}<ArrowRight aria-hidden size={18} /></SoftButton>
                   ) : (
-                    <Button onClick={() => void doSeal()} disabled={seal.status === 'busy'}><Lock aria-hidden size={18} />{t('demo.seal.action')}</Button>
+                    <SoftButton onClick={() => void doSeal()} disabled={seal.status === 'busy'}><Lock aria-hidden size={18} />{t('demo.seal.action')}</SoftButton>
                   )}
                 </div>
                 <dl className="divide-y divide-line border-y border-line">
@@ -198,7 +199,7 @@ export function CaseDemo() {
                 </div>
                 <p className="max-w-read border-l-2 border-primary pl-3 text-base text-ink">{t('demo.prove.explain')}</p>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <Button onClick={() => go('help')}>{t('demo.prove.next')}<ArrowRight aria-hidden size={18} /></Button>
+                  <SoftButton onClick={() => go('help')}>{t('demo.prove.next')}<ArrowRight aria-hidden size={18} /></SoftButton>
                   <Link to="/demo" className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-4 hover:underline">{t('demo.prove.print')}</Link>
                   <span className="text-sm text-muted">{t('demo.prove.printNote')}</span>
                 </div>
@@ -232,7 +233,7 @@ export function CaseDemo() {
                   />
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
-                  <Button onClick={send} disabled={!who || parts.length === 0}>{t('demo.help.send')}</Button>
+                  <SoftButton onClick={send} disabled={!who || parts.length === 0}>{t('demo.help.send')}</SoftButton>
                   <Button variant="ghost" onClick={notNow}>{t('notNow', { ns: 'core' })}</Button>
                 </div>
                 {(!who || parts.length === 0) && <p className="text-sm text-muted">{t('demo.help.hint')}</p>}
@@ -251,7 +252,7 @@ export function CaseDemo() {
                     <li key={e.id} data-event={e.id} className="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-3">
                       <span aria-hidden="true" className="relative flex justify-center">
                         {i < all.length - 1 && <span className="absolute bottom-0 top-6 w-px bg-line" />}
-                        <span className={cx('relative mt-1 flex h-5 w-5 items-center justify-center rounded-full', 'next' in e ? 'border-2 border-edge bg-surface' : 'bg-primary text-surface')}>
+                        <span className={cx('relative mt-1 flex h-5 w-5 items-center justify-center rounded-full', 'next' in e ? 'border-2 border-edge bg-surface' : 'border border-primary bg-primary-soft text-primary')}>
                           {!('next' in e) && <Check size={12} strokeWidth={3} />}
                         </span>
                       </span>

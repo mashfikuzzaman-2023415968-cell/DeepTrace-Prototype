@@ -70,7 +70,7 @@ export default function InstitutionsPage() {
                     {i < FLOW.length - 1 && <span className="absolute bottom-0 top-10 w-px bg-line" />}
                     <span className={cx(
                       'relative flex h-9 w-9 items-center justify-center rounded-full font-semibold',
-                      f.tracked ? 'bg-primary text-surface' : 'border-2 border-dashed border-edge bg-surface text-muted',
+                      f.tracked ? 'border border-primary bg-primary-soft text-primary' : 'border-2 border-dashed border-edge bg-surface text-muted',
                     )}>
                       {num(i + 1, lang)}
                     </span>

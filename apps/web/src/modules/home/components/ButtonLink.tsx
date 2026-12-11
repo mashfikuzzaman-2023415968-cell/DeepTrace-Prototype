@@ -9,7 +9,7 @@ const LOOK = {
   primary: 'bg-primary text-surface hover:bg-primary-hover',
   light: 'bg-surface text-primary hover:bg-primary-soft',
   outline: 'border border-edge bg-surface text-primary hover:bg-primary-soft',
-  outlineLight: 'border border-surface text-surface hover:bg-primary-hover',
+  soft: 'border border-primary bg-primary-faint text-primary hover:bg-primary-soft',
 } as const;
 
 /** Props: where to go (`to` for app routes, `href` for anchors, `mailto:` and `tel:`), look, full width. */

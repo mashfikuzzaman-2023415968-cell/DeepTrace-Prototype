@@ -1,5 +1,6 @@
 // The laptop sidebar (1024 px and wider, only after the PIN): the case, the three stages with their screens, and
 // the guide, helplines, privacy and lock at the bottom. Phones keep the hub as their navigation.
+import { motion, useReducedMotion } from 'framer-motion';
 import { Lock } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -10,19 +11,32 @@ import { ICONS, NAV_NS, navItem, STAGES, type NavItem } from './nav';
 
 const row = 'group flex min-h-11 items-center py-2 gap-3 rounded-[10px] px-3 text-[15px] transition-colors duration-150';
 
-/** One link: icon and label; the current screen is tinted. */
+/** One link: icon and label. The current screen's tint is one shared element that slides between rows. */
 function Item({ item, end }: { item: NavItem; end?: boolean }) {
   const { t } = useTranslation(NAV_NS);
+  const reduced = useReducedMotion();
   const Icon = ICONS[item.icon];
   return (
     <NavLink
       to={item.route}
       end={end}
       className={({ isActive }) =>
-        cx(row, isActive ? 'bg-primary-soft font-semibold text-primary' : 'text-ink hover:bg-primary-faint')}
+        cx(row, 'relative', isActive ? 'font-semibold text-primary' : 'text-ink hover:bg-primary-faint hover:text-primary')}
     >
-      {Icon && <Icon aria-hidden="true" className="h-[18px] w-[18px] shrink-0 transition-transform duration-200 group-hover:scale-110" />}
-      <span className="flex-1 leading-snug">{t(item.label)}</span>
+      {({ isActive }) => (
+        <>
+          {isActive && (
+            <motion.span
+              layoutId="app-nav-active"
+              aria-hidden="true"
+              className="absolute inset-0 rounded-[10px] bg-primary-soft"
+              transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 34 }}
+            />
+          )}
+          {Icon && <Icon aria-hidden="true" className="relative h-[18px] w-[18px] shrink-0 transition-transform duration-200 group-hover:scale-110 motion-reduce:transition-none" />}
+          <span className="relative flex-1 leading-snug">{t(item.label)}</span>
+        </>
+      )}
     </NavLink>
   );
 }

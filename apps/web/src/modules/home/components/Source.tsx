@@ -3,12 +3,12 @@ import { useTranslation } from 'react-i18next';
 import { cx, num } from '@/core/ui';
 import { useUi } from '@/core/state/ui';
 
-/** Shows proposal reference [n] with its short title. `onNight` switches to the light-on-dark colour. */
-export function Source({ n, onNight, className }: { n: number; onNight?: boolean; className?: string }) {
+/** Shows proposal reference [n] with its short title. */
+export function Source({ n, className }: { n: number; className?: string }) {
   const { t } = useTranslation('home');
   const lang = useUi((s) => s.lang);
   return (
-    <span data-source={n} className={cx('text-sm', onNight ? 'text-night-muted' : 'text-muted', className)}>
+    <span data-source={n} className={cx('text-sm text-muted', className)}>
       {t('sourceRef', { n: num(n, lang), title: t(`ref.${n}`) })}
     </span>
   );

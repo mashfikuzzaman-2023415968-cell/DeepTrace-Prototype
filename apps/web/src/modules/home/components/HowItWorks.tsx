@@ -30,7 +30,7 @@ export function HowItWorks() {
           <li key={s} data-step={s} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 md:grid-cols-[3rem_minmax(0,1fr)_auto] md:gap-x-8">
             <span aria-hidden="true" className="relative flex justify-center">
               {i < HOW_STEPS.length - 1 && <span className="absolute bottom-0 top-11 w-px bg-line" />}
-              <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-primary font-ui text-base font-semibold text-surface">
+              <span className="relative flex h-10 w-10 items-center justify-center rounded-full border border-primary bg-primary-soft font-ui text-base font-semibold text-primary">
                 {num(i + 1, lang)}
               </span>
             </span>

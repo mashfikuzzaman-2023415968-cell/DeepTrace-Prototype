@@ -37,7 +37,7 @@ export default function WhoPage() {
               {'ref' in s && <Source n={s.ref} />}
               <div className="mt-auto flex flex-col gap-2 border-t border-line pt-4">
                 <p className="text-sm font-semibold text-muted">{t('page.serves.first')}</p>
-                <ButtonLink to={s.action} block>{t(`page.serves.${s.id}.action`)}</ButtonLink>
+                <ButtonLink to={s.action} look="soft" block>{t(`page.serves.${s.id}.action`)}</ButtonLink>
                 <Link to={s.also} className="inline-flex min-h-11 items-center gap-2 self-start font-semibold text-primary underline-offset-4 hover:underline">
                   {t(`page.serves.${s.id}.also`)}<ArrowRight aria-hidden size={16} />
                 </Link>

@@ -1,11 +1,14 @@
 // `/`: the Overview. What DeepTrace does and the way in, then one dominant visual (a fictional case timeline) with
 // the real entry points beside it, then Dhaka and the sourced figures, then the promises.
 import { ArrowRight, BookOpen, LifeBuoy, Lock, Presentation } from 'lucide-react';
+import { useInView } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import type { Lang } from '@/core/contracts';
 import { num } from '@/core/ui';
 import { useUi } from '@/core/state/ui';
+import { countUp, useMotion } from '@/core/theme/motion';
 import { ButtonLink } from '../components/ButtonLink';
 import { CaseDemo } from '../components/CaseDemo';
 import { Photo, PhotoCredit } from '../components/Photo';
@@ -48,21 +51,41 @@ function EntryPoints() {
   );
 }
 
+/** One figure that counts up from 0 the first time it scrolls into view (1.2 s; instant with reduced motion).
+ * Screen readers get the final value at once, never the moving one. */
+function CountUp({ to, scale = 1, format }: { to: number; scale?: number; format: (v: number) => string }) {
+  const { reduced } = useMotion();
+  const ref = useRef<HTMLElement>(null);
+  const seen = useInView(ref, { once: true, amount: 0.6 });
+  const steps = Math.round(to * scale); // countUp moves in whole steps: thousandths keep 48.5% moving smoothly
+  const [n, setN] = useState(reduced ? steps : 0);
+  useEffect(() => {
+    if (seen) return countUp(steps, setN, reduced);
+  }, [seen, steps, reduced]);
+  return (
+    <dt ref={ref} aria-label={format(to)} className="font-display text-[32px] font-semibold leading-none tabular-nums text-primary">
+      <span aria-hidden="true">{format(n / scale)}</span>
+    </dt>
+  );
+}
+
 /** Dhaka at dusk beside the figures that explain why a route matters. Every figure keeps its [n]; 0 is our rule. */
 function CityFeature() {
   const { t } = useTranslation('home');
   const lang = useUi((s) => s.lang);
+  const percent = (v: number) => pct(v, lang);
+  const whole = (v: number) => num(Math.round(v), lang);
   const figures = [
-    { id: 'report', value: pct(FIGURES.report.value, lang), text: t('num.report'), ref: FIGURES.report.ref },
-    { id: 'helpline', value: pct(FIGURES.helpline.value, lang), text: t('num.helpline'), ref: FIGURES.helpline.ref },
-    { id: 'tribunal', value: num(FIGURES.tribunal.value, lang), text: t('num.tribunal', { total: num(FIGURES.tribunal.total, lang) }), ref: FIGURES.tribunal.ref },
-    { id: 'pcsw', value: num(FIGURES.pcsw.value, lang), text: t('num.pcsw'), ref: FIGURES.pcsw.ref },
-    { id: 'zero', value: num(FIGURES.zero.value, lang), text: t('num.zero') },
+    { id: 'report', to: FIGURES.report.value, scale: 1000, format: percent, text: t('num.report'), ref: FIGURES.report.ref },
+    { id: 'helpline', to: FIGURES.helpline.value, scale: 1000, format: percent, text: t('num.helpline'), ref: FIGURES.helpline.ref },
+    { id: 'tribunal', to: FIGURES.tribunal.value, format: whole, text: t('num.tribunal', { total: num(FIGURES.tribunal.total, lang) }), ref: FIGURES.tribunal.ref },
+    { id: 'pcsw', to: FIGURES.pcsw.value, format: whole, text: t('num.pcsw'), ref: FIGURES.pcsw.ref },
+    { id: 'zero', to: FIGURES.zero.value, format: whole, text: t('num.zero') },
   ];
   return (
     <section data-section="city" aria-labelledby="city-title" className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start">
       <div className="flex flex-col gap-4">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-hero bg-night">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-hero bg-primary-soft">
           <Photo file={CITY} />
           <PhotoCredit file={CITY} className="absolute bottom-3 right-3 rounded-full bg-night px-3 py-1 text-surface opacity-90" />
         </div>
@@ -74,7 +97,7 @@ function CityFeature() {
         <dl className="flex flex-col divide-y divide-line border-y border-line">
           {figures.map((f) => (
             <div key={f.id} data-figure={f.id} className="grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[8.5rem_1fr]">
-              <dt className="font-display text-[32px] font-semibold leading-none text-primary">{f.value}</dt>
+              <CountUp to={f.to} scale={f.scale} format={f.format} />
               <dd className="flex flex-col gap-1">
                 <span className="text-base text-ink">{f.text}</span>
                 {f.ref ? <Source n={f.ref} /> : <span className="text-sm text-muted">{t('num.designRule')}</span>}
