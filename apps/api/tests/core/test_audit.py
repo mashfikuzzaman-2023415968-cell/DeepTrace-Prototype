@@ -46,4 +46,5 @@ def test_no_blob_column_anywhere(app, client):
         types = [c[2].upper() for t in tables for c in conn.execute(f"PRAGMA table_info({t})")]
     finally:
         conn.close()
-    assert "BLOB" not in types
+    # No declared type means BLOB affinity in SQLite, and LONGBLOB and the like hold bytes too (#38).
+    assert not [t for t in types if t == "" or "BLOB" in t]

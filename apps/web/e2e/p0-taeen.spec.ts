@@ -51,6 +51,7 @@ test('Esc twice exits', async ({ page }) => {
 });
 
 test('every route renders', async ({ page }) => {
+  test.setTimeout(180_000); // 44 routes on a cold dev server need about 60 s on their own (#43)
   for (const r of ROUTES.filter((r) => !isProtected(r))) {
     await page.goto(concrete(r.path));
     await rendered(page);
