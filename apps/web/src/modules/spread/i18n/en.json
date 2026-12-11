@@ -38,7 +38,7 @@
     "hint": "Like t.me/channel/123. Never a private group.",
     "lookup": "Look it up",
     "looking": "Looking…",
-    "badShape": "Paste a link like t.me/channel/123",
+    "badShape": "This looks like a channel, not one post. Open the post itself, copy its link and paste it here. A post link ends in a number, like t.me/channel/123.",
     "notFound": "We could not find this post in the fictional channels.",
     "offline": "No answer right now. Nothing was added.",
     "fictional": "Fictional channels",

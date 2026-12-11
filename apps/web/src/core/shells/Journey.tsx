@@ -46,7 +46,8 @@ export function JourneyBar({ stage }: { stage: StageId }) {
 export function NextStep({ path }: { path: string }) {
   const { t } = useTranslation(NAV_NS);
   const m = useMotion();
-  const next = PATH[PATH.indexOf(path) + 1];
+  const at = PATH.indexOf(path);
+  const next = at < 0 ? undefined : PATH[at + 1]; // screens off the path (threat, monitor, registry) get no card
   const item = next ? navItem(next) : undefined;
   if (!item) return null;
   const Icon = ICONS[item.icon];
