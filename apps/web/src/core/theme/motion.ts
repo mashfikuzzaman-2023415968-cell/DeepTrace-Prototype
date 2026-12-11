@@ -4,6 +4,12 @@ import { animate, useReducedMotion, type Variants } from 'framer-motion';
 const EASE = [0.22, 1, 0.36, 1] as const;
 const FADE: Variants = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.2 } } };
 
+/** The Quiet Dawn easing (redesign brief 18), for framer-motion transitions: cubic-bezier(0.22, 1, 0.36, 1). */
+export const EASE_DAWN = EASE;
+
+/** Durations of the brief in seconds: micro-interactions, page transitions, contextual illustrations, sequences. */
+export const DUR = { micro: 0.18, page: 0.28, context: 0.9, sequence: 1.8 } as const;
+
 /** Homepage sections on scroll: fade up 16 px, 0.5 s, once (use with `viewport={{ once: true }}`). */
 export const reveal: Variants = {
   hidden: { opacity: 0, y: 16 },
@@ -17,7 +23,7 @@ export const stagger: Variants = { hidden: {}, show: { transition: { staggerChil
 export const press = { whileTap: { scale: 0.98 } } as const;
 
 /** Cards on hover (desktop only, hover never carries meaning): up 2 px with a deeper shadow. */
-export const lift = { whileHover: { y: -2, boxShadow: '0 2px 4px rgb(14 77 58 / .06), 0 22px 40px -18px rgb(14 77 58 / .32)' } } as const;
+export const lift = { whileHover: { y: -2, boxShadow: '0 2px 4px rgb(15 53 102 / .06), 0 24px 44px -20px rgb(15 53 102 / .34)' } } as const;
 
 /** Intake steps: slide in 24 px with a fade; pass `custom={-1}` when going Back to reverse the direction. */
 export const stepSlide: Variants = {
