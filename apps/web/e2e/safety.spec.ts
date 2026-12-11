@@ -70,27 +70,27 @@ test('(a) nothing is on by default on the hand-over, privacy, monitor and signal
   // Hand-over: no recipient, no duration, consent off; Not now leaves without sending anything.
   await goInApp(page, '/app/handover');
   await expect(page.getByRole('radiogroup').first()).toBeVisible();
-  expect(await onByDefault(page)).toEqual([]);
+  await expect.poll(() => onByDefault(page)).toEqual([]);
   await page.getByRole('radio', { name: /^PCSW$/ }).click();
   await expect(page.getByRole('switch')).toBeVisible();
-  expect(await onByDefault(page)).toEqual(['PCSW']); // only what the person just tapped
+  await expect.poll(() => onByDefault(page)).toEqual(['PCSW']); // only what the person just tapped
   await page.getByRole('button', { name: NOT_NOW }).click();
   expect(await readCase(page, 'handovers')).toEqual([]);
 
   // Privacy: nothing chosen for the person.
   await goInApp(page, '/app/privacy');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  expect(await onByDefault(page)).toEqual([]);
+  await expect.poll(() => onByDefault(page)).toEqual([]);
 
   // Monitor: a mode must always be chosen, so it starts on "manual", which is monitoring off (decisions.md).
   await goInApp(page, '/app/monitor');
   await expect(page.locator('[data-mode]').first()).toBeVisible();
-  expect(await onByDefault(page)).toEqual(['manual']);
+  await expect.poll(() => onByDefault(page)).toEqual(['manual']);
   // Opting in asks first: no source, no duration, notifications off; Not now keeps monitoring off.
   await page.locator('[data-mode="opt_in"]').click();
   const sheet = page.getByRole('dialog');
   await expect(sheet).toBeVisible();
-  expect(await onByDefault(page)).toEqual(['manual', 'Off']);
+  await expect.poll(() => onByDefault(page)).toEqual(['manual', 'Off']);
   await sheet.getByRole('button', { name: NOT_NOW }).click();
   await expect(sheet).toBeHidden();
   expect((await readCase(page, 'monitoring')).enabled).toBe(false);
@@ -98,7 +98,7 @@ test('(a) nothing is on by default on the hand-over, privacy, monitor and signal
   // Signals: "keep this in my pack" starts off.
   await goInApp(page, `/app/signals/${await screenshotId(page)}`);
   await expect(page.getByRole('switch')).toBeVisible();
-  expect(await onByDefault(page)).toEqual([]);
+  await expect.poll(() => onByDefault(page)).toEqual([]);
   await assertNoHorizontalScroll(page);
   onlyLocal();
 });
@@ -110,12 +110,12 @@ test('(b) every intake question has a Skip that works, and nothing in it starts 
 
   // Start: the language in use is the only choice made; skipping the danger question goes on to the age question.
   await expect(page.getByRole('radiogroup', { name: /danger/ })).toBeVisible();
-  expect(await onByDefault(page)).toEqual(['English']);
+  await expect.poll(() => onByDefault(page)).toEqual(['English']);
   await page.getByRole('radiogroup', { name: /danger/ }).getByRole('button', { name: SKIP }).click();
   await expect(page).toHaveURL(/\/app\/age$/);
 
   // Age: nothing chosen; Skip goes on (to the PIN, as no PIN exists yet) and stores no age (FR-2.2).
-  expect(await onByDefault(page)).toEqual([]);
+  await expect.poll(() => onByDefault(page)).toEqual([]);
   await page.getByRole('button', { name: SKIP }).click();
   await expect(page).toHaveURL(/\/app\/pin$/);
 
@@ -125,21 +125,21 @@ test('(b) every intake question has a Skip that works, and nothing in it starts 
     await page.getByRole('button', { name: /^OK$/ }).click();
   }
   await expect(page.getByRole('radiogroup', { name: /caseworker/ })).toBeVisible();
-  expect(await onByDefault(page)).toEqual(['No contact']);
+  await expect.poll(() => onByDefault(page)).toEqual(['No contact']);
   await page.getByRole('button', { name: /^Continue$/ }).click();
 
   // Situation: each question has its own Skip; the three single-choice questions start on their neutral answer.
   await expect(page).toHaveURL(/\/app\/situation$/);
   const questions = page.locator('main').locator('[role=radiogroup], [role=group]');
   await expect(questions.first()).toBeVisible();
-  expect(await onByDefault(page)).toEqual(['Neither', 'Prefer not to say', 'Not sure']);
+  await expect.poll(() => onByDefault(page)).toEqual(['Neither', 'Prefer not to say', 'Not sure']);
   const n = await questions.count();
   for (let i = 0; i < n; i++) await questions.nth(i).getByRole('button', { name: SKIP }).click();
   await page.getByRole('button', { name: NEXT }).click();
   await expect(page).toHaveURL(/\/app\/wish$/);
 
   // Wish: nothing chosen; Skip then Next reaches the hub.
-  expect(await onByDefault(page)).toEqual([]);
+  await expect.poll(() => onByDefault(page)).toEqual([]);
   await page.getByRole('button', { name: SKIP }).click();
   await page.getByRole('button', { name: NEXT }).click();
   await expect(page).toHaveURL(/\/app\/home$/);
