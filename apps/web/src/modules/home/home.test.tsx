@@ -1,13 +1,15 @@
-// The homepage render test: all 13 sections, a [n] source under every figure (except our "0" design rule),
-// prices marked hypothesis, Request a pilot as mailto:, the toggle swaps the h1, /help puts 999 first.
+// The public pages' render tests: the Overview's preview and figures (a [n] source under each, except our "0" design
+// rule), prices marked hypothesis, Request a pilot as mailto:, the toggle swaps the h1, FAQ groups, /help puts 999 first.
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { i18n, setLang } from '@/core/i18n';
-import { SECTION_IDS } from './content';
+import { FAQ_GROUPS, TIMELINE } from './content';
 import bn from './i18n/bn.json';
 import en from './i18n/en.json';
+import FaqPage from './pages/FaqPage';
 import HelpPage from './pages/HelpPage';
+import InstitutionsPage from './pages/InstitutionsPage';
 import IndexPage from './pages/IndexPage';
 
 beforeAll(async () => {
@@ -26,10 +28,13 @@ afterEach(async () => {
 const page = (el: React.ReactElement) => render(<MemoryRouter>{el}</MemoryRouter>);
 
 describe('home: /', () => {
-  it('renders the 13 sections in order', () => {
+  it('shows the fictional case preview, labelled, with the simulated reply badged', () => {
     const { container } = page(<IndexPage />);
-    const found = [...container.querySelectorAll('[data-section]')].map((e) => e.getAttribute('data-section'));
-    expect(found).toEqual([...SECTION_IDS]);
+    const preview = container.querySelector<HTMLElement>('[data-preview="case"]')!;
+    expect(within(preview).getByText(en.ov.preview.label)).toBeTruthy();
+    expect(preview.querySelectorAll('[data-event]')).toHaveLength(TIMELINE.length);
+    const reply = preview.querySelector<HTMLElement>(`[data-event="${TIMELINE.find((e) => e.demo)!.id}"]`)!;
+    expect(within(reply).getByText('Simulated')).toBeTruthy();
   });
 
   it('every figure carries a proposal source, except the design rule', () => {
@@ -43,7 +48,7 @@ describe('home: /', () => {
   });
 
   it('every price says hypothesis, and Request a pilot is a mailto: link', () => {
-    const { container } = page(<IndexPage />);
+    const { container } = page(<InstitutionsPage />);
     for (const card of container.querySelectorAll<HTMLElement>('[data-price]')) {
       expect(within(card).getByText(en.inst.hypothesis)).toBeTruthy();
     }
@@ -55,6 +60,16 @@ describe('home: /', () => {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(en.hero.title);
     await act(async () => fireEvent.click(screen.getAllByRole('button', { name: 'বাংলা' })[0]));
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(bn.hero.title);
+  });
+});
+
+describe('home: /faq', () => {
+  it('every question sits in a group, each group under its own heading', () => {
+    const main = within(page(<FaqPage />).container.querySelector('main')!); // the footer has its own "About" heading
+    for (const g of FAQ_GROUPS) {
+      expect(main.getByRole('heading', { level: 2, name: en.page.faq.g[g.id as keyof typeof en.page.faq.g] })).toBeTruthy();
+      for (const n of g.items) expect(main.getByRole('button', { name: en.faq[`q${n}` as keyof typeof en.faq] })).toBeTruthy();
+    }
   });
 });
 

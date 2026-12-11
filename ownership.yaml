@@ -44,7 +44,7 @@ required_routes: [
   "/app/wish", "/app/home", "/app/seal", "/app/evidence",
   "/app/evidence/:id", "/app/plan", "/app/law", "/app/law/:cardId",
   "/app/family-card", "/app/services", "/app/authorisation", "/",
-  "/help", "/app/signals/:id", "/app/registry", "/app/registry/edit/:id?",
+  "/help", "/how-it-works", "/law", "/who-it-serves", "/institutions", "/faq", "/app/signals/:id", "/app/registry", "/app/registry/edit/:id?",
   "/app/spread", "/app/spread/link", "/app/spread/map", "/app/reports",
   "/app/threat", "/app/threat/safety", "/app/threat/accounts", "/app/threat/prevent",
   "/app/monitor", "/app/monitor/review/:alertId", "/app/pack", "/app/pack/print",
@@ -208,7 +208,7 @@ slices:
     title: Public homepage
     web_modules: [home]
     frs: []
-    routes: ["/", "/help"]
+    routes: ["/", "/help", "/how-it-works", "/law", "/who-it-serves", "/institutions", "/faq"]
     paths:
       - apps/web/src/modules/home/**
       - apps/web/public/home/**

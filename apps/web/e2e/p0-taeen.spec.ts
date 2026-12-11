@@ -16,7 +16,7 @@ test.beforeEach(async ({ page }) => {
 
 test('/ and /app load; the app tab is titled Notes and shows QuickExit', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('DeepTrace');
+  await expect(page).toHaveTitle(/DeepTrace$/); // each public page is titled "<page> · DeepTrace"
   await page.goto('/app');
   await expect(page).toHaveTitle('Notes');
   await expect(page.getByRole('button', { name: /Exit|বের/ })).toBeVisible();

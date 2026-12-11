@@ -5,8 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { num } from '@/core/ui';
 import { useUi } from '@/core/state/ui';
 import { ButtonLink } from '../components/ButtonLink';
-import { SiteFooter } from '../components/SiteFooter';
-import { SiteNav } from '../components/SiteNav';
+import { SiteShell } from '../components/SiteShell';
 import { HelplineList } from '../components/HelplineList';
 import { BANGLADESH_BANK } from '../content';
 import { digits } from '../digits';
@@ -19,9 +18,8 @@ export default function HelpPage() {
   const lang = useUi((s) => s.lang);
   if (!ready) return null;
   return (
-    <div className="min-h-svh overflow-x-clip bg-paper">
-      <SiteNav />
-      <main className="mx-auto flex max-w-app flex-col gap-6 px-4 py-8 md:px-6">
+    <SiteShell title={t('help.title')}>
+      <div className="mx-auto flex max-w-app flex-col gap-6 px-4 py-8 md:px-6 md:py-14">
         <ButtonLink to="/" look="outline" className="self-start">
           <ArrowLeft aria-hidden size={18} />
           {t('help.back')}
@@ -57,8 +55,7 @@ export default function HelpPage() {
         </section>
 
         <ButtonLink to="/app" block>{t('help.start')}</ButtonLink>
-      </main>
-      <SiteFooter />
-    </div>
+      </div>
+    </SiteShell>
   );
 }

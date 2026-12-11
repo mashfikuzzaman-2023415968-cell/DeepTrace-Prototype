@@ -14,6 +14,8 @@
   --accent: #e8a33d; /* never text on light */
   --accent-ink: #8a5a00;
   --danger: #b3261e;
+  --navy: #013162; /* the logo's navy: selected accents on the public site */
+  --coral: #d65a43; /* sparingly: one marker at a time, never body text */
   --warn-bg: #fbefd5;
   --danger-bg: #fbe9e7;
 

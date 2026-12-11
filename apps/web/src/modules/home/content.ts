@@ -1,20 +1,16 @@
 // What the homepage shows, as i18n keys and proposal reference numbers ([n] of proposal section 26).
 // No visible text lives here: the words are in i18n/en.json and bn.json. Every figure is from the proposal.
 
-/** The anchor id of each of the 13 sections of spec 7, in page order. The e2e test checks every one. */
-export const SECTION_IDS = [
-  'nav', 'hero', 'highlights', 'numbers', 'how', 'spread', 'loop', 'law', 'promises', 'serves', 'institutions', 'faq', 'footer',
+/** The public pages in sidebar order; each label is `nav.<id>`. */
+export const PAGES = [
+  { id: 'overview', path: '/' }, { id: 'how', path: '/how-it-works' }, { id: 'law', path: '/law' },
+  { id: 'serves', path: '/who-it-serves' }, { id: 'institutions', path: '/institutions' }, { id: 'faq', path: '/faq' },
 ] as const;
-/** One of the 13 homepage sections. */
-export type SectionId = (typeof SECTION_IDS)[number];
 
-/** Sections linked from the nav, in the order of spec 7 row 1; each label is `nav.<id>`. */
-export const NAV_IDS: SectionId[] = ['highlights', 'how', 'law', 'serves', 'institutions', 'faq'];
-
-/** The 7 highlight cards (spec 7 row 3); `to` is the on-page section that explains more; `ref` cites the proposal. */
-export const HIGHLIGHTS: { id: string; to: SectionId; ref?: number }[] = [
-  { id: 'seal', to: 'how' }, { id: 'signals', to: 'how', ref: 23 }, { id: 'spread', to: 'spread' },
-  { id: 'route', to: 'law', ref: 7 }, { id: 'before', to: 'loop', ref: 3 }, { id: 'followup', to: 'loop' }, { id: 'control', to: 'promises' },
+/** The fictional case on the Overview (scenario S1's shape). `demo` marks a simulated reply; `next` is still to come. */
+export const TIMELINE: { id: string; stage: 'seal' | 'prove' | 'help'; demo?: boolean; next?: boolean }[] = [
+  { id: 'e1', stage: 'seal' }, { id: 'e2', stage: 'seal' }, { id: 'e3', stage: 'help' }, { id: 'e4', stage: 'prove' },
+  { id: 'e5', stage: 'help' }, { id: 'e6', stage: 'help', demo: true }, { id: 'e7', stage: 'help', next: true },
 ];
 
 /** The numbers band (spec 7 row 4). Values are exactly the proposal's; `ref` is the source shown under each. */
@@ -26,15 +22,12 @@ export const FIGURES = {
   zero: { value: 0 },                        // our design rule (proposal 14.1), not a statistic
 } as const;
 
-/** How it works: the screen flow of proposal 6.2, as 7 steps. */
+/** How it works: the screen flow of proposal 6.2, as 7 steps. `live` steps open in the app with no case; the rest need
+ * a sealed case, so they point at the presenter launcher, which loads a fictional one. */
 export const HOW_STEPS = ['s1', 's2', 's3', 's4', 's5', 's6', 's7'] as const;
+export const HOW_LIVE: Partial<Record<(typeof HOW_STEPS)[number], string>> = { s1: '/app', s2: '/app/start' };
 /** The re-spread loop of spec 1.3, six stages. */
 export const LOOP_STEPS = ['s1', 's2', 's3', 's4', 's5', 's6'] as const;
-
-/** The four law cards (spec 7 row 8) and their sources. */
-export const LAWS: { id: string; ref: number }[] = [
-  { id: 'csa25', ref: 3 }, { id: 'csa40', ref: 3 }, { id: 'pca', ref: 4 }, { id: 'ev65b', ref: 5 },
-];
 
 /** The seven promises of proposal 6.1. */
 export const PROMISES = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7'] as const;
@@ -56,8 +49,11 @@ export const BREAK_EVEN = { rmg: 2, uni: 6, ngo: 5, totalLakh: 34 } as const;
 /** The free pilot for universities (proposal 13.1). */
 export const PILOT_DAYS = 90;
 
-/** FAQ items (spec 7 row 12): q1..q8 with answers a1..a8. */
-export const FAQ = ['1', '2', '3', '4', '5', '6', '7', '8'] as const;
+/** FAQ items (spec 7 row 12) grouped by topic; `n` is the q<n>/a<n> pair. */
+export const FAQ_GROUPS: { id: string; items: string[] }[] = [
+  { id: 'privacy', items: ['2', '7', '1'] }, { id: 'evidence', items: ['3', '5'] }, { id: 'reporting', items: ['4', '6'] },
+  { id: 'followup', items: ['9', '10'] }, { id: 'about', items: ['8'] },
+];
 
 /** Helplines of the proposal [12], in the order of spec 7 row 13. `tel` stays ASCII digits. */
 export const HELPLINES: { key: string; tel: string }[] = [

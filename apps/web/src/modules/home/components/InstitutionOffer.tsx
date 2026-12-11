@@ -14,7 +14,7 @@ export function InstitutionOffer() {
   const lang = useUi((s) => s.lang);
   const mailto = `mailto:${PILOT_EMAIL}?subject=${encodeURIComponent(t('inst.subject'))}`;
   return (
-    <Section id="institutions" title={t('inst.title')} intro={t('inst.model')}>
+    <Section id="institutions" title={t('page.inst.licences')} intro={t('inst.model')}>
       <p className="text-lg font-semibold text-ink">{t('inst.pilot', { days: num(PILOT_DAYS, lang) })}</p>
       <ul className="grid gap-4 md:grid-cols-3">
         {PRICES.map((p) => (

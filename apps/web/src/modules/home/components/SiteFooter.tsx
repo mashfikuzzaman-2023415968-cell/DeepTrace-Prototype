@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import credits from '../credits.json';
 import { HelplineList } from './HelplineList';
-import { Wordmark } from './SiteNav';
+import { Wordmark } from './Wordmark';
 
 /** One photo credit (T-CREDITS checks every file in public/home has one). */
 export interface Credit { file: string; title: string; author: string; licence: string; source_url: string }

@@ -104,7 +104,7 @@ export default function HomePage() {
       )}
 
       <section aria-labelledby="where" className="flex flex-col gap-3">
-        <h2 id="where" className="text-sm font-semibold uppercase tracking-[0.08em] text-muted">{t('home.where')}</h2>
+        <h2 id="where" className="text-base font-semibold text-muted">{t('home.where')}</h2>
         <ol className="grid grid-cols-3 gap-2">
           {STAGES.map((st, i) => {
             const { done, text } = stageStatus(st.id);
@@ -130,7 +130,7 @@ export default function HomePage() {
       </section>
 
       <section aria-labelledby="next" className="flex flex-col gap-3">
-        <h2 id="next" className="text-sm font-semibold uppercase tracking-[0.08em] text-muted">{t('home.nextTitle')}</h2>
+        <h2 id="next" className="text-base font-semibold text-muted">{t('home.nextTitle')}</h2>
         <button
           type="button"
           onClick={() => (step ? go(step) : navigate('/app/seal'))}

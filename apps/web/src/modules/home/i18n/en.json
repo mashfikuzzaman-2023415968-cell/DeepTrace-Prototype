@@ -1,62 +1,31 @@
 {
   "nav": {
-    "highlights": "Highlights",
     "how": "How it works",
-    "law": "Law",
+    "law": "Law and reporting",
     "serves": "Who it serves",
     "institutions": "Institutions",
-    "faq": "FAQ",
+    "faq": "Questions",
     "menu": "Menu",
     "start": "Start privately",
     "home": "DeepTrace home",
     "main": "Main menu",
-    "close": "Close menu"
+    "close": "Close menu",
+    "overview": "Overview",
+    "pages": "Pages",
+    "help": "Help now",
+    "demo": "Presenter demo",
+    "workflow": "Explore the workflow"
   },
   "hero": {
-    "overline": "For survivors of image-based abuse in Bangladesh",
     "title": "Seal it. Prove it. Get help.",
     "decision": "The decision is yours.",
     "sub": "The picture stays on your phone. Seal the proof, understand what the law offers you, and reach the right office, with your consent.",
-    "see": "See how it works",
     "trust": {
       "label": "Why it is safe",
       "noName": "No name",
       "noInstall": "No install",
       "free": "Free",
       "bangla": "বাংলা"
-    }
-  },
-  "hl": {
-    "title": "Get the highlights",
-    "more": "Learn more",
-    "hint": "Swipe or use the arrow keys for more",
-    "seal": {
-      "title": "Seal now, decide later",
-      "body": "Fingerprint a screenshot on your phone now, with a time record. Report next week, next month or never."
-    },
-    "signals": {
-      "title": "Signals, not a verdict",
-      "body": "The best open-source detector scored an AUC of only 0.58 on real-world media, so a check is a signal, never a verdict."
-    },
-    "spread": {
-      "title": "Map the spread",
-      "body": "Start from one public link and see where it appeared, in what order, and what has been reported."
-    },
-    "route": {
-      "title": "The right legal route",
-      "body": "A visible rules table sends you to the right office. Image abuse is never sent to pre-case mediation."
-    },
-    "before": {
-      "title": "Before it is shared",
-      "body": "Threatening to publish is already an offence. Seal the threats and lock your accounts while it is still a threat."
-    },
-    "followup": {
-      "title": "Follow-up that does not drop you",
-      "body": "Platform, then StopNCII, then PCSW, then the Cyber Tribunal route if a step fails. Each step is tracked."
-    },
-    "control": {
-      "title": "You stay in control",
-      "body": "Nothing is sent without your tap. Monitoring is off unless you turn it on, and you can delete everything."
     }
   },
   "num": {
@@ -153,29 +122,7 @@
     "control": "Monitoring is off by default; you decide whether to turn it on."
   },
   "law": {
-    "title": "Built on Bangladesh law",
-    "meaning": "What it means for you",
-    "disclaimer": "Legal information, not legal advice",
-    "csa25": {
-      "name": "Cyber Suraksha Act 2026, s.25",
-      "what": "Sending, publishing or threatening to publish created, obtained, or AI-generated or AI-edited material for blackmail, sexual harassment, revenge porn or sextortion is an offence.",
-      "means": "The law applies however the picture was made, and the threat itself is an offence, so you can act before anything is posted."
-    },
-    "csa40": {
-      "name": "Cyber Suraksha Act 2026, s.40",
-      "what": "Only the aggrieved person, someone they authorise in writing, or law enforcement may file. If the thana refuses, a complaint with an affidavit can go directly to the Cyber Tribunal.",
-      "means": "A refusal at the police station is not the end. DeepTrace logs the refusal and prepares a written authorisation for a helper."
-    },
-    "pca": {
-      "name": "Pornography Control Act 2012, s.4 and s.8(2)",
-      "what": "Section 4 prohibits producing, storing, supplying or displaying pornography. Section 8(2): damaging dignity, extorting money or benefits, or causing mental torture through pornography carries up to 5 years' rigorous imprisonment plus Tk 2 lakh.",
-      "means": "This is why DeepTrace never stores your images, only fingerprints. Extorting money with a picture is an offence in its own right."
-    },
-    "ev65b": {
-      "name": "Evidence (Amendment) Act 2022, s.65B(4)",
-      "what": "Computer output can be admitted without the original if a person in a responsible official position certifies it.",
-      "means": "Your evidence pack is built to support that certificate and includes a blank certificate page for the official. DeepTrace does not sign it."
-    }
+    "disclaimer": "Legal information, not legal advice"
   },
   "promises": {
     "title": "Our promises",
@@ -188,13 +135,6 @@
     "p7": "You can delete everything, any time, with one confirmation."
   },
   "serves": {
-    "title": "Who it serves",
-    "gainLabel": "What they gain",
-    "survivors": {
-      "name": "Survivors",
-      "gain": "Privacy, preserved proof, the right route the first time, follow-up and a family card. Free, always.",
-      "story": "Mitu seals the proof before the page is deleted. Rakib gets a safe next step in minutes, and nothing about him is stored. Shathi locks down her accounts before anything is posted. Joya sees every channel that spread her photos. (Fictional composites)"
-    },
     "families": {
       "name": "Families",
       "gain": "A way to understand and help without blame, and a helper guide.",
@@ -266,12 +206,11 @@
     "q7": "Who can see my case?",
     "a7": "Only you, on your phone, behind your PIN. A partner sees only what you hand over, after a consent screen that says who receives what. You can withdraw a hand-over.",
     "q8": "Who built this?",
-    "a8": "A team of four built this prototype for the AI & TGBV Hackathon (Share-Net, Dhaka, December 2026). All data in it is fictional."
-  },
-  "cta": {
-    "title": "You do not have to do this alone",
-    "body": "Start privately, or talk to someone now.",
-    "help": "Get help now"
+    "a8": "A team of four built this prototype for the AI & TGBV Hackathon (Share-Net, Dhaka, December 2026). All data in it is fictional.",
+    "q9": "What happens after I report?",
+    "a9": "Your plan tracks each step: the platform, then StopNCII, then PCSW, then the Cyber Tribunal route if a step fails. Check-ins come at 24 hours, 72 hours, 7 and 14 days, through the channel you pick, or none.",
+    "q10": "Can I stop, or take something back?",
+    "a10": "Yes. You can say “not yet” at any step, withdraw a hand-over, and delete everything with one confirmation."
   },
   "footer": {
     "helplines": "Helplines",
@@ -322,5 +261,194 @@
     "start": "Start your private record",
     "back": "Back to home"
   },
-  "photoCredit": "Photo: {{author}}, {{licence}}"
+  "photoCredit": "Photo: {{author}}, {{licence}}",
+  "ov": {
+    "kicker": "For people facing image-based abuse, deepfakes or sextortion in Bangladesh",
+    "preview": {
+      "title": "One case, from first screenshot to follow-up",
+      "label": "Fictional case preview",
+      "note": "Invented for the demo. No real person, account or link.",
+      "code": "Case S1",
+      "stage": {
+        "seal": "Seal it",
+        "prove": "Prove it",
+        "help": "Get help"
+      },
+      "demo": "Demo event",
+      "next": "Next",
+      "e1": {
+        "t": "Day 1 · 21:40",
+        "title": "Screenshot sealed",
+        "body": "Fingerprint and time record made on the phone. The picture stayed on it."
+      },
+      "e2": {
+        "t": "Day 1 · 21:46",
+        "title": "Signals checked",
+        "body": "A signal, never a verdict on the picture."
+      },
+      "e3": {
+        "t": "Day 1 · 21:52",
+        "title": "Plan ready: four steps",
+        "body": "Platform report, seal the evidence, PCSW pack, family card."
+      },
+      "e4": {
+        "t": "Day 2 · 10:15",
+        "title": "Platform report prepared",
+        "body": "Each report is tracked, step by step."
+      },
+      "e5": {
+        "t": "Day 2 · 10:30",
+        "title": "Summary sent to PCSW",
+        "body": "Only after the consent screen. A summary, never the picture."
+      },
+      "e6": {
+        "t": "Day 3 · 11:05",
+        "title": "PCSW acknowledged",
+        "body": "A simulated partner reply."
+      },
+      "e7": {
+        "t": "Day 4",
+        "title": "Check-in at 72 hours",
+        "body": "Through the channel chosen, or none."
+      }
+    },
+    "entry": {
+      "title": "Go straight to",
+      "start": {
+        "title": "Start a private record",
+        "body": "Opens as a page called “Notes”. No name, no install."
+      },
+      "law": {
+        "title": "Read the law cards",
+        "body": "What the law says, in plain words, with its source."
+      },
+      "help": {
+        "title": "Help now",
+        "body": "999 first, then the helplines and the first-hour steps."
+      },
+      "demo": {
+        "title": "Walk the demo",
+        "body": "Seven beats with fictional cases, for presenters."
+      }
+    },
+    "city": {
+      "title": "Built in Dhaka, Bangla first",
+      "body": "Most people never learn where to report. DeepTrace puts the route, the proof and the helplines in one private place."
+    }
+  },
+  "page": {
+    "how": {
+      "title": "How it works",
+      "intro": "From the first safe screen to follow-up. You can stop at any step and come back later.",
+      "example": "Example",
+      "try": "Try it now",
+      "demo": "See it in the demo",
+      "demoNote": "Fictional case, presenter launcher",
+      "s1": "The tab is titled “Notes”. Exit leaves in one tap, or press Esc twice.",
+      "s2": "“Someone is threatening to share a picture” is one tap. Every question has Skip.",
+      "s3": "A screenshot of a post gets a fingerprint and a time record. The picture is blurred by default.",
+      "s4": "“No indicators found” never means the picture is genuine. The check can be skipped.",
+      "s5": "S1 gets four steps: platform report, seal the evidence, PCSW pack, family card.",
+      "s6": "The pack lists links, fingerprints and times. It never contains a picture.",
+      "s7": "At 72 hours: “Did the platform reply?” Answer, skip, or turn check-ins off."
+    },
+    "law": {
+      "title": "Law and reporting guidance",
+      "intro": "Plain-language cards drawn from the DeepTrace proposal, each with its source.",
+      "guidance": "A card explains what the law says. It does not predict what will happen in a case.",
+      "search": "Search the law cards",
+      "searchHint": "For example: threat, AI, compensation, child",
+      "count": "{{n}} of {{total}} cards",
+      "none": "No card matches “{{q}}”. Try another word, or call 16699 for free legal aid.",
+      "todo": "What you can do",
+      "checked": "Checked {{date}}",
+      "tabCards": "Law cards",
+      "tabRoutes": "Which office, when",
+      "routesIntro": "The rules table that builds a plan. A lawyer can read and sign it; nothing in it is machine-learned.",
+      "then": "Then",
+      "why": "Why",
+      "source": "Source",
+      "status": "Rules version {{v}} · pending counsel review",
+      "contents": "Cards on this page",
+      "rule": "Rule"
+    },
+    "serves": {
+      "title": "Who it serves",
+      "intro": "Start from what is happening. Every path works for anyone, of any gender, and asks for no name.",
+      "first": "First step",
+      "seeDemo": "See it in the demo",
+      "threat": {
+        "title": "Someone is threatening to share a picture",
+        "body": "Threatening to publish is already an offence. Seal the threats and lock your accounts while it is still a threat.",
+        "action": "Start privately",
+        "also": "First-hour steps"
+      },
+      "online": {
+        "title": "A picture of you is already online",
+        "body": "Seal the post, see where it spread from one public link, and report it step by step: platform, StopNCII, PCSW.",
+        "action": "Start privately",
+        "also": "How reporting works"
+      },
+      "made": {
+        "title": "A picture was made or edited with AI",
+        "body": "The law covers it: CSA s.2 and s.25 include AI-generated and AI-edited material. DeepTrace gives signals, never a verdict on the picture.",
+        "action": "Read the law card",
+        "also": "Start privately"
+      },
+      "child": "Under 18? You go to a child path with 1098, 109, 999 and PCSW. Nothing is stored.",
+      "others": "Also for the people who help"
+    },
+    "inst": {
+      "title": "For institutions",
+      "intro": "How a consented hand-over works, and what the recipient sees.",
+      "flow": "The hand-over, step by step",
+      "f1": {
+        "title": "The survivor chooses",
+        "body": "Nothing is preselected: who receives it and for how long. Not now sends nothing."
+      },
+      "f2": {
+        "title": "Sent",
+        "body": "A one-time link to a summary, with an expiry. The survivor can withdraw it, and the server copy is deleted."
+      },
+      "f3": {
+        "title": "Acknowledged",
+        "body": "The recipient confirms they received it. In this prototype the reply is simulated."
+      },
+      "f4": {
+        "title": "Accepted for intake",
+        "body": "The recipient's own decision to open a case, made in their own system. DeepTrace does not record it."
+      },
+      "tracked": "Shown in DeepTrace",
+      "notTracked": "Outside DeepTrace",
+      "sees": "What the recipient sees",
+      "fictional": "Fictional preview",
+      "code": "Case S1 · for PCSW",
+      "situations": "What happened",
+      "sit1": "An edited picture",
+      "sit2": "A picture online",
+      "items": "Saved items (2)",
+      "sealed": "Sealed Day 1 · 21:40",
+      "acc": "Accounts (1)",
+      "accRow": "Facebook page · observed",
+      "steps": "Plan steps",
+      "stepsRow": "Platform report · PCSW pack",
+      "noImages": "No images are ever sent. A fingerprint shows that a file has not changed, not who made it.",
+      "workbench": "Open the partner workbench",
+      "workbenchNote": "Simulated, fictional data",
+      "licences": "Licences and the pilot",
+      "hashes": "SHA-256 3f9a…c21e · 8b04…77d0"
+    },
+    "faq": {
+      "title": "Questions",
+      "intro": "Short answers about privacy, evidence, reporting and follow-up.",
+      "g": {
+        "privacy": "Privacy",
+        "evidence": "Evidence",
+        "reporting": "Reporting",
+        "followup": "Follow-up",
+        "about": "About this prototype"
+      },
+      "more": "Still unsure? Talk to someone now."
+    }
+  }
 }

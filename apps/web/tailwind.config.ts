@@ -19,6 +19,8 @@ export default {
         night: { DEFAULT: v('night'), muted: v('night-muted') },
         accent: { DEFAULT: v('accent'), ink: v('accent-ink') },
         danger: v('danger'),
+        navy: v('navy'),
+        coral: v('coral'),
       },
       borderRadius: { input: '10px', card: '16px', hero: '28px' },
       fontFamily: {
@@ -26,7 +28,7 @@ export default {
         ui: ['var(--font-ui)', 'system-ui', 'sans-serif'],
       },
       boxShadow: { soft: '0 1px 2px rgb(16 21 18 / .06), 0 8px 24px rgb(16 21 18 / .07)' },
-      maxWidth: { app: '720px', site: '1200px' },
+      maxWidth: { app: '720px', site: '1200px', read: '68ch' },
     },
   },
   plugins: [],

@@ -1,4 +1,4 @@
-// The 43 routes of spec 4.4: the single source of truth. `npm run lint:spec` reads every quoted string that
+// The 48 routes of spec 4.4: the single source of truth. `npm run lint:spec` reads every quoted string that
 // starts with "/" in this file and compares it with ownership.yaml, so no other such string may appear here.
 import type { ModuleId } from './contracts';
 
@@ -11,6 +11,11 @@ export interface RouteDef { path: string; module: ModuleId; shell: Shell; phase:
 export const ROUTES: readonly RouteDef[] = [
   { path: '/', module: 'home', shell: 'public', phase: 1 },
   { path: '/help', module: 'home', shell: 'public', phase: 1 },
+  { path: '/how-it-works', module: 'home', shell: 'public', phase: 1 },
+  { path: '/law', module: 'home', shell: 'public', phase: 1 },
+  { path: '/who-it-serves', module: 'home', shell: 'public', phase: 1 },
+  { path: '/institutions', module: 'home', shell: 'public', phase: 1 },
+  { path: '/faq', module: 'home', shell: 'public', phase: 1 },
   { path: '/app', module: 'entry', shell: 'app', phase: 1 },
   { path: '/app/start', module: 'entry', shell: 'app', phase: 1 },
   { path: '/app/danger', module: 'entry', shell: 'app', phase: 1 },

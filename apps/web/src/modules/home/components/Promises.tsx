@@ -1,27 +1,24 @@
-// Section 9, our promises (proposal 6.1): seven short promises, each with an icon that repeats its meaning.
-import { HandHeart, Keyboard, LogOut, PauseCircle, ShieldCheck, Smartphone, Trash2 } from 'lucide-react';
+// Our promises (proposal 6.1): seven short lines, set as a ruled two-column list rather than a card grid.
 import { useTranslation } from 'react-i18next';
+import { num } from '@/core/ui';
+import { useUi } from '@/core/state/ui';
 import { PROMISES } from '../content';
 import { Section } from './Section';
 
-const ICONS = { p1: Keyboard, p2: Smartphone, p3: ShieldCheck, p4: LogOut, p5: PauseCircle, p6: HandHeart, p7: Trash2 } as const;
-
-/** One column on a phone; four then three on desktop. */
+/** One column on a phone, two from 768 px. */
 export function Promises() {
   const { t } = useTranslation('home');
+  const lang = useUi((s) => s.lang);
   return (
     <Section id="promises" title={t('promises.title')}>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {PROMISES.map((p) => {
-          const Icon = ICONS[p];
-          return (
-            <li key={p} className="flex gap-3 rounded-card bg-surface p-5 shadow-soft lg:flex-col">
-              <Icon aria-hidden size={28} className="shrink-0 text-primary" />
-              <p className="text-base text-ink">{t(`promises.${p}`)}</p>
-            </li>
-          );
-        })}
-      </ul>
+      <ol className="grid border-t border-line md:grid-cols-2 md:gap-x-10">
+        {PROMISES.map((p, i) => (
+          <li key={p} className="flex gap-4 border-b border-line py-4">
+            <span aria-hidden="true" className="w-6 shrink-0 font-display text-lg font-semibold text-navy">{num(i + 1, lang)}</span>
+            <p className="text-base text-ink">{t(`promises.${p}`)}</p>
+          </li>
+        ))}
+      </ol>
     </Section>
   );
 }
