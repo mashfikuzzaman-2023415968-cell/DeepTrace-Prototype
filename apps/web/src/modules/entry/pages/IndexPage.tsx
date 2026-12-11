@@ -103,6 +103,7 @@ export default function IndexPage() {
             <button
               type="button"
               onClick={() => setReading(n)}
+              aria-label={t(`notes.items.${n.id}.title`)}
               className={cx(
                 'flex h-full min-h-36 w-full flex-col gap-1 rounded-card border border-line p-4 text-left shadow-soft transition duration-200 hover:-translate-y-0.5 hover:shadow-lift',
                 n.tint,
