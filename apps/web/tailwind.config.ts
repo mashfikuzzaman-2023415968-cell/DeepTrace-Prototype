@@ -15,7 +15,7 @@ export default {
         muted: v('ink-muted'),
         line: v('line'),
         edge: v('edge'),
-        primary: { DEFAULT: v('primary'), hover: v('primary-hover'), soft: v('primary-soft') },
+        primary: { DEFAULT: v('primary'), hover: v('primary-hover'), soft: v('primary-soft'), faint: v('primary-faint') },
         night: { DEFAULT: v('night'), muted: v('night-muted') },
         accent: { DEFAULT: v('accent'), ink: v('accent-ink') },
         danger: v('danger'),

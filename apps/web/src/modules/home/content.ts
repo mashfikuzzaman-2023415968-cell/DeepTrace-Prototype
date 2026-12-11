@@ -7,12 +7,6 @@ export const PAGES = [
   { id: 'serves', path: '/who-it-serves' }, { id: 'institutions', path: '/institutions' }, { id: 'faq', path: '/faq' },
 ] as const;
 
-/** The fictional case on the Overview (scenario S1's shape). `demo` marks a simulated reply; `next` is still to come. */
-export const TIMELINE: { id: string; stage: 'seal' | 'prove' | 'help'; demo?: boolean; next?: boolean }[] = [
-  { id: 'e1', stage: 'seal' }, { id: 'e2', stage: 'seal' }, { id: 'e3', stage: 'help' }, { id: 'e4', stage: 'prove' },
-  { id: 'e5', stage: 'help' }, { id: 'e6', stage: 'help', demo: true }, { id: 'e7', stage: 'help', next: true },
-];
-
 /** The numbers band (spec 7 row 4). Values are exactly the proposal's; `ref` is the source shown under each. */
 export const FIGURES = {
   report: { value: 0.485, ref: 1 },          // 48.5% of women know where to report violence [1]

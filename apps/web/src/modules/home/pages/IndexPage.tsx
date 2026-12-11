@@ -7,11 +7,10 @@ import type { Lang } from '@/core/contracts';
 import { num } from '@/core/ui';
 import { useUi } from '@/core/state/ui';
 import { ButtonLink } from '../components/ButtonLink';
-import { CasePreview } from '../components/CasePreview';
-import { PAGE } from '../components/layout';
+import { CaseDemo } from '../components/CaseDemo';
 import { Photo, PhotoCredit } from '../components/Photo';
 import { Promises } from '../components/Promises';
-import { PageIntro, SiteShell } from '../components/SiteShell';
+import { SiteShell } from '../components/SiteShell';
 import { Source } from '../components/Source';
 import { FIGURES } from '../content';
 
@@ -26,22 +25,21 @@ const ENTRIES = [
 
 const pct = (v: number, lang: Lang) => num(v, lang, { style: 'percent', maximumFractionDigits: 1 });
 
-/** The real ways in, beside the preview. */
+/** The real ways in, beside the demo: a quiet list, so the demo stays the one bright thing. */
 function EntryPoints() {
   const { t } = useTranslation('home');
   return (
-    <nav aria-labelledby="entry-title" className="flex flex-col gap-3">
-      <h2 id="entry-title" className="text-base font-semibold text-muted">{t('ov.entry.title')}</h2>
-      <ul className="flex flex-col divide-y divide-line overflow-hidden rounded-card border border-line bg-surface">
+    <nav aria-labelledby="entry-title" className="flex flex-col gap-2">
+      <h2 id="entry-title" className="px-3 text-sm font-semibold text-muted">{t('ov.entry.title')}</h2>
+      <ul className="flex flex-col gap-1">
         {ENTRIES.map(({ id, to, icon: Icon }) => (
           <li key={id}>
-            <Link to={to} data-entry={id} className="group flex min-h-16 items-start gap-3 px-4 py-4 transition-colors hover:bg-primary-soft">
-              <Icon aria-hidden size={20} className="mt-0.5 shrink-0 text-primary" />
-              <span className="flex flex-1 flex-col gap-0.5">
+            <Link to={to} data-entry={id} className="group flex min-h-11 items-start gap-3 rounded-input px-3 py-2.5 transition-colors hover:bg-primary-faint">
+              <Icon aria-hidden size={18} className="mt-0.5 shrink-0 text-muted group-hover:text-primary" />
+              <span className="flex flex-1 flex-col">
                 <span className="font-semibold text-ink">{t(`ov.entry.${id}.title`)}</span>
                 <span className="text-sm text-muted">{t(`ov.entry.${id}.body`)}</span>
               </span>
-              <ArrowRight aria-hidden size={18} className="mt-0.5 shrink-0 text-primary transition-transform group-hover:translate-x-0.5" />
             </Link>
           </li>
         ))}
@@ -76,7 +74,7 @@ function CityFeature() {
         <dl className="flex flex-col divide-y divide-line border-y border-line">
           {figures.map((f) => (
             <div key={f.id} data-figure={f.id} className="grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[8.5rem_1fr]">
-              <dt className="font-display text-[32px] font-semibold leading-none text-navy">{f.value}</dt>
+              <dt className="font-display text-[32px] font-semibold leading-none text-primary">{f.value}</dt>
               <dd className="flex flex-col gap-1">
                 <span className="text-base text-ink">{f.text}</span>
                 {f.ref ? <Source n={f.ref} /> : <span className="text-sm text-muted">{t('num.designRule')}</span>}
@@ -95,15 +93,17 @@ export default function IndexPage() {
   if (!ready) return null;
   return (
     <SiteShell title={t('nav.overview')}>
-      <div className={PAGE}>
-        <div data-section="hero">
-          <PageIntro kicker={t('ov.kicker')} title={t('hero.title')} intro={t('hero.sub')}>
-            <p className="font-display text-2xl text-accent-ink">{t('hero.decision')}</p>
-            <div className="flex flex-col gap-3 pt-2 sm:flex-row">
-              <ButtonLink to="/app">{t('nav.start')}</ButtonLink>
-              <ButtonLink to="/how-it-works" look="outline">{t('nav.workflow')}<ArrowRight aria-hidden size={18} /></ButtonLink>
-            </div>
-            <ul aria-label={t('hero.trust.label')} className="flex flex-wrap gap-x-6 gap-y-2 pt-1 text-sm text-muted">
+      <div className="mx-auto flex w-full max-w-site flex-col gap-8 px-4 py-6 md:px-6 md:py-8 lg:px-10">
+        <div data-section="hero" className="flex flex-col gap-3">
+          <p className="text-sm font-semibold text-primary md:text-base">{t('ov.kicker')}</p>
+          <h1 id="page-title" className="font-display text-[34px] font-bold leading-[1.08] text-ink md:text-[44px] xl:text-[48px]">{t('hero.title')}</h1>
+          <p className="max-w-read text-lg text-muted">
+            {t('hero.sub')} <span className="font-display font-semibold text-primary">{t('hero.decision')}</span>
+          </p>
+          <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
+            <ButtonLink to="/app" className="px-6">{t('nav.start')}</ButtonLink>
+            <ButtonLink to="/how-it-works" look="outline">{t('nav.workflow')}<ArrowRight aria-hidden size={18} /></ButtonLink>
+            <ul aria-label={t('hero.trust.label')} className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted sm:pl-3">
               {TRUST.map((k) => (
                 <li key={k} className="flex items-center gap-2">
                   <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
@@ -111,18 +111,20 @@ export default function IndexPage() {
                 </li>
               ))}
             </ul>
-          </PageIntro>
+          </div>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_20rem]">
-          <CasePreview />
-          <div className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_15rem] xl:grid-cols-[minmax(0,1fr)_17rem]">
+          <CaseDemo />
+          <div className="lg:sticky lg:top-20 lg:self-start">
             <EntryPoints />
           </div>
         </div>
 
-        <CityFeature />
-        <Promises />
+        <div className="flex flex-col gap-16 pt-8">
+          <CityFeature />
+          <Promises />
+        </div>
       </div>
     </SiteShell>
   );

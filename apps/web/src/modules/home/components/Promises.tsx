@@ -14,7 +14,7 @@ export function Promises() {
       <ol className="grid border-t border-line md:grid-cols-2 md:gap-x-10">
         {PROMISES.map((p, i) => (
           <li key={p} className="flex gap-4 border-b border-line py-4">
-            <span aria-hidden="true" className="w-6 shrink-0 font-display text-lg font-semibold text-navy">{num(i + 1, lang)}</span>
+            <span aria-hidden="true" className="w-6 shrink-0 font-display text-lg font-semibold text-primary">{num(i + 1, lang)}</span>
             <p className="text-base text-ink">{t(`promises.${p}`)}</p>
           </li>
         ))}

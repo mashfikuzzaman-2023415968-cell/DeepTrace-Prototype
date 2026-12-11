@@ -26,8 +26,8 @@ function PageLinks({ onPick }: { onPick?: () => void }) {
             className={({ isActive }) => cx(
               'relative flex min-h-11 items-center rounded-input px-3 text-base transition-colors',
               isActive
-                ? 'bg-primary-soft font-semibold text-primary before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-navy'
-                : 'text-ink hover:bg-paper',
+                ? 'bg-primary-soft font-semibold text-primary before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-primary'
+                : 'text-ink hover:bg-primary-faint',
             )}
           >
             {t(`nav.${p.id}`)}
@@ -41,7 +41,7 @@ function PageLinks({ onPick }: { onPick?: () => void }) {
 /** Help and the presenter launcher, below the page links. */
 function SideLinks({ onPick }: { onPick?: () => void }) {
   const { t } = useTranslation('home');
-  const row = 'flex min-h-11 items-center gap-3 rounded-input px-3 text-base text-ink hover:bg-paper';
+  const row = 'flex min-h-11 items-center gap-3 rounded-input px-3 text-base text-ink hover:bg-primary-faint';
   return (
     <ul className="flex flex-col gap-0.5 border-t border-line pt-3">
       <li><Link to="/help" onClick={onPick} className={row}><LifeBuoy aria-hidden size={18} className="text-primary" />{t('nav.help')}</Link></li>
@@ -113,7 +113,7 @@ export function SiteShell({ title, children }: SiteShellProps) {
 export function PageIntro({ kicker, title, intro, children }: { kicker?: string; title: string; intro?: ReactNode; children?: ReactNode }) {
   return (
     <div className="flex max-w-3xl flex-col gap-4">
-      {kicker && <p className="text-base font-semibold text-navy">{kicker}</p>}
+      {kicker && <p className="text-base font-semibold text-primary">{kicker}</p>}
       <h1 id="page-title" className="font-display text-[32px] font-bold leading-[1.1] text-ink md:text-[44px] xl:text-[52px]">{title}</h1>
       {intro && <p className="max-w-read text-lg text-muted md:text-xl">{intro}</p>}
       {children}

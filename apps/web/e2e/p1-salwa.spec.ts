@@ -34,8 +34,10 @@ test('the nav moves between pages, and back and forward work', async ({ page }) 
   await page.goto('/');
   const nav = phoneish(page.viewportSize()!.width);
   const go = async (id: string) => {
+    await expect(page.locator('h1')).toBeVisible(); // under load the page chunk can still be on its way
     if (nav) await page.getByRole('button', { name: en.nav.menu }).click();
     await page.locator(`a[data-nav="${id}"]`).locator('visible=true').click();
+    await expect(page.locator('[role="dialog"]')).toHaveCount(0); // the menu sheet has closed
   };
   await go('law');
   await expect(page).toHaveURL(/\/law$/);
@@ -91,4 +93,39 @@ test('/help puts 999 first and has no horizontal scroll', async ({ page }) => {
   await expect(page.getByText(en.help.danger)).toBeVisible();
   await expect(page.locator('main a[href^="tel:"]').first()).toHaveAttribute('href', 'tel:999');
   await assertNoHorizontalScroll(page);
+});
+
+test('the Overview demo: seal, prove, share and reset, by click and keyboard, sending nothing', async ({ page }) => {
+  const local = assertOnlyLocalhost(page);
+  const posts: string[] = [];
+  page.on('request', (r) => { if (r.method() !== 'GET') posts.push(r.url()); });
+  await page.goto('/');
+  const tab = (s: string) => page.locator(`[data-stage="${s}"]`);
+  await expect(tab('seal')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByText(en.demo.seal.notYet)).toBeVisible();
+
+  await page.getByRole('button', { name: en.demo.seal.action }).click();
+  await expect(page.locator('[data-demo="hash"]')).toHaveText(/^[0-9a-f]{8}…[0-9a-f]{8}$/);
+  await expect(tab('seal')).toContainText(en.demo.state.done);
+
+  await page.getByRole('button', { name: en.demo.seal.next }).click();
+  await expect(tab('prove')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByText(en.demo.prove.explain)).toBeVisible();
+
+  await tab('prove').focus();
+  await page.keyboard.press('ArrowRight'); // the stages are a tab list: arrows move between them
+  await expect(tab('help')).toHaveAttribute('aria-selected', 'true');
+  const send = page.getByRole('button', { name: en.demo.help.send });
+  await expect(send).toBeDisabled(); // nothing is chosen for the survivor
+  await page.getByRole('radio', { name: en.demo.help.pcsw }).click();
+  await page.getByRole('checkbox', { name: en.demo.help.fps }).click();
+  await send.click();
+  const timeline = page.locator('[data-demo="timeline"]');
+  await expect(timeline.locator('[data-event="t4"]')).toContainText('Simulated');
+
+  await page.locator('[data-demo="reset"]').click();
+  await expect(tab('seal')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByText(en.demo.seal.notYet)).toBeVisible();
+  expect(posts, 'the demo sends nothing').toEqual([]);
+  local();
 });

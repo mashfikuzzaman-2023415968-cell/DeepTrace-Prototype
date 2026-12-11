@@ -18,8 +18,8 @@ export default defineConfig({
         start_url: '/app',
         scope: '/',
         display: 'standalone',
-        background_color: '#F6F3EC',
-        theme_color: '#F6F3EC',
+        background_color: '#F5F7F2',
+        theme_color: '#F5F7F2',
         icons: [
           { src: '/icons/notes-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
           { src: '/icons/notes-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },

@@ -264,54 +264,6 @@
   "photoCredit": "Photo: {{author}}, {{licence}}",
   "ov": {
     "kicker": "For people facing image-based abuse, deepfakes or sextortion in Bangladesh",
-    "preview": {
-      "title": "One case, from first screenshot to follow-up",
-      "label": "Fictional case preview",
-      "note": "Invented for the demo. No real person, account or link.",
-      "code": "Case S1",
-      "stage": {
-        "seal": "Seal it",
-        "prove": "Prove it",
-        "help": "Get help"
-      },
-      "demo": "Demo event",
-      "next": "Next",
-      "e1": {
-        "t": "Day 1 · 21:40",
-        "title": "Screenshot sealed",
-        "body": "Fingerprint and time record made on the phone. The picture stayed on it."
-      },
-      "e2": {
-        "t": "Day 1 · 21:46",
-        "title": "Signals checked",
-        "body": "A signal, never a verdict on the picture."
-      },
-      "e3": {
-        "t": "Day 1 · 21:52",
-        "title": "Plan ready: four steps",
-        "body": "Platform report, seal the evidence, PCSW pack, family card."
-      },
-      "e4": {
-        "t": "Day 2 · 10:15",
-        "title": "Platform report prepared",
-        "body": "Each report is tracked, step by step."
-      },
-      "e5": {
-        "t": "Day 2 · 10:30",
-        "title": "Summary sent to PCSW",
-        "body": "Only after the consent screen. A summary, never the picture."
-      },
-      "e6": {
-        "t": "Day 3 · 11:05",
-        "title": "PCSW acknowledged",
-        "body": "A simulated partner reply."
-      },
-      "e7": {
-        "t": "Day 4",
-        "title": "Check-in at 72 hours",
-        "body": "Through the channel chosen, or none."
-      }
-    },
     "entry": {
       "title": "Go straight to",
       "start": {
@@ -449,6 +401,84 @@
         "about": "About this prototype"
       },
       "more": "Still unsure? Talk to someone now."
+    }
+  },
+  "demo": {
+    "label": "Fictional case S1",
+    "title": "Try it with a fictional case",
+    "reset": "Reset demo",
+    "resetDone": "Demo reset. Start again at Seal it.",
+    "stages": "The three stages",
+    "state": {
+      "done": "Done",
+      "here": "You are here",
+      "next": "Not started"
+    },
+    "stage": {
+      "seal": "Seal it",
+      "prove": "Prove it",
+      "help": "Get help"
+    },
+    "foot": "Fictional and non-explicit. Nothing here is saved or sent. Start privately opens your own record, separate from this demo.",
+    "seal": {
+      "intro": "A screenshot of a post on a fake page. It is sealed on this device: fingerprinted and timed, never uploaded.",
+      "start": "Evidence starting point",
+      "file": "screenshot-fake-page.png",
+      "thumb": "Fictional screenshot: a post with a landscape picture, no person",
+      "where": "Seen on",
+      "link": "Link",
+      "first": "First seen",
+      "local": "Only on this device. Nothing is uploaded.",
+      "fp": "Fingerprint (SHA-256)",
+      "notYet": "Not sealed yet",
+      "sealing": "Sealing on this device…",
+      "sealedAt": "Sealed {{time}}",
+      "sealed": "Sealed. The fingerprint was made on this device.",
+      "action": "Seal this screenshot",
+      "error": "Could not seal on this browser. Nothing was sent. Try again.",
+      "next": "Next: Prove it",
+      "whereValue": "Facebook · {{account}}"
+    },
+    "prove": {
+      "intro": "The same record, as it appears in the evidence pack for PCSW. The pack never contains the picture.",
+      "first": "Seal the screenshot first, so there is a record to show.",
+      "go": "Go to Seal it",
+      "pack": "Evidence pack · for PCSW · preview",
+      "item": "Item 1 · screenshot",
+      "context": "Context",
+      "contextValue": "Post on a fake page, edited picture",
+      "receipt": "Time receipt",
+      "receiptValue": "Signed by the server clock (demo key)",
+      "explain": "A fingerprint shows that a file matches this record exactly. It does not show who made it.",
+      "print": "Open the printable pack",
+      "printNote": "Presenter demo: loads the fictional case on this device",
+      "next": "Next: Get help",
+      "sealed": "Sealed",
+      "when": "{{date}}, {{time}}"
+    },
+    "help": {
+      "intro": "You choose who receives a summary and what it includes. Nothing is chosen for you.",
+      "first": "Seal the screenshot first, so there is something to share.",
+      "who": "Who receives it?",
+      "pcsw": "PCSW",
+      "nlaso": "Legal aid (NLASO)",
+      "what": "What to include",
+      "fps": "Fingerprints and times",
+      "links": "Links and accounts",
+      "steps": "Plan steps",
+      "send": "Send the summary (demo)",
+      "hint": "Pick who receives it and at least one thing to include.",
+      "notNowDone": "Nothing was sent.",
+      "timeline": "What happened in this case",
+      "t1": "Screenshot sealed on this device",
+      "t2": "Evidence pack prepared",
+      "t3": "Summary sent to {{who}}",
+      "t3body": "Demo: nothing left this page.",
+      "t4": "{{who}} acknowledged",
+      "t4body": "A simulated reply, for the demo.",
+      "t5": "Next · check-in at 72 hours",
+      "t5body": "Through the channel you choose, or none.",
+      "again": "Run the demo again"
     }
   }
 }

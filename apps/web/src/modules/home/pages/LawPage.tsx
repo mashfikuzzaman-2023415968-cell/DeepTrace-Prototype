@@ -16,7 +16,7 @@ function CardArticle({ c }: { c: LawCard }) {
   const lang = useUi((s) => s.lang);
   return (
     <article id={`card-${c.id}`} data-card={c.id} className="flex scroll-mt-24 flex-col gap-3 border-t border-line py-8 first:border-t-0 first:pt-0">
-      <p className="text-sm font-semibold text-navy">{c.citation}</p>
+      <p className="text-sm font-semibold text-primary">{c.citation}</p>
       <h2 className="font-display text-[22px] font-semibold leading-tight text-ink md:text-[26px]">{c.title[lang]}</h2>
       <p className="max-w-read text-base text-ink md:text-lg">{c.means[lang]}</p>
       <div className="max-w-read rounded-card bg-primary-soft p-4">
@@ -47,7 +47,7 @@ function Cards() {
           <ul className="flex flex-col border-l border-line">
             {shown.map((c) => (
               <li key={c.id}>
-                <a href={`#card-${c.id}`} className="-ml-px flex min-h-11 items-center border-l-2 border-transparent py-1.5 pl-3 text-sm leading-snug text-ink hover:border-navy hover:text-navy">
+                <a href={`#card-${c.id}`} className="-ml-px flex min-h-11 items-center border-l-2 border-transparent py-1.5 pl-3 text-sm leading-snug text-ink hover:border-primary hover:text-primary">
                   {c.title[lang]}
                 </a>
               </li>
@@ -94,7 +94,7 @@ function Routes() {
         <tbody>
           {RULES.rules.map((r) => (
             <tr key={r.id} data-rule={r.id} className="flex flex-col gap-1 border-b border-line py-4 align-top md:table-row md:py-0">
-              <th scope="row" className="font-semibold tabular-nums text-navy md:py-4 md:pr-4">{r.id}</th>
+              <th scope="row" className="font-semibold tabular-nums text-primary md:py-4 md:pr-4">{r.id}</th>
               <td className="text-base text-ink md:py-4 md:pr-4">{r.then[lang]}</td>
               <td className="text-base text-muted md:py-4 md:pr-4">{r.why[lang]}</td>
               <td className="whitespace-nowrap text-sm text-muted md:py-4">{r.ref}</td>
@@ -119,7 +119,7 @@ export default function LawPage() {
     <SiteShell title={t('page.law.title')}>
       <div className={PAGE}>
         <PageIntro title={t('page.law.title')} intro={t('page.law.intro')}>
-          <p className="max-w-read border-l-2 border-navy pl-4 text-base font-semibold text-ink">{t('page.law.guidance')}</p>
+          <p className="max-w-read border-l-2 border-primary pl-4 text-base font-semibold text-ink">{t('page.law.guidance')}</p>
         </PageIntro>
         <Tabs
           label={t('page.law.title')}

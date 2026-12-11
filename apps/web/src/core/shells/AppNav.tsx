@@ -19,7 +19,7 @@ function Item({ item, end }: { item: NavItem; end?: boolean }) {
       to={item.route}
       end={end}
       className={({ isActive }) =>
-        cx(row, isActive ? 'bg-primary-soft font-semibold text-primary' : 'text-ink hover:bg-paper')}
+        cx(row, isActive ? 'bg-primary-soft font-semibold text-primary' : 'text-ink hover:bg-primary-faint')}
     >
       {Icon && <Icon aria-hidden="true" className="h-[18px] w-[18px] shrink-0 transition-transform duration-200 group-hover:scale-110" />}
       <span className="flex-1 leading-snug">{t(item.label)}</span>
@@ -73,13 +73,13 @@ export function AppNav() {
       ))}
 
       <div className="mt-auto flex flex-col gap-0.5 border-t border-line pt-3">
-        <Link to={{ pathname, hash: 'guide' }} className={cx(row, 'text-ink hover:bg-paper')}>
+        <Link to={{ pathname, hash: 'guide' }} className={cx(row, 'text-ink hover:bg-primary-faint')}>
           <ICONS.BookOpen aria-hidden="true" className="h-[18px] w-[18px] transition-transform duration-200 group-hover:scale-110" />
           <span className="flex-1">{t('core:nav.guide')}</span>
         </Link>
         {services && <Item item={services} />}
         {privacy && <Item item={privacy} />}
-        <button type="button" onClick={lock} className={cx(row, 'text-ink hover:bg-paper')}>
+        <button type="button" onClick={lock} className={cx(row, 'text-ink hover:bg-primary-faint')}>
           <Lock aria-hidden="true" className="h-[18px] w-[18px] transition-transform duration-200 group-hover:scale-110" />
           <span className="flex-1 text-left">{t('core:nav.lock')}</span>
         </button>

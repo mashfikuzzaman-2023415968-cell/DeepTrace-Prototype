@@ -31,7 +31,7 @@ export default function WhoPage() {
         <ol className="grid gap-5 lg:grid-cols-3">
           {SITUATIONS.map((s, i) => (
             <li key={s.id} data-situation={s.id} className="flex flex-col gap-4 rounded-card border border-line bg-surface p-6">
-              <span aria-hidden="true" className="font-display text-lg font-semibold text-navy">{num(i + 1, lang)}</span>
+              <span aria-hidden="true" className="font-display text-lg font-semibold text-primary">{num(i + 1, lang)}</span>
               <h2 className="font-display text-[22px] font-semibold leading-tight text-ink">{t(`page.serves.${s.id}.title`)}</h2>
               <p className="text-base text-muted">{t(`page.serves.${s.id}.body`)}</p>
               {'ref' in s && <Source n={s.ref} />}

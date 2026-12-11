@@ -37,8 +37,8 @@ export function HowItWorks() {
             <div className="flex flex-col gap-3 pb-12 pt-1.5">
               <h2 className="font-display text-[22px] font-semibold leading-tight text-ink md:text-[26px]">{t(`how.${s}.title`)}</h2>
               <p className="max-w-read text-base text-muted md:text-lg">{t(`how.${s}.body`)}</p>
-              <div className="max-w-read border-l-2 border-navy pl-4">
-                <p className="text-sm font-semibold text-navy">{t('page.how.example')}</p>
+              <div className="max-w-read border-l-2 border-primary pl-4">
+                <p className="text-sm font-semibold text-primary">{t('page.how.example')}</p>
                 <p className="text-base text-ink">{t(`page.how.${s}`)}</p>
               </div>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1">

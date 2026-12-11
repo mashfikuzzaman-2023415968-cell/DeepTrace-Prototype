@@ -1,14 +1,15 @@
 /* Design tokens (spec 6.1, 6.2, 6.3). tailwind.config.ts maps its colour, font and radius names to these variables. */
 :root {
-  --paper: #f6f3ec;
+  --paper: #f5f7f2; /* sage-tinted off-white */
   --surface: #ffffff;
-  --ink: #101512;
-  --ink-muted: #4b5a52;
-  --line: #ddd8cc; /* decorative dividers only, never a control border */
+  --ink: #202b24;
+  --ink-muted: #536358;
+  --line: #d8e1d5; /* decorative dividers only, never a control border */
   --edge: #6f7f75; /* input and control borders */
-  --primary: #0e4d3a;
-  --primary-hover: #0a3a2b;
-  --primary-soft: #e2efe8;
+  --primary: #365546; /* dark botanical sage: primary actions, links, focus ring */
+  --primary-hover: #2a4337;
+  --primary-soft: #e5ede0; /* selection: chosen nav item, active demo stage */
+  --primary-faint: #ecf2e8; /* hover fill */
   --night: #0b100d;
   --night-muted: #a8b8ae;
   --accent: #e8a33d; /* never text on light */

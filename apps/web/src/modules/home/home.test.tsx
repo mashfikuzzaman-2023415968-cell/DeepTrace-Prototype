@@ -4,7 +4,7 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { i18n, setLang } from '@/core/i18n';
-import { FAQ_GROUPS, TIMELINE } from './content';
+import { FAQ_GROUPS } from './content';
 import bn from './i18n/bn.json';
 import en from './i18n/en.json';
 import FaqPage from './pages/FaqPage';
@@ -28,13 +28,12 @@ afterEach(async () => {
 const page = (el: React.ReactElement) => render(<MemoryRouter>{el}</MemoryRouter>);
 
 describe('home: /', () => {
-  it('shows the fictional case preview, labelled, with the simulated reply badged', () => {
+  it('opens on the fictional demo, labelled, with Seal it as the active stage', () => {
     const { container } = page(<IndexPage />);
-    const preview = container.querySelector<HTMLElement>('[data-preview="case"]')!;
-    expect(within(preview).getByText(en.ov.preview.label)).toBeTruthy();
-    expect(preview.querySelectorAll('[data-event]')).toHaveLength(TIMELINE.length);
-    const reply = preview.querySelector<HTMLElement>(`[data-event="${TIMELINE.find((e) => e.demo)!.id}"]`)!;
-    expect(within(reply).getByText('Simulated')).toBeTruthy();
+    const demo = container.querySelector<HTMLElement>('[data-preview="case"]')!;
+    expect(within(demo).getByText(en.demo.label)).toBeTruthy();
+    expect(demo.querySelector('[data-stage="seal"]')!.getAttribute('aria-selected')).toBe('true');
+    expect(within(demo).getByRole('button', { name: en.demo.reset })).toBeTruthy();
   });
 
   it('every figure carries a proposal source, except the design rule', () => {
