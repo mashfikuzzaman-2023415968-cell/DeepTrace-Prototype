@@ -140,6 +140,8 @@
   },
   "home": {
     "title": "Your case",
+    "welcomeTitle": "One step at a time",
+    "welcomeSub": "Explore your options whenever you are ready. Nothing here moves without you.",
     "code": "Case code {{code}}",
     "nextTitle": "Your next step",
     "seal": "Seal evidence",

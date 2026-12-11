@@ -1,5 +1,6 @@
-// `/app/home`: the hub. Case code, where you are in the three stages, the next step, the tools grouped by stage,
-// the "How this works" guide, lock and delete-all.
+// `/app/home`: the hub. A Blue Hour welcome ("One step at a time") with the case code, where you are in the three
+// stages, the next step, the tools as bento cards grouped by stage, the "How this works" guide, lock and delete-all.
+// No brand inside /app (spec 6.5): the welcome art is abstract (Sanctuary Layers and the Coral Thread).
 import { motion } from 'framer-motion';
 import { ArrowRight, BookOpen, Check, HeartHandshake, PencilLine } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -11,7 +12,8 @@ import { ICONS, stageOf, STAGES, type StageId } from '@/core/shells/nav';
 import { caseStore, session } from '@/core/store';
 import { useMotion } from '@/core/theme/motion';
 import { useUi } from '@/core/state/ui';
-import { Button, ChoiceChips, cx, num, PageHeader, Sheet } from '@/core/ui';
+import { CoralThread, SanctuaryLayers } from '@/core/graphics';
+import { Button, CARD_TONES, ChoiceChips, cx, num, Sheet, type CardTone } from '@/core/ui';
 import { WipeSheet } from '../components/WipeSheet';
 
 type Score = '1' | '2' | '3' | '4' | '5';
@@ -27,20 +29,21 @@ const NS = [...new Set(['entry', 'core', 'legal', ...TILES.map((x) => x.ns)])];
 /** What each stage has so far, for the progress strip. */
 interface Progress { sealed: number; posts: number; pack: boolean; done: number; total: number }
 
-const tileCard = 'group flex h-full items-start gap-4 rounded-card border border-line bg-surface p-5 text-left shadow-soft transition-all duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-lift focus-visible:-translate-y-1';
-/** Icon tint per group, so the three stages read apart at a glance. */
-const TINT: Record<string, string> = { seal: 'bg-mint', prove: 'bg-sun', help: 'bg-peach', more: 'bg-primary-soft' };
+const tileCard = 'group relative flex h-full items-start gap-4 overflow-hidden rounded-card border p-5 text-left shadow-soft transition-all duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-lift focus-visible:-translate-y-1';
+/** Surface per group, so the three stages read apart at a glance: Clarity to seal, Sanctuary to prove, Embrace to get help. */
+const TONE: Record<string, CardTone> = { seal: 'clarity', prove: 'sanctuary', help: 'embrace', more: 'surface' };
 
-/** One tool: icon in a tinted square (grows on hover), title, one line, and an arrow that slides in. */
-function Tile({ to, icon, title, body, tint }: { to: string; icon: string; title: string; body: string; tint: string }) {
+/** One tool: icon in a white tile (turns on hover), title, one line, and an arrow that slides in. `wide` spans two columns. */
+function Tile({ to, icon, title, body, tone, wide }: { to: string; icon: string; title: string; body: string; tone: CardTone; wide?: boolean }) {
   const Icon = ICONS[icon];
   return (
-    <Link to={to} className={tileCard}>
-      <span className={cx('grid h-11 w-11 shrink-0 place-items-center rounded-[12px] text-primary transition-transform duration-200 group-hover:rotate-[-6deg] group-hover:scale-110', tint)}>
+    <Link to={to} className={cx(tileCard, CARD_TONES[tone], wide && 'md:min-h-[136px] md:items-center md:p-7')}>
+      {wide && <span aria-hidden="true" className="absolute -right-6 -top-8 h-28 w-28 rounded-full bg-surface opacity-50 transition-transform duration-500 group-hover:scale-125" />}
+      <span className={cx('relative grid shrink-0 place-items-center rounded-2xl bg-surface text-primary shadow-soft transition-transform duration-200 group-hover:rotate-[-6deg] group-hover:scale-110', wide ? 'h-14 w-14' : 'h-11 w-11')}>
         {Icon && <Icon aria-hidden="true" className="h-5 w-5" />}
       </span>
-      <span className="flex flex-1 flex-col gap-1">
-        <span className="font-semibold text-ink">{title}</span>
+      <span className="relative flex flex-1 flex-col gap-1">
+        <span className={cx('font-semibold text-ink', wide && 'font-display text-lg md:text-xl')}>{title}</span>
         <span className="text-sm text-muted">{body}</span>
       </span>
       <ArrowRight aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 -translate-x-1 text-primary opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
@@ -102,11 +105,30 @@ export default function HomePage() {
 
   return (
     <main className="mx-auto flex max-w-app flex-col gap-6 px-4 pb-8 pt-2">
-      <PageHeader eyebrow={t('home.eyebrow')} title={t('home.title')} subtitle={c ? t('home.code', { code: c.code }) : undefined} />
+      {/* Welcome on Blue Hour: the only dark surface on the hub; text sits on the opaque gradient, art to the side. */}
+      <motion.header
+        initial={m.reduced ? false : { opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className="relative overflow-hidden rounded-panel bg-night bg-blue-hour p-6 text-surface shadow-lift md:p-8"
+      >
+        <CoralThread flow thin className="pointer-events-none absolute inset-x-0 bottom-0 h-20 w-full opacity-80" />
+        <SanctuaryLayers document={false} className="pointer-events-none absolute -right-6 -top-4 hidden h-48 w-44 opacity-50 sm:block md:right-4 md:top-4" />
+        <div className="relative flex flex-col gap-3 pb-6 sm:pr-40">
+          <p className="flex flex-wrap items-center gap-2 text-sm text-periwinkle">
+            <span className="font-semibold text-surface">{t('home.title')}</span>
+            <span aria-hidden="true">·</span>
+            <span>{t('home.eyebrow')}</span>
+          </p>
+          <h1 className="font-display text-[30px] font-bold leading-tight tracking-[-0.015em] md:text-[40px]">{t('home.welcomeTitle')}</h1>
+          <p className="max-w-md text-periwinkle">{t('home.welcomeSub')}</p>
+          {c && <p className="w-fit rounded-full bg-surface/10 px-3 py-1 font-mono text-sm text-surface ring-1 ring-surface/20">{t('home.code', { code: c.code })}</p>}
+        </div>
+      </motion.header>
 
       {/* Belief first: said before any task, on every visit. */}
-      <motion.div variants={m.reveal} initial={m.reduced ? false : 'hidden'} animate="show" className="flex items-start gap-4 rounded-card bg-peach p-5">
-        <HeartHandshake aria-hidden="true" className="mt-0.5 h-6 w-6 shrink-0 text-accent-ink" />
+      <motion.div variants={m.reveal} initial={m.reduced ? false : 'hidden'} animate="show" className="flex items-start gap-4 rounded-card bg-peach bg-embrace p-5 shadow-soft">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-surface shadow-soft"><HeartHandshake aria-hidden="true" className="h-6 w-6 text-accent-ink" /></span>
         <p className="flex flex-col gap-1">
           <span className="font-display text-lg font-semibold text-ink">{t('home.belief')}</span>
           <span className="text-muted">{t('home.beliefBody')}</span>
@@ -119,9 +141,9 @@ export default function HomePage() {
 
       <section aria-labelledby="where" className="flex flex-col gap-3">
         <h2 id="where" className="text-sm font-semibold uppercase tracking-[0.08em] text-muted">{t('home.where')}</h2>
-        <div className="h-1.5 overflow-hidden rounded-full bg-mint" aria-hidden="true">
+        <div className="h-1.5 overflow-hidden rounded-full bg-porcelain" aria-hidden="true">
           <motion.div
-            className="h-full rounded-full bg-primary"
+            className="h-full rounded-full bg-coral-thread"
             initial={{ width: 0 }}
             animate={{ width: `${(STAGES.filter((st) => stageStatus(st.id).done).length / STAGES.length) * 100}%` }}
             transition={{ duration: m.reduced ? 0 : 0.9, ease: [0.22, 1, 0.36, 1] }}
@@ -136,10 +158,10 @@ export default function HomePage() {
                   to={st.routes[0]}
                   className={cx(
                     'group flex h-full flex-col gap-2 rounded-card border p-3 transition-all duration-200 hover:-translate-y-1 hover:shadow-lift md:p-4',
-                    done ? 'border-primary bg-primary-soft' : 'border-line bg-surface',
+                    done ? 'border-primary/40 bg-primary-soft' : 'border-line bg-surface',
                   )}
                 >
-                  <span className={cx('grid h-7 w-7 place-items-center rounded-full text-sm font-semibold', done ? 'bg-primary text-surface' : 'bg-peach text-accent-ink')}>
+                  <span className={cx('grid h-7 w-7 place-items-center rounded-full text-sm font-semibold', done ? 'bg-primary text-surface' : 'bg-lilac text-iris-ink')}>
                     {done ? <Check aria-hidden="true" className="h-4 w-4" /> : num(i + 1, lang)}
                   </span>
                   <span className="font-semibold leading-tight text-ink">{t(`core:nav.stage.${st.id}`)}</span>
@@ -156,15 +178,15 @@ export default function HomePage() {
         <button
           type="button"
           onClick={() => (step ? go(step) : navigate('/app/seal'))}
-          className="group relative flex items-center gap-4 overflow-hidden rounded-card bg-gradient-to-br from-primary to-primary-hover p-5 text-left text-surface shadow-lift transition-all duration-200 hover:-translate-y-1 md:p-7"
+          className="group relative flex items-center gap-4 overflow-hidden rounded-card border border-primary/15 bg-surface p-5 text-left text-ink shadow-lift transition-all duration-200 hover:-translate-y-1 hover:border-primary md:p-7"
         >
-          <span aria-hidden="true" className="absolute -right-10 -top-12 h-40 w-40 rounded-full bg-surface opacity-[0.07] transition-transform duration-500 group-hover:scale-125" />
-          <span aria-hidden="true" className="absolute -bottom-16 right-24 h-32 w-32 rounded-full bg-coral opacity-20 transition-transform duration-500 group-hover:scale-110" />
+          <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1.5 bg-coral-thread" />
+          <span aria-hidden="true" className="absolute -right-12 -top-14 h-40 w-40 rounded-full bg-porcelain opacity-70 transition-transform duration-500 group-hover:scale-125" />
           <span className="relative flex flex-1 flex-col gap-1">
             <span className="font-display text-xl font-semibold md:text-2xl">{step ? t(`legal:${step.titleKey}`) : t('home.seal')}</span>
-            {!step && <span className="text-primary-soft">{t('home.sealBody')}</span>}
+            {!step && <span className="text-muted">{t('home.sealBody')}</span>}
           </span>
-          <span className="relative flex items-center gap-2 rounded-full bg-surface px-4 py-2 font-semibold text-primary shadow-soft">
+          <span className="relative flex items-center gap-2 rounded-full bg-primary px-4 py-2 font-semibold text-surface shadow-soft">
             {t('home.open')}
             <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
           </span>
@@ -201,11 +223,13 @@ export default function HomePage() {
         if (!list.length) return null;
         return (
           <section key={g} aria-labelledby={`g-${g}`} className="flex flex-col gap-3">
-            <h2 id={`g-${g}`} className="font-display text-xl text-ink">{g === 'more' ? t('home.moreGroup') : t(`core:nav.stage.${g}`)}</h2>
+            <h2 id={`g-${g}`} className="flex items-center gap-3 font-display text-xl font-semibold text-ink">
+              <span aria-hidden="true" className="h-1 w-8 rounded-full bg-coral-thread" />
+              {g === 'more' ? t('home.moreGroup') : t(`core:nav.stage.${g}`)}</h2>
             <motion.ul variants={m.stagger} initial={m.reduced ? false : 'hidden'} whileInView="show" viewport={{ once: true, margin: '-40px' }} className="grid gap-3 md:grid-cols-2">
-              {list.map((x) => (
-                <motion.li key={`${x.ns}-${x.route}`} variants={m.reveal}>
-                  <Tile to={x.route} icon={x.icon} tint={TINT[g]} title={t(`${x.ns}:${x.titleKey}`)} body={t(`${x.ns}:${x.bodyKey}`)} />
+              {list.map((x, i) => (
+                <motion.li key={`${x.ns}-${x.route}`} variants={m.reveal} className={cx(i === 0 && list.length > 1 && 'md:col-span-2')}>
+                  <Tile to={x.route} icon={x.icon} tone={TONE[g]} wide={i === 0 && list.length > 1} title={t(`${x.ns}:${x.titleKey}`)} body={t(`${x.ns}:${x.bodyKey}`)} />
                 </motion.li>
               ))}
             </motion.ul>

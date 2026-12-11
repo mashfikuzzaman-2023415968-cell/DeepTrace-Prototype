@@ -2,7 +2,8 @@
 export { Accordion, type AccordionItem, type AccordionProps } from './Accordion';
 export { BottomActionBar } from './BottomActionBar';
 export { Button, type ButtonProps, type ButtonVariant } from './Button';
-export { Card, type CardProps, type CardTone } from './Card';
+export { Card, type CardProps } from './Card';
+export { CARD_TONES, type CardTone } from './cardTones';
 export { ChoiceChips, type Choice } from './ChoiceChips';
 export { cx } from './cx';
 export { Dialog, type DialogProps } from './Dialog';
