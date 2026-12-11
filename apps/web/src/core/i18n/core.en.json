@@ -294,5 +294,9 @@
         }
       ]
     }
+  },
+  "journey": {
+    "label": "Your progress",
+    "next": "Next step"
   }
 }

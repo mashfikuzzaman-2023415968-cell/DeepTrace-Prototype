@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
-import { assertNoImageUpload, assertOnlyLocalhost, goInApp, loadScenario } from './helpers';
+import { assertNoImageUpload, assertOnlyLocalhost, goInApp, loadScenario, signInPartner } from './helpers';
 
 const WEB = process.cwd(); // Playwright runs in apps/web
 const IMG_DIR = join(WEB, 'src/core/demo/img');
@@ -103,6 +103,7 @@ async function handOver(page: Page, context: BrowserContext) {
   const partner = await context.newPage();
   const checkPartner = watch(partner);
   await partner.goto(new URL(link).pathname);
+  await signInPartner(partner);
   await expect(partner.getByTestId('partner-handover')).toBeVisible({ timeout: 20_000 });
   await expect(partner.locator('img, picture, video, canvas, svg image')).toHaveCount(0);
   await partner.getByLabel(BY_FIELD).fill('Caseworker');

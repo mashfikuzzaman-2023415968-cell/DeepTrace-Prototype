@@ -8,6 +8,7 @@ import { session } from '../store';
 import { useMotion } from '../theme/motion';
 import { cx, EyebrowContext, LanguageToggle, num, PrototypeRibbon, Toaster } from '../ui';
 import { STAGES, stageOf } from './nav';
+import { JourneyBar, NextStep } from './Journey';
 import { WhyPanel } from './WhyPanel';
 import { AppNav } from './AppNav';
 import { Guide } from './Guide';
@@ -60,6 +61,7 @@ export function AppShell() {
   const { t, i18n } = useTranslation('core');
   const nav = !OPEN.includes(pathname.replace(/\/$/, '')) && session.isUnlocked();
   const stage = nav ? stageOf(pathname) : undefined; // only after the PIN, so the disguise never names a stage
+  const main = !!stage && pathname.replace(/\/$/, '').split('/').length === 3; // /app/<screen>, not a detail page
   return (
     <div className="relative flex min-h-dvh bg-paper text-ink">
       {/* Unlocked only: a soft mint and peach wash drifts behind the screens. The disguise before the PIN stays plain. */}
@@ -73,17 +75,26 @@ export function AppShell() {
       <div className="relative min-w-0 flex-1">
         <header className={cx('sticky top-0 z-40 pt-[env(safe-area-inset-top)]', nav ? 'bg-[color-mix(in_srgb,var(--paper)_55%,transparent)] backdrop-blur-md' : 'bg-paper')}>
           <PrototypeRibbon />
-          <div className="mx-auto flex max-w-app items-center justify-between gap-2 px-3 py-2">
+          <div className={cx('mx-auto flex max-w-app items-center justify-between gap-2 px-3 py-2', main && 'xl:max-w-[1180px] xl:px-6')}>
             <LanguageToggle />
             <QuickExit />
           </div>
         </header>
-        {/* Each screen fades up as it opens (a short fade with reduced motion). */}
+        {/* Main screens: the stage bar on top, "Next step" and "Why this matters" under the screen; on wide laptops
+            the "why" moves to a right-hand column. Detail screens keep the plain stage eyebrow. */}
+        {/* Each screen fades up as it opens (no fade with reduced motion). */}
         <motion.div key={pathname} variants={m.reveal} initial={m.reduced ? false : 'hidden'} animate="show">
-          <EyebrowContext.Provider value={stage ? t('stageEyebrow', { n: num(STAGES.findIndex((x) => x.id === stage) + 1, i18n.language as Lang), name: t(`nav.stage.${stage}`) }) : null}>
-            <Guarded />
-          </EyebrowContext.Provider>
-          {nav && <WhyPanel path={pathname} />}
+          <div className={cx(main && 'xl:mx-auto xl:grid xl:max-w-[1180px] xl:grid-cols-[minmax(0,1fr)_360px] xl:gap-2 xl:pr-6')}>
+            <div className="min-w-0">
+              {main && <JourneyBar stage={stage} />}
+              <EyebrowContext.Provider value={stage && !main ? t('stageEyebrow', { n: num(STAGES.findIndex((x) => x.id === stage) + 1, i18n.language as Lang), name: t(`nav.stage.${stage}`) }) : null}>
+                <Guarded />
+              </EyebrowContext.Provider>
+              {main && <NextStep path={pathname} />}
+              {main && <div className="xl:hidden"><WhyPanel path={pathname} /></div>}
+            </div>
+            {main && <aside className="hidden xl:block"><div className="sticky top-24"><WhyPanel path={pathname} /></div></aside>}
+          </div>
         </motion.div>
       </div>
       {nav && <Guide />}

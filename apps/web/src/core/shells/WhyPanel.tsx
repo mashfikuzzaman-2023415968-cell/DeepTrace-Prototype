@@ -2,6 +2,7 @@
 // section 9 with its [n] references. One place for all screens, so modules stay untouched (CP-12).
 import { motion } from 'framer-motion';
 import { Lightbulb, Scale } from 'lucide-react';
+import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMotion } from '../theme/motion';
 
@@ -11,6 +12,7 @@ const KEYS = ['seal', 'evidence', 'spread', 'monitor', 'pack', 'plan', 'handover
 export function WhyPanel({ path }: { path: string }) {
   const { t } = useTranslation('core');
   const m = useMotion();
+  const id = useId(); // the panel can render twice (column and rail), so the title id must be unique
   const key = path.split('/')[2];
   if (!key || !KEYS.includes(key) || path.endsWith('/print')) return null;
   const points = t(`why.${key}.points`, { returnObjects: true }) as string[];
@@ -21,15 +23,15 @@ export function WhyPanel({ path }: { path: string }) {
       initial={m.reduced ? false : 'hidden'}
       whileInView="show"
       viewport={{ once: true, margin: '-40px' }}
-      aria-labelledby="why-title"
-      className="mx-auto mb-8 mt-6 max-w-app px-4"
+      aria-labelledby={id}
+      className="mx-auto mb-8 mt-6 max-w-app px-4 xl:mb-0"
     >
       <div className="overflow-hidden rounded-card border border-line bg-surface shadow-soft">
         <div className="flex items-center gap-3 bg-mint px-5 py-3">
           <Lightbulb aria-hidden className="h-5 w-5 text-primary" />
           <div>
             <p className="text-xs font-medium text-primary">{t('why.heading')}</p>
-            <h2 id="why-title" className="font-display text-lg font-semibold text-ink">{t(`why.${key}.title`)}</h2>
+            <h2 id={id} className="font-display text-lg font-semibold text-ink">{t(`why.${key}.title`)}</h2>
           </div>
         </div>
         <div className="space-y-2 px-5 pt-4">
@@ -45,7 +47,7 @@ export function WhyPanel({ path }: { path: string }) {
             <Scale aria-hidden className="h-4 w-4 text-primary" />
             {t('why.lawHeading')}
           </p>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-1">
             {law.map((l) => (
               <p key={l.cite} className="rounded-xl border border-line bg-surface px-3 py-2 text-sm transition hover:-translate-y-0.5 hover:shadow-soft">
                 <span className="block font-semibold text-primary">{l.cite}</span>
