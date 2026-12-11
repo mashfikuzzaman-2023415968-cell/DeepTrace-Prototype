@@ -49,7 +49,8 @@ def main() -> int:
 
     lintable = [f for f in owned if f.startswith("apps/web/src/") and f.endswith((".ts", ".tsx"))]
     if lintable:
-        run("eslint", [NPX, "eslint", *web_rel(lintable)], WEB)
+        # --all lints the folder: every file as an argument is over cmd.exe's 8191-character limit on Windows (#39)
+        run("eslint", [NPX, "eslint", "src"] if everything else [NPX, "eslint", *web_rel(lintable)], WEB)
     run("tsc", [NPX, "tsc", "-b"], WEB)
 
     tests = [f for f in owned if f.startswith("apps/web/src/") and ".test." in f]

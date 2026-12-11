@@ -8,7 +8,7 @@ import { caseStore, session } from '../store';
 import { cx } from '../ui';
 import { ICONS, NAV_NS, navItem, STAGES, type NavItem } from './nav';
 
-const row = 'group flex min-h-10 items-center gap-3 rounded-[10px] px-3 text-[15px] transition-colors duration-150';
+const row = 'group flex min-h-11 items-center py-2 gap-3 rounded-[10px] px-3 text-[15px] transition-colors duration-150';
 
 /** One link: icon, label, a chevron that slides in on hover; the current screen is tinted. */
 function Item({ item, end }: { item: NavItem; end?: boolean }) {
