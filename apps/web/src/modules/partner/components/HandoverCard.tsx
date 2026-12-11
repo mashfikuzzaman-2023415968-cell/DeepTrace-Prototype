@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import type { Handover } from '@/core/contracts';
 import { useUi } from '@/core/state/ui';
+import { ConnectionRibbons } from '@/core/graphics';
 import { Button, Card, Dialog, SimulatedBadge, StatusBadge, type BadgeTone } from '@/core/ui';
 import { checkStatus, isFinal, POLL_MS, withdraw, type LiveStatus } from '../lib/handover';
 import { when } from '../lib/when';
@@ -65,7 +66,15 @@ export function HandoverCard({ handover, withdrawn, onSendOther }: {
   };
 
   return (
-    <Card className="flex flex-col gap-4" data-testid="handover-card">
+    <Card tone="sanctuary" className="flex flex-col gap-4" data-testid="handover-card">
+      {/* The Connection, from real states only: this card exists once the server confirmed the send, so the ribbons
+          reach each other while it waits; the partner's real acknowledgement adds the diamond where they meet.
+          Withdrawn, expired or not usable: they stay apart. */}
+      <ConnectionRibbons
+        joined={status === 'waiting' || status === 'offline' || status === 'acknowledged'}
+        met={status === 'acknowledged'}
+        className="-mx-2 -mt-2 h-14 w-[calc(100%+1rem)]"
+      />
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex min-w-0 flex-col gap-0.5">
           <h3 className="font-display text-lg font-semibold text-ink">{t('sent.title', { recipient })}</h3>
@@ -77,7 +86,7 @@ export function HandoverCard({ handover, withdrawn, onSendOther }: {
       </div>
 
       {h.ack && status !== 'withdrawn' && (
-        <div className="flex flex-col gap-1 rounded-input border border-line bg-primary-soft p-3" data-testid="ack">
+        <div className="flex flex-col gap-1 rounded-input border border-lilac bg-surface p-3 shadow-soft" data-testid="ack">
           <div className="flex flex-wrap items-center gap-2">
             <CheckCircle2 size={18} aria-hidden className="text-primary" />
             <p className="font-ui text-base font-semibold text-ink">{t('ack.title', { by: h.ack.by })}</p>
@@ -93,14 +102,14 @@ export function HandoverCard({ handover, withdrawn, onSendOther }: {
       {open && (
         <div className="flex flex-col gap-2">
           <p className="font-ui text-sm font-medium text-ink">{t('link.title')}</p>
-          <p className="break-all rounded-input border border-edge bg-paper px-3 py-2 font-mono text-sm text-ink" data-testid="handover-link">{link}</p>
+          <p className="break-all rounded-input border border-edge bg-surface px-3 py-2 font-mono text-sm text-ink" data-testid="handover-link">{link}</p>
           <p className="font-ui text-sm text-muted">{t('link.expires', { date: when(h.expiresAt, lang) })}</p>
           <Button variant="secondary" onClick={copy} className="self-start"><Copy size={18} aria-hidden />{t('link.copy')}</Button>
         </div>
       )}
 
       {((noReply && open) || status === 'not_usable') && (
-        <div className="flex flex-col gap-2 rounded-input border border-line bg-paper p-3">
+        <div className="flex flex-col gap-2 rounded-input border border-line bg-surface p-3">
           {noReply && <p className="font-ui text-base font-semibold text-ink">{t('noReply.title', { recipient })}</p>}
           <p className="font-ui text-base text-ink">{t('noReply.body')}</p>
           <div className="flex flex-wrap gap-2">

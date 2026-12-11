@@ -8,7 +8,7 @@ import { useNavigate } from 'react-router-dom';
 import type { Handover, PackSummary } from '@/core/contracts';
 import { useUi } from '@/core/state/ui';
 import { caseStore, LockedError } from '@/core/store';
-import { BottomActionBar, Button, Card, ChoiceChips, num, PageHeader, Skeleton, Toggle } from '@/core/ui';
+import { BottomActionBar, Button, Card, ChoiceChips, num, PageHeader, Skeleton, Toggle, type CardTone } from '@/core/ui';
 import { HandoverCard } from '../components/HandoverCard';
 import {
   EXPIRY_HOURS, readExt, RECIPIENTS, send, summaryFacts, summaryFor, type ExpiryHours, type Recipient,
@@ -16,9 +16,9 @@ import {
 import { useChildStop } from '../lib/useChildStop';
 
 /** One of the two consent lists: a title and its lines, each with the list's icon. */
-function FactList({ title, lines, icon, testId }: { title: string; lines: string[]; icon: ReactNode; testId: string }) {
+function FactList({ title, lines, icon, testId, tone }: { title: string; lines: string[]; icon: ReactNode; testId: string; tone: CardTone }) {
   return (
-    <Card className="flex flex-col gap-3" data-testid={testId}>
+    <Card tone={tone} className="flex flex-col gap-3" data-testid={testId}>
       <h2 className="font-display text-lg font-semibold text-ink">{title}</h2>
       <ul className="flex flex-col gap-2">
         {lines.map((l) => <li key={l} className="flex items-start gap-2 font-ui text-base text-ink">{icon}{l}</li>)}
@@ -42,9 +42,9 @@ function ConsentLists({ summary }: { summary: PackSummary }) {
   ];
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      <FactList title={t('receive.title')} lines={receive} testId="will-receive"
+      <FactList tone="sanctuary" title={t('receive.title')} lines={receive} testId="will-receive"
         icon={<Check size={18} aria-hidden className="mt-0.5 shrink-0 text-primary" />} />
-      <FactList title={t('notReceive.title')} lines={NOT_RECEIVED.map((k) => t(`notReceive.${k}`))} testId="will-not-receive"
+      <FactList tone="surface" title={t('notReceive.title')} lines={NOT_RECEIVED.map((k) => t(`notReceive.${k}`))} testId="will-not-receive"
         icon={<Ban size={18} aria-hidden className="mt-0.5 shrink-0 text-danger" />} />
     </div>
   );
@@ -109,7 +109,11 @@ export default function HandoverPage() {
   return (
     <>
       <main className="mx-auto flex max-w-app flex-col gap-6 px-4 pb-8 pt-2">
-        <div ref={top}><PageHeader title={t('handover.title')} subtitle={t('handover.intro')} onBack={() => navigate('/app/home')} /></div>
+        <div ref={top}><PageHeader
+          title={t('handover.title')}
+          subtitle={t('handover.intro')}
+          onBack={() => navigate('/app/home')}
+        /></div>
 
         <section className="flex flex-col gap-3">
           <h2 className="font-display text-lg font-semibold text-ink">{t('recipient.question')}</h2>

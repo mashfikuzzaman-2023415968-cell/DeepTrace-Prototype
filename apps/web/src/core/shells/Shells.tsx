@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { session } from '../store';
 import { MeshBackdrop } from '../graphics/atmosphere';
+import { JamdaniLattice } from '../graphics/motifs';
 import { useMotion } from '../theme/motion';
 import { cx, EyebrowContext, LanguageToggle, num, PrototypeRibbon, Toaster } from '../ui';
 import { STAGES, stageOf } from './nav';
@@ -120,8 +121,10 @@ export function PartnerShell() {
   useHead('DeepTrace · Partner', '/icons/deeptrace.png');
   const { i18n } = useTranslation();
   return (
-    <div className="min-h-dvh bg-night text-paper">
-      <div role="note" className="bg-lilac px-4 py-1 text-center text-sm font-medium text-ink">
+    <div className="relative min-h-dvh bg-night bg-midnight text-paper">
+      {/* Midnight Sanctuary: a faded Jamdani lattice at the top; text always sits on the opaque navy. */}
+      <JamdaniLattice tone="periwinkle" className="pointer-events-none absolute inset-x-0 top-0 h-56 w-full opacity-20 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+      <div role="note" className="relative bg-lilac px-4 py-1 text-center text-sm font-medium text-ink">
         {i18n.language === 'bn' ? 'পার্টনার ভিউ · সিমুলেটেড' : 'Partner view · simulated'}
       </div>
       <Outlet />

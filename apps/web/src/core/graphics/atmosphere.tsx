@@ -104,9 +104,10 @@ export function BrandMark({ size = 40, className, reveal = false, tile = false }
 
 /**
  * The Connection (brief 16): two ribbons, the survivor's and the partner's, that stay apart until a real,
- * explicitly authorised step succeeds (`joined`). A Jamdani diamond marks where they meet. Withdrawing separates them.
+ * explicitly authorised step succeeds (`joined`). A Jamdani diamond marks where they meet, on a second real event if
+ * given (`met`, for example the partner's acknowledgement). Withdrawing separates them.
  */
-export function ConnectionRibbons({ joined, className }: { joined: boolean; className?: string }) {
+export function ConnectionRibbons({ joined, met = joined, className }: { joined: boolean; met?: boolean; className?: string }) {
   const id = svgId(useId());
   const LEFT = 'M0 70 C 70 40, 110 100, 170 70 S 230 55, 250 62';
   const RIGHT = 'M500 70 C 430 100, 390 40, 330 70 S 270 80, 250 62';
@@ -122,8 +123,8 @@ export function ConnectionRibbons({ joined, className }: { joined: boolean; clas
         d="M250 50 L262 62 L250 74 L238 62 Z"
         style={{ fill: 'var(--coral)', transformOrigin: '250px 62px', transformBox: 'view-box' }}
         initial={false}
-        animate={{ scale: joined ? 1 : 0, opacity: joined ? 1 : 0, rotate: joined ? 0 : -45 }}
-        transition={{ duration: 0.6, ease: EASE_DAWN, delay: joined ? 0.9 : 0 }}
+        animate={{ scale: met && joined ? 1 : 0, opacity: met && joined ? 1 : 0, rotate: met && joined ? 0 : -45 }}
+        transition={{ duration: 0.6, ease: EASE_DAWN, delay: met && joined ? 0.9 : 0 }}
       />
     </svg>
   );
