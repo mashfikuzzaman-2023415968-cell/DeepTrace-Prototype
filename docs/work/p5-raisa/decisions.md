@@ -1,0 +1,10 @@
+# p5-raisa decisions (one line each)
+
+- 2026-12-11: `ponytail` is not installed (as in P4); I follow CLAUDE.md's wording of it: smallest complete change.
+- 2026-12-11: "No pre-ticked box" (spec 8.5, 9.4) means no switch or checkbox starts on. A radio group must always have one choice, so `/app/monitor` may start on its off choice, "manual" (`MonitorPage.tsx`, `useState<Mode>('manual')`); the spec asserts that, as `main` does it.
+- 2026-12-11: "Blurred previews" follows spec 6.3 rule 7 and `seal/components/Picture.tsx`: blurred unless the on-device check said `safe`, and a `safe` picture is small with a Hide button. Every seeded picture is `safe`, so the spec marks one item `unsure` through `caseStore` (test data only) to see the blurred path.
+- 2026-12-11: The intake follows the same rule as monitor: a single-choice question may start on its neutral answer (setting "Neither", gender "Prefer not to say", original "Not sure", contact "No contact"), never on one that says something about the person; the spec lists those exact answers, so any other default fails it.
+- 2026-12-11: The PIN screen's contact question has no Skip button; "No contact" is its default and its skip (comment in `PinPage.tsx`). The spec accepts that, as `main` does it, and the gap is raised for the entry owner as a `should`.
+- 2026-12-11: The evidence list shows `safe` thumbnails at first (56 px, one "Hide pictures" for all), which is spec 6.3 rule 7; the spec checks that only `safe` pictures appear there, not that the list starts empty.
+- 2026-12-11: Plurality reads the visible text in both languages for banned words (victim, perpetrator, dangerous, ভিকটিম, and "fault"/দোষ except "not your fault"/দোষ নয়) and, in English, for gendered pronouns; the helplines asserted (1098, 16236, 16699) are the ones the screens already link, from the proposal.
+- 2026-12-11: The spec polls the list of checked controls (expect.poll) instead of reading it once: the intake screens slide in (`stepSlide`), so for a moment the previous screen's chips are still on the page. A control that really starts on still fails, as the poll never sees it clear.
