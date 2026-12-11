@@ -1,0 +1,60 @@
+// "Why this matters" under each main screen: the reason behind the step and the law it rests on, from proposal
+// section 9 with its [n] references. One place for all screens, so modules stay untouched (CP-12).
+import { motion } from 'framer-motion';
+import { Lightbulb, Scale } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { useMotion } from '../theme/motion';
+
+const KEYS = ['seal', 'evidence', 'spread', 'monitor', 'pack', 'plan', 'handover', 'threat', 'ladder', 'signals'];
+
+/** The panel for a path's screen (its first segment after /app), or nothing for screens without one. */
+export function WhyPanel({ path }: { path: string }) {
+  const { t } = useTranslation('core');
+  const m = useMotion();
+  const key = path.split('/')[2];
+  if (!key || !KEYS.includes(key) || path.endsWith('/print')) return null;
+  const points = t(`why.${key}.points`, { returnObjects: true }) as string[];
+  const law = t(`why.${key}.law`, { returnObjects: true }) as { cite: string; text: string }[];
+  return (
+    <motion.section
+      variants={m.reveal}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, margin: '-40px' }}
+      aria-labelledby="why-title"
+      className="mx-auto mb-8 mt-6 max-w-app px-4"
+    >
+      <div className="overflow-hidden rounded-card border border-line bg-surface shadow-soft">
+        <div className="flex items-center gap-3 bg-mint px-5 py-3">
+          <Lightbulb aria-hidden className="h-5 w-5 text-primary" />
+          <div>
+            <p className="text-xs font-medium text-primary">{t('why.heading')}</p>
+            <h2 id="why-title" className="font-display text-lg font-semibold text-ink">{t(`why.${key}.title`)}</h2>
+          </div>
+        </div>
+        <ul className="space-y-2 px-5 pt-4">
+          {points.map((p) => (
+            <li key={p} className="flex gap-2 text-ink">
+              <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-coral" />
+              <span>{p}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-4 border-t border-line bg-paper px-5 py-4">
+          <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink">
+            <Scale aria-hidden className="h-4 w-4 text-primary" />
+            {t('why.lawHeading')}
+          </p>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {law.map((l) => (
+              <li key={l.cite} className="rounded-xl border border-line bg-surface px-3 py-2 text-sm transition hover:-translate-y-0.5 hover:shadow-soft">
+                <span className="block font-semibold text-primary">{l.cite}</span>
+                <span className="text-muted">{l.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </motion.section>
+  );
+}

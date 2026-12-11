@@ -25,6 +25,7 @@ const NOTES: Note[] = [
 ];
 const FOLDERS: Folder[] = ['all', 'home', 'study'];
 const DAY = 86_400_000;
+const LOADED = Date.now(); // once per load, so dates do not shift between renders
 
 /** Neutral landing. The locked note's Open goes to unlock when a PIN exists, else to the start of intake. */
 export default function IndexPage() {
@@ -43,7 +44,7 @@ export default function IndexPage() {
   };
   const text = (n: Note) => `${t(`notes.items.${n.id}.title`)} ${t(`notes.items.${n.id}.body`)}`.toLowerCase();
   const shown = NOTES.filter((n) => (folder === 'all' || n.folder === folder) && text(n).includes(q.trim().toLowerCase()));
-  const when = (days: number) => date(Date.now() - days * DAY, lang, { day: 'numeric', month: 'short' });
+  const when = (days: number) => date(LOADED - days * DAY, lang, { day: 'numeric', month: 'short' });
 
   return (
     <main className="mx-auto flex max-w-app flex-col gap-4 px-4 pb-10 pt-4">

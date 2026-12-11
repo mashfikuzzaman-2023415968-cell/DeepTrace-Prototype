@@ -8,6 +8,7 @@ import { session } from '../store';
 import { useMotion } from '../theme/motion';
 import { cx, EyebrowContext, LanguageToggle, num, PrototypeRibbon, Toaster } from '../ui';
 import { STAGES, stageOf } from './nav';
+import { WhyPanel } from './WhyPanel';
 import { AppNav } from './AppNav';
 import { Guide } from './Guide';
 import { EXIT_FLAG, QuickExit } from './QuickExit';
@@ -82,6 +83,7 @@ export function AppShell() {
           <EyebrowContext.Provider value={stage ? t('stageEyebrow', { n: num(STAGES.findIndex((x) => x.id === stage) + 1, i18n.language as Lang), name: t(`nav.stage.${stage}`) }) : null}>
             <Guarded />
           </EyebrowContext.Provider>
+          {nav && <WhyPanel path={pathname} />}
         </motion.div>
       </div>
       {nav && <Guide />}

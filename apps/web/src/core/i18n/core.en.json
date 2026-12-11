@@ -127,5 +127,172 @@
     "safe": "Exit, at the top right, leaves at once; pressing Esc twice does too. The app locks itself after 2 minutes without use.",
     "start": "Go to my next step"
   },
-  "stageEyebrow": "Step {{n}} of 3 · {{name}}"
+  "stageEyebrow": "Step {{n}} of 3 · {{name}}",
+  "why": {
+    "heading": "Why this matters",
+    "lawHeading": "What the law says",
+    "seal": {
+      "title": "Why seal it now",
+      "points": [
+        "Posts are often deleted fast. A seal records today's time and a fingerprint of the file, so later you can show it existed, unchanged.",
+        "The picture stays on this phone, encrypted. Only the fingerprint goes to the server, to get a time receipt.",
+        "Holding or passing on such images can itself be an offence, which is why nothing leaves your phone."
+      ],
+      "law": [
+        {
+          "cite": "Evidence Act s.85B [5]",
+          "text": "A secure digital record is presumed unaltered."
+        },
+        {
+          "cite": "Pornography Control Act s.4 [4]",
+          "text": "Storing or supplying such material is prohibited."
+        }
+      ]
+    },
+    "evidence": {
+      "title": "How your evidence holds up",
+      "points": [
+        "Every item keeps a custody log: what was done, and when. If anyone changes an entry, the chain shows it as broken.",
+        "Keep the original on your phone, or hand it straight to police or PCSW. DeepTrace holds no pictures."
+      ],
+      "law": [
+        {
+          "cite": "Evidence Act s.65A, s.65B [5]",
+          "text": "Digital records can be admitted as evidence when the conditions are met."
+        },
+        {
+          "cite": "Evidence Act s.85B [5]",
+          "text": "A secure digital record is presumed unaltered."
+        }
+      ]
+    },
+    "spread": {
+      "title": "What the map can and cannot say",
+      "points": [
+        "We look only at links you add and the channels they were forwarded from. We never search the whole internet or private groups.",
+        "The first post we can see is marked 'earliest observed'. It does not prove who made the image.",
+        "Each line says how we know it: a forward Telegram shows, a matching fingerprint, or a link you added."
+      ],
+      "law": [
+        {
+          "cite": "Evidence Act s.88A [5]",
+          "text": "A digital message carries no presumption about who sent it."
+        }
+      ]
+    },
+    "monitor": {
+      "title": "Watching on your terms",
+      "points": [
+        "Off unless you turn it on. Only fingerprints are watched, never pictures.",
+        "Every possible match waits for your yes before it joins your case. You can stop at any time."
+      ],
+      "law": [
+        {
+          "cite": "Personal Data Protection Ordinance 2025 [8]",
+          "text": "Consent must be explicit and can be withdrawn."
+        }
+      ]
+    },
+    "pack": {
+      "title": "How the pack is used in court",
+      "points": [
+        "The pack holds fingerprints, times, links and the custody log. It holds no pictures.",
+        "A responsible official, such as a PCSW officer or a forensic examiner, signs the certificate page. Not DeepTrace, and not an algorithm.",
+        "If anyone disputes the file, an expert opinion can be requested."
+      ],
+      "law": [
+        {
+          "cite": "Evidence Act s.65B(4) [5]",
+          "text": "A certificate by a person in a responsible official position serves as evidence."
+        },
+        {
+          "cite": "Cyber Suraksha Act s.43, s.44 [3]",
+          "text": "Forensic evidence is admissible and expert opinion is allowed."
+        }
+      ]
+    },
+    "plan": {
+      "title": "What the law offers you",
+      "points": [
+        "Image-based abuse is never sent to mediation. You go straight to the right office.",
+        "If a police station refuses your complaint, a lawyer can file it directly at the Cyber Tribunal with an affidavit.",
+        "Investigation takes 90 days (it can be extended), and the trial should finish within 180 working days."
+      ],
+      "law": [
+        {
+          "cite": "Cyber Suraksha Act s.25 [3]",
+          "text": "Covers real and AI-made images. Up to 5 years or Tk 20 lakh when the person harmed is a woman or a child."
+        },
+        {
+          "cite": "Cyber Suraksha Act s.40 [3]",
+          "text": "If the thana refuses, a complaint can go directly to the Cyber Tribunal."
+        },
+        {
+          "cite": "Cyber Suraksha Act s.32, s.45 [3]",
+          "text": "Time limits for investigation and trial."
+        }
+      ]
+    },
+    "handover": {
+      "title": "What a hand-over shares",
+      "points": [
+        "The partner receives a summary and fingerprints, never pictures. You see exactly what goes before you agree.",
+        "You can withdraw at any time and the server copy is deleted. We cannot recall what a partner already read, and we say so."
+      ],
+      "law": [
+        {
+          "cite": "Personal Data Protection Ordinance 2025 [8]",
+          "text": "Each sharing needs explicit consent that you can withdraw."
+        }
+      ]
+    },
+    "threat": {
+      "title": "If someone is threatening you",
+      "points": [
+        "Threatening to publish an image is already an offence, even if nothing has been posted and even if the image was made with AI.",
+        "Do not pay or send more. Paying rarely ends it.",
+        "If money moved through mobile banking, call Bangladesh Bank on 16236."
+      ],
+      "law": [
+        {
+          "cite": "Cyber Suraksha Act s.25 [3]",
+          "text": "Threatening to publish for blackmail or sextortion is an offence."
+        },
+        {
+          "cite": "Pornography Control Act s.8(2) [4]",
+          "text": "Extorting money or benefits this way: up to 5 years."
+        }
+      ]
+    },
+    "ladder": {
+      "title": "Why there is a ladder",
+      "points": [
+        "Platform reports and StopNCII usually act fastest, so they come first. PCSW, police and the tribunal follow.",
+        "We found no legal deadline for platforms to remove content, so the ladder keeps following up for you."
+      ],
+      "law": [
+        {
+          "cite": "Cyber Suraksha Act s.8 [3]",
+          "text": "State blocking needs tribunal approval within 3 days, so it is a secondary route."
+        }
+      ]
+    },
+    "signals": {
+      "title": "A signal, not a verdict",
+      "points": [
+        "Even the best open-source detector scored only 0.58 AUC on real-world media, so we show signs and reasons, never a yes or no.",
+        "The law covers AI-made and AI-edited images too, so you never have to prove how the image was made."
+      ],
+      "law": [
+        {
+          "cite": "Cyber Suraksha Act s.2, s.25 [3]",
+          "text": "Turning a person's image into sexual material with technology is an offence."
+        },
+        {
+          "cite": "Deepfake-Eval-2024 [23]",
+          "text": "Why detection stays a signal."
+        }
+      ]
+    }
+  }
 }
