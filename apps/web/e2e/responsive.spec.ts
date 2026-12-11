@@ -10,9 +10,7 @@ import { goInApp, setLang } from './helpers';
 
 const WIDTHS = [360, 390, 430, 768, 1440];
 const LANGS: Lang[] = ['bn', 'en'];
-const OUTSIDE = ['public', 'partner'];
-/** Known overflows in other people's modules, skipped until their owner fixes them (each has an issue). */
-const KNOWN: Record<string, string> = { '/app/evidence/:id': '#47' }; // opened with a full page load; everything else needs the unlocked S1 case
+const OUTSIDE = ['public', 'partner']; // opened with a full page load; everything else needs the unlocked S1 case
 
 /** Opens /demo in the language, then loads S1 from the launcher (wipe, seed, unlock with the demo PIN). */
 async function loadS1(page: Page, lang: Lang) {
@@ -65,7 +63,6 @@ for (const lang of LANGS) {
     await loadS1(page, lang);
     const real = await ids(page);
     for (const r of ROUTES.filter((r) => !OUTSIDE.includes(r.shell))) {
-      if (KNOWN[r.path]) { info.annotations.push({ type: 'fixme', description: `${r.path} ${KNOWN[r.path]}` }); continue; }
       await page.setViewportSize({ width: 390, height: 844 });
       await goInApp(page, concrete(r.path, real));
       await sweep(page, r.path);
