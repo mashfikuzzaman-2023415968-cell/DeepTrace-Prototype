@@ -1,7 +1,7 @@
 // `/app/home`: the hub. Case code, where you are in the three stages, the next step, the tools grouped by stage,
 // the "How this works" guide, lock and delete-all.
 import { motion } from 'framer-motion';
-import { ArrowRight, BookOpen, Check, HeartHandshake } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, HeartHandshake, PencilLine } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
@@ -179,6 +179,19 @@ export default function HomePage() {
         <span className="flex flex-1 flex-col">
           <span className="font-semibold text-ink">{t('home.guideTitle')}</span>
           <span className="text-sm text-muted">{t('home.guideBody')}</span>
+        </span>
+        <ArrowRight aria-hidden="true" className="h-4 w-4 text-primary transition-transform duration-200 group-hover:translate-x-1" />
+      </Link>
+
+      {/* The wish screen promises "you can change it later": this is the way back. The plan rebuilds from the new answers. */}
+      <Link
+        to="/app/situation"
+        className="group flex items-center gap-4 rounded-card border border-dashed border-edge p-4 transition-colors duration-200 hover:border-primary hover:bg-surface"
+      >
+        <PencilLine aria-hidden="true" className="h-6 w-6 shrink-0 text-primary transition-transform duration-200 group-hover:scale-110" />
+        <span className="flex flex-1 flex-col">
+          <span className="font-semibold text-ink">{t('home.changeTitle')}</span>
+          <span className="text-sm text-muted">{t('home.changeBody')}</span>
         </span>
         <ArrowRight aria-hidden="true" className="h-4 w-4 text-primary transition-transform duration-200 group-hover:translate-x-1" />
       </Link>

@@ -170,7 +170,9 @@
     },
     "eyebrow": "Private · only on this phone",
     "belief": "What happened is not your fault.",
-    "beliefBody": "You decide every step, and you can stop at any time. Nothing is shared without your yes."
+    "beliefBody": "You decide every step, and you can stop at any time. Nothing is shared without your yes.",
+    "changeTitle": "Change my answers",
+    "changeBody": "What is happening and what you want. Your plan updates to match."
   },
   "yes": "Yes",
   "no": "No"
