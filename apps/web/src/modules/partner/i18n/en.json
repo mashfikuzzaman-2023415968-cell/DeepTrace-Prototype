@@ -140,7 +140,8 @@
     "expired": "This link has expired. The survivor can send a new one if they wish.",
     "gone": "This hand-over no longer exists. It may have been withdrawn.",
     "offline": "Could not load this hand-over.",
-    "answered": "This hand-over has already been answered."
+    "answered": "This hand-over has already been answered.",
+    "signin": "Please sign in again with the partner access key, then reopen this link."
   },
   "pack": {
     "ack": {
@@ -198,5 +199,13 @@
     "x": "X",
     "website": "Website",
     "other": "Other"
+  },
+  "signin": {
+    "title": "Partner sign-in",
+    "intro": "For caseworkers at partner organisations. Survivors never need this page.",
+    "key": "Partner access key",
+    "hint": "Given to your organisation by DeepTrace. Prototype demo key: partner-demo",
+    "wrong": "That key was not accepted. Check it and try again.",
+    "submit": "Sign in"
   }
 }

@@ -4,7 +4,7 @@
 // Withdraw deletes the server copy, so the test leaves nothing behind. No request
 // from either tab carries an image or leaves localhost, and the partner page shows no picture at all.
 import { expect, test, type Page } from '@playwright/test';
-import { assertNoHorizontalScroll, assertNoImageUpload, assertOnlyLocalhost, goInApp, loadScenario } from './helpers';
+import { assertNoHorizontalScroll, assertNoImageUpload, assertOnlyLocalhost, goInApp, loadScenario, signInPartner } from './helpers';
 
 const PCSW = /^(পিসিএসডব্লিউ|PCSW)$/;
 const H72 = /^(৭২ ঘণ্টা|72 hours)$/;
@@ -58,6 +58,7 @@ test('hand-over to PCSW, acknowledged in a second tab, shown in the first', asyn
   const partner = await context.newPage();
   const checkPartner = watch(partner);
   await partner.goto(new URL(link).pathname);
+  await signInPartner(partner);
   await expect(partner.getByTestId('partner-handover')).toBeVisible({ timeout: 20_000 });
   await expect(partner.getByTestId('summary-items')).toBeVisible();
   await expect(partner.locator('img, picture, video, canvas, svg image')).toHaveCount(0);

@@ -1,5 +1,7 @@
-// `/`: the public homepage, 13 sections of spec 7 in order. English by default unless a language was chosen.
+// `/`: the public homepage, sections of spec 7 in order, plus the belief and abuse bands (CP-12). English by default unless a language was chosen.
 import { useTranslation } from 'react-i18next';
+import { AbuseCards } from '../components/AbuseCards';
+import { BeliefSection } from '../components/BeliefSection';
 import { CtaBand } from '../components/CtaBand';
 import { Faq } from '../components/Faq';
 import { HeroImageCard } from '../components/HeroImageCard';
@@ -24,8 +26,10 @@ export default function IndexPage() {
       <SiteNav />
       <main>
         <HeroImageCard />
+        <BeliefSection />
         <HighlightsCarousel />
         <NumbersBand />
+        <AbuseCards />
         <HowItWorks />
         <SpreadMiniMap />
         <LoopSteps />

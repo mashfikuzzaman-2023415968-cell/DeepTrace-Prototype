@@ -3,9 +3,9 @@
 
 /** The anchor id of each of the 13 sections of spec 7, in page order. The e2e test checks every one. */
 export const SECTION_IDS = [
-  'nav', 'hero', 'highlights', 'numbers', 'how', 'spread', 'loop', 'law', 'promises', 'serves', 'institutions', 'faq', 'footer',
+  'nav', 'hero', 'belief', 'highlights', 'numbers', 'abuse', 'how', 'spread', 'loop', 'law', 'promises', 'serves', 'institutions', 'faq', 'footer',
 ] as const;
-/** One of the 13 homepage sections. */
+/** One of the homepage sections. */
 export type SectionId = (typeof SECTION_IDS)[number];
 
 /** Sections linked from the nav, in the order of spec 7 row 1; each label is `nav.<id>`. */

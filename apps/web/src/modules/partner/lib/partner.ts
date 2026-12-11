@@ -11,20 +11,21 @@ export type PartnerStatus = 'waiting' | 'acknowledged' | 'not_usable' | 'expired
 
 /** One line of the partner inbox (no summary body). */
 export interface InboxItem {
-  id: string; token: string; caseCode: string; recipient: Recipient; createdAt: string; expiresAt: string; status: PartnerStatus;
+  token: string; caseCode: string; recipient: Recipient; createdAt: string; expiresAt: string; status: PartnerStatus;
 }
 
 /** One hand-over opened by its link: the summary and nothing else of the case. */
 export interface PartnerHandover {
-  id: string; caseCode: string; recipient: Recipient; summary: PackSummary; createdAt: string; expiresAt: string;
+  token: string; caseCode: string; recipient: Recipient; summary: PackSummary; createdAt: string; expiresAt: string;
   status: Exclude<PartnerStatus, 'expired'>; ack?: NonNullable<Handover['ack']>;
 }
 
 /** The badge tone of each partner status. */
 export const STATUS_TONE: Record<PartnerStatus, BadgeTone> = { waiting: 'info', acknowledged: 'success', not_usable: 'warn', expired: 'neutral' };
 
-/** Why a partner call failed: expired (410), gone (404: never made, or withdrawn), already answered (409), or else. */
-export type PartnerFail = 'expired' | 'gone' | 'answered' | 'offline';
+/** Why a partner call failed: expired (410), gone (404: never made, or withdrawn), already answered (409),
+ *  needs the partner key (401), or else. */
+export type PartnerFail = 'expired' | 'gone' | 'answered' | 'signin' | 'offline';
 /** A partner call's answer. */
 export type PartnerResult<T> = { ok: true; data: T } | { ok: false; reason: PartnerFail };
 
@@ -39,8 +40,23 @@ export const MAX_BY = 40;
 /** The longest note the server accepts. */
 export const MAX_NOTE = 500;
 
+/** Where this tab keeps the partner access key: this tab only, gone when it closes. */
+const KEY_STORE = 'dt.partnerKey';
+const auth = () => ({ 'x-partner-key': sessionStorage.getItem(KEY_STORE) ?? '' });
+
+/** True when this tab has a partner key (it may still be wrong; the server decides). */
+export const hasPartnerKey = () => !!sessionStorage.getItem(KEY_STORE);
+
+/** `POST /api/referral/partner/login`: keeps the key in this tab when the server accepts it. */
+export async function signIn(key: string): Promise<boolean> {
+  const r = await api.post('/referral/partner/login', {}, { 'x-partner-key': key }).catch(() => null);
+  if (r?.ok) sessionStorage.setItem(KEY_STORE, key);
+  return !!r?.ok;
+}
+
 function fail(status?: number): PartnerFail {
-  return status === 410 ? 'expired' : status === 404 ? 'gone' : status === 409 ? 'answered' : 'offline';
+  if (status === 401) sessionStorage.removeItem(KEY_STORE); // a wrong or changed key: ask again
+  return status === 410 ? 'expired' : status === 404 ? 'gone' : status === 409 ? 'answered' : status === 401 ? 'signin' : 'offline';
 }
 
 /** Runs one API call. core/api throws (before sending) for a body with image data or over 64 KB: that is a failure
@@ -57,22 +73,26 @@ async function call<T>(send: () => Promise<ApiResult<T>>): Promise<PartnerResult
 
 /** `GET /api/referral/partner/inbox`. */
 export function inbox(): Promise<PartnerResult<InboxItem[]>> {
-  return call(() => api.get<InboxItem[]>('/referral/partner/inbox'));
+  return call(() => api.get<InboxItem[]>('/referral/partner/inbox', auth()));
 }
 
 /** `GET /api/referral/partner/handovers/by-token/{token}`. */
 export function byToken(token: string): Promise<PartnerResult<PartnerHandover>> {
-  return call(() => api.get<PartnerHandover>(`/referral/partner/handovers/by-token/${encodeURIComponent(token)}`));
+  const path = `/referral/partner/handovers/by-token/${encodeURIComponent(token)}`;
+  return call(async () => {
+    const r = await api.get<Omit<PartnerHandover, 'token'>>(path, auth());
+    return r.ok ? { ...r, data: { ...r.data, token } } : r;
+  });
 }
 
-/** `POST …/{id}/ack {by, note}` (the server trims both): by is a first name or role only. A second answer is 409 ("answered"). */
-export function acknowledge(id: string, by: string, note: string): Promise<PartnerResult<{ ack: NonNullable<Handover['ack']> }>> {
-  return call(() => api.post(`/referral/partner/handovers/${encodeURIComponent(id)}/ack`, { by, note }));
+/** `POST …/by-token/{token}/ack {by, note}` (the server trims both): by is a first name or role only. A second answer is 409 ("answered"). */
+export function acknowledge(token: string, by: string, note: string): Promise<PartnerResult<{ ack: NonNullable<Handover['ack']> }>> {
+  return call(() => api.post(`/referral/partner/handovers/by-token/${encodeURIComponent(token)}/ack`, { by, note }, auth()));
 }
 
-/** `POST …/{id}/not-usable {reason}` (proposal 10.6). */
-export function notUsable(id: string, reason: NotUsableReason): Promise<PartnerResult<{ status: 'not_usable' }>> {
-  return call(() => api.post(`/referral/partner/handovers/${encodeURIComponent(id)}/not-usable`, { reason }));
+/** `POST …/by-token/{token}/not-usable {reason}` (proposal 10.6). */
+export function notUsable(token: string, reason: NotUsableReason): Promise<PartnerResult<{ status: 'not_usable' }>> {
+  return call(() => api.post(`/referral/partner/handovers/by-token/${encodeURIComponent(token)}/not-usable`, { reason }, auth()));
 }
 
 /** `POST /api/referral/outcomes` with one content-free row. */

@@ -12,6 +12,8 @@ VERSION = "0.1.0"
 # DEMO ONLY: the signing secret used when no .env sets one. It equals the Appendix E test vector, so the
 # seeded S1 receipt verifies. Any real deployment must set DEEPTRACE_SECRET in apps/api/.env (git-ignored).
 DEMO_SECRET = "demo-only-secret"
+# DEMO ONLY: the partner access key for the inbox and hand-over pages. Set DEEPTRACE_PARTNER_KEY for real use.
+DEMO_PARTNER_KEY = "partner-demo"
 
 
 @dataclass(frozen=True)
@@ -22,6 +24,7 @@ class Settings:
     db_path: Path
     serve_web: bool
     web_dist: Path
+    partner_key: str = DEMO_PARTNER_KEY
     version: str = VERSION
 
 
@@ -33,4 +36,5 @@ def load_settings() -> Settings:
         db_path=Path(os.getenv("DEEPTRACE_DB") or API_DIR / "deeptrace.db"),
         serve_web=os.getenv("DEEPTRACE_SERVE_WEB") == "1",
         web_dist=Path(os.getenv("DEEPTRACE_WEB_DIST") or REPO_DIR / "apps/web/dist"),
+        partner_key=os.getenv("DEEPTRACE_PARTNER_KEY") or DEMO_PARTNER_KEY,
     )

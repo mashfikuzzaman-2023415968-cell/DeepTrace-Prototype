@@ -16,6 +16,11 @@
   --danger: #b3261e;
   --warn-bg: #fbefd5;
   --danger-bg: #fbe9e7;
+  /* Warm accents (CP-12): soft fills and decoration only, never text on light. */
+  --peach: #fcede5;
+  --sun: #f7e5ae;
+  --coral: #e07a5f;
+  --mint: #dcece5;
 
   --font-display: 'Source Serif 4 Variable', 'Noto Serif Bengali', Georgia, serif; /* Bangla words in English mode (the language switch) still get a Bangla face */
   --font-ui: 'Inter', 'Hind Siliguri', system-ui, sans-serif;
@@ -90,6 +95,17 @@ select {
   }
 }
 
+/* Slow drift of the decorative wash behind unlocked app screens; the reduced-motion rule below stops it. */
+@keyframes dt-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -24px, 0) scale(1.06);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -99,4 +115,9 @@ select {
     scroll-behavior: auto !important;
     transition-duration: 0.2s !important;
   }
+}
+
+/* Homepage affirmation band: the row is duplicated, so moving half its width loops seamlessly. */
+@keyframes dt-marquee {
+  to { transform: translateX(-50%); }
 }

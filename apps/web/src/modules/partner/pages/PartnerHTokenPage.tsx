@@ -9,6 +9,7 @@ import { Link, useParams } from 'react-router-dom';
 import type { OutcomeRow, PackSummary, Situation } from '@/core/contracts';
 import { useUi } from '@/core/state/ui';
 import { Button, Card, ChoiceChips, EvidenceLabel, Field, num, SimulatedBadge, Skeleton, StatusBadge, TextArea, TextInput } from '@/core/ui';
+import { PartnerGate } from '../components/PartnerGate';
 import { PartnerHeader } from '../components/PartnerHeader';
 import {
   acknowledge, byToken, institutionFor, STATUS_TONE, isoWeek, MAX_BY, MAX_NOTE, NOT_USABLE_REASONS, notUsable, OUTCOMES, recordOutcome,
@@ -108,7 +109,7 @@ function Answer({ h, onAnswered }: { h: PartnerHandover; onAnswered: (next: Part
     const name = by.trim();
     if (!name || name.length > MAX_BY) { setError(true); return; }
     setBusy(true);
-    const r = await acknowledge(h.id, name, note);
+    const r = await acknowledge(h.token, name, note);
     setBusy(false);
     if (r.ok) onAnswered({ ...h, status: 'acknowledged', ack: r.data.ack });
     else failed(r.reason);
@@ -116,7 +117,7 @@ function Answer({ h, onAnswered }: { h: PartnerHandover; onAnswered: (next: Part
   const onNotUsable = async () => {
     if (!reason) return;
     setBusy(true);
-    const r = await notUsable(h.id, reason);
+    const r = await notUsable(h.token, reason);
     setBusy(false);
     if (r.ok) onAnswered({ ...h, status: 'not_usable' });
     else failed(r.reason);
@@ -206,8 +207,12 @@ function OutcomeForm({ h }: { h: PartnerHandover }) {
   );
 }
 
-/** `/partner/h/:token`. */
+/** `/partner/h/:token`, behind the partner sign-in. */
 export default function PartnerHTokenPage() {
+  return <PartnerGate><HandoverView /></PartnerGate>;
+}
+
+function HandoverView() {
   const { token = '' } = useParams();
   const { t } = useTranslation('partner');
   const lang = useUi((s) => s.lang);

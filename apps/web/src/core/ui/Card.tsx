@@ -12,7 +12,7 @@ export function Card({ interactive, className, ...rest }: CardProps) {
   return (
     <motion.div
       {...(interactive ? m.lift : {})}
-      className={cx('rounded-card bg-surface p-4 shadow-soft md:p-6', interactive && 'cursor-pointer', className)}
+      className={cx('rounded-card border border-line bg-surface p-4 shadow-soft md:p-6', interactive && 'cursor-pointer', className)}
       {...rest}
     />
   );

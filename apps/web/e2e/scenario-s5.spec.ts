@@ -5,7 +5,7 @@
 // partner's acknowledgement in a second tab. No request from either tab carries an image or leaves localhost.
 import { existsSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { assertNoHorizontalScroll, assertNoImageUpload, assertOnlyLocalhost, goInApp, loadScenario } from './helpers';
+import { assertNoHorizontalScroll, assertNoImageUpload, assertOnlyLocalhost, goInApp, loadScenario, signInPartner } from './helpers';
 
 // Beat 3 (spread)
 const TG_FIELD = /^(পাবলিক টেলিগ্রাম লিংক|Public Telegram link)/;
@@ -136,6 +136,7 @@ test('S5: the map of the spread, the s.40 route, the authorisation and a hand-ov
   const partner = await context.newPage();
   const checkPartner = watch(partner);
   await partner.goto(new URL(link).pathname);
+  await signInPartner(partner);
   await expect(partner.getByTestId('partner-handover')).toBeVisible({ timeout: 20_000 });
   await expect(partner.locator('img, picture, video, canvas, svg image')).toHaveCount(0);
   await assertNoHorizontalScroll(partner);

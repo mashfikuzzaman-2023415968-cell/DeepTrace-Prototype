@@ -40,11 +40,11 @@ function encodeBody(body: unknown): string {
   return json;
 }
 
-async function request<T>(method: 'GET' | 'POST' | 'DELETE', path: string, body?: unknown): Promise<ApiResult<T>> {
-  const init: RequestInit = { method };
+async function request<T>(method: 'GET' | 'POST' | 'DELETE', path: string, body?: unknown, headers: Record<string, string> = {}): Promise<ApiResult<T>> {
+  const init: RequestInit = { method, headers: { ...headers } };
   if (body !== undefined) {
     init.body = encodeBody(body); // may throw: a bug in the caller, never a network state
-    init.headers = { 'content-type': 'application/json' };
+    init.headers = { ...headers, 'content-type': 'application/json' };
   }
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), TIMEOUT_MS);
@@ -66,10 +66,10 @@ async function request<T>(method: 'GET' | 'POST' | 'DELETE', path: string, body?
 
 /** JSON client for `/api` (same origin; the dev server proxies it to :8000). */
 export const api = {
-  /** GET /api{path}. */
-  get: <T>(path: string) => request<T>('GET', path),
-  /** POST /api{path} with a JSON body. */
-  post: <T>(path: string, body: unknown) => request<T>('POST', path, body),
+  /** GET /api{path}; optional extra headers (the partner key, CP-13). */
+  get: <T>(path: string, headers?: Record<string, string>) => request<T>('GET', path, undefined, headers),
+  /** POST /api{path} with a JSON body; optional extra headers. */
+  post: <T>(path: string, body: unknown, headers?: Record<string, string>) => request<T>('POST', path, body, headers),
   /** DELETE /api{path}, no body. */
   del: <T = undefined>(path: string) => request<T>('DELETE', path),
 };

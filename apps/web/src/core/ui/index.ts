@@ -12,6 +12,7 @@ export { Field, TextInput, type FieldControlProps } from './Field';
 export { date, num, time } from './format';
 export { IconButton, type IconButtonProps } from './IconButton';
 export { LanguageToggle } from './LanguageToggle';
+export { EyebrowContext } from './eyebrow';
 export { PageHeader, type PageHeaderProps } from './PageHeader';
 export { PinPad, type PinPadProps } from './PinPad';
 export { PrototypeRibbon } from './PrototypeRibbon';

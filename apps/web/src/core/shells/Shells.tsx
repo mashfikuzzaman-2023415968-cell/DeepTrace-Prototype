@@ -1,9 +1,15 @@
 // The four shells of spec 4.3.
+import { motion } from 'framer-motion';
+import type { Lang } from '../contracts';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { session } from '../store';
-import { LanguageToggle, PrototypeRibbon, Toaster } from '../ui';
+import { useMotion } from '../theme/motion';
+import { cx, EyebrowContext, LanguageToggle, num, PrototypeRibbon, Toaster } from '../ui';
+import { STAGES, stageOf } from './nav';
+import { JourneyBar, NextStep } from './Journey';
+import { WhyPanel } from './WhyPanel';
 import { AppNav } from './AppNav';
 import { Guide } from './Guide';
 import { EXIT_FLAG, QuickExit } from './QuickExit';
@@ -51,19 +57,45 @@ export function AppShell() {
     window.addEventListener('pageshow', onShow);
     return () => window.removeEventListener('pageshow', onShow);
   }, []);
+  const m = useMotion();
+  const { t, i18n } = useTranslation('core');
   const nav = !OPEN.includes(pathname.replace(/\/$/, '')) && session.isUnlocked();
+  const stage = nav ? stageOf(pathname) : undefined; // only after the PIN, so the disguise never names a stage
+  const main = !!stage && pathname.replace(/\/$/, '').split('/').length === 3; // /app/<screen>, not a detail page
   return (
-    <div className="flex min-h-dvh bg-paper text-ink">
+    <div className="relative flex min-h-dvh bg-paper text-ink">
+      {/* Unlocked only: a soft mint and peach wash drifts behind the screens. The disguise before the PIN stays plain. */}
+      {nav && (
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-0 overflow-hidden">
+          <div className="absolute -right-32 -top-40 h-[28rem] w-[28rem] animate-drift rounded-full bg-mint blur-3xl" />
+          <div className="absolute -bottom-48 left-1/4 h-[30rem] w-[30rem] animate-drift-slow rounded-full bg-peach blur-3xl" />
+        </div>
+      )}
       {nav && <AppNav />}
-      <div className="min-w-0 flex-1">
-        <header className="sticky top-0 z-40 bg-paper pt-[env(safe-area-inset-top)]">
+      <div className="relative min-w-0 flex-1">
+        <header className={cx('sticky top-0 z-40 pt-[env(safe-area-inset-top)]', nav ? 'bg-[color-mix(in_srgb,var(--paper)_55%,transparent)] backdrop-blur-md' : 'bg-paper')}>
           <PrototypeRibbon />
-          <div className="mx-auto flex max-w-app items-center justify-between gap-2 px-3 py-2">
+          <div className={cx('mx-auto flex max-w-app items-center justify-between gap-2 px-3 py-2', main && 'xl:max-w-[1180px] xl:px-6')}>
             <LanguageToggle />
             <QuickExit />
           </div>
         </header>
-        <Guarded />
+        {/* Main screens: the stage bar on top, "Next step" and "Why this matters" under the screen; on wide laptops
+            the "why" moves to a right-hand column. Detail screens keep the plain stage eyebrow. */}
+        {/* Each screen fades up as it opens (no fade with reduced motion). */}
+        <motion.div key={pathname} variants={m.reveal} initial={m.reduced ? false : 'hidden'} animate="show">
+          <div className={cx(main && 'xl:mx-auto xl:grid xl:max-w-[1180px] xl:grid-cols-[minmax(0,1fr)_360px] xl:gap-2 xl:pr-6')}>
+            <div className="min-w-0">
+              {main && <JourneyBar stage={stage} />}
+              <EyebrowContext.Provider value={stage && !main ? t('stageEyebrow', { n: num(STAGES.findIndex((x) => x.id === stage) + 1, i18n.language as Lang), name: t(`nav.stage.${stage}`) }) : null}>
+                <Guarded />
+              </EyebrowContext.Provider>
+              {main && <NextStep path={pathname} />}
+              {main && <div className="xl:hidden"><WhyPanel path={pathname} /></div>}
+            </div>
+            {main && <aside className="hidden xl:block"><div className="sticky top-24"><WhyPanel path={pathname} /></div></aside>}
+          </div>
+        </motion.div>
       </div>
       {nav && <Guide />}
       <Toaster />
