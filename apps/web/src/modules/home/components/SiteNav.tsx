@@ -38,6 +38,15 @@ export function SiteNav() {
       data-section="nav"
       className={cx('sticky top-0 z-40 bg-paper transition-shadow', solid && 'shadow-soft')}
     >
+      {/* Danger strip: the three emergency numbers, always one tap away (proposal 9.3). ASCII digits in tel: links. */}
+      <div className="bg-primary text-surface">
+        <p className="mx-auto flex max-w-site flex-wrap items-center gap-x-4 gap-y-1 px-4 py-1.5 text-sm md:px-6 lg:px-8">
+          <span className="font-semibold">{t('danger.label')}</span>
+          <a href="tel:999" className="underline-offset-2 hover:underline">{t('danger.e999')}</a>
+          <a href="tel:109" className="underline-offset-2 hover:underline">{t('danger.e109')}</a>
+          <a href="tel:1098" className="underline-offset-2 hover:underline">{t('danger.e1098')}</a>
+        </p>
+      </div>
       <nav aria-label={t('nav.main')} className="mx-auto flex max-w-site items-center gap-2 px-4 py-1 md:px-6 lg:px-8">
         <Wordmark />
         <ul className="ml-6 hidden flex-1 items-center gap-1 lg:flex">

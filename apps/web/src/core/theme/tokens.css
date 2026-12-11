@@ -116,3 +116,8 @@ select {
     transition-duration: 0.2s !important;
   }
 }
+
+/* Homepage affirmation band: the row is duplicated, so moving half its width loops seamlessly. */
+@keyframes dt-marquee {
+  to { transform: translateX(-50%); }
+}

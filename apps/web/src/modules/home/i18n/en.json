@@ -322,5 +322,66 @@
     "start": "Start your private record",
     "back": "Back to home"
   },
-  "photoCredit": "Photo: {{author}}, {{licence}}"
+  "photoCredit": "Photo: {{author}}, {{licence}}",
+  "belief": {
+    "eyebrow": "Before anything else",
+    "a": "What happened is",
+    "mark": "not your fault",
+    "b": ".",
+    "body": "Whether the picture is real, edited or made by AI, sharing it without consent is abuse, and the law says so. You decide what happens next.",
+    "c1": "You decide every step, and you can stop at any time.",
+    "c2": "Nothing is shared without your yes.",
+    "c3": "Your picture never leaves your phone.",
+    "letter1": "To whoever is reading this,",
+    "letter2": "You did nothing wrong by being in a photo, by trusting someone, or by being targeted. Help exists, and you can use it on your own terms.",
+    "letter3": "Take your time. We will be here when you are ready.",
+    "sign": "The DeepTrace team",
+    "w1": "You are not alone",
+    "w2": "It is not your fault",
+    "w3": "You decide",
+    "w4": "Help is here",
+    "w5": "Your picture stays with you",
+    "w6": "You can stop at any time"
+  },
+  "abuse": {
+    "title": "What the law counts as abuse",
+    "intro": "Tap a card to see what the law says and what DeepTrace does. Legal information, not legal advice.",
+    "flip": "Tap to learn more",
+    "deepfake": {
+      "title": "Fake or edited sexual images",
+      "law": "Turning someone's image into sexual material with technology, without permission, is sexual harassment under the Cyber Suraksha Act s.2.",
+      "we": "You never have to prove how the image was made. DeepTrace gives signals, not verdicts."
+    },
+    "share": {
+      "title": "Sharing, or threatening to share",
+      "law": "Publishing, or threatening to publish, real or AI-made sexual material for blackmail or harassment is an offence under s.25.",
+      "we": "Seal the posts and the threats, map where they spread, and get a plan."
+    },
+    "sextortion": {
+      "title": "Demands for money or more images",
+      "law": "Extorting money or benefits with such material carries up to 5 years under the Pornography Control Act s.8(2).",
+      "we": "Do not pay. DeepTrace helps you seal the messages and reach PCSW or police."
+    },
+    "demands": {
+      "title": "Repeated demands for nude images",
+      "law": "Repeatedly demanding nude images is named as sexual harassment in cyberspace (CSA s.2).",
+      "we": "Save the messages as sealed evidence, with the account in your registry."
+    },
+    "unsolicited": {
+      "title": "Unwanted sexual images sent to you",
+      "law": "Sending unsolicited sexual images is also sexual harassment under CSA s.2.",
+      "we": "Keep a record without looking again: pictures stay blurred by default."
+    },
+    "recording": {
+      "title": "Recording without consent",
+      "law": "Recording someone, with or without their knowledge, for pornography carries up to 7 years under PCA s.8(1).",
+      "we": "The evidence pack lists what was recorded and where it appeared, with no pictures."
+    }
+  },
+  "danger": {
+    "label": "In danger now?",
+    "e999": "Emergency 999",
+    "e109": "Women and children 109",
+    "e1098": "Child helpline 1098"
+  }
 }

@@ -33,7 +33,7 @@ export default {
         soft: '0 1px 2px rgb(14 77 58 / .05), 0 8px 24px -12px rgb(14 77 58 / .16)',
         lift: '0 2px 4px rgb(14 77 58 / .06), 0 22px 40px -18px rgb(14 77 58 / .32)',
       },
-      animation: { drift: 'dt-drift 14s ease-in-out infinite', 'drift-slow': 'dt-drift 20s ease-in-out infinite' },
+      animation: { drift: 'dt-drift 14s ease-in-out infinite', 'drift-slow': 'dt-drift 20s ease-in-out infinite', marquee: 'dt-marquee 40s linear infinite' },
       maxWidth: { app: '720px', site: '1200px' },
     },
   },
