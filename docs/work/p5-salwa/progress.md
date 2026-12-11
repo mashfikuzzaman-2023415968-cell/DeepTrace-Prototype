@@ -9,7 +9,7 @@ Done by Taeen with Claude on Salwa's behalf (she could not run Phase 5 herself).
   monitor module's `api.startWatch` (as if she opted in three months ago), and the page's own visit poll finds one
   potential match. Checked from `/demo` on both viewports: one alert, and it opens its review.
 - **`e2e/responsive.spec.ts`:** all 43 routes, both languages, at 360, 390, 430, 768, 1440 px (mobile project only,
-  widths set explicitly), reduced motion so screens are measured settled. Green, with one known overflow skipped:
+  widths set explicitly), reduced motion so screens are measured settled. Green. It found one overflow, now fixed in CP-10:
   `/app/evidence/:id` (issue #47, seal, Sara): 420 px wide in English and 459 px in Bangla at 360 and 390.
 - **axe** on the main screen of every module (17 screens), both languages, both viewports: no serious or critical
   violations. (Run with reduced motion: mid-fade text on the homepage otherwise reads as low contrast.)
