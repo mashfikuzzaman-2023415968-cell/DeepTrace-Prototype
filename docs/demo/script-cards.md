@@ -25,7 +25,3 @@ Links to paste in beat 3 (fictional, from the S5 seed):
 1. Press Back once: `/demo` reloads the beat with a fresh scenario. Never improvise on a broken screen.
 2. Offline: beat 1's Exit lands on a blank page instead of the weather search. Say "offline it goes to a blank page" and continue.
 3. Fallbacks, in this order: the offline build, the backup video (about 2:30), the printed architecture page, the Q&A cards.
-
-## Known before Monday
-- Beat 7: the monitoring alert does not show yet (issue #45, Salwa). If it is not fixed by Sunday's freeze, say
-  "monitoring keeps watching after a takedown and asks before adding anything" and skip the approve click.

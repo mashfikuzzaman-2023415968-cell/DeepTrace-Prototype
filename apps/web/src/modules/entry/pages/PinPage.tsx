@@ -63,11 +63,12 @@ export default function PinPage() {
         <section className="flex flex-col gap-3">
           <h2 className="font-display text-lg text-ink">{t('pin.contactQ')}</h2>
           <p className="text-sm text-muted">{t('pin.contactHint')}</p>
-          {/* "No contact" is the default and the skip */}
+          {/* "No contact" is the default; Skip returns to it, like every other intake question */}
           <ChoiceChips<Channel>
             label={t('pin.contactQ')}
             value={channel}
             onChange={setChannel}
+            onSkip={() => setChannel('none')}
             options={CHANNELS.map((v) => ({ value: v, label: t(`pin.contact_${v}`) }))}
           />
         </section>

@@ -1,6 +1,7 @@
 // p5-taeen: the demo, end to end, from the presenter launcher (/demo) on both viewports.
 // 1. Each of the six scenarios opens where spec 5.1 says, and its stored plan fires exactly the 5.1 rules and steps.
-// 2. Each of the seven beats (spec 10.3) lands on its screen and shows the thing the presenter points at.
+// 2. Each of the seven beats (spec 10.3) lands on its screen and shows the thing the presenter points at;
+//    beat 7's monitor step shows the "three months later" alert (fixed in #45).
 // 3. Safe-exit stopwatch: Exit from 5 random case screens leaves in under 2 s and clears the session.
 // Nothing leaves localhost (the exit page is answered locally) and no image is uploaded.
 import { expect, test, type Page } from '@playwright/test';
@@ -85,7 +86,6 @@ test('the seven beats: every step lands on its screen and shows what the present
 });
 
 test('beat 7: the "three months later" monitoring alert shows', async ({ page }) => {
-  test.fixme(true, 'issue #45: S1 leaves monitoring off, so /app/monitor shows no alert');
   await launch(page, 's1-fake-page');
   await goInApp(page, '/app/monitor');
   await expect(page.locator('[data-alert]').first()).toBeVisible({ timeout: 20_000 });

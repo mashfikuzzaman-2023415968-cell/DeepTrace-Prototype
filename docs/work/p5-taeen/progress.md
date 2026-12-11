@@ -12,6 +12,6 @@
 - `docs/demo/`: `script-cards.md`, `architecture.md`, `monday-checklist.md`, `video-shot-list.md`.
 
 ## Not done / for others
-- Beat 7 monitoring alert does not show: issue #45 (Salwa). The test for it is `test.fixme` until then.
+- Beat 7 monitoring alert: fixed in #48 (issue #45); its check is live in demo.spec.ts.
 - The video is not recorded (Sunday, from `demo-final`).
 - Script card timings are planned, not measured; replace them after Sunday's rehearsal.
