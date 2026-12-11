@@ -49,10 +49,10 @@ export function SiteNav() {
       </div>
       <nav aria-label={t('nav.main')} className="mx-auto flex max-w-site items-center gap-2 px-4 py-1 md:px-6 lg:px-8">
         <Wordmark />
-        <ul className="ml-6 hidden flex-1 items-center gap-1 lg:flex">
+        <ul className="ml-10 hidden flex-1 items-center gap-0.5 xl:flex">
           {NAV_IDS.map((id) => (
             <li key={id}>
-              <a href={`#${id}`} className="inline-flex min-h-11 items-center rounded-input px-3 text-base text-ink hover:bg-primary-soft">
+              <a href={`#${id}`} className="inline-flex min-h-11 items-center whitespace-nowrap rounded-input px-3 text-base text-ink hover:bg-primary-soft">
                 {t(`nav.${id}`)}
               </a>
             </li>
@@ -60,9 +60,9 @@ export function SiteNav() {
         </ul>
         <div className="ml-auto flex items-center gap-2">
           <LanguageToggle className="hidden sm:inline-flex" />
-          <ButtonLink to="/app" className="hidden lg:inline-flex">{t('nav.start')}</ButtonLink>
+          <ButtonLink to="/app" className="hidden whitespace-nowrap lg:inline-flex">{t('nav.start')}</ButtonLink>
           <Button variant="ink" onClick={quickExit} className="px-3 text-sm">{t('exit', { ns: 'core' })}</Button>
-          <Button variant="secondary" aria-label={t('nav.menu')} onClick={() => setOpen(true)} className="px-0 lg:hidden">
+          <Button variant="secondary" aria-label={t('nav.menu')} onClick={() => setOpen(true)} className="px-0 xl:hidden">
             <Menu aria-hidden size={22} />
           </Button>
         </div>
