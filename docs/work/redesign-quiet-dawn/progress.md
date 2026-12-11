@@ -51,6 +51,7 @@ Plan: [plan.md](plan.md). Deviations: [decisions.md](decisions.md).
 | `npx vitest run src` | 316 of 316 pass (38 files). Under load, the two store seed tests can time out; they pass alone, as on `main`. |
 | `pytest apps/api/tests` (backend untouched) | all 136 pass |
 | Playwright, all specs, both viewports | Last full run: 173 passed, 6 skipped (as on `main`), 1 failed. The failure was `p2-raisa` "checklist progress survives a reload" (mobile), which then passed 4 times out of 4 alone. The first full run had found 17 failures; the real ones were fixed (below) and the rest were timing: the dev server reloaded under edits made during the run. A rerun of every failed spec: 38 passed, 2 skipped. |
+| Production build (`vite build`) | passes; Manrope and Plex Mono are bundled and listed in the service worker's precache; no CDN or remote-font URL in the output |
 | Visual pass (own script, 390 and 1440, bn and en) | no horizontal overflow and no console error on any captured route |
 
 ## Regressions the end-to-end run caught, and their fixes
@@ -63,5 +64,5 @@ Plan: [plan.md](plan.md). Deviations: [decisions.md](decisions.md).
 
 ## Not done
 - The full-size team logo (D20), the "How it works" screenshots (D21), a bottom nav (D22).
-- The `npm run demo` offline check and screenshots at 320, 768, 1024 and 1920 px were not run on this branch.
+- The `npm run demo` offline walk (network off after one visit) and screenshots at 320, 768, 1024 and 1920 px were not run on this branch.
 - No real phone was used.
