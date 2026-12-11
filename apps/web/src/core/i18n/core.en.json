@@ -115,7 +115,9 @@
       "seal": "Seal it",
       "prove": "Prove it",
       "help": "Get help"
-    }
+    },
+    "collapse": "Collapse the menu",
+    "expand": "Expand the menu"
   },
   "guide": {
     "title": "How this works",

@@ -2,7 +2,7 @@
 export { Accordion, type AccordionItem, type AccordionProps } from './Accordion';
 export { BottomActionBar } from './BottomActionBar';
 export { Button, type ButtonProps, type ButtonVariant } from './Button';
-export { Card, type CardProps } from './Card';
+export { Card, type CardProps, type CardTone } from './Card';
 export { ChoiceChips, type Choice } from './ChoiceChips';
 export { cx } from './cx';
 export { Dialog, type DialogProps } from './Dialog';
@@ -24,5 +24,7 @@ export { StatusBadge, type BadgeTone, type StatusBadgeProps } from './StatusBadg
 export { Stepper, type StepperProps } from './Stepper';
 export { Tabs, type TabItem, type TabsProps } from './Tabs';
 export { TextArea } from './TextArea';
+export { Timeline, type TimelineItem, type TimelineState } from './Timeline';
 export { Toaster } from './Toast';
 export { Toggle, type ToggleProps } from './Toggle';
+export { Tooltip } from './Tooltip';
