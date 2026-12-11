@@ -121,7 +121,7 @@ export function PartnerShell() {
   useHead('DeepTrace · Partner', '/icons/deeptrace.png');
   const { i18n } = useTranslation();
   return (
-    <div className="relative min-h-dvh bg-night bg-midnight text-paper">
+    <div className="relative min-h-dvh bg-night text-paper">
       {/* Midnight Sanctuary: a faded Jamdani lattice at the top; text always sits on the opaque navy. */}
       <JamdaniLattice tone="periwinkle" className="pointer-events-none absolute inset-x-0 top-0 h-56 w-full opacity-20 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
       <div role="note" className="relative bg-lilac px-4 py-1 text-center text-sm font-medium text-ink">

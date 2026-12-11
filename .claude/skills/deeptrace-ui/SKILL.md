@@ -40,6 +40,36 @@ Motion: `core/theme/motion.ts` (`useMotion()` returns the variants, already redu
 `core/state/ui.ts` (`useUi`: lang, toasts, in-memory `danger` and `under18`). Late P0 adds IconButton, Dialog,
 Stepper, EmptyState, Skeleton, Reveal, Accordion, Tabs, TextArea, Toggle; check `core/ui/index.ts` for what exists.
 
+## Quiet Dawn (branch `redesign/quiet-dawn`): where it differs from spec section 6 below
+
+On this branch the look is "The Quiet Dawn" (`docs/work/redesign-quiet-dawn/`). The rules of spec 6 still hold
+(disguise, Bangla, mobile, never colour alone); only the palette, type and motion values change. Use the token names,
+never hex.
+
+- **Palette** (`core/theme/tokens.css`): `ink` Deep Ink #202C45, `muted` #526079, `paper` Morning Light #FFF8F3,
+  `primary` Midnight Harbor #0F3566, `night` Observatory #0C1935, `indigo` Twilight Indigo (sidebar), `iris` and
+  `coral` (decoration only), their text twins `iris-ink` #4F5788 and `accent-ink`/`coral-ink` #9E3B47, light tints
+  `porcelain`, `lilac`, `peach`, `silver`; on navy use `periwinkle` and `night-muted` for text. Status pairs:
+  `success`/`success-bg`, `warning`/`warning-bg`, `danger`/`danger-bg`, `info`/`info-bg`.
+- **Never as text on light:** `coral` (2.6 to 3.4:1), `iris` (3.0 to 3.9:1). Never white or ink on a coral fill.
+- **Gradients** (backgrounds only, never behind body text without an opaque card): `bg-first-light` (landing,
+  unlocked app mesh), `bg-midnight` (partner, numbers band, map), `bg-embrace` (support, consent, why-panels),
+  `bg-clarity` (evidence, analysis), `bg-coral-thread` (short accents), `bg-blue-hour` (welcome, next step).
+- **Surfaces:** `Card` tones `surface`, `clarity`, `embrace`, `sanctuary`, `observatory`; for a link or list item
+  use `CARD_TONES[tone]` from `core/ui`. Opacity modifiers work on every colour (`bg-surface/80`).
+- **Type:** display Manrope (en) / Noto Serif Bengali (bn); UI Inter / Hind Siliguri; hashes, case codes and
+  signatures in `font-mono` (IBM Plex Mono). Bangla headings get line-height 1.3 or more automatically.
+- **Radii:** `rounded-input` 12, `rounded-card` 20, `rounded-panel` 24, `rounded-hero` 28. Shadows `shadow-soft`,
+  `shadow-lift`, `shadow-glow` are navy-tinted.
+- **Graphics** (`core/graphics`, all `aria-hidden`, colours from tokens): `CoralThread`, `SanctuaryLayers`,
+  `TraceFragments`, `Horizon`, `LayeredPages`, `JamdaniLattice`, `KanthaStitch`, `MeshBackdrop`, `TraceLoader`
+  (a `role="status"` loader), `AnalysisPlanes`, `ConnectionRibbons`, `BrandMark` (public, partner and demo only, never
+  inside `/app`). `PageHeader` takes an `art` slot (shown from 768 px). `Timeline` lists custody, matches and steps.
+- **Motion:** easing `ease-dawn` / `EASE_DAWN` (0.22, 1, 0.36, 1); `DUR` micro 0.18, page 0.28, context 0.9,
+  sequence 1.8 s. A contextual animation plays once, on a real state change (a seal stage, a server answer, an
+  acknowledgement), never on a timer that pretends. Loops (mesh, thread) use `useLoop()`: paused offscreen, in hidden
+  tabs and with reduced motion. QuickExit and emergency actions are never delayed.
+
 ## Do and do not (from CLAUDE.md)
 
 - No image pixels leave the device. The API takes JSON only, 64 KB at most.

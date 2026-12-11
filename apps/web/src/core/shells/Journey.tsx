@@ -56,14 +56,14 @@ export function NextStep({ path }: { path: string }) {
     <motion.div variants={m.reveal} initial={m.reduced ? false : 'hidden'} whileInView="show" viewport={{ once: true }} className="mx-auto mt-6 max-w-app px-4">
       <Link
         to={item.route}
-        className="group relative flex items-center gap-4 overflow-hidden rounded-card bg-blue-hour p-5 text-surface shadow-lift transition duration-200 ease-dawn hover:-translate-y-0.5"
+        className="group relative flex items-center gap-4 overflow-hidden rounded-card bg-primary bg-blue-hour p-5 text-surface shadow-lift transition duration-200 ease-dawn hover:-translate-y-0.5"
       >
         <CoralThread thin className="pointer-events-none absolute -right-10 bottom-0 h-16 w-64 opacity-70" />
         <span className="relative grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-surface text-primary">
           {Icon && <Icon aria-hidden className="h-6 w-6" />}
         </span>
         <span className="relative min-w-0 flex-1">
-          <span className="block text-sm text-periwinkle">{t('core:journey.next')}</span>
+          <span className="block text-sm text-surface/80">{t('core:journey.next')}</span>
           <span className="block font-display text-xl font-semibold">{t(item.label)}</span>
           {item.body && <span className="mt-1 block text-sm text-surface/90">{t(item.body)}</span>}
         </span>

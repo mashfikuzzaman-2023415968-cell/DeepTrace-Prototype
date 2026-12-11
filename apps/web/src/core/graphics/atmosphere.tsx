@@ -83,7 +83,8 @@ export function TraceLoader({ label, className, tone = 'light' }: { label: React
 export function BrandMark({ size = 40, className, reveal = false, tile = false }: { size?: number; className?: string; reveal?: boolean; tile?: boolean }) {
   return (
     <span className={cx('relative inline-grid shrink-0 place-items-center', tile ? 'rounded-[28%] bg-surface shadow-soft' : 'rounded-full bg-surface', className)} style={{ width: size, height: size }}>
-      <img src="/icons/logo-mark.png" alt="" width={size} height={size} className="h-[86%] w-[86%] object-contain" />
+      {/* A CSS background, not an <img>: partner and pack pages promise no image elements at all (p3-sara). */}
+      <span aria-hidden="true" className="h-[86%] w-[86%] bg-contain bg-center bg-no-repeat" style={{ backgroundImage: 'url(/icons/logo-mark.png)' }} />
       {reveal && (
         <span aria-hidden="true" className="pointer-events-none absolute inset-0">
           {[[-0.3, 0.1], [1.05, 0.15], [1.12, 0.55], [0.9, 1.02], [-0.18, 0.8]].map(([x, y], i) => (

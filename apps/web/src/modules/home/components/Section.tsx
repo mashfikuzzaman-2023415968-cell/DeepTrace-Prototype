@@ -23,7 +23,7 @@ export function Section({ id, title, intro, tone = 'paper', children }: SectionP
       id={id}
       data-section={id}
       aria-labelledby={`${id}-title`}
-      className={cx('relative scroll-mt-20 overflow-hidden', tone === 'night' ? 'bg-night bg-midnight text-surface' : 'bg-paper text-ink')}
+      className={cx('relative scroll-mt-20 overflow-hidden', tone === 'night' ? 'bg-night text-surface' : 'bg-paper text-ink')}
     >
       {tone === 'night' && <JamdaniLattice tone="periwinkle" className="pointer-events-none absolute inset-x-0 top-0 h-48 w-full opacity-30 [mask-image:linear-gradient(to_bottom,black,transparent)]" />}
       <motion.div

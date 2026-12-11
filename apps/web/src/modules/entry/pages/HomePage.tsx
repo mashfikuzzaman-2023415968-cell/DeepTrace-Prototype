@@ -115,13 +115,13 @@ export default function HomePage() {
         <CoralThread flow thin className="pointer-events-none absolute inset-x-0 bottom-0 h-20 w-full opacity-80" />
         <SanctuaryLayers document={false} className="pointer-events-none absolute -right-6 -top-4 hidden h-48 w-44 opacity-50 sm:block md:right-4 md:top-4" />
         <div className="relative flex flex-col gap-3 pb-6 sm:pr-40">
-          <p className="flex flex-wrap items-center gap-2 text-sm text-periwinkle">
-            <span className="font-semibold text-surface">{t('home.title')}</span>
-            <span aria-hidden="true">·</span>
-            <span>{t('home.eyebrow')}</span>
-          </p>
-          <h1 className="font-display text-[30px] font-bold leading-tight tracking-[-0.015em] md:text-[40px]">{t('home.welcomeTitle')}</h1>
-          <p className="max-w-md text-periwinkle">{t('home.welcomeSub')}</p>
+          <p className="text-sm text-surface/85">{t('home.eyebrow')}</p>
+          {/* The h1 names the page ("Your case") and greets: one heading, read as one line by screen readers. */}
+          <h1 className="flex flex-col gap-1 font-display text-[30px] font-bold leading-tight tracking-[-0.015em] md:text-[40px]">
+            <span className="font-ui text-base font-semibold tracking-normal text-surface/85">{t('home.title')}</span>
+            {t('home.welcomeTitle')}
+          </h1>
+          <p className="max-w-md text-surface/85">{t('home.welcomeSub')}</p>
           {c && <p className="w-fit rounded-full bg-surface/10 px-3 py-1 font-mono text-sm text-surface ring-1 ring-surface/20">{t('home.code', { code: c.code })}</p>}
         </div>
       </motion.header>
