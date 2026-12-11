@@ -73,7 +73,7 @@ export function AppShell() {
 
 /** `/`, `/help`, `/demo`: the branded public site (nav and footer are built by the home module in P1). */
 export function PublicShell() {
-  useHead('DeepTrace', '/icons/deeptrace.svg');
+  useHead('DeepTrace', '/icons/deeptrace.png');
   return (
     <div className="min-h-dvh bg-paper text-ink">
       <Outlet />
@@ -84,7 +84,7 @@ export function PublicShell() {
 
 /** `/partner/*`, `/dashboard`: dark workbench with a "simulated" ribbon. */
 export function PartnerShell() {
-  useHead('DeepTrace · Partner', '/icons/deeptrace.svg');
+  useHead('DeepTrace · Partner', '/icons/deeptrace.png');
   const { i18n } = useTranslation();
   return (
     <div className="min-h-dvh bg-night text-paper">

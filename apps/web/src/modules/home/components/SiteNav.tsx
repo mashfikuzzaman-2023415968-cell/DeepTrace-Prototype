@@ -8,15 +8,13 @@ import { Button, cx, LanguageToggle, Sheet } from '@/core/ui';
 import { NAV_IDS } from '../content';
 import { ButtonLink } from './ButtonLink';
 
-/** The DeepTrace wordmark: a small seal mark and the name. `onNight` for the dark footer. */
+/** The DeepTrace wordmark: the logo mark and the name. `onNight` for the dark footer. */
 export function Wordmark({ onNight }: { onNight?: boolean }) {
   const { t } = useTranslation('home');
   return (
     <a href="/#hero" aria-label={t('nav.home')} className={cx('inline-flex min-h-11 items-center gap-2 font-display text-xl font-bold', onNight ? 'text-surface' : 'text-ink')}>
-      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6">
-        <circle cx="12" cy="12" r="10" fill="var(--primary)" />
-        <path d="M8 12.5 L11 15.5 L16.5 9" fill="none" stroke="var(--surface)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
+      {/* The team's logo mark (shield and profile); on the dark footer it sits on a light disc so the navy stays visible. */}
+      <img src="/icons/logo-mark.png" alt="" width={32} height={32} className={cx('h-8 w-8', onNight && 'rounded-full bg-surface p-0.5')} />
       {t('brand')}
     </a>
   );
