@@ -1,18 +1,22 @@
 // The distribution map (FR-5.6, spec 8.2): @xyflow/react, loaded lazily with this file only. Posts and pages are the
 // nodes; edges carry their evidence label in line style, colour and words. The layout is ours (rows by first seen,
 // lib/graph.ts `layers`), sized from the measured width so a phone shows the beat-3 map at full scale, no zooming.
+// Quiet Dawn "Constellation": an Observatory canvas (Midnight gradient, fine grid); the posts stay light cards so
+// their words read well; edges appear once, in first-seen order. It never tracks anything live or names an uploader.
 import {
   BaseEdge, EdgeLabelRenderer, getBezierPath, Handle, MarkerType, Position, ReactFlow,
   type Edge, type EdgeProps, type Node, type NodeProps,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
+import { motion } from 'framer-motion';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { DistEdge, DistNode, EdgeLabel } from '@/core/contracts';
+import { useMotion } from '@/core/theme/motion';
 import { EDGE_STYLE, layers, nodeParts } from '../lib/graph';
 
 type CardData = { node: DistNode; earliest: boolean; width: number };
-type LineData = { label: EdgeLabel; width: number };
+type LineData = { label: EdgeLabel; width: number; order: number };
 type CardNode = Node<CardData, 'card'>;
 type LineEdge = Edge<LineData, 'line'>;
 
@@ -29,11 +33,11 @@ function Card({ data }: NodeProps<CardNode>) {
       data-testid="map-node"
       data-label={data.node.label}
       style={{ width: data.width }}
-      className="relative flex cursor-pointer flex-col gap-0.5 rounded-input border border-edge bg-surface px-2.5 pb-2 pt-3 text-left shadow-soft"
+      className="relative flex cursor-pointer flex-col gap-0.5 rounded-2xl border border-periwinkle/40 bg-surface px-2.5 pb-2 pt-3 text-left shadow-glow transition-transform duration-200 hover:-translate-y-0.5"
     >
       <Handle type="target" position={Position.Top} isConnectable={false} className="!border-0 !bg-transparent" />
       {data.earliest && (
-        <span className="absolute -top-3 left-2 rounded-full bg-accent px-2 py-0.5 font-ui text-xs font-semibold text-ink">{t('map.earliest')}</span>
+        <span className="absolute -top-3 left-2 rounded-full border border-coral bg-surface px-2 py-0.5 font-ui text-xs font-semibold text-accent-ink">{t('map.earliest')}</span>
       )}
       <span className="font-ui text-sm text-muted">{t(`platform.${p.platform}`)}</span>
       <span className="break-all font-ui text-base font-semibold leading-tight text-ink">{p.main}</span>
@@ -53,8 +57,15 @@ function Line({ id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPo
   const [path] = getBezierPath({ sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition });
   const label = data!.label;
   const s = EDGE_STYLE[label];
+  const { reduced } = useMotion();
   return (
-    <g data-testid="map-edge" data-label={label}>
+    <motion.g
+      data-testid="map-edge"
+      data-label={label}
+      initial={reduced ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.15 + data!.order * 0.18 }}
+    >
       <BaseEdge id={id} path={path} markerEnd={markerEnd} style={{ stroke: s.stroke, strokeWidth: 2.5, strokeDasharray: s.dash }} />
       <EdgeLabelRenderer>
         <span
@@ -64,7 +75,7 @@ function Line({ id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPo
           {label === 'matching_copy' ? t('map.likely') : t(`map.edge.${label}`)}
         </span>
       </EdgeLabelRenderer>
-    </g>
+    </motion.g>
   );
 }
 
@@ -115,15 +126,20 @@ export default function MapView({ nodes, edges, earliestId, onOpen }: MapViewPro
     [rows, card, width, earliestId, t],
   );
   const flowEdges: LineEdge[] = useMemo(
-    () => edges.map((e) => ({
-      id: e.id, source: e.from, target: e.to, type: 'line' as const, data: { label: e.label, width: card },
-      markerEnd: { type: MarkerType.ArrowClosed, color: EDGE_STYLE[e.label].stroke, width: 16, height: 16 },
-    })),
-    [edges, card],
+    () => {
+      // First-seen order: an edge appears with its target's place in the rows (rows are oldest observed first).
+      const rank = new Map(rows.flat().map((n, i) => [n.id, i]));
+      return edges.map((e) => ({
+        id: e.id, source: e.from, target: e.to, type: 'line' as const, data: { label: e.label, width: card, order: rank.get(e.to) ?? 0 },
+        markerEnd: { type: MarkerType.ArrowClosed, color: EDGE_STYLE[e.label].stroke, width: 16, height: 16 },
+      }));
+    },
+    [edges, card, rows],
   );
 
   return (
-    <div ref={frame} role="region" aria-label={t('map.region')} style={{ height }} className="w-full overflow-hidden rounded-card border border-line bg-paper">
+    <div ref={frame} role="region" aria-label={t('map.region')} style={{ height }} className="relative w-full overflow-hidden rounded-card border border-night bg-night bg-midnight shadow-lift [&_.react-flow__attribution]:bg-transparent [&_.react-flow__attribution_a]:text-periwinkle">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-25 [background-image:linear-gradient(var(--night-2)_1px,transparent_1px),linear-gradient(90deg,var(--night-2)_1px,transparent_1px)] [background-size:24px_24px]" />
       {width > 0 && (
         <ReactFlow
           key={`${width}-${nodes.length}-${edges.length}`} // a new size or a new node fits the view again
