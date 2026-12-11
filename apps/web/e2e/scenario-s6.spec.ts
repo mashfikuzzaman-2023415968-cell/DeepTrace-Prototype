@@ -5,7 +5,7 @@
 // no image is ever uploaded.
 import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
-import { assertNoHorizontalScroll, assertNoImageUpload, assertOnlyLocalhost, goInApp, loadScenario } from './helpers';
+import { assertNoHorizontalScroll, assertNoImageUpload, assertOnlyLocalhost, goInApp, loadScenario, signInPartner } from './helpers';
 
 // S6 seeds only a link (no picture), so Nabila seals one live. This fictional abstract picture's pHash is A_origin
 // (shared/demo-hashes.json: "a live seal of that picture"), which the simulated feed matches as feed_A_match.
@@ -75,6 +75,7 @@ test('S6: committee route, hand-over to the committee, a monitoring match added 
   const partner = await context.newPage();
   const checkPartner = watch(partner);
   await partner.goto(new URL(link).pathname);
+  await signInPartner(partner);
   await expect(partner.getByTestId('partner-handover')).toBeVisible({ timeout: 20_000 });
   await expect(partner.locator('img, picture, video, canvas, svg image')).toHaveCount(0);
   await partner.getByLabel(BY_FIELD).fill('Committee desk');

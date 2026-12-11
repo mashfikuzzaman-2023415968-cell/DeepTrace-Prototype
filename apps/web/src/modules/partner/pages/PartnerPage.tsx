@@ -6,12 +6,17 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useUi } from '@/core/state/ui';
 import { Button, Card, EmptyState, Skeleton, StatusBadge } from '@/core/ui';
+import { PartnerGate } from '../components/PartnerGate';
 import { PartnerHeader } from '../components/PartnerHeader';
 import { inbox, STATUS_TONE, type InboxItem } from '../lib/partner';
 import { when } from '../lib/when';
 
-/** `/partner`. */
+/** `/partner`, behind the partner sign-in. */
 export default function PartnerPage() {
+  return <PartnerGate><InboxList /></PartnerGate>;
+}
+
+function InboxList() {
   const { t } = useTranslation('partner');
   const lang = useUi((s) => s.lang);
   const [items, setItems] = useState<InboxItem[] | 'failed' | null>(null);
@@ -35,7 +40,7 @@ export default function PartnerPage() {
       ) : (
         <ul className="grid gap-4 md:grid-cols-2" data-testid="inbox">
           {items.map((it) => (
-            <li key={it.id}>
+            <li key={it.token}>
               <Card className="flex h-full flex-col gap-3">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="flex min-w-0 flex-col">

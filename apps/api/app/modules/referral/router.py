@@ -5,21 +5,24 @@ links, labels and rule ids, never a picture (the core guard refuses anything tha
 refuses a data URL hidden in a text field). Each hand-over has two random values from `secrets.token_urlsafe`: the
 `id` the survivor polls and withdraws with, and the `token` in the partner's link. Withdrawing deletes the row.
 
-Prototype limit, recorded in docs/work/p3-sara/decisions.md: there is no partner login, so the partner inbox lists
-every hand-over. A pilot needs verified partner accounts (proposal 14.4) before any real case is sent.
+Partner routes need the partner access key in the `X-Partner-Key` header (CP-13). Partner actions use the link token,
+never the survivor's id, so a partner cannot withdraw or poll in the survivor's place (closes D-P5). Prototype limit:
+one shared key per deployment; a pilot needs verified accounts per partner (proposal 14.4).
 """
 import json
 import re
+import hmac
 import secrets
 import sqlite3
 from datetime import datetime, timedelta, timezone
 from typing import Any, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, Depends, Header, HTTPException, Response
 
 from app.core.contracts import Ack, AckRequest, HandoverCreate, HandoverCreated, HandoverStatus, OutcomeRow, Strict
 from app.core.db import get_db
 from app.core.outcomes import INSTITUTIONS
+from app.core.settings import load_settings
 
 router = APIRouter()
 
@@ -97,6 +100,15 @@ def _conn(conn: sqlite3.Connection = Depends(get_db)) -> sqlite3.Connection:
     return conn
 
 
+def _partner(x_partner_key: str = Header(default="")) -> None:
+    """401 unless the request carries this deployment's partner access key (constant-time compare)."""
+    if not hmac.compare_digest(x_partner_key.encode(), load_settings().partner_key.encode()):
+        raise HTTPException(401, "Partner access key required")
+
+
+partner = APIRouter(dependencies=[Depends(_partner)])
+
+
 def _row(conn: sqlite3.Connection, column: Literal["id", "token"], value: str) -> sqlite3.Row:
     """The hand-over, or 404 if there is none (never made, or withdrawn), or 410 once it has expired."""
     row = conn.execute(f"SELECT * FROM referral_handover WHERE {column} = ?", (value,)).fetchone()
@@ -108,19 +120,19 @@ def _row(conn: sqlite3.Connection, column: Literal["id", "token"], value: str) -
 
 
 def _public(row: sqlite3.Row) -> dict[str, str]:
-    """The fields both partner views show: id, case code, recipient, received and expires."""
-    return {"id": row["id"], "caseCode": row["case_code"], "recipient": row["recipient"],
+    """The fields both partner views show: case code, recipient, received and expires. Never the survivor's id."""
+    return {"caseCode": row["case_code"], "recipient": row["recipient"],
             "createdAt": row["created_at"], "expiresAt": row["expires_at"]}
 
 
-def _answer(conn: sqlite3.Connection, handover_id: str, assignments: str, values: tuple) -> None:
+def _answer(conn: sqlite3.Connection, token: str, assignments: str, values: tuple) -> None:
     """Records the partner's single answer (ack or not usable): 404 or 410 first, then 409 unless still waiting.
 
     The UPDATE only touches a row still `waiting`, so two answers at once cannot both win.
     """
-    _row(conn, "id", handover_id)
-    changed = conn.execute(f"UPDATE referral_handover SET {assignments} WHERE id = ? AND status = 'waiting'",
-                           (*values, handover_id)).rowcount
+    _row(conn, "token", token)
+    changed = conn.execute(f"UPDATE referral_handover SET {assignments} WHERE token = ? AND status = 'waiting'",
+                           (*values, token)).rowcount
     if not changed:
         raise HTTPException(409, "This hand-over has already been answered")
 
@@ -156,15 +168,21 @@ def withdraw(handover_id: str, conn: sqlite3.Connection = Depends(_conn)) -> Res
     return Response(status_code=204)
 
 
-@router.get("/partner/inbox")
+@partner.post("/partner/login", status_code=204)
+def login() -> Response:
+    """Checks the partner access key (the dependency does the work); 204 when it is right."""
+    return Response(status_code=204)
+
+
+@partner.get("/partner/inbox")
 def inbox(conn: sqlite3.Connection = Depends(_conn)) -> list[dict[str, str]]:
     """The partner's list, newest first: code, recipient, received, expires and status. No summary body here."""
-    rows = conn.execute("SELECT id, token, case_code, recipient, created_at, expires_at, status"
+    rows = conn.execute("SELECT token, case_code, recipient, created_at, expires_at, status"
                         " FROM referral_handover ORDER BY created_at DESC").fetchall()
     return [{**_public(r), "token": r["token"], "status": "expired" if _expired(r) else r["status"]} for r in rows]
 
 
-@router.get("/partner/handovers/by-token/{token}")
+@partner.get("/partner/handovers/by-token/{token}")
 def by_token(token: str, conn: sqlite3.Connection = Depends(_conn)) -> dict[str, Any]:
     """One hand-over with its summary, for the partner's link."""
     row = _row(conn, "token", token)
@@ -173,25 +191,25 @@ def by_token(token: str, conn: sqlite3.Connection = Depends(_conn)) -> dict[str,
             **({"ack": ack.model_dump()} if ack else {})}
 
 
-@router.post("/partner/handovers/{handover_id}/ack")
-def acknowledge(handover_id: str, body: AckRequest, conn: sqlite3.Connection = Depends(_conn)) -> dict[str, Ack]:
+@partner.post("/partner/handovers/by-token/{token}/ack")
+def acknowledge(token: str, body: AckRequest, conn: sqlite3.Connection = Depends(_conn)) -> dict[str, Ack]:
     """The partner's acknowledgement (simulated in the prototype). Only one answer; a second is 409."""
     by, note = body.by.strip(), body.note.strip()
     if not by or len(by) > MAX_BY or len(note) > MAX_NOTE:
         raise HTTPException(422, f"`by` is 1 to {MAX_BY} characters, `note` at most {MAX_NOTE}")
     ack = Ack(at=_iso(_now()), by=by, note=note)
-    _answer(conn, handover_id, "status = 'acknowledged', ack_at = ?, ack_by = ?, ack_note = ?", (ack.at, ack.by, ack.note))
+    _answer(conn, token, "status = 'acknowledged', ack_at = ?, ack_by = ?, ack_note = ?", (ack.at, ack.by, ack.note))
     return {"ack": ack}
 
 
-@router.post("/partner/handovers/{handover_id}/not-usable", response_model=NotUsable)
-def not_usable(handover_id: str, body: NotUsableRequest, conn: sqlite3.Connection = Depends(_conn)) -> NotUsable:
+@partner.post("/partner/handovers/by-token/{token}/not-usable", response_model=NotUsable)
+def not_usable(token: str, body: NotUsableRequest, conn: sqlite3.Connection = Depends(_conn)) -> NotUsable:
     """"Pack not usable" with a reason, instead of an acknowledgement. Only one answer; a second is 409.
 
     The reason is kept for the pilot's review of why packs fail (proposal 10.6); the frozen status contract has no
     field to show it to the survivor.
     """
-    _answer(conn, handover_id, "status = 'not_usable', reason = ?", (body.reason,))
+    _answer(conn, token, "status = 'not_usable', reason = ?", (body.reason,))
     return NotUsable(status="not_usable")
 
 
@@ -203,3 +221,6 @@ def record_outcome(body: OutcomeRow, conn: sqlite3.Connection = Depends(_conn)) 
     conn.execute("INSERT INTO outcome (case_type, outcome, institution, week) VALUES (?, ?, ?, ?)",
                  (body.caseType, body.outcome, body.institution, body.week))
     return body
+
+
+router.include_router(partner)

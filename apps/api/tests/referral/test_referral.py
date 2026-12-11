@@ -21,6 +21,31 @@ SUMMARY = {
 BODY = {"caseCode": "DT-7Q2K", "recipient": "pcsw", "summary": SUMMARY, "expiresInHours": 72}
 
 
+@pytest.fixture(autouse=True)
+def _partner_key(client):
+    """Every test here acts as a signed-in partner unless it removes the header (CP-13)."""
+    client.headers["X-Partner-Key"] = "partner-demo"
+
+
+def test_partner_routes_need_the_key(client):
+    h = create(client)
+    del client.headers["X-Partner-Key"]
+    assert client.post("/api/referral/partner/login").status_code == 401
+    assert client.get("/api/referral/partner/inbox").status_code == 401
+    assert client.get(f"/api/referral/partner/handovers/by-token/{h['token']}").status_code == 401
+    assert client.post(f"/api/referral/partner/handovers/by-token/{h['token']}/ack", json={"by": "X", "note": ""}).status_code == 401
+    client.headers["X-Partner-Key"] = "wrong"
+    assert client.post("/api/referral/partner/login").status_code == 401
+    client.headers["X-Partner-Key"] = "partner-demo"
+    assert client.post("/api/referral/partner/login").status_code == 204
+    assert client.get(f"/api/referral/handovers/{h['id']}").status_code == 200  # the survivor's own routes need no key
+
+
+def test_the_survivor_id_does_not_answer_partner_actions(client):
+    h = create(client)
+    assert client.post(f"/api/referral/partner/handovers/by-token/{h['id']}/ack", json={"by": "X", "note": ""}).status_code == 404
+
+
 def create(client, **over):
     r = client.post("/api/referral/handovers", json={**BODY, **over})
     assert r.status_code == 201, r.text
@@ -68,9 +93,9 @@ def test_round_trip(client):
                                "context": {**SUMMARY["evidence"][0]["context"], "account": None, "firstSeenAt": None,
                                            "caption": None, "note": None}}],
                                "registry": [{**SUMMARY["registry"][0], "postUrl": None}]}
-    assert seen["id"] == h["id"] and "ack" not in seen
+    assert "id" not in seen and "id" not in inbox[0] and "ack" not in seen  # the partner never learns the survivor's id
 
-    r = client.post(f"/api/referral/partner/handovers/{h['id']}/ack", json={"by": " Ms. Rahman, caseworker ", "note": "Received."})
+    r = client.post(f"/api/referral/partner/handovers/by-token/{h['token']}/ack", json={"by": " Ms. Rahman, caseworker ", "note": "Received."})
     assert r.status_code == 200
     ack = r.json()["ack"]
     assert ack["by"] == "Ms. Rahman, caseworker" and ack["simulated"] is True
@@ -86,19 +111,19 @@ def test_tokens_are_random_and_distinct(client):
 
 def test_second_ack_is_409(client):
     h = create(client)
-    url = f"/api/referral/partner/handovers/{h['id']}/ack"
+    url = f"/api/referral/partner/handovers/by-token/{h['token']}/ack"
     assert client.post(url, json={"by": "Caseworker", "note": ""}).status_code == 200
     assert client.post(url, json={"by": "Someone else", "note": ""}).status_code == 409
-    assert client.post(f"/api/referral/partner/handovers/{h['id']}/not-usable", json={"reason": "other"}).status_code == 409
+    assert client.post(f"/api/referral/partner/handovers/by-token/{h['token']}/not-usable", json={"reason": "other"}).status_code == 409
 
 
 def test_not_usable(client):
     h = create(client)
-    r = client.post(f"/api/referral/partner/handovers/{h['id']}/not-usable", json={"reason": "missing_information"})
+    r = client.post(f"/api/referral/partner/handovers/by-token/{h['token']}/not-usable", json={"reason": "missing_information"})
     assert r.json() == {"status": "not_usable"}
     assert client.get(f"/api/referral/handovers/{h['id']}").json() == {"status": "not_usable"}
-    assert client.post(f"/api/referral/partner/handovers/{h['id']}/ack", json={"by": "X", "note": ""}).status_code == 409
-    bad = client.post(f"/api/referral/partner/handovers/{h['id']}/not-usable", json={"reason": "boring"})
+    assert client.post(f"/api/referral/partner/handovers/by-token/{h['token']}/ack", json={"by": "X", "note": ""}).status_code == 409
+    bad = client.post(f"/api/referral/partner/handovers/by-token/{h['token']}/not-usable", json={"reason": "boring"})
     assert bad.status_code == 422
 
 
@@ -114,8 +139,8 @@ def test_past_expiry_is_410(client, later, path):
 def test_ack_after_expiry_is_410_and_inbox_says_expired(client, later):
     h = create(client, expiresInHours=48)
     later(49)
-    assert client.post(f"/api/referral/partner/handovers/{h['id']}/ack", json={"by": "X", "note": ""}).status_code == 410
-    assert client.post(f"/api/referral/partner/handovers/{h['id']}/not-usable", json={"reason": "other"}).status_code == 410
+    assert client.post(f"/api/referral/partner/handovers/by-token/{h['token']}/ack", json={"by": "X", "note": ""}).status_code == 410
+    assert client.post(f"/api/referral/partner/handovers/by-token/{h['token']}/not-usable", json={"reason": "other"}).status_code == 410
     assert client.get("/api/referral/partner/inbox").json()[0]["status"] == "expired"
 
 
@@ -125,7 +150,7 @@ def test_withdraw_really_deletes(client, app):
     assert [r["id"] for r in rows(app)] == [other["id"]]  # the row itself is gone, not flagged
     assert client.get(f"/api/referral/handovers/{h['id']}").status_code == 404
     assert client.get(f"/api/referral/partner/handovers/by-token/{h['token']}").status_code == 404
-    assert client.post(f"/api/referral/partner/handovers/{h['id']}/ack", json={"by": "X", "note": ""}).status_code == 404
+    assert client.post(f"/api/referral/partner/handovers/by-token/{h['token']}/ack", json={"by": "X", "note": ""}).status_code == 404
     assert client.delete(f"/api/referral/handovers/{h['id']}").status_code == 404
 
 
@@ -135,8 +160,8 @@ def test_unknown_is_404(client, path):
 
 
 def test_unknown_ack_and_not_usable_are_404(client):
-    assert client.post("/api/referral/partner/handovers/nope/ack", json={"by": "X", "note": ""}).status_code == 404
-    assert client.post("/api/referral/partner/handovers/nope/not-usable", json={"reason": "other"}).status_code == 404
+    assert client.post("/api/referral/partner/handovers/by-token/nope/ack", json={"by": "X", "note": ""}).status_code == 404
+    assert client.post("/api/referral/partner/handovers/by-token/nope/not-usable", json={"reason": "other"}).status_code == 404
     assert client.delete("/api/referral/handovers/nope").status_code == 404
 
 
@@ -171,7 +196,7 @@ def test_non_json_is_refused_by_the_core_guard(client, app):
 ])
 def test_bad_ack_is_422(client, ack):
     h = create(client)
-    assert client.post(f"/api/referral/partner/handovers/{h['id']}/ack", json=ack).status_code == 422
+    assert client.post(f"/api/referral/partner/handovers/by-token/{h['token']}/ack", json=ack).status_code == 422
     assert client.get(f"/api/referral/handovers/{h['id']}").json() == {"status": "waiting"}
 
 

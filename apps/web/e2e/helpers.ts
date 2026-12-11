@@ -57,3 +57,9 @@ export async function setLang(page: Page, lang: Lang) {
   await page.evaluate((l) => localStorage.setItem('dt.lang', l), lang);
   await page.reload();
 }
+
+/** Signs a partner tab in with the demo partner access key (CP-13), on whichever partner page it is showing. */
+export async function signInPartner(page: Page) {
+  await page.getByLabel(/^(Partner access key|সহযোগী অ্যাক্সেস কি)$/).fill('partner-demo');
+  await page.getByRole('button', { name: /^(Sign in|সাইন ইন)$/ }).click();
+}
