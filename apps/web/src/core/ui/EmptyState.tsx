@@ -16,7 +16,7 @@ export interface EmptyStateProps {
 /** A centred block for an empty list. It says what will appear here; it never blames and never urges. */
 export function EmptyState({ icon, title, body, action, className }: EmptyStateProps) {
   return (
-    <div className={cx('relative flex flex-col items-center gap-2 overflow-hidden rounded-card px-6 pb-14 pt-10 text-center', className)}>
+    <div className={cx('relative flex flex-col items-center gap-2 overflow-hidden rounded-card border border-line bg-surface px-6 pb-20 pt-10 text-center shadow-soft', className)}>
       <Horizon className="pointer-events-none absolute inset-x-0 bottom-0 h-20 w-full opacity-80" />
       {icon && (
         <div aria-hidden className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-porcelain text-primary shadow-soft">

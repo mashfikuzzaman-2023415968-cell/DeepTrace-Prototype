@@ -2,6 +2,7 @@
   "placeholder": "Coming in phase 2",
   "title": "Signals (not a verdict)",
   "subtitle": "Weak hints read from the file on this phone. Nothing is sent.",
+  "checking": "Reading the file on this phone…",
   "missing": "We could not find this item.",
   "noFile": "This item is a link or a message, so there is no picture to check.",
   "pick": {
