@@ -85,10 +85,15 @@ test('the seven beats: every step lands on its screen and shows what the present
   noUpload();
 });
 
-test('beat 7: the "three months later" monitoring alert shows', async ({ page }) => {
-  await launch(page, 's1-fake-page');
-  await goInApp(page, '/app/monitor');
-  await expect(page.locator('[data-alert]').first()).toBeVisible({ timeout: 20_000 });
+test('beat 7: the "three months later" monitoring alert shows and opens its review', async ({ page }) => {
+  await page.goto('/demo');
+  await page.locator('[data-step="b7-0"]').click();
+  await expect(page).toHaveURL(/\/app\/ladder$/, { timeout: 20_000 });
+  await page.goBack(); // the launcher again, S1 still loaded
+  await page.locator('[data-step="b7-1"]').click(); // turns monitoring on, as if she had opted in months ago
+  await expect(page).toHaveURL(/\/app\/monitor$/, { timeout: 20_000 });
+  await page.locator('[data-alert]').first().click({ timeout: 20_000 });
+  await expect(page).toHaveURL(/\/app\/monitor\/review\//);
 });
 
 const SCREENS = ['/app/home', '/app/evidence', '/app/plan', '/app/spread', '/app/pack', '/app/handover', '/app/ladder', '/app/threat', '/app/registry', '/app/privacy'];
