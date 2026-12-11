@@ -1,0 +1,39 @@
+Tables and columns of apps/api/deeptrace.db
+(Python sqlite3: PRAGMA table_info; values counted with typeof() = 'blob')
+
+audit
+  id             INTEGER  blob values: 0
+  at             TEXT     blob values: 0
+  method         TEXT     blob values: 0
+  path_template  TEXT     blob values: 0
+  status         INTEGER  blob values: 0
+
+monitoring_watch
+  id             TEXT     blob values: 0
+  phashes        TEXT     blob values: 0
+  sources        TEXT     blob values: 0
+  until          TEXT     blob values: 0
+  created        TEXT     blob values: 0
+
+outcome
+  id             INTEGER  blob values: 0
+  case_type      TEXT     blob values: 0
+  outcome        TEXT     blob values: 0
+  institution    TEXT     blob values: 0
+  week           TEXT     blob values: 0
+
+referral_handover
+  id             TEXT     blob values: 0
+  token          TEXT     blob values: 0
+  case_code      TEXT     blob values: 0
+  recipient      TEXT     blob values: 0
+  summary        TEXT     blob values: 0
+  created_at     TEXT     blob values: 0
+  expires_at     TEXT     blob values: 0
+  status         TEXT     blob values: 0
+  ack_at         TEXT     blob values: 0
+  ack_by         TEXT     blob values: 0
+  ack_note       TEXT     blob values: 0
+  reason         TEXT     blob values: 0
+
+BLOB or untyped columns: 0    BLOB values: 0
