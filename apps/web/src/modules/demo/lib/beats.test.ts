@@ -24,6 +24,6 @@ describe('demo beats', () => {
   });
 
   it('only the "then" half of beat 7 keeps the case already loaded', () => {
-    expect(BEATS.flatMap((b) => b.steps).filter((s) => !s.scenario)).toEqual([{ route: '/app/monitor' }]);
+    expect(BEATS.flatMap((b) => b.steps).filter((s) => !s.scenario)).toEqual([{ route: '/app/monitor', optIn: true }]);
   });
 });

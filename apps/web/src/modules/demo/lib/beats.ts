@@ -2,8 +2,9 @@
 // fresh (wipe, seed, unlock with the demo PIN) or keeps the case already loaded (the "then" half of beat 7).
 import type { ScenarioId } from '@/core/contracts';
 
-/** One click of the presenter: an optional scenario to load, then a route (a ROUTES pattern; `:id` is filled in). */
-export interface Step { scenario?: ScenarioId; route: string }
+/** One click of the presenter: an optional scenario to load, then a route (a ROUTES pattern; `:id` is filled in).
+ *  `optIn`: turn monitoring on first, as if the survivor had opted in months ago (beat 7's alert needs it). */
+export interface Step { scenario?: ScenarioId; route: string; optIn?: boolean }
 /** A beat: its number and its steps in order (its point is the i18n key `beat.<n>.point`). */
 export interface Beat { n: number; steps: Step[] }
 
@@ -14,7 +15,7 @@ export const BEATS: readonly Beat[] = [
   { n: 4, steps: [{ scenario: 's1-fake-page', route: '/app/signals/:id' }] },
   { n: 5, steps: [{ scenario: 's1-fake-page', route: '/app/plan' }, { scenario: 's5-police-refuse', route: '/app/plan' }] },
   { n: 6, steps: [{ scenario: 's1-fake-page', route: '/app/pack/print' }] },
-  { n: 7, steps: [{ scenario: 's1-fake-page', route: '/app/ladder' }, { route: '/app/monitor' }] },
+  { n: 7, steps: [{ scenario: 's1-fake-page', route: '/app/ladder' }, { route: '/app/monitor', optIn: true }] },
 ];
 
 /** The short code a presenter says aloud: "S1" for `s1-fake-page`. */
