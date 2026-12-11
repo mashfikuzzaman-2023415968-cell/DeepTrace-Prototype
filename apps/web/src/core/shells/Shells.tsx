@@ -1,9 +1,13 @@
 // The four shells of spec 4.3.
+import { motion } from 'framer-motion';
+import type { Lang } from '../contracts';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { session } from '../store';
-import { LanguageToggle, PrototypeRibbon, Toaster } from '../ui';
+import { useMotion } from '../theme/motion';
+import { cx, EyebrowContext, LanguageToggle, num, PrototypeRibbon, Toaster } from '../ui';
+import { STAGES, stageOf } from './nav';
 import { AppNav } from './AppNav';
 import { Guide } from './Guide';
 import { EXIT_FLAG, QuickExit } from './QuickExit';
@@ -51,19 +55,34 @@ export function AppShell() {
     window.addEventListener('pageshow', onShow);
     return () => window.removeEventListener('pageshow', onShow);
   }, []);
+  const m = useMotion();
+  const { t, i18n } = useTranslation('core');
   const nav = !OPEN.includes(pathname.replace(/\/$/, '')) && session.isUnlocked();
+  const stage = nav ? stageOf(pathname) : undefined; // only after the PIN, so the disguise never names a stage
   return (
-    <div className="flex min-h-dvh bg-paper text-ink">
+    <div className="relative flex min-h-dvh bg-paper text-ink">
+      {/* Unlocked only: a soft mint and peach wash drifts behind the screens. The disguise before the PIN stays plain. */}
+      {nav && (
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-0 overflow-hidden">
+          <div className="absolute -right-32 -top-40 h-[28rem] w-[28rem] animate-drift rounded-full bg-mint blur-3xl" />
+          <div className="absolute -bottom-48 left-1/4 h-[30rem] w-[30rem] animate-drift-slow rounded-full bg-peach blur-3xl" />
+        </div>
+      )}
       {nav && <AppNav />}
-      <div className="min-w-0 flex-1">
-        <header className="sticky top-0 z-40 bg-paper pt-[env(safe-area-inset-top)]">
+      <div className="relative min-w-0 flex-1">
+        <header className={cx('sticky top-0 z-40 pt-[env(safe-area-inset-top)]', nav ? 'bg-[color-mix(in_srgb,var(--paper)_55%,transparent)] backdrop-blur-md' : 'bg-paper')}>
           <PrototypeRibbon />
           <div className="mx-auto flex max-w-app items-center justify-between gap-2 px-3 py-2">
             <LanguageToggle />
             <QuickExit />
           </div>
         </header>
-        <Guarded />
+        {/* Each screen fades up as it opens (a short fade with reduced motion). */}
+        <motion.div key={pathname} variants={m.reveal} initial="hidden" animate="show">
+          <EyebrowContext.Provider value={stage ? t('stageEyebrow', { n: num(STAGES.findIndex((x) => x.id === stage) + 1, i18n.language as Lang), name: t(`nav.stage.${stage}`) }) : null}>
+            <Guarded />
+          </EyebrowContext.Provider>
+        </motion.div>
       </div>
       {nav && <Guide />}
       <Toaster />

@@ -126,5 +126,6 @@
     "safeTitle": "Leaving fast",
     "safe": "Exit, at the top right, leaves at once; pressing Esc twice does too. The app locks itself after 2 minutes without use.",
     "start": "Go to my next step"
-  }
+  },
+  "stageEyebrow": "Step {{n}} of 3 · {{name}}"
 }

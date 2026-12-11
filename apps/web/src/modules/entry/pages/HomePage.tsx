@@ -1,6 +1,7 @@
 // `/app/home`: the hub. Case code, where you are in the three stages, the next step, the tools grouped by stage,
 // the "How this works" guide, lock and delete-all.
-import { ArrowRight, BookOpen, Check } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowRight, BookOpen, Check, HeartHandshake } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
@@ -8,6 +9,7 @@ import type { Case, PlanStep } from '@/core/contracts';
 import { manifests } from '@/core/module';
 import { ICONS, stageOf, STAGES, type StageId } from '@/core/shells/nav';
 import { caseStore, session } from '@/core/store';
+import { useMotion } from '@/core/theme/motion';
 import { useUi } from '@/core/state/ui';
 import { Button, ChoiceChips, cx, num, PageHeader, Sheet } from '@/core/ui';
 import { WipeSheet } from '../components/WipeSheet';
@@ -25,14 +27,16 @@ const NS = [...new Set(['entry', 'core', 'legal', ...TILES.map((x) => x.ns)])];
 /** What each stage has so far, for the progress strip. */
 interface Progress { sealed: number; posts: number; pack: boolean; done: number; total: number }
 
-const tileCard = 'group flex h-full items-start gap-4 rounded-card border border-line bg-surface p-5 text-left shadow-soft transition-all duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-lg focus-visible:-translate-y-1';
+const tileCard = 'group flex h-full items-start gap-4 rounded-card border border-line bg-surface p-5 text-left shadow-soft transition-all duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-lift focus-visible:-translate-y-1';
+/** Icon tint per group, so the three stages read apart at a glance. */
+const TINT: Record<string, string> = { seal: 'bg-mint', prove: 'bg-sun', help: 'bg-peach', more: 'bg-primary-soft' };
 
 /** One tool: icon in a tinted square (grows on hover), title, one line, and an arrow that slides in. */
-function Tile({ to, icon, title, body }: { to: string; icon: string; title: string; body: string }) {
+function Tile({ to, icon, title, body, tint }: { to: string; icon: string; title: string; body: string; tint: string }) {
   const Icon = ICONS[icon];
   return (
     <Link to={to} className={tileCard}>
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] bg-primary-soft text-primary transition-transform duration-200 group-hover:scale-110">
+      <span className={cx('grid h-11 w-11 shrink-0 place-items-center rounded-[12px] text-primary transition-transform duration-200 group-hover:rotate-[-6deg] group-hover:scale-110', tint)}>
         {Icon && <Icon aria-hidden="true" className="h-5 w-5" />}
       </span>
       <span className="flex flex-1 flex-col gap-1">
@@ -54,6 +58,7 @@ export default function HomePage() {
   const [p, setP] = useState<Progress | null>(null);
   const [menu, setMenu] = useState(false);
   const [confirm, setConfirm] = useState(false);
+  const m = useMotion();
   const [skipped, setSkipped] = useState(false); // rating skipped for this visit only; nothing is saved
 
   useEffect(() => {
@@ -97,7 +102,16 @@ export default function HomePage() {
 
   return (
     <main className="mx-auto flex max-w-app flex-col gap-6 px-4 pb-8 pt-2">
-      <PageHeader title={t('home.title')} subtitle={c ? t('home.code', { code: c.code }) : undefined} />
+      <PageHeader eyebrow={t('home.eyebrow')} title={t('home.title')} subtitle={c ? t('home.code', { code: c.code }) : undefined} />
+
+      {/* Belief first: said before any task, on every visit. */}
+      <motion.div variants={m.reveal} initial="hidden" animate="show" className="flex items-start gap-4 rounded-card bg-peach p-5">
+        <HeartHandshake aria-hidden="true" className="mt-0.5 h-6 w-6 shrink-0 text-accent-ink" />
+        <p className="flex flex-col gap-1">
+          <span className="font-display text-lg font-semibold text-ink">{t('home.belief')}</span>
+          <span className="text-muted">{t('home.beliefBody')}</span>
+        </p>
+      </motion.div>
 
       {danger && (
         <a href="tel:999" className="rounded-card border border-edge bg-surface p-4 font-semibold text-ink">{t('home.dangerCard')}</a>
@@ -105,6 +119,14 @@ export default function HomePage() {
 
       <section aria-labelledby="where" className="flex flex-col gap-3">
         <h2 id="where" className="text-sm font-semibold uppercase tracking-[0.08em] text-muted">{t('home.where')}</h2>
+        <div className="h-1.5 overflow-hidden rounded-full bg-mint" aria-hidden="true">
+          <motion.div
+            className="h-full rounded-full bg-primary"
+            initial={{ width: 0 }}
+            animate={{ width: `${(STAGES.filter((st) => stageStatus(st.id).done).length / STAGES.length) * 100}%` }}
+            transition={{ duration: m.reduced ? 0 : 0.9, ease: [0.22, 1, 0.36, 1] }}
+          />
+        </div>
         <ol className="grid grid-cols-3 gap-2">
           {STAGES.map((st, i) => {
             const { done, text } = stageStatus(st.id);
@@ -113,11 +135,11 @@ export default function HomePage() {
                 <Link
                   to={st.routes[0]}
                   className={cx(
-                    'group flex h-full flex-col gap-2 rounded-card border p-3 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-soft md:p-4',
+                    'group flex h-full flex-col gap-2 rounded-card border p-3 transition-all duration-200 hover:-translate-y-1 hover:shadow-lift md:p-4',
                     done ? 'border-primary bg-primary-soft' : 'border-line bg-surface',
                   )}
                 >
-                  <span className={cx('grid h-7 w-7 place-items-center rounded-full text-sm font-semibold', done ? 'bg-primary text-surface' : 'border border-edge text-muted')}>
+                  <span className={cx('grid h-7 w-7 place-items-center rounded-full text-sm font-semibold', done ? 'bg-primary text-surface' : 'bg-peach text-accent-ink')}>
                     {done ? <Check aria-hidden="true" className="h-4 w-4" /> : num(i + 1, lang)}
                   </span>
                   <span className="font-semibold leading-tight text-ink">{t(`core:nav.stage.${st.id}`)}</span>
@@ -134,13 +156,15 @@ export default function HomePage() {
         <button
           type="button"
           onClick={() => (step ? go(step) : navigate('/app/seal'))}
-          className="group flex items-center gap-4 rounded-card bg-primary p-5 text-left text-surface shadow-soft transition-all duration-200 hover:-translate-y-1 hover:bg-primary-hover hover:shadow-lg md:p-6"
+          className="group relative flex items-center gap-4 overflow-hidden rounded-card bg-gradient-to-br from-primary to-primary-hover p-5 text-left text-surface shadow-lift transition-all duration-200 hover:-translate-y-1 md:p-7"
         >
-          <span className="flex flex-1 flex-col gap-1">
+          <span aria-hidden="true" className="absolute -right-10 -top-12 h-40 w-40 rounded-full bg-surface opacity-[0.07] transition-transform duration-500 group-hover:scale-125" />
+          <span aria-hidden="true" className="absolute -bottom-16 right-24 h-32 w-32 rounded-full bg-coral opacity-20 transition-transform duration-500 group-hover:scale-110" />
+          <span className="relative flex flex-1 flex-col gap-1">
             <span className="font-display text-xl font-semibold md:text-2xl">{step ? t(`legal:${step.titleKey}`) : t('home.seal')}</span>
             {!step && <span className="text-primary-soft">{t('home.sealBody')}</span>}
           </span>
-          <span className="flex items-center gap-2 rounded-full bg-surface px-4 py-2 font-semibold text-primary">
+          <span className="relative flex items-center gap-2 rounded-full bg-surface px-4 py-2 font-semibold text-primary shadow-soft">
             {t('home.open')}
             <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
           </span>
@@ -165,13 +189,13 @@ export default function HomePage() {
         return (
           <section key={g} aria-labelledby={`g-${g}`} className="flex flex-col gap-3">
             <h2 id={`g-${g}`} className="font-display text-xl text-ink">{g === 'more' ? t('home.moreGroup') : t(`core:nav.stage.${g}`)}</h2>
-            <ul className="grid gap-3 md:grid-cols-2">
+            <motion.ul variants={m.stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-40px' }} className="grid gap-3 md:grid-cols-2">
               {list.map((x) => (
-                <li key={`${x.ns}-${x.route}`}>
-                  <Tile to={x.route} icon={x.icon} title={t(`${x.ns}:${x.titleKey}`)} body={t(`${x.ns}:${x.bodyKey}`)} />
-                </li>
+                <motion.li key={`${x.ns}-${x.route}`} variants={m.reveal}>
+                  <Tile to={x.route} icon={x.icon} tint={TINT[g]} title={t(`${x.ns}:${x.titleKey}`)} body={t(`${x.ns}:${x.bodyKey}`)} />
+                </motion.li>
               ))}
-            </ul>
+            </motion.ul>
           </section>
         );
       })}

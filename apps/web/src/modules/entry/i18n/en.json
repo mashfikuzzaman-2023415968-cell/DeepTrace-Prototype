@@ -131,7 +131,10 @@
       "pack": "Pack ready",
       "noPlan": "No plan yet",
       "steps": "{{done}} of {{total}} steps done"
-    }
+    },
+    "eyebrow": "Private · only on this phone",
+    "belief": "What happened is not your fault.",
+    "beliefBody": "You decide every step, and you can stop at any time. Nothing is shared without your yes."
   },
   "yes": "Yes",
   "no": "No"

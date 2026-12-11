@@ -17,7 +17,7 @@ export const stagger: Variants = { hidden: {}, show: { transition: { staggerChil
 export const press = { whileTap: { scale: 0.98 } } as const;
 
 /** Cards on hover (desktop only, hover never carries meaning): up 2 px with a deeper shadow. */
-export const lift = { whileHover: { y: -2, boxShadow: '0 2px 4px rgb(16 21 18 / .08), 0 12px 32px rgb(16 21 18 / .10)' } } as const;
+export const lift = { whileHover: { y: -2, boxShadow: '0 2px 4px rgb(14 77 58 / .06), 0 22px 40px -18px rgb(14 77 58 / .32)' } } as const;
 
 /** Intake steps: slide in 24 px with a fade; pass `custom={-1}` when going Back to reverse the direction. */
 export const stepSlide: Variants = {
