@@ -4,7 +4,7 @@
     "body": "Off unless you turn it on."
   },
   "title": "Monitoring",
-  "intro": "You choose whether DeepTrace watches. It stays off unless you turn it on.",
+  "intro": "You choose whether we watch. It stays off unless you turn it on.",
   "mode": {
     "label": "Monitoring mode",
     "default": "Default",
@@ -14,7 +14,7 @@
     },
     "opt_in": {
       "title": "Opt-in monitoring",
-      "body": "For the time you choose, DeepTrace looks for potential matches; you review every one."
+      "body": "For the time you choose, we look for potential matches; you review every one."
     },
     "evidence_only": {
       "title": "Evidence only",
@@ -80,7 +80,7 @@
     "do2": "It is added to the account list as \"Observed\"",
     "do3": "It is added to your spread map",
     "do4": "It is recorded in the custody log",
-    "never": "DeepTrace never accuses an account or reports anything on its own.",
+    "never": "We never accuse an account or report anything on our own.",
     "add": "Add to my case",
     "notMine": "Not mine",
     "added": "Added to your case",
