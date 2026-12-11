@@ -47,7 +47,7 @@ export function PageHeader({ title, subtitle, eyebrow: own, onBack }: PageHeader
       )}
       <motion.h1
         variants={m.stagger}
-        initial="hidden"
+        initial={m.reduced ? false : 'hidden'}
         animate="show"
         className="font-display text-[30px] font-semibold leading-tight text-ink md:text-[44px]"
       >

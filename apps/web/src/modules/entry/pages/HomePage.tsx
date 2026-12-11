@@ -105,7 +105,7 @@ export default function HomePage() {
       <PageHeader eyebrow={t('home.eyebrow')} title={t('home.title')} subtitle={c ? t('home.code', { code: c.code }) : undefined} />
 
       {/* Belief first: said before any task, on every visit. */}
-      <motion.div variants={m.reveal} initial="hidden" animate="show" className="flex items-start gap-4 rounded-card bg-peach p-5">
+      <motion.div variants={m.reveal} initial={m.reduced ? false : 'hidden'} animate="show" className="flex items-start gap-4 rounded-card bg-peach p-5">
         <HeartHandshake aria-hidden="true" className="mt-0.5 h-6 w-6 shrink-0 text-accent-ink" />
         <p className="flex flex-col gap-1">
           <span className="font-display text-lg font-semibold text-ink">{t('home.belief')}</span>
@@ -189,7 +189,7 @@ export default function HomePage() {
         return (
           <section key={g} aria-labelledby={`g-${g}`} className="flex flex-col gap-3">
             <h2 id={`g-${g}`} className="font-display text-xl text-ink">{g === 'more' ? t('home.moreGroup') : t(`core:nav.stage.${g}`)}</h2>
-            <motion.ul variants={m.stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-40px' }} className="grid gap-3 md:grid-cols-2">
+            <motion.ul variants={m.stagger} initial={m.reduced ? false : 'hidden'} whileInView="show" viewport={{ once: true, margin: '-40px' }} className="grid gap-3 md:grid-cols-2">
               {list.map((x) => (
                 <motion.li key={`${x.ns}-${x.route}`} variants={m.reveal}>
                   <Tile to={x.route} icon={x.icon} tint={TINT[g]} title={t(`${x.ns}:${x.titleKey}`)} body={t(`${x.ns}:${x.bodyKey}`)} />

@@ -83,7 +83,7 @@ export default function IndexPage() {
         ))}
       </div>
 
-      <motion.ul variants={m.stagger} initial="hidden" animate="show" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <motion.ul variants={m.stagger} initial={m.reduced ? false : 'hidden'} animate="show" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <motion.li variants={m.reveal} className="col-span-2 sm:col-span-3">
           <div className="flex items-center gap-3 rounded-card border border-line bg-surface p-4 shadow-soft">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-paper">

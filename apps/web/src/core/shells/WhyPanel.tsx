@@ -18,7 +18,7 @@ export function WhyPanel({ path }: { path: string }) {
   return (
     <motion.section
       variants={m.reveal}
-      initial="hidden"
+      initial={m.reduced ? false : 'hidden'}
       whileInView="show"
       viewport={{ once: true, margin: '-40px' }}
       aria-labelledby="why-title"
@@ -32,27 +32,27 @@ export function WhyPanel({ path }: { path: string }) {
             <h2 id="why-title" className="font-display text-lg font-semibold text-ink">{t(`why.${key}.title`)}</h2>
           </div>
         </div>
-        <ul className="space-y-2 px-5 pt-4">
+        <div className="space-y-2 px-5 pt-4">
           {points.map((p) => (
-            <li key={p} className="flex gap-2 text-ink">
+            <p key={p} className="flex gap-2 text-ink">
               <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-coral" />
               <span>{p}</span>
-            </li>
+            </p>
           ))}
-        </ul>
+        </div>
         <div className="mt-4 border-t border-line bg-paper px-5 py-4">
           <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink">
             <Scale aria-hidden className="h-4 w-4 text-primary" />
             {t('why.lawHeading')}
           </p>
-          <ul className="grid gap-2 sm:grid-cols-2">
+          <div className="grid gap-2 sm:grid-cols-2">
             {law.map((l) => (
-              <li key={l.cite} className="rounded-xl border border-line bg-surface px-3 py-2 text-sm transition hover:-translate-y-0.5 hover:shadow-soft">
+              <p key={l.cite} className="rounded-xl border border-line bg-surface px-3 py-2 text-sm transition hover:-translate-y-0.5 hover:shadow-soft">
                 <span className="block font-semibold text-primary">{l.cite}</span>
                 <span className="text-muted">{l.text}</span>
-              </li>
+              </p>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
     </motion.section>

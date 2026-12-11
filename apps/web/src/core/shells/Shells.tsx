@@ -79,7 +79,7 @@ export function AppShell() {
           </div>
         </header>
         {/* Each screen fades up as it opens (a short fade with reduced motion). */}
-        <motion.div key={pathname} variants={m.reveal} initial="hidden" animate="show">
+        <motion.div key={pathname} variants={m.reveal} initial={m.reduced ? false : 'hidden'} animate="show">
           <EyebrowContext.Provider value={stage ? t('stageEyebrow', { n: num(STAGES.findIndex((x) => x.id === stage) + 1, i18n.language as Lang), name: t(`nav.stage.${stage}`) }) : null}>
             <Guarded />
           </EyebrowContext.Provider>
