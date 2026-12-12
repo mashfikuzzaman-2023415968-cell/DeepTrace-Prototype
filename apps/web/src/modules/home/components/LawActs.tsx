@@ -8,6 +8,8 @@ import { cx, Field, num, StatusBadge, TextInput, type BadgeTone } from '@/core/u
 import { EASE_DAWN, useMotion } from '@/core/theme/motion';
 import { useUi } from '@/core/state/ui';
 import { ACTS, actOf, matches, TOPICS, WITH_PENALTY, type ActStatus, type Topic } from '../law';
+import { Disclosure, ExpandAll } from './Disclosure';
+import { toggleIn } from '../sets';
 import { Source } from './Source';
 
 const TONE: Record<ActStatus, BadgeTone> = { act: 'success', ordinance: 'info', guideline: 'neutral', verify: 'warn' };
@@ -46,31 +48,42 @@ export function FactMeta() {
   );
 }
 
-/** One section: name, penalty, what it says and what it means. `focus` rings it when reached from a situation. */
-export function LawSection({ id, focus }: { id: string; focus?: boolean }) {
+/** One section as an expandable card (Guided Clarity spec 8): name and penalty flag always visible; what it says, what it
+ *  means, the penalty and the checked/review status inside. `focus` rings it when reached from a situation or answer. */
+export function LawSection({ id, focus, open, onToggle }: { id: string; focus?: boolean; open: boolean; onToggle: () => void }) {
   const { t } = useTranslation('home');
   return (
-    <li id={`law-sec-${id}`} data-law-section={id} className={cx('scroll-mt-28 rounded-input bg-paper p-4', focus && 'ring-2 ring-primary ring-offset-2')}>
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <h4 className="font-display text-base font-semibold text-ink md:text-lg">{t(`law.sec.${id}.name`)}</h4>
+    <li id={`law-sec-${id}`} data-law-section={id} className={cx('scroll-mt-28 rounded-card', focus && 'ring-2 ring-primary ring-offset-2')}>
+      <Disclosure
+        open={open}
+        onToggle={onToggle}
+        level={4}
+        tone="paper"
+        header={
+          <>
+            <span className="font-display text-base font-semibold leading-snug text-ink md:text-lg">{t(`law.sec.${id}.name`)}</span>
+            {WITH_PENALTY.has(id) && <span className="self-start rounded-full bg-peach px-2.5 py-0.5 text-xs font-semibold text-accent-ink">{t('law.gc.res.penalty')}</span>}
+          </>
+        }
+      >
         <FactMeta />
-      </div>
-      {WITH_PENALTY.has(id) && (
-        <p className="mt-2 flex items-start gap-2 rounded-input bg-sun px-3 py-2 text-sm text-ink">
-          <Gavel aria-hidden size={16} className="mt-0.5 shrink-0" />
-          <span><strong>{t('law.acts.pen')}:</strong> {t(`law.sec.${id}.pen`)}</span>
-        </p>
-      )}
-      <div className="mt-3 grid gap-3 md:grid-cols-2">
-        <div>
-          <p className="text-sm font-semibold text-muted">{t('law.acts.says')}</p>
-          <p className="text-base text-ink">{t(`law.sec.${id}.says`)}</p>
+        {WITH_PENALTY.has(id) && (
+          <p className="flex items-start gap-2 rounded-input bg-sun px-3 py-2 text-sm text-ink">
+            <Gavel aria-hidden size={16} className="mt-0.5 shrink-0" />
+            <span><strong>{t('law.acts.pen')}:</strong> {t(`law.sec.${id}.pen`)}</span>
+          </p>
+        )}
+        <div className="grid gap-3 md:grid-cols-2">
+          <div>
+            <p className="text-sm font-semibold text-muted">{t('law.acts.says')}</p>
+            <p className="text-base text-ink">{t(`law.sec.${id}.says`)}</p>
+          </div>
+          <div className="rounded-input bg-primary-soft p-3">
+            <p className="text-sm font-semibold text-primary">{t('law.acts.means')}</p>
+            <p className="text-base text-ink">{t(`law.sec.${id}.means`)}</p>
+          </div>
         </div>
-        <div className="rounded-input bg-primary-soft p-3">
-          <p className="text-sm font-semibold text-primary">{t('law.acts.means')}</p>
-          <p className="text-base text-ink">{t(`law.sec.${id}.means`)}</p>
-        </div>
-      </div>
+      </Disclosure>
     </li>
   );
 }
@@ -83,7 +96,17 @@ export function LawActs({ focus }: { focus: string | null }) {
   const [q, setQ] = useState('');
   const [topic, setTopic] = useState<Topic | 'all'>('all');
   const [open, setOpen] = useState<Set<string>>(() => new Set([focus ? actOf(focus)?.id ?? 'csa' : 'csa']));
+  const [secOpen, setSecOpen] = useState<Set<string>>(() => new Set(focus ? [focus] : []));
 
+  // A new focus (from a situation, an answer or Law-Mate) opens its act and section (state adjusted during render).
+  const [seenFocus, setSeenFocus] = useState(focus);
+  if (focus !== seenFocus) {
+    setSeenFocus(focus);
+    if (focus) {
+      setOpen((o) => new Set([...o, actOf(focus)?.id ?? 'csa']));
+      setSecOpen((o) => new Set([...o, focus]));
+    }
+  }
   useEffect(() => {
     if (focus) document.getElementById(`law-sec-${focus}`)?.scrollIntoView({ block: 'center', behavior: m.reduced ? 'auto' : 'smooth' });
   }, [focus, m.reduced]);
@@ -156,8 +179,17 @@ export function LawActs({ focus }: { focus: string | null }) {
               <AnimatePresence initial={false}>
                 {isOpen && (
                   <motion.div key="body" id={`law-act-${a.id}`} {...reveal} transition={{ duration: m.reduced ? 0.2 : 0.35, ease: EASE_DAWN }} className="overflow-hidden">
-                    <ul className="flex flex-col gap-3 border-t border-line p-4 md:p-5">
-                      {secs.map((s) => <LawSection key={s} id={s} focus={s === focus} />)}
+                    <div className="flex justify-end border-t border-line px-4 pt-3 md:px-5">
+                      <ExpandAll
+                        allOpen={secs.every((x) => searching || secOpen.has(x))}
+                        onOpen={() => setSecOpen((o) => new Set([...o, ...secs]))}
+                        onClose={() => setSecOpen((o) => new Set([...o].filter((x) => !secs.includes(x))))}
+                        openLabel={t('law.gc.res.expandAll')}
+                        closeLabel={t('law.gc.res.collapseAll')}
+                      />
+                    </div>
+                    <ul className="flex flex-col gap-2.5 p-4 md:p-5">
+                      {secs.map((s) => <LawSection key={s} id={s} focus={s === focus} open={searching || secOpen.has(s)} onToggle={() => setSecOpen((o) => toggleIn(o, s))} />)}
                     </ul>
                     <div className="flex flex-wrap items-center justify-between gap-2 px-4 pb-4 md:px-5">
                       <Source n={a.ref} />
