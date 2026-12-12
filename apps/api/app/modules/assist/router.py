@@ -25,16 +25,6 @@ from . import embed, lawmate
 
 router = APIRouter()
 
-# The demo build (`npm run demo`) loads the language model as the server starts, so the first question on stage
-# never waits for it; dev and tests stay lazy.
-def _warm() -> None:
-    """Builds both indexes (the assistant's and Law-Mate's) so the first question never waits for them."""
-    embed._index()
-    lawmate._index()
-
-
-if os.environ.get("DEEPTRACE_SERVE_WEB") and embed.available():
-    threading.Thread(target=_warm, daemon=True).start()
 
 LEAD = 0.04  # calibrated on tests/assist/questions.json (docs/work/p7-taeen/decisions.md)
 CANDIDATES = 8
@@ -65,6 +55,22 @@ class AssistInfo(Strict):
 def _llm_config() -> str | None:
     """The Claude model for the optional re-check, when the server has an Anthropic key (apps/api/.env, git-ignored)."""
     return os.environ.get("DEEPTRACE_LLM_MODEL", "claude-haiku-5-5") if os.environ.get("ANTHROPIC_API_KEY") else None
+
+
+def _warm() -> None:
+    """Builds both indexes (the assistant's and Law-Mate's) so the first question never waits for them. In the demo
+    build with an AI key it also writes Law-Mate's prompt cache (dev and tests never call out)."""
+    embed._index()
+    lawmate._index()
+    model = _llm_config()
+    if model and os.environ.get("DEEPTRACE_SERVE_WEB"):
+        lawmate.warm(model)
+
+
+# The demo build (`npm run demo`) loads the language model as the server starts, so the first question on stage
+# never waits for it; dev and tests stay lazy.
+if os.environ.get("DEEPTRACE_SERVE_WEB") and embed.available():
+    threading.Thread(target=_warm, daemon=True).start()
 
 
 SYSTEM = ("You route a survivor's question to verified help pages. Choose, best first, at most 3 candidate ids that "
@@ -122,8 +128,14 @@ async def rank(body: RankRequest) -> RankResult:
     return RankResult(available=True, entries=[Ranked(id=i, score=s) for i, s in ranked if s >= LEAD][:3])
 
 
+class LawTurn(Strict):
+    q: str = Field(min_length=1, max_length=500)
+    a: str | None = Field(default=None, max_length=2000)
+
+
 class LawRequest(Strict):
     text: str = Field(min_length=1, max_length=500)
+    history: list[LawTurn] = Field(default=[], max_length=3)  # earlier turns, only for follow-up questions
     lang: Literal["bn", "en"] = "bn"
     llm: bool = False  # the person's consent to send this one question to the AI
 
@@ -140,9 +152,12 @@ class LawResult(Strict):
 async def law(body: LawRequest) -> LawResult:
     """Law-Mate: the law passages that answer the question, and, with consent, a short answer written only from them."""
     found = await run_in_threadpool(lawmate.search, body.text)
+    if found == [] and body.history:  # a short follow-up ("and the penalty?") is searched with the question before it
+        found = await run_in_threadpool(lawmate.search, f"{body.history[-1].q} {body.text}")
     model = _llm_config()
     if body.llm and model:
-        got = await run_in_threadpool(lawmate.ask_llm, body.text, body.lang, model)
+        history = tuple((t.q, t.a) for t in body.history)
+        got = await run_in_threadpool(lawmate.ask_llm, body.text, body.lang, model, history)
         if got is not None:
             ids = got["ids"] or (found or [])
             return LawResult(available=True, mode="llm", ids=ids, answer=got["answer"], answerable=got["answerable"])

@@ -19,7 +19,11 @@
         "csa-30",
         "csa-32",
         "csa-43",
-        "csa-8"
+        "csa-8",
+        "csa-18",
+        "csa-19",
+        "csa-21",
+        "csa-22"
       ]
     },
     {
@@ -83,6 +87,18 @@
       ]
     },
     {
+      "id": "const",
+      "ref": 54,
+      "status": "act",
+      "topics": [
+        "data"
+      ],
+      "url": "http://bdlaws.minlaw.gov.bd/act-367.html",
+      "sections": [
+        "const-43"
+      ]
+    },
+    {
       "id": "child",
       "ref": 9,
       "status": "act",
@@ -107,15 +123,21 @@
     },
     {
       "id": "penal",
-      "ref": 6,
+      "ref": 53,
       "status": "act",
       "topics": [
-        "women"
+        "women",
+        "cyber"
       ],
       "sections": [
+        "penal-506",
+        "penal-507",
+        "penal-384",
+        "penal-500",
         "penal-354",
         "penal-509"
-      ]
+      ],
+      "url": "http://bdlaws.minlaw.gov.bd/act-11.html"
     },
     {
       "id": "hc",
@@ -248,6 +270,194 @@
         51
       ],
       "tab": "who"
+    }
+  ],
+  "situations": [
+    {
+      "id": "threat",
+      "sections": [
+        "csa-25",
+        "pca-8-2",
+        "penal-384",
+        "csa-46",
+        "pca-10"
+      ]
+    },
+    {
+      "id": "posted",
+      "sections": [
+        "csa-25",
+        "pca-8-2",
+        "pca-8-3",
+        "aid-med"
+      ]
+    },
+    {
+      "id": "ai",
+      "sections": [
+        "csa-2",
+        "csa-25",
+        "ev-65b4"
+      ]
+    },
+    {
+      "id": "police",
+      "sections": [
+        "csa-40",
+        "csa-32",
+        "csa-30"
+      ]
+    },
+    {
+      "id": "child",
+      "sections": [
+        "pca-8-6",
+        "csa-25",
+        "child-privacy",
+        "pdpo-sensitive"
+      ]
+    },
+    {
+      "id": "campus",
+      "sections": [
+        "hc-committee",
+        "labour-committee",
+        "labour-c190"
+      ]
+    },
+    {
+      "id": "harass",
+      "sections": [
+        "csa-2",
+        "csa-25",
+        "penal-506",
+        "penal-507"
+      ]
+    },
+    {
+      "id": "hacked",
+      "sections": [
+        "csa-18",
+        "csa-19",
+        "csa-22"
+      ]
+    },
+    {
+      "id": "impersonation",
+      "sections": [
+        "penal-500",
+        "csa-22",
+        "csa-25"
+      ]
+    },
+    {
+      "id": "private",
+      "sections": [
+        "pdpo-sensitive",
+        "const-43",
+        "penal-506"
+      ]
+    }
+  ],
+  "steps": [
+    "file",
+    "investigate",
+    "trial",
+    "compensation"
+  ],
+  "evidence": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5"
+  ],
+  "limits": [
+    "takedown",
+    "blocking",
+    "interpretive",
+    "mediation"
+  ],
+  "who": [
+    {
+      "id": "pcsw",
+      "ref": 12,
+      "tel": "01320000888"
+    },
+    {
+      "id": "nlaso",
+      "ref": 12,
+      "tel": "16699"
+    },
+    {
+      "id": "police",
+      "ref": 3
+    },
+    {
+      "id": "tribunal",
+      "ref": 14
+    },
+    {
+      "id": "ngo",
+      "ref": 12
+    },
+    {
+      "id": "platforms",
+      "ref": 19
+    },
+    {
+      "id": "stopncii",
+      "ref": 19
+    },
+    {
+      "id": "campus",
+      "ref": 10
+    },
+    {
+      "id": "ndga",
+      "ref": 8
+    },
+    {
+      "id": "btrc",
+      "ref": 3
+    }
+  ],
+  "checklist": [
+    {
+      "id": "seal",
+      "ref": 5
+    },
+    {
+      "id": "dates",
+      "ref": 5
+    },
+    {
+      "id": "accounts",
+      "ref": 5
+    },
+    {
+      "id": "original",
+      "ref": 4
+    },
+    {
+      "id": "office",
+      "ref": 12
+    },
+    {
+      "id": "helper",
+      "ref": 3
+    },
+    {
+      "id": "refusal",
+      "ref": 3
+    },
+    {
+      "id": "aid",
+      "ref": 12
+    },
+    {
+      "id": "safety",
+      "ref": 12
     }
   ]
 }

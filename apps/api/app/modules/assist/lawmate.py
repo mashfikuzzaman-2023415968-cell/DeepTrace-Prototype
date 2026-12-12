@@ -22,11 +22,11 @@ from . import embed
 
 HOME = embed.ROOT / "apps/web/src/modules/home"
 LANGS = ("bn", "en")
-FIRST = 0.045  # the best passage must lead the average by this much (calibrated: tests/assist/test_lawmate.py)
+FIRST = 0.055  # the best passage must lead the average by this much (recalibrated on 88 passages: tests/assist/test_lawmate.py)
 LEAD = 0.035  # and every other passage shown by this much
 TOP = 3
 PER_MINUTE = 20
-MAX_TOKENS = 3000  # Bangla answers run ~600 tokens; thinking adds more
+MAX_TOKENS = 1500  # Bangla answers run 500-800 tokens; thinking is off (faster, and it passed the guard more often)
 CACHE_SIZE = 256
 
 BANNED = re.compile(r"\b(victims?|perpetrators?|dangerous|fake|real|authentic|abusive)\b|your fault|ভিকটিম", re.I)
@@ -35,23 +35,52 @@ BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 
 @lru_cache(maxsize=1)
 def corpus() -> list[dict]:
-    """Every passage: id, the [n] references, and its text in both languages."""
+    """Every passage of Know the law: id, the [n] references, and its text in both languages."""
     data = json.loads((HOME / "data/law.json").read_text(encoding="utf-8"))
-    text = {lang: json.loads((HOME / f"i18n/{lang}.json").read_text(encoding="utf-8"))["law"] for lang in LANGS}
+    t = {lang: json.loads((HOME / f"i18n/{lang}.json").read_text(encoding="utf-8"))["law"] for lang in LANGS}
+    act_of = {s: a for a in data["acts"] for s in a["sections"]}
     out = []
+
+    def add(pid: str, refs: list[int], body, ask=None):
+        p = {"id": pid, "refs": refs, "text": {lang: body(lang) for lang in LANGS}}
+        if ask:
+            p["ask"] = ask
+        out.append(p)
+
     for act in data["acts"]:
         for s in act["sections"]:
-            def body(lang: str, s=s, act=act) -> str:
-                sec = text[lang]["sec"][s]
-                pen = f" {text[lang]['acts']['pen']}: {sec['pen']}." if "pen" in sec else ""
-                return f"{text[lang]['acts'][act['id']]['name']}, {sec['name']}. {sec['says']} {sec['means']}{pen}"
-            out.append({"id": s, "refs": [act["ref"]], "text": {lang: body(lang) for lang in LANGS}})
-    for f in data["faq"]:
-        out.append({"id": f"faq-{f['id']}", "refs": f["refs"], "ask": [text[lang]["faq"][f["id"]]["q"] for lang in LANGS],
-                    "text": {lang: f"{text[lang]['faq'][f['id']]['q']} {text[lang]['faq'][f['id']]['a']}" for lang in LANGS}})
+            def sec(lang, s=s, act=act):
+                x = t[lang]["sec"][s]
+                pen = f" {t[lang]['acts']['pen']}: {x['pen']}." if "pen" in x else ""
+                return f"{t[lang]['acts'][act['id']]['name']}, {x['name']}. {x['says']} {x['means']}{pen}"
+            add(s, [act["ref"]], sec)
+    for sit in data["situations"]:
+        def situation(lang, sit=sit):
+            x, L = t[lang]["sit"][sit["id"]], t[lang]["sit"]
+            laws = "; ".join(f"{t[lang]['acts'][act_of[s]['id']]['name']} {t[lang]['sec'][s]['name']}" for s in sit["sections"])
+            return (f"{x['label']}. {x['lead']} {L['laws']}: {laws}. {L['first']}: {x['first']} {L['also']}: {x['also']} "
+                    f"{L['keep']}: {x['keep']}")
+        add(f"sit-{sit['id']}", sorted({act_of[s]["ref"] for s in sit["sections"]}), situation,
+            [t[lang]["sit"][sit["id"]]["label"] for lang in LANGS])
+    for step in data["steps"]:
+        add(f"court-{step}", [3], lambda lang, st=step: f"{t[lang]['court']['title']}: {t[lang]['court'][st]['t']} ({t[lang]['court'][st]['s']}). {t[lang]['court'][st]['b']}")
+    add("court-tribunals", [14], lambda lang: t[lang]["court"]["tribunals"])
+    add("court-pca", [4], lambda lang: t[lang]["court"]["pca"])
+    add("court-evidence", [5], lambda lang: f"{t[lang]['court']['evTitle']}: " + " ".join(t[lang]["court"][e] for e in data["evidence"]))
+    add("court-limits", [3, 7], lambda lang: f"{t[lang]['court']['limitsTitle']}: " + " ".join(t[lang]["court"][x] for x in data["limits"]))
+    for w in data["who"]:
+        def who(lang, w=w):
+            tel = f" {t[lang]['who']['call'].replace('{{number}}', w['tel'])}." if w.get("tel") else ""
+            return f"{t[lang]['who'][w['id']]['name']}. {t[lang]['who'][w['id']]['role']}{tel}"
+        add(f"who-{w['id']}", [w["ref"]], who)
     for w in data["support"]:
-        out.append({"id": f"support-{w['id']}", "refs": [w["ref"]],
-                    "text": {lang: f"{text[lang]['support'][w['id']]['name']}. {text[lang]['support'][w['id']]['role']}" for lang in LANGS}})
+        add(f"support-{w['id']}", [w["ref"]], lambda lang, w=w: f"{t[lang]['support'][w['id']]['name']}. {t[lang]['support'][w['id']]['role']}")
+    add("ready", sorted({c["ref"] for c in data["checklist"]}),
+        lambda lang: f"{t[lang]['ready']['title']}: " + " ".join(t[lang]["ready"][c["id"]] for c in data["checklist"]))
+    add("law-updated", [3], lambda lang: t[lang]["updated"])
+    for f in data["faq"]:
+        add(f"faq-{f['id']}", f["refs"], lambda lang, f=f: f"{t[lang]['faq'][f['id']]['q']} {t[lang]['faq'][f['id']]['a']}",
+            [t[lang]["faq"][f["id"]]["q"] for lang in LANGS])
     return out
 
 
@@ -113,16 +142,33 @@ def guard(answer: str, cites: list[str]) -> bool:
     return set(re.findall(r"\d+", answer.translate(BN_DIGITS).replace(",", ""))) <= _numbers()
 
 
-SYSTEM = """You are Law-Mate inside DeepTrace, a free app for people facing image-based abuse in Bangladesh.
-You give legal information, never legal advice, and only from the LAW TEXT below (each passage starts with its id).
+SYSTEM = """You are Law-Mate inside DeepTrace, a free app for people facing image-based abuse and other online harm in
+Bangladesh. You give legal information, never legal advice, and only from the LAW TEXT below (each passage starts
+with its id). The LAW TEXT covers the laws, what each section means, situations, the complaint-to-verdict steps,
+evidence, what the law does not do, who does what (with checked phone numbers) and how to get ready.
+
+How to answer:
+1. Start with the direct answer to what was asked, in one sentence.
+2. Then what the law says: name the law and the section (for example "Cyber Suraksha Act 2026, s.25") and, when it
+   matters, the maximum punishment exactly as the LAW TEXT gives it.
+3. Then one to three practical next steps from the LAW TEXT: where to go, what to keep, who can help (with the phone
+   number when the LAW TEXT gives one). Start each step on a new line with "- ".
+Keep it under about 110 words in either language. Plain, calm words in the language asked for. Speak to the person
+as "you". Never mention "the LAW TEXT"; call it "the laws here" if you must refer to it.
+If the LAW TEXT covers only part of the question, answer that part and say plainly what it does not cover; for that
+part suggest free legal aid on 16699. If the question is about law, rights or getting help but the LAW TEXT does not
+cover it at all, set answerable to true, say plainly that the laws here do not cover it yet, and point to free legal
+aid on 16699 (cite who-nlaso) and to the national helpline 109 when it fits. Be honest about limits the LAW TEXT states (for example: no legal duty on
+platforms to remove content, coverage that is only by interpretation, no separate offence for pretending to be someone).
+If the question has nothing to do with law, rights, safety or getting help, set answerable to false and leave
+answer empty. Earlier turns of the conversation are only there to understand a follow-up question.
 
 Rules:
 - Use only the LAW TEXT. Never add a law, section, penalty, date, number or phone number that is not in it.
-- If the LAW TEXT does not answer the question, set answerable to false and leave answer empty.
-- Write 2 to 5 short, plain, calm sentences in the language asked for. Speak to the person as "you".
-- List in cites the ids of every passage you used.
-- Never use the words victim, perpetrator, dangerous, fake, real, authentic or abusive; say "the person harmed".
-- Never say anything is the person's fault. Never promise an outcome.
+- List in cites the ids of every passage you used, most important first.
+- Never use the words victim, perpetrator, dangerous, fake, real, authentic or abusive; say "the person harmed",
+  "an account pretending to be you", "AI-made or edited".
+- Never say anything is the person's fault. Never promise an outcome. Never tell the person what they must do.
 - When the person may be in danger now, say first: call 999.
 
 LAW TEXT
@@ -139,22 +185,24 @@ _calls: deque[float] = deque()
 _lock = threading.Lock()
 
 
-def _key(question: str, lang: str) -> str:
-    """A hash of the normalised question, so reused answers never keep what was asked."""
-    return hashlib.sha256(f"{lang}|{' '.join(question.lower().split())}".encode()).hexdigest()
+def _key(question: str, lang: str, history: tuple = ()) -> str:
+    """A hash of the normalised question and earlier turns, so reused answers never keep what was asked."""
+    norm = " | ".join(" ".join((x or "").lower().split()) for turn in history for x in turn) + f" || {' '.join(question.lower().split())}"
+    return hashlib.sha256(f"{lang}|{norm}".encode()).hexdigest()
 
 
-def cached(question: str, lang: str) -> dict | None:
+def cached(question: str, lang: str, history: tuple = ()) -> dict | None:
+    k = _key(question, lang, history)
     with _lock:
-        hit = _answers.get(_key(question, lang))
+        hit = _answers.get(k)
         if hit is not None:
-            _answers.move_to_end(_key(question, lang))
+            _answers.move_to_end(k)
         return hit
 
 
-def _remember(question: str, lang: str, result: dict) -> None:
+def _remember(question: str, lang: str, result: dict, history: tuple = ()) -> None:
     with _lock:
-        _answers[_key(question, lang)] = result
+        _answers[_key(question, lang, history)] = result
         while len(_answers) > CACHE_SIZE:
             _answers.popitem(last=False)
 
@@ -171,10 +219,53 @@ def _may_call() -> bool:
         return True
 
 
-def ask_llm(question: str, lang: str, model: str) -> dict | None:
+def _schema() -> dict:
+    return {"type": "object", "additionalProperties": False, "required": ["answerable", "answer", "cites"],
+            "properties": {"answerable": {"type": "boolean"}, "answer": {"type": "string"},
+                           "cites": {"type": "array", "items": {"type": "string", "enum": ids()}}}}
+
+
+def _system() -> list[dict]:
+    # the rules and the law text never change, so they are cached (1 hour) and later questions pay the cached rate
+    return [{"type": "text", "text": SYSTEM + _law_text(), "cache_control": {"type": "ephemeral", "ttl": "1h"}}]
+
+
+WARM_EVERY = 50 * 60  # seconds; the cache lives 1 hour
+_warmed = 0.0
+
+
+def warm(model: str) -> None:
+    """Writes the law text into the prompt cache before anyone asks, so the first real question is not slowed by it
+    (a cold write plus a Bangla answer can pass the 6.5 s limit). No question or personal data is sent."""
+    global _warmed
+    with _lock:
+        if time.monotonic() - _warmed < WARM_EVERY:
+            return
+        _warmed = time.monotonic()
+    try:
+        import anthropic
+        anthropic.Anthropic(timeout=30, max_retries=1).messages.create(
+            model=model, max_tokens=64, system=_system(),
+            thinking={"type": "disabled"}, output_config={"effort": "low", "format": {"type": "json_schema", "schema": _schema()}},
+            messages=[{"role": "user", "content": "Answer in English.\n\nQuestion: (cache warm-up, reply not answerable)"}])
+    except Exception:  # no package, no network or no key: the first question is just slower
+        logging.getLogger(__name__).warning("law-mate warm-up failed", exc_info=True)
+        _warmed = 0.0
+
+
+def _earlier(history: tuple) -> str:
+    """Earlier turns as plain text after the cached prefix (so the cache still hits)."""
+    if not history:
+        return ""
+    lines = "\n".join(f"Q: {q}\nA: {a or '(sections shown, no written answer)'}" for q, a in history)
+    return f"Earlier in this conversation (context only):\n{lines}\n\n"
+
+
+def ask_llm(question: str, lang: str, model: str, history: tuple = ()) -> dict | None:
     """Claude's answer from the law text, or None (no package, cap reached, error, or the answer failed `guard`).
-    A guarded answer is cached, including "not answerable"."""
-    hit = cached(question, lang)
+    `history` is up to three earlier (question, answer) pairs, for follow-ups. A guarded answer is cached, including
+    "not answerable"."""
+    hit = cached(question, lang, history)
     if hit is not None:
         return hit
     if not _may_call():
@@ -183,18 +274,14 @@ def ask_llm(question: str, lang: str, model: str) -> dict | None:
         import anthropic
     except ImportError:
         return None
-    schema = {"type": "object", "additionalProperties": False, "required": ["answerable", "answer", "cites"],
-              "properties": {"answerable": {"type": "boolean"}, "answer": {"type": "string"},
-                             "cites": {"type": "array", "items": {"type": "string", "enum": ids()}}}}
     language = "Bangla" if lang == "bn" else "English"
     try:
         # the app gives up at 8 s, so stop at 6.5 s and still return the search results in time
         r = anthropic.Anthropic(timeout=6.5, max_retries=0).messages.create(
             model=model, max_tokens=MAX_TOKENS,
-            # the rules and the law text never change, so they are cached and later questions pay the cached rate
-            system=[{"type": "text", "text": SYSTEM + _law_text(), "cache_control": {"type": "ephemeral"}}],
-            output_config={"effort": "low", "format": {"type": "json_schema", "schema": schema}},
-            messages=[{"role": "user", "content": f"Answer in {language}.\n\nQuestion: {question}"}])
+            system=_system(),
+            thinking={"type": "disabled"}, output_config={"effort": "low", "format": {"type": "json_schema", "schema": _schema()}},
+            messages=[{"role": "user", "content": f"Answer in {language}.\n\n{_earlier(history)}Question: {question}"}])
         if r.stop_reason != "end_turn":
             return None
         got = json.loads(next(b.text for b in r.content if b.type == "text"))
@@ -208,5 +295,5 @@ def ask_llm(question: str, lang: str, model: str) -> dict | None:
         result = {"answerable": True, "answer": got["answer"].strip(), "ids": cites}
     else:
         return None
-    _remember(question, lang, result)
+    _remember(question, lang, result, history)
     return result
