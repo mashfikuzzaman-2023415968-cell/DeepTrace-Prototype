@@ -81,8 +81,10 @@
       "no_picture": "No picture could be read here (it may need a login, or be private)",
       "unreachable": "Could not open (removed, private or offline)",
       "refused": "Not a public https link, so it was not opened",
-      "login_required": "Needs a login: DeepTrace never signs in, so it cannot see this. Report it from your own account."
+      "login_required": "Needs a login: DeepTrace never signs in, so it cannot see this. Report it from your own account.",
+      "gone": "Taken down: the page or post no longer exists"
     },
     "inChannel": "Found by checking the recent public posts of the Telegram channel {{channel}}"
-  }
+  },
+  "aiCheck": "Check this picture for AI editing"
 }

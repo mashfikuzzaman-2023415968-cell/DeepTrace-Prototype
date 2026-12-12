@@ -13,7 +13,7 @@ import { isMatch, MAX_LINKS, parseLinks, searchWeb, trace, webOffered, type Fing
 
 type SpreadApi = { addTraceResult: (h: TraceResult, evidenceId?: string) => Promise<unknown> };
 
-const TONE = { likely_same: 'warn', possibly_edited: 'info', no_match: 'neutral', no_picture: 'neutral', login_required: 'neutral', unreachable: 'neutral', refused: 'neutral' } as const;
+const TONE = { likely_same: 'warn', possibly_edited: 'info', no_match: 'neutral', no_picture: 'neutral', login_required: 'neutral', gone: 'success', unreachable: 'neutral', refused: 'neutral' } as const;
 
 /** The live tracing card. `fp` is the sealed picture's (or the looked-up post's) fingerprint. */
 export function TraceSection({ fp, evidenceId, picture }: { fp: Fingerprint | null; evidenceId?: string; picture: () => Promise<Blob | null> }) {

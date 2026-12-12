@@ -43,7 +43,7 @@
     },
     "spread": {
       "title": "Trace where it spread",
-      "body": "Paste the links where you saw it. DeepTrace opens each public link, checks by fingerprint whether the same picture is there, and follows Telegram's \"forwarded from\" trail back to the earliest post it can see."
+      "body": "Paste the links where you saw it. DeepTrace opens each public link, checks by fingerprint whether the same picture is there, and follows Telegram's \"forwarded from\" trail back to the earliest observed post."
     },
     "route": {
       "title": "The right legal route",
@@ -263,7 +263,7 @@
     "q4": "Can you remove content?",
     "a4": "We cannot remove it ourselves. We prepare the platform reports, track each one and escalate in steps: platform, StopNCII, PCSW, then the s.40 tribunal complaint.",
     "q5": "What about Telegram?",
-    "a5": "Paste public post links. DeepTrace opens them, checks the picture by fingerprint, and follows the \"forwarded from\" trail Telegram shows on public posts back to the earliest post it can see. We do not crawl Telegram, build an index or touch private groups.",
+    "a5": "Paste public post links. DeepTrace opens them, checks the picture by fingerprint, and follows the \"forwarded from\" trail Telegram shows on public posts back to the earliest observed post. We do not crawl Telegram, build an index or touch private groups.",
     "q6": "I am under 18",
     "a6": "You go to a child path: 1098, 109, 999 and PCSW. Nothing is stored, and you are never asked to upload or describe images.",
     "q7": "Who can see my case?",

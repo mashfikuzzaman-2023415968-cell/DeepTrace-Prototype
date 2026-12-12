@@ -461,6 +461,8 @@ slices:
       - apps/api/tests/discover/**
       - apps/api/tools/**
       - apps/api/requirements-ai.txt
+      - apps/web/src/modules/registry/**
+      - apps/web/src/modules/seal/i18n/**
       - docs/work/p6-taeen/model-card.md
       - apps/web/e2e/**
       - docs/proposal/**

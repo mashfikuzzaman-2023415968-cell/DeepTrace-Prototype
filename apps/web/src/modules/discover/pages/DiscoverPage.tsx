@@ -3,7 +3,7 @@
 // collection (fingerprints only), and trace the picture across public links on the live internet (CP-15, TraceSection).
 // Edited copies need the AI check, which runs only after an unticked consent box is ticked. Nothing joins the case
 // until the person taps "Add to my case".
-import { ExternalLink, Search, Star } from 'lucide-react';
+import { ExternalLink, ScanSearch, Search, Star } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
@@ -143,6 +143,11 @@ export default function DiscoverPage() {
             <Button className="self-start" disabled={!item || busy} onClick={() => item && void findForItem(item)} data-testid="discover-search">
               <Search aria-hidden size={18} />{busy ? t('searching') : t('search')}
             </Button>
+            {item?.sha256 && (
+              <Button variant="ghost" className="self-start" onClick={() => navigate(`/app/signals/${item.id}`)} data-testid="discover-ai-check">
+                <ScanSearch aria-hidden size={18} />{t('aiCheck')}
+              </Button>
+            )}
           </>
         )}
       </Card>

@@ -7,7 +7,7 @@ import { api } from '@/core/api';
 /** One link's answer from `POST /api/trace/check`. */
 export interface TraceResult {
   url: string; finalUrl?: string; platform: string; title?: string; postedAt?: string; forwardedFrom?: string; phashDistance?: number;
-  status: 'likely_same' | 'possibly_edited' | 'no_match' | 'no_picture' | 'login_required' | 'unreachable' | 'refused'; pictures: number; simulated: false;
+  status: 'likely_same' | 'possibly_edited' | 'no_match' | 'no_picture' | 'login_required' | 'gone' | 'unreachable' | 'refused'; pictures: number; simulated: false;
   hop: number; // 0 = a link the person gave or chose; n = n forwards back from it
   channel?: string; // set when found by scanning a Telegram channel's recent public posts
 }

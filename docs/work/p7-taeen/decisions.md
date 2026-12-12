@@ -12,3 +12,8 @@
 - Web search needs a Google Cloud key with billing; without one the option is hidden. No free reverse-image API exists.
 - LLM: Claude Haiku through the official SDK, structured output restricted to the candidate ids; off by default and
   asked per question.
+- Removal check: only a 404/410 or Telegram's "Post not found" marks a report Removed by itself; a page that is still up
+  without the picture waits for the person; a login wall or outage is "could not check". Facebook posts usually sit
+  behind a login, so they usually answer "could not check".
+- Search removal: Google's "Remove personal sexual content from Google Search" page was read on 12 Dec 2026 [48].
+  Microsoft's page did not load for us, so Bing is not named until someone checks it.

@@ -47,5 +47,6 @@
   "save": "Save",
   "delete": "Delete this entry",
   "deleteTitle": "Delete this entry?",
-  "deleteBody": "Only this entry is removed. Your sealed evidence stays."
+  "deleteBody": "Only this entry is removed. Your sealed evidence stays.",
+  "removal": {"title": "Was it taken down?", "body": "DeepTrace opens each post you reported, on the live internet, and looks for your picture by its fingerprint. Your picture is not sent. A page that is gone is marked Removed with today's date.", "run": "Check if reported posts were removed", "running": "Checking…", "confirm": "Mark as removed", "result": {"gone": "Removed: the page is gone. Marked Removed with today's date.", "picture_gone": "The page is still up, but your picture was not found on it. If you agree it was taken down, mark it.", "still_up": "Still up. Keep the report going; you can report it again or take the next step.", "cannot_check": "Could not check (it needs a login, or the site did not answer). Look at it yourself, if it is safe to."}}
 }

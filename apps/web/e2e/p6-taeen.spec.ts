@@ -146,3 +146,39 @@ test('Prevent: StopNCII for adults, Take It Down only for a picture taken under 
   await page.getByRole('radio', { name: /under 18/ }).click();
   await expect(page.getByTestId('prevent-takeitdown')).toBeVisible();
 });
+
+test('T-REMOVED: "Was it taken down?" re-checks a reported link and marks a gone page Removed', async ({ page }) => {
+  await s1(page);
+  await page.evaluate(async () => { // S1's Facebook entry, reported (as "Mark as submitted" on Prepare reports does)
+    const path = '/src/core/store/index.ts';
+    const { caseStore } = await import(/* @vite-ignore */ path);
+    for (const e of await caseStore.listRegistry()) {
+      if (e.postUrl) await caseStore.upsertRegistry({ ...e, reportStatus: { platform: e.platform, state: 'submitted', updatedAt: new Date().toISOString(), simulated: true } });
+    }
+  });
+  const asked: string[] = [];
+  await page.route('**/api/trace/check', async (route) => { // the live web is not part of the test: the page "is gone"
+    asked.push(route.request().postDataJSON().url);
+    await route.fulfill({ json: { url: 'x', status: 'gone', platform: 'facebook', pictures: 0, simulated: false } });
+  });
+  await goInApp(page, '/app/registry');
+  await page.getByTestId('removal-run').click();
+  await expect(page.getByTestId('removal-result').first()).toHaveAttribute('data-result', 'gone');
+  await expect(page.getByTestId('registry-entry').filter({ hasText: 'Removed' }).first()).toBeVisible();
+  expect(asked.length).toBeGreaterThan(0);
+  expect(asked.every((u) => u.startsWith('https://'))).toBe(true);
+});
+
+test('the AI check is one tap from Find copies', async ({ page }) => {
+  await s1(page);
+  const id = await shotId(page);
+  await goInApp(page, '/app/discover');
+  await expect(page.getByRole('radio').first()).toBeVisible();
+  for (const r of await page.getByRole('radio').all()) { // the link shows for the sealed picture only
+    await r.click();
+    await expect(r).toBeChecked();
+    if (await page.getByTestId('discover-ai-check').waitFor({ timeout: 2000 }).then(() => true, () => false)) break;
+  }
+  await page.getByTestId('discover-ai-check').click();
+  await expect(page).toHaveURL(new RegExp(`/app/signals/${id}$`));
+});
