@@ -29,6 +29,7 @@ export function TraceSection({ fp, evidenceId, picture }: { fp: Fingerprint | nu
   const [added, setAdded] = useState<string[]>([]);
 
   useEffect(() => {
+    if (window.location.hash === '#trace') document.getElementById('trace')?.scrollIntoView?.(); // the presenter's "Trace" step
     webOffered().then(setOfferWeb).catch(() => undefined);
     // The case's own real links (not the fictional collection's) are suggested; the person can edit the list.
     caseStore.getGraph().then((g) => {
@@ -66,7 +67,7 @@ export function TraceSection({ fp, evidenceId, picture }: { fp: Fingerprint | nu
   const found = results.filter(isMatch);
 
   return (
-    <Card className="flex flex-col gap-4 p-5" data-testid="trace-section">
+    <Card id="trace" className="flex scroll-mt-28 flex-col gap-4 p-5" data-testid="trace-section">
       <h2 className="flex items-center gap-2 font-display text-lg text-ink"><Radar aria-hidden size={20} className="shrink-0 text-primary" />{t('trace.title')}</h2>
       <p className="text-ink">{t('trace.body')}</p>
       <p role="note" className="rounded-input bg-primary-soft p-3 text-sm text-ink" data-testid="trace-honesty">{t('trace.honesty')}</p>

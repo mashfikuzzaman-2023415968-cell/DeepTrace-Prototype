@@ -11,6 +11,7 @@ dropped, and any error falls back to the local ranking.
 """
 import json
 import os
+import threading
 
 from fastapi import APIRouter
 from fastapi.concurrency import run_in_threadpool
@@ -21,6 +22,11 @@ from app.core.contracts import Strict
 from . import embed
 
 router = APIRouter()
+
+# The demo build (`npm run demo`) loads the language model as the server starts, so the first question on stage
+# never waits for it; dev and tests stay lazy.
+if os.environ.get("DEEPTRACE_SERVE_WEB") and embed.available():
+    threading.Thread(target=embed._index, daemon=True).start()
 
 LEAD = 0.04  # calibrated on tests/assist/questions.json (docs/work/p7-taeen/decisions.md)
 CANDIDATES = 8
@@ -85,7 +91,12 @@ def _llm_choose(question: str, candidates: list[str]) -> list[str] | None:
 
 @router.get("/info", response_model=AssistInfo)
 def info() -> AssistInfo:
-    """Whether meaning-based search and the LLM step are installed here (the screen offers the consent only then)."""
+    """Whether meaning-based search and the LLM step are installed here (the screen offers the consent only then).
+
+    The chat asks this when it opens, so the language model loads in the background before the first question.
+    """
+    if embed.available():
+        threading.Thread(target=embed._index, daemon=True).start()
     return AssistInfo(available=embed.available(), llm=_llm_config() is not None, model=embed.MODEL_ID)
 
 

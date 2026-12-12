@@ -20,7 +20,8 @@ export const BEATS: readonly Beat[] = [
   { n: 7, steps: [{ scenario: 's1-fake-page', route: '/app/ladder' }, { route: '/app/monitor', optIn: true }] },
 ];
 
-/** The selected workflow (CP-14, proposal 6.0): its six steps on S1, one click each. Step 1 starts fresh. */
+/** The selected workflow (CP-14, proposal 6.0): its six steps on S1, one click each, then the two live steps (P7):
+ *  tracing on the internet and "Was it taken down?". Step 1 starts fresh. */
 export const SELECTED: readonly Step[] = [
   { scenario: 's1-fake-page', route: '/app/seal' },
   { scenario: 's1-fake-page', route: '/app/signals/:id', keep: true },
@@ -28,6 +29,8 @@ export const SELECTED: readonly Step[] = [
   { scenario: 's1-fake-page', route: '/app/spread/map', keep: true },
   { scenario: 's1-fake-page', route: '/app/assist', keep: true },
   { scenario: 's1-fake-page', route: '/app/pack', keep: true },
+  { scenario: 's1-fake-page', route: '/app/discover#trace', keep: true },
+  { scenario: 's1-fake-page', route: '/app/registry', keep: true },
 ];
 
 /** The short code a presenter says aloud: "S1" for `s1-fake-page`. */

@@ -4,6 +4,7 @@ The guard has already checked the path, the consent header, the type and the 5 M
 bytes live only in this request's memory: no file, no database row, no log line, no cache. The audit middleware
 records method, path template, status and time, as for every other request.
 """
+import os
 import threading
 
 from fastapi import APIRouter, HTTPException, Request
@@ -15,6 +16,10 @@ from app.core.guard import CONSENT_HEADER, CONSENT_VALUE
 from . import model
 
 router = APIRouter()
+
+# The demo build loads the AI check's model as the server starts (dev and tests stay lazy).
+if os.environ.get("DEEPTRACE_SERVE_WEB") and model.available():
+    threading.Thread(target=model.warm, daemon=True).start()
 
 
 @router.get("/model", response_model=ModelInfo)

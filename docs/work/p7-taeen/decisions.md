@@ -17,3 +17,9 @@
   behind a login, so they usually answer "could not check".
 - Search removal: Google's "Remove personal sexual content from Google Search" page was read on 12 Dec 2026 [48].
   Microsoft's page did not load for us, so Bing is not named until someone checks it.
+- The AI check and the assistant's text model share one lock (`analysis/model.py` TORCH_LOCK): loading a model with
+  `transformers` moves PyTorch's default device for every thread, so a question answered while the other model loaded
+  failed (found in the demo build). Both import from `transformers` submodules (the lazy top level is not thread-safe).
+  `npm run demo` loads both models at start-up so the first question on stage never waits.
+- Demo samples stay outside the repository (`tgbv/demo-samples/`): two StyleGAN faces from the 140k test split (nobody
+  real, never trained on) for "indicators found", and the S1 screenshot to post on the team's Telegram channels.

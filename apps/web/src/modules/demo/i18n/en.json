@@ -87,13 +87,15 @@
     "video": "The backup video is on the laptop and on both USB sticks."
   },
   "selected": {
-    "title": "Selected workflow · six steps on S1",
-    "body": "Step 1 loads S1 fresh; steps 2 to 6 keep the case open, so what you add on one step shows on the next.",
+    "title": "Selected workflow · eight steps on S1",
+    "body": "Step 1 loads S1 fresh; the others keep the case open, so what you add on one step shows on the next. Steps 7 and 8 use the live internet.",
     "s1": "Pseudonymous case",
     "s2": "AI check",
     "s3": "Find copies",
     "s4": "Source graph",
     "s5": "Response assistant",
-    "s6": "Redacted export"
+    "s6": "Redacted export",
+    "s7": "Trace it on the internet (live)",
+    "s8": "Was it taken down? (live)"
   }
 }
