@@ -1,6 +1,6 @@
-# DeepTrace
+# DeepTrace: AI-Assisted Detection, Evidence Mapping & Survivor-Controlled Reporting of Non-Consensual Sexual Deepfakes
 
-**Seal it. Prove it. Get help. — a survivor-controlled evidence, referral and outcome-tracking service for image-based abuse, deepfakes and sextortion in Bangladesh**
+**Seal it. Prove it. Get help. — helping young people recognise suspected non-consensual sexual deepfakes, discover related copies, preserve evidence and respond safely, with survivor-controlled reporting, referral and follow-up in Bangladesh**
 
 *আপনার প্রমাণ, আপনার সিদ্ধান্ত — Your evidence, your decision*
 
@@ -11,7 +11,7 @@
 | **Date and venue** | Monday 14 December 2026, Hotel Sheraton, Banani, Dhaka |
 | **Team** | [Member 1, team lead, CSE]; [Member 2, AI and backend, CSE]; [Member 3, frontend and UX, CSE]; [Member 4, gender and SRHR lead]; [Member 5, law and policy lead] (names are placeholders) |
 | **University** | University of Dhaka, Department of CSE |
-| **Version** | 2.0, written 6 December 2026 |
+| **Version** | 3.0, 12 December 2026. Fuses the **selected application** (the concept the jury shortlisted: AI-assisted detection, discovery of related copies, a source graph, an AI-guided response assistant and survivor-controlled export) with the v2.0 prototype design (safe entry, sealing, legal routing, threat response, referral and outcome tracking). Nothing from v2.0 is removed; Section 6.0 shows how the two fit. |
 
 **How to read this document.** Every claim carries a number that points to the reference list in Section 26. A tag shows what is true today: **[P]** will be in the working prototype on 14 December, **[S]** is simulated in the prototype (for example, a partner's inbox), and **[R]** is roadmap only. Anything not taken from a cited source is labelled **ESTIMATE** or **ASSUMPTION**, and Appendix A lists every fact we will re-confirm before presenting. Limitations are in Section 25.
 
@@ -53,17 +53,17 @@
 
 ## 1. Executive summary
 
-**In one paragraph.** When intimate images of a person are leaked, or a face is pasted onto a sexual image, or a stranger demands money to keep a photo private, the person in front of the phone needs three things within minutes: to stop the panic, to preserve proof before it disappears, and to reach the right office without being sent in circles. In Bangladesh they get none of this reliably. Only 48.5% of women know where to report violence and 12% know the 109 helpline [1]. Police Cyber Support for Women (PCSW) has been approached by 60,808 women [13], yet Dhaka's Cyber Tribunal delivered verdicts in 213 of 2,141 cases filed between 2014 and 2022 [14]. DeepTrace is a Bangla-first, private web app that lets a survivor **seal** evidence on their own phone as fingerprints (hashes) rather than as intimate images, understand what the law offers them in plain language, get a **signal, not a verdict** on whether an image looks manipulated, and be handed on, with consent, to police, legal aid, counselling and platform takedown routes. It then **tracks what happened** at each step and escalates when a step fails. It also acts **before** an image is ever published: when someone threatens or blackmails, DeepTrace helps the survivor preserve the threats, lock down their accounts and act early, because the Cyber Suraksha Act s.25 already makes *threatening* to publish an offence [3]. Survivors never pay.
+**In one paragraph.** When intimate images of a person are leaked, or a face is pasted onto a sexual image, or a stranger demands money to keep a photo private, the person in front of the phone needs three things within minutes: to stop the panic, to preserve proof before it disappears, and to reach the right office without being sent in circles. In Bangladesh they get none of this reliably. Only 48.5% of women know where to report violence and 12% know the 109 helpline [1]. Police Cyber Support for Women (PCSW) has been approached by 60,808 women [13], yet Dhaka's Cyber Tribunal delivered verdicts in 213 of 2,141 cases filed between 2014 and 2022 [14]. DeepTrace is a Bangla-first, private web app that lets a survivor **seal** evidence on their own phone as fingerprints (hashes) rather than as intimate images, understand what the law offers them in plain language, and use **AI as an assistant, never a judge**: a pretrained image-manipulation classifier gives an **uncertainty-aware indicator** (never "fake" or "real"); perceptual hashing plus image embeddings **discover related copies, even resized, cropped or edited ones**, inside a limited, authorised collection; a **source graph** shows where each copy appeared, through which public handles and when, labelling the earliest *observed* upload as exactly that, not as the origin; and a **retrieval-based response assistant**, grounded in a curated knowledge base of verified procedures, suggests next steps and opens an **emergency window** (999, 109, PCSW) the moment a message signals immediate danger. Before anything is exported, the survivor **reviews suggested redactions** and decides what is shared. The survivor can then be handed on, with consent, to police, legal aid, counselling and platform takedown routes. It then **tracks what happened** at each step and escalates when a step fails. It also acts **before** an image is ever published: when someone threatens or blackmails, DeepTrace helps the survivor preserve the threats, lock down their accounts and act early, because the Cyber Suraksha Act s.25 already makes *threatening* to publish an offence [3]. Survivors never pay.
 
 **Why this can win.** Five things set DeepTrace apart from the typical hackathon entry.
 
 1. **It is built around the law as it stands in December 2026, not the law as reported.** It reads the Cyber Suraksha Act 2026 [3], the Pornography Control Act 2012 [4] and the Evidence (Amendment) Act 2022 [5] from primary text. Its key design choice follows directly: the Pornography Control Act s.4 prohibits *storing* pornography [4], so a naive "evidence locker" would itself be unlawful. DeepTrace stores fingerprints, not pixels.
-2. **It is honest about AI.** The best open-source detector scored an AUC of only 0.58 on real-world media in Deepfake-Eval-2024 [23]. We therefore make detection a secondary signal and make *evidence integrity, correct routing and outcome tracking* the product.
+2. **It uses AI where AI helps, and is honest about where it fails.** Three AI components do real work: manipulation assessment, similarity discovery of edited copies, and a grounded response assistant. But the best open-source detector scored an AUC of only 0.58 on real-world media in Deepfake-Eval-2024 [23], so every AI output is an **indicator for human review**, shown as a band with its reasons, never a verdict. *Evidence integrity, discovery, correct routing and outcome tracking* are the product; the AI makes them faster.
 3. **It learns from dead apps.** MoWCA's Joy app disappeared, as did 19 of 41 GBV reporting and evidence apps reviewed in one study [27]. DeepTrace is a web app (no app-store dependency), is planned for NGO or university hosting, open-sources its code, and is funded by institutions in the model that has kept the Amader Kotha RMG helpline running since 2014 [25].
 4. **It closes the loop.** StopNCII has created over 1 million hashes but publishes no removal-outcome data [19]. A Meta Oversight Board case showed an AI nude of an Indian public figure was reported twice and not removed until the Board took it up [28]. DeepTrace logs, per case, who was told, when, and what happened, then escalates: platform, then StopNCII, then PCSW, then the Cyber Suraksha Act s.40 route to the tribunal [3].
 5. **It works before publication and after the case seems closed.** A threat-response path (Module B) helps survivors act while the image is still only a threat. A private, case-specific account registry (Module A) keeps every account and link in one place with honest status labels. From a single public link, an evidence-labelled **distribution map** shows where the content was observed, including on Telegram public channels, where Bangladeshi rings trade such images [36] and which StopNCII does not reach [19]. Optional, survivor-controlled monitoring (Module C) means that if the abuse resurfaces months later, the survivor returns to their sealed record instead of starting from zero. Monitoring is **off by default**, and DeepTrace never builds a public blacklist.
 
-**What we will show on 14 December [P].** A complete journey on fictional, non-explicit demo data: safe entry, on-device fingerprinting and blurring, a manipulation-signal panel, a lawful routing engine with a visible rules table, a court-oriented evidence pack, a **distribution map built from fictional Telegram-style public links** (forwarded and copied posts, first-seen order, platform-ready reports), a threat-response flow with an account-security checklist, a private account registry with four status labels, a simulated opt-in monitoring alert, a mock partner dashboard and a follow-up timeline. Everything else is on the roadmap in Section 20 and labelled **[R]**.
+**What we will show on 14 December [P].** A complete journey on fictional, non-explicit demo data: safe entry with a one-tap **emergency window**, a pseudonymous case started from a file **or a suspicious URL**, on-device fingerprinting and blurring, an **AI manipulation assessment** (classifier band plus file signals, never a verdict), **"Find copies"**: hash-and-embedding discovery across an authorised collection of simulated public posts that finds resized, cropped and edited copies, a **source graph** with handles, timestamps and similarity edges, an **AI-guided response assistant** with emergency keyword triggers, a **redaction review** before export, a lawful routing engine with a visible rules table, a court-oriented evidence pack, a **distribution map built from fictional Telegram-style public links** (forwarded and copied posts, first-seen order, platform-ready reports), a threat-response flow with an account-security checklist, a private account registry with four status labels, a simulated opt-in monitoring alert, a mock partner dashboard and a follow-up timeline. Everything else is on the roadmap in Section 20 and labelled **[R]**.
 
 **What we ask of the jury.** Recognition that this is a fundable, deployable service with a named pilot path (universities under the 2009 High Court guideline [10], the RMG sector under ILO C190 [11], and NGO case-management), and support to begin partner conversations in January 2027.
 
@@ -76,11 +76,14 @@
 3. **Data.** The prototype uses only fictional, non-explicit demo data. No real survivor, real intimate image or real police record is used or needed.
 4. **Prices, budgets and targets** in Sections 17-19 are **ESTIMATES or ASSUMPTIONS** unless attached to a source. They are hypotheses to be tested in a pilot, and we say so wherever they appear.
 5. **No partnerships are claimed.** We have no signed MoUs, letters of intent or pilot results. Named institutions are *candidate partners* chosen because documents we cite give them a mandate.
-6. **Status of contested items.** A September 2026 draft amendment to the Cyber Suraksha Act would raise s.25 penalties; it is with a cabinet committee and has been criticised by TIB, CPJ and rights groups [15]. We describe the Act as enacted and do not take a position on the draft.
+6. **Scope of the AI in the prototype.** The classifier, the embeddings and the assistant run on **fictional, non-explicit images and simulated public posts**, within a **limited, authorised collection**. There is **no internet-wide search**, no face search and no live platform scraping. Any live deployment needs legal review, an ethics review and platform or partner agreements (Appendix A).
+7. **Status of contested items.** A September 2026 draft amendment to the Cyber Suraksha Act would raise s.25 penalties; it is with a cabinet committee and has been criticised by TIB, CPJ and rights groups [15]. We describe the Act as enacted and do not take a position on the draft.
 
 ---
 
 ## 3. Problem statement
+
+**The problem in one paragraph.** Non-consensual sexual deepfakes are a form of technology-facilitated gender-based violence: a person's face or body is placed into sexual imagery without consent, and the result is used to humiliate, threaten or control them. Once it is posted, copies spread across platforms and are **cropped, resized, re-encoded and edited**, so the survivor cannot tell where it is, a fingerprint of one copy misses the edited ones, and reporting is **fragmented**: one platform, one form, one message at a time, with repeated exposure to the material every time they look. Survivors need a **privacy-preserving AI solution** that helps them **discover related content, organise evidence and prepare reports without disclosing their legal identity**, and that keeps a clear line between **suspected manipulation** (what software can indicate) and **verified abuse** (what only a competent authority can establish). DeepTrace combines **AI-assisted media analysis, content-similarity matching, public-source mapping and survivor-controlled evidence preparation**, on top of the Bangladeshi legal routing, referral and follow-up described in Sections 9-10.
 
 ### 3.1 Four people DeepTrace is built for
 
@@ -134,8 +137,19 @@ All four share one need: **a private, calm, step-by-step way to act**. None need
 | G10 | **Men, boys and gender-diverse people are invisible.** | Sextortion mainly targets boys and young men internationally; gender-diverse people face targeted abuse; most tools assume a female user | [33][35] |
 | G11 | **Evidence apps die.** | Joy (2018) vanished; DocuSAFE stopped on 1 Oct 2023; 19 of 41 GBV apps are inaccessible | [27] |
 | G12 | **Detectors are unreliable and biased.** | Best open-source AUC 0.58 on real-world media; bias against Asian women in common training data | [22][23] |
+| G13 | **Edited copies escape exact matching.** | A copy that is cropped, resized, re-encoded or retouched no longer matches the original's exact hash, and hash-blocking only recognises content already fingerprinted on participating platforms; survivors have no way to find *related* posts | [19][39] |
+| G14 | **Exposure of gender identity is itself a threat.** | Gender-diverse and third-gender people face threats to reveal their gender identity or sexuality alongside sexual imagery; most tools ask for, or assume, a gender | [35] |
 
-### 3.4 Why now
+### 3.4 Who DeepTrace serves
+
+| Group | Who | What they need from DeepTrace |
+|---|---|---|
+| **Primary** | Young women and gender-diverse people; students, content creators and public-facing people who are frequent deepfake targets; any survivor who needs to keep control of their identity | Recognise suspected manipulation, find copies, keep proof and act, without giving a legal name, ID or gender |
+| **Secondary** | Support organisations, digital-safety advocates, university safeguarding teams (sexual-harassment complaint committees [10]) and legal-support providers | A structured, redacted, survivor-approved evidence report they can act on without asking the survivor to retell or re-share the material |
+
+DeepTrace is **accessible regardless of gender identity**: it never asks for gender, never infers it, and treats a threat to expose someone's gender identity as an incident type of its own (Sections 7.1 and 6.5).
+
+### 3.5 Why now
 
 Generative AI makes sexual deepfakes from a single public photo. The Grok "undressing" scandal in January 2026 (about 3 million images in days; EU DSA probe; Ofcom and ICO investigations; blocked in Indonesia, Malaysia and the Philippines) turned this into a mainstream regulatory issue [29]. Bangladesh's Cyber Suraksha Act 2026 now names deepfake nudification in its definition of sexual harassment [3]. Global rules are converging on fast removal: the US TAKE IT DOWN Act (48-hour removal, since May 2026), UK DUAA s.138 (creation offence, Feb 2026), EU AI Act Art.50 (from 2 Aug 2026) and Australia's 24-hour eSafety removal [21]. Bangladesh has the law on paper and no survivor-facing workflow to use it.
 
@@ -174,6 +188,8 @@ Generative AI makes sexual deepfakes from a single public photo. The Grok "undre
 | Fear of reputational harm and retaliation suppresses reporting [25] | "Seal now, decide later" (Section 6.3) |
 | UNFPA 2023 guidance on safe and ethical technology for GBV; Chayn's trauma-informed principles (safety, agency, equity, privacy, accountability, plurality, power-sharing, hope) [30] | These eight principles are our acceptance criteria (Section 8.1) |
 | Meta has begun sharing NCII hashes; Google Search uses StopNCII hashes; C2PA Content Credentials are native on Pixel 10; SynthID verification is in Gemini, Search and Chrome [29] | Integrate with, rather than rebuild, hashing and provenance ecosystems |
+| Deepfake bots and channels reappear after takedown, and copies are re-uploaded rather than forwarded [39] | Pair perceptual hashing (robust to resizing and re-encoding) with **image embeddings** (robust to crops and edits), so related copies are found, not just identical ones |
+| Detectors are near chance on real-world media [23] | The classifier is one layer among several, shown with its uncertainty band and reasons; a "cannot assess" result is a normal outcome, never an error |
 
 ### 4.3 What DeepTrace adds
 
@@ -188,8 +204,10 @@ No tool we found combines all of the following for a Bangladeshi survivor:
 7. **Institution-side workbench and anonymised outcome data** that become policy evidence.
 8. **A distribution map, not just a match**: from one public link, DeepTrace builds an evidence-labelled map of where the same content was observed, including on Telegram public channels, the platform where Bangladeshi rings operate [36] and which StopNCII does not cover [19] (Section 6.8).
 9. **Help before publication and after the case seems closed**: a threat-response path with account security (Module B), a private per-case account registry with honest status labels (Module A), and survivor-controlled, off-by-default monitoring (Module C).
+10. **AI-assisted discovery inside an authorised collection**: perceptual hashes plus image embeddings find resized, cropped and edited copies, and a **source graph** shows potential matches, public URLs, handles, timestamps and similarity relationships, with the earliest observed upload labelled as such and never as the creator.
+11. **An AI-guided response assistant grounded in verified procedures**: it retrieves vetted steps (preserve evidence, find the platform's reporting route, choose the reporting category, reach confidential digital-safety or legal support) and opens the emergency window on danger keywords; it never invents legal advice or promises a takedown.
 
-**Positioning in one line:** StopNCII asks "can this image be blocked?", detectors ask "is it fake?" and a helpline asks "how can we help?". DeepTrace asks "what is the next safe step for *you*, and did it work?". We integrate with StopNCII and refer to PCSW; we do not compete with them.
+**Positioning in one line:** StopNCII asks "can this image be blocked?", detectors ask "is it fake?" and a helpline asks "how can we help?". DeepTrace asks "does this look manipulated, where else is it, what is the next safe step for *you*, and did it work?". We integrate with StopNCII and refer to PCSW; we do not compete with them.
 
 ---
 
@@ -208,6 +226,10 @@ No tool we found combines all of the following for a Bangladeshi survivor:
 | O9 | Be financially alive | Share of operating cost covered by institutional licences or contracts | At least 40% by end of year 2 (**ESTIMATE** target) | 2028 | Sustainability |
 | O10 | Do no harm | Serious safety incidents attributable to the app | 0; any incident triggers a post-incident review within 7 days | Ongoing | Safety |
 | O11 | Help before publication | Threat-path scenarios that end with a sealed threat record, a completed account-security checklist and a preventive plan | 100% of scripted threat scenarios | 14 Dec 2026 | Delivery |
+| O13 | AI that indicates, never decides | Every classifier result shown as one of three states with an uncertainty band and its reasons; zero screens or exports that say "fake", "real" or "abusive" | 100% of AI outputs; automated wording test | 14 Dec 2026 | Responsible AI |
+| O14 | Find edited copies, not only identical ones | Share of the planted variants (resized, cropped, re-encoded, retouched) of each fictional source image that "Find copies" returns from the authorised demo collection | All planted variants in the demo set (design target on fictional data; **not an accuracy claim**) | 14 Dec 2026 | Delivery |
+| O15 | Danger is never missed by the assistant | Emergency keyword set (Bangla and English) opens the emergency window in tests | 100% of the keyword test list | 14 Dec 2026 | Safety |
+| O16 | Nothing leaves without review | Exports that passed through the redaction review and an explicit share step | 100% of exports | 14 Dec 2026 | Privacy |
 | O12 | No surveillance by default | Automated tests: monitoring and notifications off for a new case; no cross-case account match; turning monitoring off deletes no evidence | All tests pass | 14 Dec 2026 | Safety, privacy |
 
 All targets in the "design target" rows are **goals we will be accountable for**, not predictions or claims of past results.
@@ -215,6 +237,32 @@ All targets in the "design target" rows are **goals we will be accountable for**
 ---
 
 ## 6. The solution, seen from the survivor's side
+
+### 6.0 The selected DeepTrace workflow (six steps) and how it fits the full service
+
+This is the workflow the jury shortlisted. Each step is built into the prototype and joins the safety, legal and referral layers designed in v2.0.
+
+| Step | What happens | Where it lives in the app | Tag |
+|---|---|---|---|
+| **1. Pseudonymous case** | The survivor opens a case with a case code and PIN, and submits a **suspicious URL** or a **file they already possess**. No legal name, ID, gender identity or precise location is asked for, ever | Safe entry and intake (M1-M2); evidence sealing (M3) for files; link intake (M5) for URLs | [P] |
+| **2. AI manipulation assessment** | A **pretrained image-manipulation classifier** (PyTorch, with OpenCV preprocessing) returns an **uncertainty-aware** result: one of three states (*indicators found* / *no indicators found, which does not mean authentic* / *cannot assess*), a confidence **band**, and the reasons, alongside file signals (metadata, recompression, provenance markers). It never labels content definitively fake or abusive | Manipulation assessment (M4) | [P] on fictional images |
+| **3. Find related copies** | **Perceptual hashing plus image embeddings** compare the item against a **limited, authorised collection** of public or synthetic test material, finding copies even when they are **resized, cropped, re-encoded or edited** | Find copies (M5, FR-5.8) | [P] on a simulated collection |
+| **4. Source graph** | A graph shows potential matches, public URLs, public handles, timestamps and similarity relationships (exact, near and edited), with evidence-labelled edges. The **earliest observed upload is labelled "earliest observed"**, never "original" or "creator" | Distribution map / source graph (M5) | [P] |
+| **5. AI-guided response assistant** | A **retrieval-based** assistant uses the incident category, the evidence so far and a **curated knowledge base of verified reporting procedures** to suggest next steps: preserve evidence, find a platform's reporting mechanism, choose the right reporting category, seek confidential digital-safety or legal support. **Emergency keywords** open the emergency window at once. It shows its source for every answer, **invents no legal advice and guarantees no takedown** | Response assistant (M16), joined to the routing engine R1-R16 (M6) | [P] |
+| **6. Survivor-controlled export** | The survivor selects evidence, **reviews suggested redactions**, previews and exports a structured report (selected URLs, timestamps, file hashes, incident notes and the source graph). The survivor alone decides whether to submit or share it, and with whom | Evidence pack with redaction review (M7); consented hand-over (M8) | [P] |
+
+**The idea list behind it (A-F), all present.**
+
+| | Capability | In DeepTrace |
+|---|---|---|
+| **A** | **Detect with AI** | Step 2: classifier band plus file signals, uncertainty-aware (M4, Section 15) |
+| **B** | **Find where it is spreading** | Steps 3-4: discovery of matching and modified copies across the accessible, authorised public sources in the collection, and a source graph showing where it appeared and how it spread (M5); case-linked Telegram mapping (Section 6.8); opt-in monitoring for re-appearance (Module C) |
+| **C** | **Help report** | Step 6 report and evidence pack (M7), platform-report text per platform (FR-5.7), legal routing (M6), escalation ladder (M9) |
+| **D** | **Prevent distribution** | A prevention screen: StopNCII hashing on the survivor's own device for adults, Take It Down for images taken under 18, and platform-side blocking explained (M17) [19] |
+| **E** | **Connect to support** | Emergency window, helplines, warm hand-over to PCSW, legal aid, counselling and NGOs (M8, Section 10) |
+| **F** | **Protect identities** | Pseudonymous case, no gender question, identity-exposure threats handled as their own incident type, redaction before export, quick exit and shared-phone safety (Sections 7-8) |
+
+**Architecture of the selected concept, as built.** A React case dashboard with evidence review and the source graph; a FastAPI backend; an AI and media-processing layer (pretrained PyTorch manipulation classifier, OpenCV preprocessing, perceptual hashing, image embeddings); a retrieval-based assistant over a curated knowledge base; encrypted local storage with restricted access and a configurable deletion policy; and a structured, redacted export released only with the survivor's approval. Section 14 gives the detail, including how analysis runs **in memory, with consent, and never stores pixels**.
 
 ### 6.1 Design promises (what the survivor can rely on)
 
@@ -225,23 +273,26 @@ All targets in the "design target" rows are **goals we will be accountable for**
 5. **You can say "not yet".** You can seal evidence now and decide about reporting later (Section 6.3).
 6. **We never say "this is your fault", and we never say "this is real".**
 7. **You can delete everything, any time**, with one confirmation.
+8. **AI gives you indicators, not judgements.** A score never decides whether you consented, who made the image, who is responsible or whether it would stand in court. You and the people you choose review every AI output.
+9. **If you are in danger, help is one tap away.** The emergency window shows only the numbers that matter right now.
 
 ### 6.2 The first ten minutes (screen flow) [P]
 
 ```
 S0 Neutral landing (tab title "Notes", no logo flash)
- └─ S1 "You are safe here." Language: বাংলা | English. Quick-exit. "Is someone in danger right now?" → 999
+ └─ S1 "You are safe here." Language: বাংলা | English. Quick-exit. Emergency window: "In danger now? Call 999." → 999 · 109 · PCSW
      └─ S2 Age gentle-check: "Are you under 18?" → YES: Child path (Section 8.4), nothing stored
          └─ S3 "What is happening?" (tap one or more, no typing needed)
               · my photo/video is online · someone made a fake picture of me
               · someone is threatening to share · someone wants money
               · I am helping someone else
               └─ S4 Choose what you want first: remove it · keep proof · talk to someone · report to police · not sure
-                   └─ S5 Seal evidence (on this phone): pick screenshot/file → blurred on device → fingerprint (SHA-256 + pHash)
+                   └─ S5 Seal evidence: a file you already have (blurred on device → SHA-256 + pHash) or a suspicious URL
                         + add link, account, time seen, caption (optional)
-                        └─ S6 Optional signal check ("Signals, not a verdict")
-                             └─ S7 Your plan: 3-5 steps, ordered, with who/what/when, each with "do it for me" or "I'll do it"
-                                  └─ S8 Evidence pack (PDF) and, if you choose, a warm hand-over to a partner
+                        └─ S6 AI assessment, with consent ("An indicator, not a verdict": three states + band + reasons)
+                             └─ S6b Find copies → source graph (exact / near / edited copies; earliest observed)
+                                  └─ S7 Your plan + response assistant: 3-5 steps, ordered, each with "do it for me" or "I'll do it"
+                                       └─ S8 Select evidence → review suggested redactions → preview → export pack and, if you choose, a warm hand-over
                                        └─ S9 Check-in schedule (24h, 72h, 7d, 14d), through the channel you picked, or none
 ```
 
@@ -279,6 +330,13 @@ The record also protects against the "it was never there" defence: if the post i
 | U14 | **Private account evidence registry** (Module A) with four honest status labels and no cross-case database | Survivors lose track of accounts and links; a public blacklist would invite false accusation | [P] |
 | U15 | **Survivor-controlled monitoring** (Module C): off by default, duration chosen by the survivor, every match reviewed by the survivor | Image abuse often resurfaces; the survivor should not have to start from zero | [S] simulated feed; [R] real sources |
 | U16 | **Evidence-labelled distribution map for public messaging communities** (Telegram first): link intake, forward-chain and copy edges, first-seen time, platform-ready reports | Hash matching recognises known content on partner platforms; nobody reconstructs the spread for the survivor, and Telegram is outside StopNCII [19][36][38] | [P] on fictional data; [R] real lookups |
+| U17 | **AI manipulation assessment** (pretrained PyTorch classifier with OpenCV preprocessing, fused with file signals), uncertainty-aware: three states, a band, reasons, never "fake" | Families and officials ask "is it real?" [18]; detectors are unreliable, so the output must carry its uncertainty [23] | [P] on fictional images |
+| U18 | **Find copies across an authorised collection** (perceptual hash plus image embeddings) that catches resized, cropped and edited copies | Exact hashes miss edited copies; copies are re-uploaded after takedown [39] | [P] simulated collection; [R] partner or platform sources |
+| U19 | **Source graph** with public URLs, handles, timestamps and similarity relationships, "earliest observed" never "origin" | The survivor sees how it spread, and the report carries the map | [P] |
+| U20 | **AI-guided response assistant** (retrieval over a curated, verified knowledge base), with **emergency keyword triggers** | Survivors do not know the reporting route or category [1]; generated legal advice would be unsafe | [P] |
+| U21 | **Emergency window**: one screen with only the police and the right helplines, in about six words | Mentor feedback: in an immediate threat, a survivor needs the number, not a menu | [P] |
+| U22 | **Redaction review before export**: the app suggests redactions (phone numbers, addresses, names in free-text notes, the survivor's own profile links, image previews) and the survivor approves each | Selective sharing with preview and redaction is a safeguard the selected concept promised | [P] |
+| U23 | **Prevention screen (StopNCII / Take It Down)** | Platform-side blocking before upload, without the image leaving the phone [19] | [P] guidance and links |
 
 **Positioning line.** *DeepTrace: from early threat response and evidence preservation to survivor-controlled reporting and follow-up.*
 
@@ -288,7 +346,7 @@ Many survivors come to us *before* anything is published: an ex-partner threaten
 
 | Step | What the survivor sees | Tag |
 |---|---|---|
-| B1 Threat intake | Tap-only: "someone threatens to share", "someone wants money", "someone wants more pictures", "I already paid or sent" | [P] |
+| B1 Threat intake | Tap-only: "someone threatens to share", "someone wants money", "someone wants more pictures", "someone threatens to reveal my gender identity or sexuality", "I already paid or sent" | [P] |
 | B2 Safety check | Immediate danger first (999, 109); if the person threatening lives with the survivor, the plan avoids any step that alerts them | [P] |
 | B3 Seal the threat | Screenshot of the threatening messages, the account link, time and platform: hashed on the device into the same chain-of-custody log as image evidence (Module M3). Threat screenshots are text, not intimate images, but the same on-device blur check runs on them in case an image is attached | [P] |
 | B4 Account-security checklist | Step-by-step for Facebook, Messenger, WhatsApp, Instagram, Gmail, Telegram and imo: change password, turn on two-factor authentication, sign out unknown sessions, check recovery email and phone, check who can see the friend list | [P] (content to be checked against each platform's current settings before 14 Dec) |
@@ -358,7 +416,7 @@ In the prototype, opt-in monitoring is **simulated**: a fictional feed of public
 
 1. **Link intake.** The survivor, or a caseworker they authorise in writing (CSA s.40 [3]), submits a **public** post link (for example a `t.me/<channel>/<post>` link). Private groups are never a requirement and never a target.
 2. **Capture without storing pixels.** The server records the link, channel name, post number, post time, view count and the **"forwarded from" attribution** that Telegram shows on public forwarded posts. If media must be read to compute a pHash, it is fingerprinted in memory and discarded immediately; no pixels are written anywhere (PCA s.4 [4]). Anything that may involve a child stops automatically and goes to the child path (R2): DeepTrace never processes suspected child sexual abuse material.
-3. **Find related copies, case-anchored only.** DeepTrace looks for matches **only for this case's sealed fingerprints**, and only in (a) links the survivor or caseworker adds, (b) the channels named in forward attributions already captured, and (c) in a later phase, sources available under an agreement or legal authority (Section 6.7). It builds **no general index** of Telegram content.
+3. **Find related copies, within limits.** DeepTrace looks for matches **only for this case's fingerprints and embeddings**, and only in (a) links the survivor or caseworker adds, (b) the channels named in forward attributions already captured, (c) the **limited, authorised collection** used by "Find copies" (Section 6.0, step 3), which in the prototype is a fictional set of simulated public posts, and (d) in a later phase, sources available under an agreement or legal authority (Section 6.7). It builds **no general index** of Telegram content and does no internet-wide search.
 4. **Distribution map.** Nodes are posts and channels; every edge carries an evidence label:
    - **Observed forward**: the platform itself shows "forwarded from" (strongest).
    - **Matching copy**: the same fingerprint (SHA-256) or a near match (pHash within the calibrated threshold), shown as "likely the same image", never as proof.
@@ -373,9 +431,10 @@ In the prototype, opt-in monitoring is **simulated**: a fictional feed of public
 1. **Incident**: a threat or blackmail, sextortion, creation of a manipulated intimate image, or sharing of an intimate image.
 2. **Safety check and intake** (M2): the type of incident decides the pathway.
 3. **Threat response** (Module B): seal threats, secure accounts, preventive plan, legal and support routes.
-4. **Image-abuse response** (M3-M5): seal evidence, optional manipulation signals, group re-posts, and build the **distribution map** from public links, including Telegram (Section 6.8).
+4. **Image-abuse response** (M3-M5): seal a file or submit a URL, run the **AI manipulation assessment** (with consent), **find copies** with hashing and embeddings in the authorised collection, and build the **source graph** from matches and public links, including Telegram (Section 6.8).
+4a. **Response assistant** (M16): grounded next steps from the verified knowledge base; the emergency window on danger keywords; prevention through StopNCII or Take It Down (M17).
 5. **Account evidence registry** (Module A): accounts and links in the private case, with status labels.
-6. **Legal and platform guidance** (M6-M7): evidence pack, platform-report text, referral.
+6. **Legal and platform guidance** (M6-M7): select evidence, **review suggested redactions**, export the evidence pack with the source graph, platform-report text, referral.
 7. **Survivor-controlled reporting and escalation tracking** (M8-M9), with **optional monitoring** (Module C) afterwards.
 
 ### 6.10 How a survivor actually uses DeepTrace, and what they gain
@@ -386,7 +445,7 @@ In the prototype, opt-in monitoring is **simulated**: a fictional feed of public
 
 | Survivor | What they do in DeepTrace (about 10 minutes) | What they leave with | What is different from today |
 |---|---|---|---|
-| **Mitu, 21**, a fake sexual image on a Facebook page, shared by classmates | Taps "someone made a fake picture of me" → seals the page link and screenshots (blurred on her phone) → the map shows the two group posts that copied it → chooses "remove it" and "tell my family" | Sealed proof with a time record; a family card that says "real or fake, it is an offence and not your fault"; prepared Facebook reports; a PCSW pack; a check-in after 24 hours | Today she would screenshot randomly, argue with her family about whether it is real, and not know whom to call. Now proof is preserved before the page is deleted, and the family conversation starts from the law, not from blame |
+| **Mitu, 21**, a fake sexual image on a Facebook page, shared by classmates | Taps "someone made a fake picture of me" → seals the page link and screenshots (blurred on her phone) → the AI assessment says "indicators of editing found, moderate band: an indicator, not a verdict" → **Find copies** surfaces two cropped copies in group posts → the source graph marks the page as earliest observed → chooses "remove it" and "tell my family" | Sealed proof with a time record; a family card that says "real or fake, it is an offence and not your fault"; prepared Facebook reports; a PCSW pack; a check-in after 24 hours | Today she would screenshot randomly, argue with her family about whether it is real, and not know whom to call. Now proof is preserved before the page is deleted, and the family conversation starts from the law, not from blame |
 | **Rakib, 17**, a stranger demands bKash money after tricking him into sending a photo | Answers "under 18" → the child path: nothing stored → "do not pay, do not send more, keep the chat" → Take It Down for the photo → 1098, PCSW, and Bangladesh Bank 16236 if money has moved | A clear script for the next hour, the right helplines, and reassurance that boys are targeted too | Today he might pay and keep paying, alone. Now he has a safe next step within minutes and nothing about him is stored |
 | **Shathi, 29**, a former partner threatens to leak real photos; she uses her husband's phone | Neutral "Notes" screen → threat path → seals the threats → account-security checklist (new password, two-factor authentication, sign out unknown sessions) → StopNCII hash on her own phone so partner platforms can block the photos before they are posted → quick exit | Her accounts locked down, proof of the threats, the photos pre-emptively blocked on partner platforms, and a plan that does not alert her household | Today she would wait in fear until the photos appear. Now she acts **before** publication, and the CSA s.25 threat offence is documented [3] |
 | **Joya, 26**, a hijra rights activist whose edited photos are posted on Telegram with her address | Pastes the public Telegram link → the distribution map shows four channels that forwarded or copied it → the registry lists them as "Observed" → Telegram reports and a lawyer-ready summary → s.40 route if the thana refuses | A map of where the posts are, prepared reports for every channel, a safety plan for the exposed address, and a legal route that does not depend on one officer | Today she would report one message at a time, with no record, and might avoid the police entirely. Now she has a complete, organised case that a lawyer or NGO can act on |
@@ -427,6 +486,7 @@ DeepTrace is for **any** survivor. This is a legal and an ethical choice: CSA s.
 | **Geography** | Rural survivors have weaker bandwidth and fewer services | Low-bandwidth PWA (Section 12, NFR-4); 109 and union-level referral; helper mode | [P] bandwidth; [R] helper |
 | **Language** | Bangla is mother tongue; dialect and register vary | Standard Bangla with plain vocabulary; English toggle; a glossary of legal terms in everyday words | [P] |
 | **Survivors whose abuse is of real, not faked, images** | "It is a deepfake" defences exclude them; "it is real" stigmatises them | Same flows, same protections. The law treats stored, created or AI-edited content alike under CSA s.25 [3] | [P] |
+| **Gender identity exposure** (gender-diverse and third-gender people, including hijra) | A threat to reveal someone's gender identity or sexuality can be used alongside, or instead of, sexual imagery; asking for gender in an intake would itself create risk [35] | Gender is never asked or inferred, and AI never infers gender; "threatens to reveal my gender identity or sexuality" is its own incident type in the threat path; redaction review removes identity details from any export; the "support first, no police" path is always available | [P] |
 | **Survivors who may themselves be exposed to legal risk** (for example, LGBTQ+ people) | Reporting could expose them to harm; some provisions of the Penal Code may be applied against them (**to verify with our partner lawyer**, Appendix A) | Every referral step is a choice; the "support first, no police" path is always available; the sealing feature works without any report | [P] |
 
 ### 7.2 Participation, not just inclusion
@@ -452,7 +512,7 @@ We adopt the eight principles of Chayn and the UNFPA 2023 guidance [30] as a che
 | Safety | Quick exit; neutral landing; no notifications; no real-name account | Tester can leave from any screen in under 2 seconds |
 | Agency | Every step optional; plain consent screens; delete-all | No pre-ticked consent boxes |
 | Equity | Free for survivors; low-end phone; Bangla first | Runs on an entry-level Android browser |
-| Privacy | Hash-first; on-device blur; minimal sensitive data | Server contains zero image bytes |
+| Privacy | Hash-first; on-device blur; minimal sensitive data; AI analysis in memory only, with consent; redaction review before export | Zero image bytes stored on any server; every export passed the redaction review |
 | Accountability | Outcome log; incident review; public annual transparency note | Every referral has a status |
 | Plurality | Any gender, age, religion, family background | Scenario set includes male, minor, gender-diverse and shared-phone cases |
 | Power-sharing | Survivor advisory group with veto | Advisory sign-off recorded |
@@ -505,6 +565,14 @@ A child is a person under 18.
 - **Takedown help**: step-by-step Bangla guides for reporting on the main platforms; StopNCII hashing for adults who have the original image; Take It Down for images taken when under 18 [19].
 - **Account safety checklist**: change passwords, enable two-step login, review linked devices, limit "tag" and "share" settings (content to be reviewed).
 - **Proof preservation**: capture profile pages and URLs before reporting, so a takedown does not remove the only copy of the evidence (the survivor's sealed record stays).
+
+### 8.7 Emergency window and emergency keywords [P]
+
+Mentor feedback was direct: when a survivor faces an **immediate threat or needs help now**, the app should show **only the police and the relevant helplines, in about five or six words**, not a menu.
+
+- **The emergency window.** One screen, reachable from every screen with one tap and opened automatically by the triggers below: **"এখন বিপদে? ৯৯৯ নম্বরে ফোন করুন।" / "In danger now? Call 999."**, then three large call buttons: **999** (police, fire, ambulance), **109** (women and children), **PCSW 01320000888**, plus **1098** when the child path is active [12]. No questions, no text input, nothing stored, and Quick exit stays visible.
+- **Emergency keywords in the assistant.** The response assistant checks every message, on the device, against a reviewed list of danger words and phrases in Bangla and English (for example, threats to come to the survivor's home, threats of physical harm, or words about self-harm). On a match it **opens the emergency window before answering anything else**, and then offers the usual next steps. The list is versioned, reviewed by the gender and SRHR lead and our psychosocial reviewer, and tested (Objective O15). A keyword match is a prompt to offer help, never a diagnosis.
+- **Fail-safe.** If the assistant cannot answer, or a rule cannot run, it shows the helplines (the same fail-closed principle as Section 12, NFR-10).
 
 ---
 
@@ -705,12 +773,15 @@ Tags: **[P]** prototype on 14 Dec, **[S]** simulated, **[R]** roadmap. Priority:
 | FR-1.4 | No real-name account: case code plus PIN; optional contact method, may be none | M | P |
 | FR-1.5 | Auto-lock after 2 minutes idle; "delete all" with confirmation | M | P |
 | FR-1.6 | Disguised install (neutral name and icon option) | S | R |
+| FR-1.7 | **Emergency window** reachable in one tap from every screen: about six words plus 999, 109 and PCSW (1098 on the child path); no input, nothing stored (Section 8.7) | M | P |
 | **M2 Intake and triage** | | | |
 | FR-2.1 | Danger-first screen (999, 109) | M | P |
 | FR-2.2 | Under-18 gentle check; child path stores nothing | M | P |
 | FR-2.3 | Tap-only situation selection; free text optional with "no names or addresses" prompt | M | P |
 | FR-2.4 | "What do you want first?" selection | M | P |
 | FR-2.5 | Helper-mode intake | S | R |
+| FR-2.6 | Start a case from a **file the survivor already has or a suspicious URL**; never ask for legal name, ID, gender identity or precise location | M | P |
+| FR-2.7 | Incident type "threat to reveal my gender identity or sexuality" in the threat path | M | P |
 | **M3 Evidence sealing** | | | |
 | FR-3.1 | Pick screenshot or file; compute SHA-256 and pHash on the device; **no pixel upload** | M | P |
 | FR-3.2 | On-device nudity classification (NSFWJS-class, self-hosted model); explicit or unsure content is blurred; fail-closed | M | P |
@@ -719,34 +790,40 @@ Tags: **[P]** prototype on 14 Dec, **[S]** simulated, **[R]** roadmap. Priority:
 | FR-3.5 | Optional hash-only receipt from server with server time | S | P |
 | FR-3.6 | Append-only chain-of-custody log (each action hashed into the next entry) | M | P |
 | FR-3.7 | Export or import of sealed record (data portability) | S | R |
-| **M4 Manipulation signals** | | | |
+| **M4 AI manipulation assessment** | | | |
 | FR-4.1 | Three-state output: "indicators found / no indicators found (does not mean real) / cannot assess" | M | P |
-| FR-4.2 | Show the reasons: metadata present or stripped, recompression traces, provenance marker found or not; confidence displayed as a band, never a percentage | M | P |
+| FR-4.2 | Show the reasons: classifier band, metadata present or stripped, recompression traces, provenance marker found or not; confidence displayed as a band, never a percentage | M | P |
+| FR-4.7 | **Pretrained image-manipulation classifier** (PyTorch) with OpenCV preprocessing; runs only after explicit consent, in memory, on the survivor's own device or a local or partner-hosted analysis service; no pixels stored; result fused with FR-4.2 signals | M | P (fictional images) |
+| FR-4.8 | Uncertainty handling: low-confidence or out-of-distribution input returns "cannot assess"; the classifier never outputs "fake", "real" or "abusive" | M | P |
 | FR-4.3 | Mandatory disclaimer linking to Section 15 | M | P |
 | FR-4.4 | The survivor chooses whether the signal appears in any pack | M | P |
 | FR-4.5 | C2PA Content Credentials read; SynthID note where available | S | R |
 | FR-4.6 | Expert-review request | S | S |
-| **M5 Re-post mapping** | | | |
+| **M5 Discovery, re-post mapping and source graph** | | | |
 | FR-5.1 | Group the survivor's own sealed items by pHash Hamming distance into "likely same image" clusters (threshold calibrated on the fictional set) | M | P |
 | FR-5.2 | Timeline of first seen, last seen and platform | M | P |
-| FR-5.3 | **No web crawling and no face search** (a stated non-feature; monitoring in Module C uses only authorised sources) | M | P |
-| FR-5.4 | Embedding-based similarity (DINOv2 + FAISS), only on-device or in partner-hosted infrastructure with explicit consent | C | R |
+| FR-5.3 | **No internet-wide crawling and no face search** (a stated non-feature; discovery uses only the authorised collection and links the survivor adds; monitoring in Module C uses only authorised sources) | M | P |
+| FR-5.4 | **Image-embedding similarity** (a pretrained vision backbone, cosine similarity) alongside pHash, computed in memory with consent; only embeddings (vectors, not images) are kept, inside the case; FAISS-style indexing at pilot scale | M | P (collection); R (scale) |
 | FR-5.5 | Public-link intake (Telegram first): record link, channel, post number, time, views and "forwarded from" attribution; no pixels stored | M | P (fictional data) |
 | FR-5.6 | Distribution map with labelled edges (Observed forward / Matching copy / Survivor-reported link) and first-seen ordering | M | P |
 | FR-5.7 | Platform-specific report preparation (Telegram message, channel, bot; Facebook; others) linked to registry status | M | P (templates) |
-| FR-5.8 | Case-anchored lookup of related public posts in authorised sources; no general index | C | R |
+| FR-5.8 | **Find copies**: search the limited, authorised collection (prototype: fictional simulated public posts, including resized, cropped, re-encoded and edited variants) by pHash and embeddings; return potential matches with similarity band and match type (exact / near / edited); no general index of the open web | M | P (simulated collection); R (partner sources) |
+| FR-5.10 | **Source graph**: potential matches, public URLs, handles, timestamps and similarity relationships; "earliest observed" label, never "original" or "creator"; the survivor confirms which matches join the case | M | P |
 | FR-5.9 | Child-content stop: any sign of a minor halts processing and routes to R2 | M | P |
 | **M6 Legal information and routing** | | | |
 | FR-6.1 | Plain-Bangla legal cards from the rule table (Section 9) with citation and "last verified" date | M | P |
 | FR-6.2 | Routing engine implementing R1-R16, with a "why you are seeing this" link | M | P |
 | FR-6.3 | Mediation guard (R10) enforced in code and by a test | M | P |
 | FR-6.4 | Family card (U6) in Bangla, printable | M | P |
-| FR-6.5 | Retrieval-only "ask about the law" that shows vetted passages and never generates advice | C | R |
+| FR-6.5 | Retrieval-only "ask about the law" that shows vetted passages and never generates advice | M | P (inside the M16 assistant) |
 | **M7 Evidence pack** | | | |
 | FR-7.1 | PDF: case code, hashes, times, context, chain-of-custody log, optional signals, legal summary, recipient name, watermark | M | P |
 | FR-7.2 | Blank s.65B(4) certificate page for a responsible official | M | P |
 | FR-7.3 | Pack contains **no intimate pixels**; optional redacted preview only if survivor opts in and classifier says non-explicit | M | P |
 | FR-7.4 | Pack variants: PCSW/police, lawyer, platform report, committee | S | P (two of four) |
+| FR-7.5 | **Redaction review**: before export the app suggests redactions (phone numbers, email addresses, street addresses and names in free text; the survivor's own profile links; any image preview) and the survivor approves or rejects each; preview of the final report | M | P |
+| FR-7.6 | Structured report contents: selected URLs, timestamps, file hashes, incident notes, the source graph, AI indicators only if the survivor includes them | M | P |
+| FR-7.7 | Explicit share step: nothing is submitted or shared automatically; the survivor chooses recipient and channel | M | P |
 | **M8 Referral and hand-over** | | | |
 | FR-8.1 | Directory of services with owner, last-verified date, hours | M | P |
 | FR-8.2 | Consent screen listing who receives what | M | P |
@@ -788,6 +865,14 @@ Tags: **[P]** prototype on 14 Dec, **[S]** simulated, **[R]** roadmap. Priority:
 | FR-15.4 | Potential-match review screen; match added only on survivor approval | M | S (simulated feed) |
 | FR-15.5 | Content-free notifications, off by default, nothing on the lock screen | M | S |
 | FR-15.6 | Partner hash-matching and case-anchored public-channel sources, after counsel review and within platform terms [42] | C | R |
+| **M16 AI-guided response assistant** | | | |
+| FR-16.1 | Retrieval over a **curated knowledge base** of verified procedures (platform reporting routes and categories, evidence preservation, legal cards, support services), each entry with source and "last verified" date | M | P |
+| FR-16.2 | Uses incident category and case evidence (types, platforms) to rank suggestions; shows the source of every answer | M | P |
+| FR-16.3 | **Emergency keyword triggers** (Bangla and English) open the emergency window before any answer | M | P |
+| FR-16.4 | Never generates legal advice, never promises a takedown, never contacts anyone; unmatched questions get "I don't have a verified answer" plus helplines | M | P |
+| FR-16.5 | Questions stay on the device; nothing is logged on the server | M | P |
+| **M17 Prevention** | | | |
+| FR-17.1 | Prevention screen: StopNCII (adults, hashing on the survivor's own device) and Take It Down (images taken under 18), with what each does and does not do; external links only | M | P |
 
 ### 11.3 User stories (selected)
 
@@ -803,6 +888,12 @@ Tags: **[P]** prototype on 14 Dec, **[S]** simulated, **[R]** roadmap. Priority:
 | US-8 | As a committee member, I want to see only what the survivor chose to share. | Dashboard shows no case content beyond the hand-over |
 | US-9 | As a survivor who is a minor, I want to reach 1098 or 109 without leaving a record. | Child path stores nothing |
 | US-10 | As a funder, I want evidence that referrals worked. | Anonymised outcome report with group size at least 10 |
+| US-11 | As a student targeted by a sexual deepfake, I want to know whether it shows signs of manipulation without being told a verdict. | Assessment shows a state, a band and reasons; no "fake" or "real" anywhere |
+| US-12 | As a survivor, I want to find cropped and edited copies, not only exact ones. | Find copies returns the planted edited variants from the demo collection with their match type |
+| US-13 | As a survivor, I want to see how it spread without being told who made it. | Source graph labels the earliest post "earliest observed" |
+| US-14 | As a survivor in danger right now, I want just the numbers. | Typing a danger phrase opens the emergency window with 999, 109 and PCSW |
+| US-15 | As a survivor, I want to remove my phone number and address from my notes before sharing. | Redaction review suggests both; the exported report omits them |
+| US-16 | As a gender-diverse person threatened with exposure, I want help that never asks my gender. | No gender field anywhere; the identity-exposure incident type gives a plan |
 
 ---
 
@@ -810,7 +901,7 @@ Tags: **[P]** prototype on 14 Dec, **[S]** simulated, **[R]** roadmap. Priority:
 
 | ID | Category | Requirement | How verified |
 |---|---|---|---|
-| NFR-1 | Privacy | No image bytes leave the device; server stores hashes, metadata and consented contact only | Automated test; code review |
+| NFR-1 | Privacy | No image bytes are **stored** outside the device; AI analysis processes pixels only in memory, after consent, on the device or a local or partner-hosted analysis service, and discards them; the server stores hashes, embeddings, metadata and consented contact only | Automated zero-image-bytes test on storage; code review |
 | NFR-2 | Security | TLS 1.2+; encryption at rest; PIN-derived local key (PBKDF2 or Argon2 via Web Crypto or WASM); secrets outside the repo; dependency scanning | Checklist; independent audit before pilot [R] |
 | NFR-3 | Legal | PDPO consent, minimisation, children rules; DPIA; breach plan [8] | Counsel review [R] |
 | NFR-4 | Performance | Core journey usable on a low-end Android phone and a 3G-class connection; large model files loaded lazily and cached by the service worker | Lighthouse with throttling (targets set after first measurement) |
@@ -823,6 +914,8 @@ Tags: **[P]** prototype on 14 Dec, **[S]** simulated, **[R]** roadmap. Priority:
 | NFR-11 | Maintainability | Open-source licence; documented runbook; infrastructure-as-code; data export; a hand-over kit so an NGO or university can host it | Review in the exit plan (Section 18.5) |
 | NFR-12 | Observability without surveillance | Metrics are aggregate and content-free; no third-party trackers | Review |
 | NFR-13 | Ethics | Survivor advisory group sign-off before any pilot | Recorded sign-off |
+| NFR-14 | AI wording | No AI output, screen or export says "fake", "real", "abusive" or names a creator | Automated wording test |
+| NFR-15 | Model governance | Models are pretrained and openly licensed; model card, version and licence recorded; **no training on survivor material** without separate explicit consent | Review; Appendix A |
 
 ---
 
@@ -835,6 +928,7 @@ Tags: **[P]** prototype on 14 Dec, **[S]** simulated, **[R]** roadmap. Priority:
 | PCSW and police | Better prepared cases | High | Pack format with their input; request a liaison |
 | NLASO and legal partners | Correct routing | High | Rule table review |
 | NGOs and psychosocial providers | Case-management, referral | High | Case-hand-over licence |
+| Digital-safety advocates and legal-support providers | A structured, redacted, survivor-approved report they can act on | Medium | Report format review; knowledge-base verification |
 | Universities, UGC, committees | Compliance with the 2009 guideline; UGC-UN Women MoU | High (buyer) | Pilot proposal [10] |
 | RMG factories, brands, Phulki / Amader Kotha | ILO C190, Labour law duties | High (buyer) | Pilot proposal [11][25] |
 | Platforms | Reports with complete information | Medium | Standard reporting; escalation evidence |
@@ -869,7 +963,7 @@ DeepTrace works only if every party in the chain gets something it needs. This t
 
 ## 14. System architecture
 
-### 14.1 Principle: local-first, hash-first, server-light
+### 14.1 Principle: local-first, hash-first, AI in memory, server-light
 
 ```
  SURVIVOR'S PHONE (browser PWA: React + TypeScript + Tailwind, service worker)
@@ -878,17 +972,30 @@ DeepTrace works only if every party in the chain gets something it needs. This t
  │ Capture ─► on-device nudity check (NSFWJS-class, self-hosted) ─► blur      │
  │        ─► SHA-256 (Web Crypto) + pHash (JS)  ─► ENCRYPTED IndexedDB       │
  │ Signals module (metadata, recompression, provenance) ─► 3-state output   │
- │ Re-post clustering (pHash distance) · Pack builder (client preview)       │
- │ ORIGINAL IMAGES NEVER LEAVE THIS BOX                                       │
- └───────────────▲───────────────────────────────┬──────────────────────────┘
-        hash-only│receipt                         │ consented hand-over: JSON metadata
-                 │                                ▼ (no pixels)
+ │ Re-post clustering (pHash distance) · Pack builder with REDACTION REVIEW  │
+ │ Response assistant (retrieval over verified KB) · EMERGENCY WINDOW        │
+ │ Case dashboard · source graph (React)                                     │
+ │ ORIGINAL IMAGES ARE NEVER STORED OUTSIDE THIS BOX                          │
+ └──────┬────────────────▲───────────────────────────────┬──────────────────┘
+        │ consented      │hash-only receipt              │ consented hand-over: JSON metadata
+        │ analysis       │                               ▼ (no pixels)
+        ▼ (in memory)
+ ┌──────────────────────────────────────────────────────────────────────────┐
+ │ AI ANALYSIS SERVICE (FastAPI worker: on the survivor's device/laptop in    │
+ │ the prototype; partner-hosted under agreement in a pilot)                  │
+ │ OpenCV preprocessing ─► pretrained PyTorch manipulation classifier         │
+ │                     ─► image embedding + pHash                            │
+ │ Returns: state, band, reasons, embedding vector. Pixels discarded at once. │
+ │ Find copies: pHash + embedding search over the AUTHORISED COLLECTION       │
+ │ (prototype: fictional simulated public posts; no internet-wide search)     │
+ └──────────────────────────────────────────────────────────────────────────┘
  ┌───────────────┴────────────────────────────────────────────────────────────┐
  │ API (FastAPI, Python) — hosted in Bangladesh or equivalent jurisdiction     │
  │ · Receipt service (hash + server time)    · Rules service (R1-R16 table)    │
  │ · Pack service (ReportLab, Bangla font; metadata only)                      │
  │ · Hand-over service (expiring links)      · Outcome & check-in service      │
  │ · Directory service (verified numbers)    · Audit log (no case content)     │
+ │ · Collection & source-graph service (public URLs, handles, times, hashes)  │
  │ PostgreSQL: metadata, encrypted fields; NO image store                      │
  └───────────────┬────────────────────────────────────────────────────────────┘
                  ▼
@@ -896,7 +1003,13 @@ DeepTrace works only if every party in the chain gets something it needs. This t
  EXTERNAL (links only, no integration needed): StopNCII, Take It Down, platform report forms
 ```
 
-> **Architecture decision AD-1: no server-side AI on intimate images.** The prototype does **not** depend on DINOv2, OpenCLIP, FAISS or a PyTorch manipulation classifier. Generating embeddings on a server would mean uploading intimate pixels, which contradicts our privacy promise and PCA s.4 [4]. Re-post grouping uses pHash on the device; manipulation detection is a secondary three-state signal (Section 15). Embedding similarity stays on the roadmap and is allowed only on-device or inside partner-hosted infrastructure with explicit consent. Monitoring (Module C) stores only hashes and URLs; a roadmap source that would require fetching content is allowed only after counsel review (Appendix A, item 27), with content hashed in memory and never stored.
+> **Architecture decision AD-1 (revised in v3.0): AI runs in memory, with consent, and never stores pixels.** v2.0 kept all AI off the server because generating embeddings on a shared server would mean uploading intimate pixels, against our privacy promise and PCA s.4 [4]. The selected concept needs a real classifier and image embeddings, so v3.0 keeps the *principle* and changes *where* the AI runs:
+> 1. **Consent first.** Analysis starts only when the survivor taps "Analyse this image", on a screen that says what happens to it.
+> 2. **On the survivor's side.** In the prototype, the PyTorch/OpenCV analysis service runs on the same machine as the browser (localhost), so pixels never cross a network. In a pilot it runs either on the device (an exported, smaller model) or on **partner-hosted** infrastructure under a written agreement and counsel review; never on a shared public server.
+> 3. **In memory only.** The image is decoded, analysed and discarded within the request; it is never written to disk, a database, a log or a cache. Only the result (state, band, reasons), the hashes and the **embedding vector** (a list of numbers from which the image cannot be viewed) are kept, and only inside the survivor's case.
+> 4. **Tested.** The zero-image-bytes test asserts that no image bytes are stored anywhere on the server, before and after an analysis.
+> 5. **Limited discovery.** "Find copies" searches only the **authorised collection** (fictional simulated public posts in the prototype; partner or platform sources under agreement later). There is no internet-wide search and no face search.
+> Monitoring (Module C) still stores only hashes and URLs; a roadmap source that would require fetching content is allowed only after counsel review (Appendix A, item 27), with content hashed in memory and never stored.
 
 ### 14.2 Technology choices and justification
 
@@ -905,8 +1018,10 @@ DeepTrace works only if every party in the chain gets something it needs. This t
 | Client | React, TypeScript, Tailwind PWA | No app-store dependency; low-end devices; the team knows it | None |
 | Hashing | Web Crypto SHA-256 and a JS pHash (DCT-based) | Works offline; no server needed | pHash on the client |
 | Nudity check | NSFWJS/TensorFlow.js, self-hosted model files; reported accuracy of about 90% is self-reported and needs local validation [26] | Blur before anything else; fail-closed | New |
-| Signals | In-browser metadata, recompression and provenance checks; an optional small classifier behind the same interface in the roadmap | Detection is secondary [23] | PyTorch classifier moved from core to optional |
-| Similarity | pHash clustering [P]; DINOv2 + FAISS [R] | DINOv2 on a server requires uploading pixels, which conflicts with PCA s.4 [4] | DINOv2 and FAISS deferred; on-device or partner-hosted only |
+| Manipulation assessment | **Pretrained PyTorch image-manipulation classifier** with **OpenCV** preprocessing (decode, resize, normalise, and crop to the face region where the model needs it; locating a face is not recognising it, and no face is ever identified or searched), fused with in-browser metadata, recompression and provenance checks | A real model gives the survivor an indicator; fusing it with file signals and showing a band keeps it honest [23] | Restored from the original concept, under AD-1 (consent, in memory, no storage); model choice by open licence and documented model card (Appendix A) |
+| Similarity | **pHash + image embeddings** (pretrained vision backbone, cosine similarity) over the authorised collection [P]; FAISS-style index at pilot scale [R] | pHash survives resizing and re-encoding; embeddings survive crops and edits | Restored from the original concept, under AD-1 |
+| Response assistant | Retrieval over a curated, versioned knowledge base (keyword and semantic ranking), emergency keyword triggers; **no generative model** produces advice | Grounded answers with sources; nothing invented | New in v3.0 |
+| Source graph | React graph view (@xyflow/react) of matches, URLs, handles, timestamps and similarity edges | Shows spread at a glance; exports into the report | Extends the v2.0 distribution map |
 | Backend | FastAPI | Fast to build and test | None |
 | PDF | ReportLab | Reliable PDF with Bangla fonts | Metadata-only input |
 | Database | PostgreSQL | Mature; row-level encryption options | No image store |
@@ -923,6 +1038,10 @@ DeepTrace works only if every party in the chain gets something it needs. This t
 | Case code | Yes | Yes | Pseudonymous |
 | Contact method | Optional | Optional, encrypted | May be none |
 | Signal results | Yes | If handed over | Only if survivor includes |
+| Pixels sent for AI analysis | Yes (the survivor's own file) | **Processed in memory, never stored** | Consent per analysis; AD-1 |
+| Image embeddings | Yes, in the case | Only inside the case while analysis or discovery runs | Vectors, not images; deleted with the case |
+| Authorised collection | No | Fictional simulated public posts (prototype): URLs, handles, times, hashes, embeddings | No survivor data; no real people |
+| Assistant questions | Yes, transient | **Never** | Keyword check runs on the device |
 | Child data | Not stored | Not stored | Child path |
 | Outcome events | Yes | Aggregated and anonymised | Group size at least 10 |
 | Threat screenshots | Yes, encrypted | Hashes only, if sealed or handed over | Same pipeline as image evidence |
@@ -940,6 +1059,9 @@ DeepTrace works only if every party in the chain gets something it needs. This t
 | Fake or false cases | Packs are survivor-controlled; no public naming; PCA s.13 [4] |
 | Model failure (classifier miss) | Fail-closed; no upload feature for images |
 | Abuse of the signal | No "real" verdict; no authenticity certificate |
+| Analysis service retains pixels | In-memory processing; no disk, log or cache writes; zero-image-bytes test after analysis; local or partner-hosted only (AD-1) |
+| Discovery used to find or track people | No face search; collection limited and authorised; matches are images to images, never people; no account operator identification |
+| Assistant gives wrong or invented advice | Retrieval-only from verified entries with source and date; "no verified answer" fallback with helplines |
 | Registry used to harass or defame someone | Private to one case; status labels; no public list; no cross-case matching; PCA s.13 [4] |
 | Monitoring turned into surveillance | Off by default; set duration; hashes and URLs only; no face search; no private sources |
 | Notification exposes the survivor | Off by default; content-free text; nothing on the lock screen |
@@ -953,24 +1075,30 @@ DeepTrace works only if every party in the chain gets something it needs. This t
 | Use | Role | Risk | Control |
 |---|---|---|---|
 | Nudity classification (on device) | Protects the survivor's eyes and the pack | Misses an explicit image | Fail-closed on "unsure"; no image upload; report accuracy only after local test |
-| Manipulation signal | Optional "signal, not verdict" | False reassurance or false alarm | Three states; no "real"; reasons shown; survivor chooses inclusion; expert review for court |
+| Manipulation assessment: pretrained PyTorch classifier + OpenCV preprocessing, fused with file signals | Uncertainty-aware indicator, "an indicator, not a verdict" | False reassurance or false alarm; bias against South Asian faces [22] | Three states with a band and reasons; "cannot assess" on low confidence; never "fake", "real" or "abusive"; consent per analysis; in memory only (AD-1); survivor chooses inclusion; expert review for court |
+| Similarity matching: pHash + image embeddings over the authorised collection | Find related copies, including resized, cropped and edited ones | False match, or a missed copy | "Potential match" with similarity band and match type; survivor confirms each match; collection limited and authorised; image-to-image only, never person search |
 | pHash clustering | Group reposts | False grouping | "Likely same image" wording; user can ungroup |
+| Source graph | Show where copies appeared and in what order | Read as proof of origin or authorship | "Earliest observed", never "original" or "creator"; edge labels; lawyer-reviewed pack wording |
+| AI-guided response assistant: retrieval over a curated knowledge base | Suggest next steps; open the emergency window on danger keywords | Invented legal advice; a missed emergency | Retrieval only, every answer with its source and "last verified" date; no generated advice; no takedown promises; keyword list reviewed and tested; fallback is the helplines |
 | pHash matching in monitoring (Module C) [S] | Flag a **potential** re-appearance | False match | Shown as "potential match" with a similarity band; added to the case only on survivor approval; never used to accuse an account |
 | Threat plan and account-security checklist (Module B) | **Not AI**: rule-based steps | Out-of-date advice | Versioned content with a "last verified" date |
-| Retrieval over legal texts [R] | Find the vetted passage | Invented law | Retrieval-only; no generated advice |
-| Not used | Face recognition, identity search, account unmasking, web scraping (any future monitoring source uses official access only, after counsel review), profiling, behavioural scoring, training on survivor data | | Stated non-features |
+| Retrieval over legal texts [P, inside the assistant] | Find the vetted passage | Invented law | Retrieval-only; no generated advice |
+| Not used | Biometric identification, face recognition or face search, identifying account operators, inferring gender, automatic accusation, internet-wide or unauthorised scraping (any future source uses official access only, after counsel review), profiling, behavioural scoring, training on survivor data | | Stated non-features |
+
+**What an AI output means, and does not mean.** Every AI output is an **indicator that needs human review**. A manipulation score does **not** establish consent, authorship, criminal responsibility or legal authenticity. A similarity match does not prove two files are identical or that an account is responsible. "Earliest observed" upload does **not** mean the creator or the original source.
 
 ### 15.2 Evidence about detector reliability
 
 - Deepfake-Eval-2024 found open-source detectors score **45% (image) to 50% (video) lower AUC** on real-world media than academic benchmarks; **best open-source AUC 0.58**, many near chance (0.5); commercial and fine-tuned models do better but remain **below human forensic analysts** [23].
 - Detectors are biased against Asian women because of training data; adding fewer than 1% Bangladeshi images halved the false-positive rate in one study [22].
-- Our response: **the product does not depend on detection**. If the signal says "cannot assess", every other feature works.
+- Our response: **the AI assists, it does not decide**, and **the product does not depend on detection**. The classifier is one layer, fused with file signals, shown with its band and reasons; if it says "cannot assess", every other feature, including discovery, the source graph, the assistant and the report, still works.
 
 ### 15.3 What the manipulation panel says
 
 ```
-Signals (not a verdict)
- · No signs of AI editing were found by this check. This does NOT mean the picture is real.
+AI assessment (an indicator, not a verdict)
+ · Classifier: indicators of manipulation found · band: moderate · needs human review
+ · No signs of AI editing were found by this check. This does NOT mean the picture is real.   (alternative state)
  · File information: stripped / present        · Recompression traces: yes / no
  · Content credentials (C2PA): not found / found
  Whether real or fake, sharing or threatening to share it can be an offence. [law link]
@@ -979,13 +1107,28 @@ Signals (not a verdict)
 
 ### 15.4 Evaluation plan
 
-- **Prototype**: functional tests on fictional images; we **publish no accuracy number** for the signal.
+- **Prototype**: functional tests on fictional images and the planted variants in the demo collection; we **publish no accuracy number** for the classifier or the matcher, and the interface never implies one.
 - **2027**: build a consented and synthetic evaluation set of South Asian faces with an ethics review; report false-positive and false-negative rates by skin-tone band and gender; do not ship a detector whose results on this set are near chance, and say so in the interface [22][23].
 - **Governance**: a model card, version log and a monthly review of complaints about the signal.
 
 ### 15.5 Human oversight
 
-Every legal claim is lawyer-reviewed; every counselling sentence is psychosocial-reviewed; every court-oriented analysis is by a human expert (PCA s.7, CSA s.44, Evidence s.45A) [3][4][5].
+Every legal claim is lawyer-reviewed; every counselling sentence is psychosocial-reviewed; every court-oriented analysis is by a human expert (PCA s.7, CSA s.44, Evidence s.45A) [3][4][5]. Every knowledge-base entry the assistant can show carries a source, an owner and a "last verified" date.
+
+### 15.6 Safeguards (the commitments of the selected concept)
+
+| Safeguard | How DeepTrace implements it | Tag |
+|---|---|---|
+| Pseudonymous identifiers; **no mandatory** legal name, ID, gender marker or precise location | Case code plus PIN; no such fields exist | [P] |
+| Encryption, restricted access, session expiry and **user-controlled deletion** | PIN-derived key; auto-lock after 2 minutes; configurable deletion policy; delete-all | [P] |
+| No use of private-account data or IP addresses for deanonymisation | Only public details the survivor provides; no IP logging in the app; server access logs off for a pilot | [P] design; [R] pilot config |
+| **No unauthorised scraping** | Discovery limited to the authorised collection and survivor-added links; no internet-wide search [42] | [P] |
+| **Selective sharing with preview and a redaction step** before export | Select evidence, redaction review (FR-7.5), preview | [P] |
+| **Explicit consent** before sharing | Consent screen naming recipient and contents (FR-8.2, FR-7.7) | [P] |
+| No automatic reporting, accusations, retaliatory contact or notification of alleged perpetrators | Stated non-features; the survivor sends everything themselves | [P] |
+| **No training on survivor material** without separate explicit consent | Pretrained models only; no training pipeline exists in the prototype; any future consent is separate and revocable | [P] |
+| AI guidance grounded in verified resources; **no fabricated legal or emergency advice** | Retrieval-only assistant with sources; helplines from the verified directory only | [P] |
+| Fictional data only; legal review before deployment | Demo uses fictional non-explicit images and simulated posts; Appendix A | [P] |
 
 ---
 
@@ -1250,7 +1393,7 @@ Survivor data is never used for evaluation without opt-in. Reports show groups o
 |---|---|---|
 | Safe entry, quick exit, Bangla/English, PIN lock | Partner inbox acknowledgement | Disguised install |
 | Intake and triage, child path | Check-in messages (shown on a timeline) | Helper mode |
-| On-device SHA-256, pHash, nudity-blur, encrypted local store | Mock institution dashboard | Embedding similarity (DINOv2 + FAISS) |
+| On-device SHA-256, pHash, nudity-blur, encrypted local store | Mock institution dashboard | Embedding search at scale (FAISS-style index) |
 | Context capture, chain-of-custody log, hash receipt | | C2PA / SynthID reading |
 | Signals panel (three states, no verdict) | | Local calibration of signals |
 | Re-post clustering by pHash | | Retrieval-only legal Q&A |
@@ -1261,8 +1404,12 @@ Survivor data is never used for evaluation without opt-in. Reports show groups o
 | Threat intake, threat sealing, account-security checklist, preventive plan (Module B) | Platform-report status changes (templates prepared) | Automated platform reporting |
 | Private account registry with four status labels (Module A) | Opt-in monitoring alert from a fictional public-post feed (Module C) | Real monitoring sources (partner hash matching; public channels after counsel review) |
 | Monitoring settings: off by default, duration, pause/stop, separate from retention; link watch | | Cross-case account database: **rejected by design** |
+| **AI manipulation assessment** (pretrained PyTorch classifier + OpenCV, fused with file signals; three states, band, reasons) | Authorised collection of public posts (fictional, simulated) | On-device model export; local calibration on a consented South Asian set |
+| **Find copies** (pHash + embeddings) and **source graph** with handles, timestamps, similarity edges | | Partner or platform discovery sources under agreement; FAISS-scale index |
+| **AI-guided response assistant** (retrieval over verified knowledge base) and **emergency window** with keyword triggers | | Voice input; more languages |
+| **Redaction review** and structured export; **prevention screen** (StopNCII / Take It Down) | | Internet-wide search: **rejected by design** |
 
-**Demo data (all fictional and non-explicit).** Six scenarios: (1) adult fake page, (2) adult real-image threat on a shared phone, (3) minor sextortion, (4) male sextortion with money demand, (5) police refuse, (6) university committee. Images are neutral stock-style placeholders or generated synthetic faces with no nudity. Nothing resembles a real person or case.
+**Demo data (all fictional and non-explicit).** Six scenarios: (1) adult fake page, (2) adult real-image threat on a shared phone, (3) minor sextortion, (4) male sextortion with money demand, (5) police refuse, (6) university committee. Images are neutral stock-style placeholders or generated synthetic faces with no nudity. Nothing resembles a real person or case. The **authorised demo collection** holds fictional simulated public posts (with fictional handles and timestamps) containing resized, cropped, re-encoded and edited variants of the demo images, so discovery and the source graph can be shown honestly.
 
 ### 20.2 Eight-day build plan (Sun 6 - Mon 14 Dec 2026)
 
@@ -1292,7 +1439,9 @@ Pitch & rehearse                           ██  ███ ██
 
 **New modules in the build.** Threat response (Module B) on Tue 8 to Wed 9 (M3 screens, M5 legal text, M4 checklist wording); account registry (Module A) on Wed 9 (M1); distribution map with link intake and Telegram report templates on Thu 10 (M2, M3); monitoring simulation and link watch (Module C) on Fri 11 (M2).
 
-**Drop order if we slip** (drop from the bottom first): (1) monitoring simulation (keep the settings screen), (2) re-post clustering, (3) signals panel (leave a "cannot assess" stub), (4) PDF variants beyond PCSW and lawyer, (5) English toggle. **Never dropped**: safe entry, hash-first sealing, threat intake with the account-security checklist, the registry status labels, the distribution map on fictional data, routing with R10, pack with blank certificate, escalation timeline, the zero-image-bytes test.
+**Final 48 hours (Sat 12 - Sun 13 Dec): the selected-concept build.** AI analysis service (classifier, OpenCV, embeddings) and Find copies; source graph update; response assistant with emergency keywords and the emergency window; redaction review; prevention screen; homepage and pitch updated to A-F. Freeze stays at Sun 13 Dec 18:00.
+
+**Drop order if we slip** (drop from the bottom first): (1) monitoring simulation (keep the settings screen), (2) re-post clustering, (3) signals panel (leave a "cannot assess" stub), (4) PDF variants beyond PCSW and lawyer, (5) English toggle. **Never dropped**: the emergency window, the six-step selected workflow (with the classifier falling back to "cannot assess" if the model cannot load), safe entry, hash-first sealing, threat intake with the account-security checklist, the registry status labels, the distribution map on fictional data, routing with R10, pack with blank certificate, escalation timeline, the zero-image-bytes test.
 
 ### 20.3 The 3-hour on-site sprint
 
@@ -1309,7 +1458,7 @@ Pitch & rehearse                           ██  ███ ██
 |---|---|
 | Jan-Mar 2027 | Counsel and psychosocial review; DPIA; survivor advisory group; PCSW and NLASO format sessions; partner MoUs (targets, not claims); grant applications |
 | Apr-Sep 2027 | Closed pilots; security audit; first anonymised outcome report |
-| Q4 2027 | Helper mode; audio; disguised install; C2PA reading; first authorised monitoring source (partner hash matching), after counsel review |
+| Q4 2027 | Helper mode; audio; disguised install; C2PA reading; first authorised monitoring source (partner hash matching), after counsel review; on-device classifier export; first partner discovery source under agreement |
 | 2028 | Scale to base case; local calibration set; open-source release v1 |
 | 2029 | Regional adaptation |
 
@@ -1359,6 +1508,11 @@ L = likelihood, I = impact (H/M/L). All ratings are our judgement.
 | 22 | Telegram lookups breach platform terms (scraping, indexing) [42] | M | H | Link intake and case-anchored checks only; no crawling or index; counsel review; seek an arrangement with Telegram or a legally authorised partner | M5 |
 | 23 | Distribution map read as proof of who created or first posted the image | M | H | Edge labels; "earliest observed", never "origin"; pack wording reviewed by a lawyer | M5 |
 | 24 | A submitted link contains child sexual abuse material | L | H | Automatic stop and child path; no processing; report through PCSW and 1098 | M4 |
+| 25 | Classifier score read as proof that an image is fake or authentic | M | H | Three states, band, reasons; banned words test; "indicator, not verdict" on every screen and export [23] | M2 |
+| 26 | Analysis service keeps pixels | L | H | In-memory only; local or partner-hosted; zero-image-bytes test after analysis (AD-1) | M2 |
+| 27 | Embedding match is wrong or misses an edited copy | M | M | Potential-match wording; survivor confirms; pHash and embedding both shown; no accuracy claim | M2 |
+| 28 | Assistant misses an emergency or gives outdated steps | M | H | Reviewed keyword list with tests; helplines as fallback; knowledge base versioned with "last verified" dates | M4 |
+| 29 | Model licence or provenance problem | L | M | Openly licensed pretrained models only; licence and model card recorded (Appendix A) | M2 |
 
 ---
 
@@ -1366,7 +1520,7 @@ L = likelihood, I = impact (H/M/L). All ratings are our judgement.
 
 | Dimension | Assessment |
 |---|---|
-| **Technical** | High for the prototype: all components are standard (PWA, Web Crypto, JS pHash, TensorFlow.js model, FastAPI, ReportLab). The riskiest piece, the nudity classifier, is bounded by fail-closed design. We build no new detection model |
+| **Technical** | High for the prototype: all components are standard (PWA, Web Crypto, JS pHash, TensorFlow.js model, FastAPI, PyTorch, OpenCV, ReportLab). The riskiest pieces, the nudity classifier and the manipulation classifier, are bounded by fail-closed design ("blur" and "cannot assess"). We **train no model**: we use pretrained, openly licensed ones |
 | **Schedule** | The scope is deliberately narrow and has a drop order (Section 20.2). Everything else is roadmap |
 | **Economic** | Prototype cost is near zero. Year 1 about Tk 32.5 lakh (lean Tk 15 lakh); Year 2 run cost about Tk 34 lakh, with scenarios in Section 18 (ESTIMATES) |
 | **Legal** | Hash-first design avoids the most sensitive acts (storing, scraping, identification). Counsel review and DPIA before any real-user pilot |
@@ -1384,7 +1538,7 @@ Answers are short on purpose. Each cites a source or marks an assumption.
 You are right that PCA s.4 forbids *storing* pornography [4]. DeepTrace stores no images by default. SHA-256 and pHash fingerprints, plus URL, account, timestamp and caption, are computed on the survivor's device; the image is blurred or redacted in the browser by an NSFWJS-class model [26]. Originals stay on the survivor's phone or go directly to police or PCSW. We also test it: our test asserts zero image bytes on the server. *Open point we flag ourselves:* whether a survivor keeping an image on their own phone for reporting purposes carries any exposure is a question for our partner lawyer (Appendix A); the design never asks them to give it to us.
 
 **Q-A2. "Deepfake detectors don't work."**
-We agree and cite Deepfake-Eval-2024: best open-source AUC 0.58 on real-world media, 45-50% lower than benchmarks, and below human analysts [23]. So our output is "a signal, not a verdict", and the core value is evidence integrity and referral. Harm is treated the same whether the image is real or fake: CSA s.2 and s.25 explicitly cover AI-generated and AI-edited content [3]. Court use goes through expert review (PCA s.7, CSA s.44, Evidence Act s.45A) [3][4][5].
+We agree and cite Deepfake-Eval-2024: best open-source AUC 0.58 on real-world media, 45-50% lower than benchmarks, and below human analysts [23]. That is why our classifier gives an **uncertainty-aware indicator**, one of three states with a band and its reasons, fused with file signals, and says "cannot assess" when it is unsure. It is one of three AI tools: the others, **finding edited copies** and a **grounded response assistant**, are useful whatever the classifier says. The core value is discovery, evidence integrity and referral. Harm is treated the same whether the image is real or fake: CSA s.2 and s.25 explicitly cover AI-generated and AI-edited content [3]. Court use goes through expert review (PCA s.7, CSA s.44, Evidence Act s.45A) [3][4][5].
 
 **Q-A3. "Will the court accept your evidence pack?"**
 We do not claim it will on its own. Under Evidence (Amendment) Act 2022 s.65B(4), the certificate is signed by a responsible official at a partner organisation, or by PCSW or a forensic examiner, **not by the app** [5]. The pack supports that certificate with hash, time, chain-of-custody log and a secure-record trail relevant to s.85B, and states that s.88A does not presume who sent a message [5]. Whether any prescribed certificate format applies is on our verification list.
@@ -1427,7 +1581,13 @@ Prototype scope: fictional, non-explicit demo data; hashing and redaction; evide
 
 **Q-N3. "What do you do before an image is published?"** The threat path: seal the threats, secure accounts, a rule-based preventive plan, and for adults with the original image a StopNCII hash so partner platforms can block it before upload [19]. CSA s.25 already covers *threatening* to publish [3].
 
-**Q-N4. "Why not use DINOv2 or a deepfake classifier as the core?"** Because server-side embeddings need intimate pixels on our server, which our privacy promise and PCA s.4 rule out [4], and because detectors are unreliable on real-world media [23]. They stay optional and on the roadmap (decision AD-1, Section 14).
+**Q-N4. "Where exactly is the AI, and doesn't it need intimate pixels on a server?"** The AI is in three places: a pretrained PyTorch manipulation classifier with OpenCV preprocessing; perceptual hashing plus image embeddings for finding copies; and a retrieval-based response assistant. Analysis runs only after consent, **in memory**, on the survivor's own machine in the prototype (partner-hosted under agreement later), and the pixels are discarded at once. Only scores, hashes and embedding vectors are kept, inside the case, and our zero-image-bytes test checks the server after every analysis (decision AD-1, Section 14) [4].
+
+**Q-N9. "Does 'earliest observed' tell you who made it?"** No. It is the earliest upload we observed within the sources we can see. The source graph never says "original" or "creator", and neither does the report.
+
+**Q-N10. "Can the assistant give wrong legal advice?"** It cannot write advice. It only retrieves verified entries, each with its source and "last verified" date, and when it has no verified answer it says so and shows the helplines. Danger words open the emergency window first.
+
+**Q-N11. "Do you search the whole internet?"** No. The prototype searches a limited, authorised collection of fictional simulated posts. Real sources come only through partners or platforms under agreement and counsel review. No face search, no scraping, no identifying account operators.
 
 **Q-N5. "Telegram is where this spreads in Bangladesh. What can you actually do there?"** Start from a public link the survivor already has. We capture it without storing pixels, follow the "forwarded from" trail Telegram itself shows on public posts, match copies against this case's fingerprints only, draw an evidence-labelled map, and prepare the Telegram and PCSW reports. We do not crawl Telegram, build an index, or touch private groups: Telegram's terms prohibit scraping [42] and private groups are out of reach. Live lookups come after counsel review and an arrangement with Telegram or PCSW.
 
@@ -1453,7 +1613,7 @@ Prototype scope: fictional, non-explicit demo data; hashing and redaction; evide
 
 **Q20. "Why a PWA and not an Android app?"** App stores can remove an app and installation is visible; a PWA works on any browser and on low-end phones, and avoids the dependency that killed other apps [27]. A disguised install is on the roadmap.
 
-**Q21. "What is the AI, then?"** Three modest uses: nudity classification on the device for blurring; an optional manipulation signal; later, retrieval over vetted law. No face recognition, scraping or profiling (Section 15).
+**Q21. "What is the AI, then?"** Four uses, each an indicator for human review: (1) a pretrained manipulation classifier (PyTorch, OpenCV) with uncertainty-aware output; (2) perceptual hashing plus image embeddings that find resized, cropped and edited copies in an authorised collection and feed the source graph; (3) a retrieval-based response assistant over verified procedures, with emergency keyword triggers; (4) nudity classification on the device, for blurring. No biometric identification, face search, gender inference, scraping or profiling (Section 15).
 
 ---
 
@@ -1461,11 +1621,11 @@ Prototype scope: fictional, non-explicit demo data; hashing and redaction; evide
 
 We state these openly. They are part of responsible design and of what a jury should expect from a prototype.
 
-1. **AI cannot prove an image is real or fake.** Detectors are close to chance on real-world media and biased against South Asian faces [22][23]. DeepTrace's signal may be wrong.
+1. **AI cannot prove an image is real or fake.** Detectors are close to chance on real-world media and biased against South Asian faces [22][23]. DeepTrace's classifier is pretrained on data we did not collect, is not calibrated locally yet, and may be wrong; its output is an indicator for human review.
 2. **A hash proves integrity, not authorship.** The pack does not show who created or posted an image, and s.88A does not presume the sender [5].
 3. **The pack is not a certificate.** Admissibility needs a responsible official's s.65B(4) certificate and, where disputed, expert opinion [4][5]. Court outcomes are outside our control.
 4. **We cannot remove content.** Removal depends on platforms, StopNCII partners and authorities; CSA s.8 is not a survivor tool and carries restoration risk [3].
-5. **No web-wide search.** DeepTrace groups only what the survivor has found. Opt-in monitoring covers only sources we are authorised to check (link watch in the prototype; real sources are roadmap) and can never see private groups or closed chats.
+5. **No web-wide search.** "Find copies" searches only a limited, authorised collection (fictional and simulated in the prototype) plus links the survivor adds. It cannot find copies outside those sources. Opt-in monitoring covers only sources we are authorised to check (link watch in the prototype; real sources are roadmap) and can never see private groups or closed chats.
 6. **The nudity classifier is imperfect.** The ~90% accuracy figure is self-reported [26]; fail-closed design reduces but does not eliminate misses.
 7. **Pseudonymity is not anonymity.** Network data, device compromise or the survivor's own uploads may identify them.
 8. **Dependence on partners.** A referral is only as good as the service at the other end; we have no signed agreements.
@@ -1480,6 +1640,9 @@ We state these openly. They are part of responsible design and of what a jury sh
 17. **The registry records allegations, not findings.** Only an authority's written response makes an entry "Officially verified".
 18. **The distribution map shows observed spread, not origin.** Hidden forward attributions, re-uploads and private groups leave gaps; the earliest observed post is not necessarily the first.
 19. **Telegram access is constrained by its terms.** Live Telegram lookups depend on counsel review and an arrangement; the prototype uses fictional channels.
+20. **Similarity matching can miss or mis-match.** Heavy edits, composites or very small crops can defeat both pHash and embeddings; unrelated images can look similar. Every match is a "potential match" the survivor confirms.
+21. **Analysis needs pixels in memory.** Even with consent, in-memory processing and no storage, a compromised analysis machine could see an image while it is analysed. That is why the analysis runs on the survivor's side or under a partner agreement, never on a shared public server.
+22. **The assistant knows only its knowledge base.** It cannot answer what has not been verified and entered; platform procedures change, so entries carry dates and are re-checked.
 
 ---
 
@@ -1568,6 +1731,11 @@ Numbers match in-text citations. Items marked (primary) were read as primary tex
 | 30 | Telegram API and content-licensing terms as they apply to case-anchored lookups; Telegram's official channels for reporting NCII | Counsel; telegram.org | M5 | [ ] |
 | 31 | Whether Telegram has joined StopNCII or another hash-sharing programme since our check | stopncii.org partner list | M4 | [ ] |
 | 32 | Dates and details of the Telegram cases cited in [36][37] | Original reports | M5 | [ ] |
+| 33 | Licence, model card and training-data description of the pretrained manipulation classifier and the embedding model | Model pages | M2 | [ ] |
+| 34 | Behaviour of the classifier and matcher on the fictional demo set (no accuracy claim made) | Test | M2 | [ ] |
+| 35 | Every knowledge-base entry (platform reporting routes and categories, helplines) checked against the live source, with date | Read-through | M4 | [ ] |
+| 36 | Emergency keyword list (Bangla and English) reviewed by the gender and SRHR lead and a psychosocial reviewer | Review | M4 | [ ] |
+| 37 | Lawful basis and counsel view on any future partner-hosted analysis or discovery source | Counsel | M5 | [ ] |
 
 ---
 
@@ -1576,9 +1744,9 @@ Numbers match in-text citations. Items marked (primary) were read as primary tex
 | Time | Content |
 |---|---|
 | 0:00-0:30 | **Hook**: "Mitu's family asks one question: 'is it real?' The law says it does not matter. The tool she needs does not exist yet." |
-| 0:30-1:15 | **Problem**: 48.5% know where to report; 12% know 109; 213 verdicts in 2,141 cases [1][14]. Cyber Suraksha Act 2026 names deepfake nudification [3] |
-| 1:15-3:15 | **Live demo** (about 15 seconds each, one scenario each): (1) shared-phone entry, quick exit; (2) a sextortion threat: seal the messages, account-security checklist, registry entry labelled "Survivor-reported"; (3) paste a fictional public Telegram link, seal it with no pixels stored, and watch the distribution map grow across forwarded and copied posts; (4) signals panel "not a verdict"; (5) routing plan, with R10 mediation guard and the s.40 route; (6) pack PDF with blank s.65B(4) page; (7) escalation timeline, mock partner reply, and a simulated monitoring alert three months later that the survivor approves |
-| 3:15-3:45 | **Why we win**: PCA s.4-aware, honest AI, closing the loop with outcome data, built to survive (Section 18.5) |
+| 0:30-1:15 | **Problem**: sexual deepfakes spread as cropped and edited copies; reporting is fragmented. 48.5% know where to report; 12% know 109; 213 verdicts in 2,141 cases [1][14]. Cyber Suraksha Act 2026 names deepfake nudification [3] |
+| 1:15-3:15 | **Live demo, the six selected steps** (about 20 seconds each): (1) shared-phone entry, the emergency window, a pseudonymous case from a file or URL; (2) **AI assessment**: "indicators found, moderate band: an indicator, not a verdict"; (3) **Find copies**: the resized, cropped and edited copies appear from the authorised collection; (4) the **source graph** with handles, timestamps and "earliest observed"; (5) the **response assistant** suggests the platform route and category, and a danger phrase opens the emergency window; (6) select evidence, **review redactions**, export the report with the source graph and blank s.65B(4) page. Then 15 seconds of the follow-through: routing with the R10 guard, warm hand-over, escalation timeline |
+| 3:15-3:45 | **Why we win**: AI that assists and never judges, discovery of edited copies, PCA s.4-aware (no pixels stored), legal routing and closing the loop with outcome data, built to survive (Section 18.5) |
 | 3:45-4:30 | **Business and impact**: dual market, institutions pay, Amader Kotha precedent; pilot plan; KPIs |
 | 4:30-5:00 | **Limits and ask**: "Our limits are in Section 25; we ask for introductions to PCSW, NLASO and UGC for January." |
 
@@ -1598,3 +1766,6 @@ Numbers match in-text citations. Items marked (primary) were read as primary tex
 | Legal aid | আইনি সহায়তা: ১৬৬৯৯ | Legal aid: 16699 |
 | Women and children helpline | নারী ও শিশুদের জন্য: ১০৯ | For women and children: 109 |
 | Signals | এটি একটি ইঙ্গিত, রায় নয়। | This is a signal, not a verdict. |
+| Emergency window | এখন বিপদে? ৯৯৯ নম্বরে ফোন করুন। | In danger now? Call 999. |
+| Earliest observed | প্রথম যেখানে দেখা গেছে (প্রথম বানানো নয়) | Earliest observed (not the creator) |
+| Redaction review | শেয়ারের আগে দেখে নিন কী লুকাবেন। | Before sharing, check what to hide. |
