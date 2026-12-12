@@ -14,7 +14,7 @@ import { addSurvivorReported, inRegistry, threatAccounts, wantsMoney, type Threa
 import { useThreat } from '../lib/useThreat';
 
 type Choice = ThreatKind | 'paid';
-const CHOICES: Choice[] = ['share', 'money', 'more', 'paid'];
+const CHOICES: Choice[] = ['share', 'money', 'more', 'identity', 'paid'];
 
 /** `/app/threat`. */
 export default function ThreatPage() {

@@ -1,6 +1,7 @@
 // `/`: the public homepage, sections of spec 7 in order, plus the belief and abuse bands (CP-12). English by default unless a language was chosen.
 import { useTranslation } from 'react-i18next';
 import { AbuseCards } from '../components/AbuseCards';
+import { SelectedWorkflow } from '../components/SelectedWorkflow';
 import { BeliefSection } from '../components/BeliefSection';
 import { CtaBand } from '../components/CtaBand';
 import { Faq } from '../components/Faq';
@@ -27,6 +28,7 @@ export default function IndexPage() {
       <main>
         <HeroImageCard />
         <BeliefSection />
+        <SelectedWorkflow />
         <HighlightsCarousel />
         <NumbersBand />
         <AbuseCards />

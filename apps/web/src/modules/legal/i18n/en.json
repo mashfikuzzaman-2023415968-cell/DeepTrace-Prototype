@@ -37,6 +37,7 @@
     "danger_call": { "title": "Get safe now", "who": "You, with 999 or 109", "when": "Right now", "what": "If you are in danger, call 999. 109 is there for women and children." },
     "child_path": { "title": "Help for under 18s", "who": "You, with a trusted adult", "when": "Now", "what": "Child helpline 1098, 109, 999. Nothing is saved." },
     "sextortion_mode": { "title": "Do not pay, keep the messages", "who": "You", "when": "Now", "what": "Do not send money or more pictures. If money has already moved, call Bangladesh Bank 16236." },
+    "support_first": { "title": "Talk to a support service first", "who": "You, with a support service", "when": "When you are ready", "what": "A confidential service that does not involve the police. You decide who is told." },
     "threat_path": { "title": "Respond to the threat", "who": "You, with the app", "when": "Today", "what": "Seal the threats and lock down your accounts." },
     "review_match": { "title": "Look at a possible match", "who": "You decide", "when": "When you are ready", "what": "Nothing is reported unless you approve it." },
     "platform_report": { "title": "Report the post to the platform", "who": "You, with the app's guide", "when": "Today", "what": "The fastest way to ask for it to be taken down." },

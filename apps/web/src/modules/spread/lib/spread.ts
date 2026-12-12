@@ -6,12 +6,12 @@
  * Each step reads every store table it needs once (the store decrypts on every read).
  */
 import { api } from '@/core/api';
-import type { Case, DistEdge, DistNode, EvidenceItem, Hex, RegistryEntry } from '@/core/contracts';
+import type { Case, DiscoverMatch, DistEdge, DistNode, EvidenceItem, Hex, RegistryEntry } from '@/core/contracts';
 import { useUi } from '@/core/state/ui';
 import { caseStore } from '@/core/store';
 import { saveRegistryEntry } from './registryWrite';
 import {
-  channelOf, earliest, edge, forwardEdges, linkNode, linkNodeId, matchingEdge, notOnMap, postNode, postNodeId,
+  channelOf, earliest, edge, forwardEdges, linkNode, linkNodeId, matchingEdge, notOnMap, observedAt, postNode, postNodeId,
   registryFor, tgChannel, type TgPost,
 } from './graph';
 
@@ -237,4 +237,41 @@ export async function setUngrouped(evidenceId: string, out: boolean): Promise<st
   const ungrouped = out ? [...new Set([...ext.ungrouped, evidenceId])] : ext.ungrouped.filter((id) => id !== evidenceId);
   await caseStore.setExt('spread', { ...ext, ungrouped });
   return ungrouped;
+}
+
+/** A Find copies result (CP-14, `POST /api/discover/search`): a fictional post of the authorised collection. */
+type CollectionMatch = Pick<DiscoverMatch, 'id' | 'platform' | 'url' | 'handle' | 'postedAt' | 'matchType' | 'phashDistance'>;
+
+/**
+ * "Add to my case" on a Find copies result (CP-14, spec 8.6 step 3), only on the person's tap: a map node for the
+ * post (simulated: the collection is fictional), one edge from the earlier of the case's earliest-observed node and the
+ * new post (Matching copy for `exact`/`near`, Edited copy for `edited`), an `observed` registry entry, and a custody
+ * `match_approved` entry. Adding a post already on the map changes nothing and returns its node.
+ */
+export async function addCollectionMatch(m: CollectionMatch, evidenceId?: string): Promise<DistNode> {
+  childStop();
+  const [c, { nodes }] = await Promise.all([activeCase(), caseStore.getGraph()]);
+  const channel = tgChannel(m.url);
+  const post = channel ? Number(m.url.split('/').pop()) : undefined;
+  const id = channel && post !== undefined ? postNodeId(c.id, channel, post) : linkNodeId(c.id, m.url);
+  const existing = nodes.find((n) => n.id === id);
+  if (existing) return existing;
+
+  const base = linkNode(c.id, m.url, new Date().toISOString());
+  const node: DistNode = {
+    ...base, id, kind: 'post', platform: m.platform, label: channel ? `${channel}/${post}` : `${m.handle} · ${base.label}`,
+    postedAt: m.postedAt, simulated: true, ...(evidenceId ? { evidenceId } : {}),
+  };
+  const first = earliest(nodes);
+  const [from, to] = !first ? [] : observedAt(node) < observedAt(first) ? [node, first] : [first, node];
+  const edges = from && to
+    ? [m.matchType === 'edited' ? edge(c.id, from.id, to.id, 'edited_copy') : edge(c.id, from.id, to.id, 'matching_copy', m.phashDistance)]
+    : [];
+  await save([node], edges);
+  await saveRegistryEntry({
+    platform: m.platform, username: m.handle, postUrl: m.url, observedAt: m.postedAt, incident: 'distribution',
+    label: 'observed', evidenceIds: evidenceId ? [evidenceId] : [], includeIn: [],
+  });
+  await caseStore.appendCustody({ ...(evidenceId ? { evidenceId } : {}), action: 'match_approved', detail: `find_copies:${m.matchType}` });
+  return node;
 }

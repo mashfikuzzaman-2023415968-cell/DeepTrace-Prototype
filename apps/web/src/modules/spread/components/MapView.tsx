@@ -72,7 +72,7 @@ function Line({ id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPo
           style={{ transform: `translate(-50%, -100%) translate(${targetX}px, ${targetY - 16}px)`, borderColor: s.stroke, maxWidth: data!.width }}
           className="pointer-events-none absolute rounded-input border bg-paper px-2 py-0.5 text-center font-ui text-xs font-semibold leading-tight text-ink"
         >
-          {label === 'matching_copy' ? t('map.likely') : t(`map.edge.${label}`)}
+          {label === 'matching_copy' ? t('map.likely') : label === 'edited_copy' ? t('map.edited') : t(`map.edge.${label}`)}
         </span>
       </EdgeLabelRenderer>
     </motion.g>

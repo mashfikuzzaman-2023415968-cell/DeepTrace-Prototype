@@ -22,7 +22,7 @@ export const EMPTY_TRIAGE: TriageAnswers = {
 };
 
 /** Situations that make a case sexual-image abuse, so R10 (never mediation) applies. */
-const ABUSE: Situation[] = ['image_online', 'fake_image', 'threat_to_share', 'money_demand'];
+const ABUSE: Situation[] = ['image_online', 'fake_image', 'threat_to_share', 'money_demand', 'identity_exposure'];
 
 type Pred = (t: TriageAnswers, x: RouteInput) => boolean;
 
@@ -40,10 +40,13 @@ const FIRES: Record<RuleId, Pred> = {
   R10: (t) => t.situations.some((s) => ABUSE.includes(s)),
   R11: (t) => t.wishes.includes('not_sure') || t.notReady,
   R12: (t) => t.helper,
-  R13: (t) => t.survivorGender === 'man' || t.survivorGender === 'other',
+  // D-13 (proposal v3): gender is never asked, so the inclusive lawyer summary applies to every adult case; the child
+  // path (R2) removes it below.
+  R13: () => true,
   R14: (t) => t.wishes.includes('talk') || t.wantsCounselling,
   R15: (t) => t.situations.includes('threat_to_share') && !t.situations.includes('image_online'),
   R16: (_, x) => x.pendingMatch === true,
+  R17: (t) => t.situations.includes('identity_exposure'),
 };
 
 /** One row of the step catalogue: class 0 urgent, 1 answers a wish, 2 support. */
@@ -62,7 +65,9 @@ const CATALOGUE: CatalogueStep[] = [
   { id: 'danger_call', cls: 0, fires: (r) => r.has('R1'), action: to('/app/danger') },
   { id: 'child_path', cls: 0, fires: (r) => r.has('R2'), action: to('/app/child') },
   { id: 'sextortion_mode', cls: 0, fires: (r) => r.has('R5'), action: to('/app/threat/prevent') },
-  { id: 'threat_path', cls: 0, fires: (r) => r.has('R15'), action: to('/app/threat') },
+  // R17: "support first, no police" is offered before anything else, then the threat path (proposal 10.3).
+  { id: 'support_first', cls: 0, fires: (r) => r.has('R17'), action: to('/app/services') },
+  { id: 'threat_path', cls: 0, fires: (r) => r.has('R15') || r.has('R17'), action: to('/app/threat') },
   { id: 'review_match', cls: 0, fires: (r) => r.has('R16'), action: to('/app/monitor') },
   { id: 'platform_report', cls: 1, wish: 'remove', fires: (r) => r.has('R3') || r.has('R4'), action: to('/app/reports') },
   { id: 'stopncii', cls: 1, wish: 'remove', fires: (r, t) => r.has('R3') && t.hasOriginal === 'yes',
@@ -81,7 +86,7 @@ const CATALOGUE: CatalogueStep[] = [
 
 /** Which rules put a step in the plan, for the "Why am I seeing this?" sheet. */
 const STEP_RULES: Record<string, RuleId[]> = {
-  danger_call: ['R1'], child_path: ['R2'], sextortion_mode: ['R5'], threat_path: ['R15'], review_match: ['R16'],
+  danger_call: ['R1'], child_path: ['R2'], sextortion_mode: ['R5'], support_first: ['R17'], threat_path: ['R15', 'R17'], review_match: ['R16'],
   platform_report: ['R3', 'R4'], stopncii: ['R3'], seal_evidence: ['R11'], talk: ['R14'], pcsw_pack: ['R6'],
   s40_route: ['R7'], family_card: ['R4'], helplines: [], committee: ['R8'], factory_committee: ['R9'], authorisation: ['R12'],
 };

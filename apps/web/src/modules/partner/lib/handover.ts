@@ -5,7 +5,7 @@
 import { api } from '@/core/api';
 import type { Handover, PackSummary, PackVariant } from '@/core/contracts';
 import { useUi } from '@/core/state/ui';
-import { buildPackSummary, caseStore } from '@/core/store';
+import { buildPackSummary, caseStore, type Redaction } from '@/core/store';
 
 /** Who can receive a hand-over. All fictional in the demo. */
 export type Recipient = Handover['recipient'];
@@ -34,17 +34,21 @@ export async function readExt(): Promise<PartnerExt> {
 
 /**
  * The summary for this recipient: every sealed item and every registry entry the person put in this pack
- * (`includeIn`, their own choice in the registry). Signals are never included in a hand-over.
+ * (`includeIn`, their own choice in the registry). Signals are never included in a hand-over. Values hidden in the
+ * pack's redaction review are hidden here too.
  */
 export async function summaryFor(r: Recipient): Promise<PackSummary> {
-  const [evidence, registry] = await Promise.all([caseStore.listEvidence(), caseStore.listRegistry()]);
+  const [evidence, registry, pack] = await Promise.all([caseStore.listEvidence(), caseStore.listRegistry(),
+    caseStore.getExt<{ redactions?: Redaction[] }>('pack')]);
   return buildPackSummary({
     variant: variantFor(r), evidenceIds: evidence.map((e) => e.id), registryIds: registry.map((e) => e.id), includeSignals: false,
+    includeGraph: true, // the observed source graph, so a caseworker sees where it spread (CP-14)
+    redactions: pack?.redactions, // what the person hid in the pack's redaction review stays hidden in a hand-over (CP-14)
   });
 }
 
 /** The counts the consent screen turns into plain words. */
-interface SummaryFacts { fingerprints: number; links: number; accounts: number; rules: number; notes: number }
+interface SummaryFacts { fingerprints: number; links: number; accounts: number; rules: number; notes: number; posts: number }
 
 /** Counts what a summary holds, so "They will receive" can say it in plain words. */
 export function summaryFacts(s: PackSummary): SummaryFacts {
@@ -54,6 +58,7 @@ export function summaryFacts(s: PackSummary): SummaryFacts {
     accounts: s.registry.length,
     rules: s.firedRules.length,
     notes: s.evidence.filter((e) => e.context.caption || e.context.note).length,
+    posts: s.graph?.nodes ?? 0,
   };
 }
 

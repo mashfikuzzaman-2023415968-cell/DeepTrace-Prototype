@@ -52,6 +52,9 @@ export default function PackPrintPage() {
         <TriangleAlert aria-hidden size={20} className="mt-0.5 shrink-0" />
         {t('print.warn')}
       </p>
+      {/* The explicit share-or-save step (CP-14): nothing leaves this screen until the person presses Save. */}
+      <h2 className="font-display text-xl print:hidden">{t('print.shareTitle')}</h2>
+      <p className="text-base print:hidden">{t('print.shareBody')}</p>
       <div className="flex flex-wrap gap-3 print:hidden">
         <Button onClick={() => void save()}>{t('print.save')}</Button>
         <Button variant="secondary" onClick={() => navigate('/app/pack')}>{t('print.back')}</Button>
@@ -69,6 +72,12 @@ export default function PackPrintPage() {
           <dt className="text-muted">{t('print.cover.variant')}</dt><dd>{t(`variant.${m.variant}`)}</dd>
         </dl>
         <p>{t('print.cover.note')}</p>
+        {m.redactions.length > 0 && (
+          <div data-testid="pack-redactions">
+            <h2 className="font-semibold">{t('print.redactions')}</h2>
+            <ul className="list-disc pl-5">{m.redactions.map((r) => <li key={r.kind}>{t(`redact.kind.${r.kind}`)}: {num(r.count, lang)}</li>)}</ul>
+          </div>
+        )}
         <p className="rounded-card border border-edge p-3 text-sm print:hidden">{watermark}</p>
       </section>
 
@@ -90,6 +99,7 @@ export default function PackPrintPage() {
               <dt className="text-muted">{t('print.col.receipt')}</dt><dd>{e.receiptAt ? when(e.receiptAt) : t('print.noReceipt')}</dd>
               {(e.url || e.account || e.caption) && <><dt className="text-muted">{t('print.col.context')}</dt>
                 <dd className="break-all">{[e.url, e.account, e.caption].filter(Boolean).join(' · ')}</dd></>}
+              {e.note && <><dt className="text-muted">{t('print.col.note')}</dt><dd className="whitespace-pre-wrap break-words">{e.note}</dd></>}
             </dl>
           </div>
         ))}
@@ -129,6 +139,33 @@ export default function PackPrintPage() {
           </ul>
           {m.distribution.earliest && <p>{t('print.earliest', { label: m.distribution.earliest.label, date: date(m.distribution.earliest.at, lang) })}</p>}
         </>}
+        {m.graph && (
+          <div className="flex flex-col gap-2" data-testid="pack-graph">
+            <h3 className="font-semibold">{t('print.graphPosts')}</h3>
+            <ol className="text-sm">
+              {m.graph.posts.map((p) => (
+                <li key={p.n} className="break-inside-avoid border-b border-edge py-1">
+                  <span className="font-semibold">{t('print.post', { n: num(p.n, lang) })}</span>
+                  {' · '}{t(`registry:platform.${p.platform}`)}{' · '}{p.label}{' · '}{when(p.at)}
+                  {p.earliest && <span className="font-semibold"> · {t('print.earliestMark')}</span>}
+                  {p.url && <span className="block break-all font-mono text-xs">{p.url}</span>}
+                </li>
+              ))}
+            </ol>
+            {m.graph.links.length > 0 && <>
+              <h3 className="font-semibold">{t('print.graphLinks')}</h3>
+              <ul className="text-sm">
+                {m.graph.links.map((l, i) => (
+                  <li key={i}>
+                    {t('print.link', { a: num(l.source, lang), b: num(l.target, lang), label: t(`print.edge.${l.label}`) })}
+                    {l.hamming !== undefined && ` (${t('print.hamming', { d: num(l.hamming, lang) })})`}
+                  </li>
+                ))}
+              </ul>
+            </>}
+            <p className="text-sm text-muted">{t('print.graphNote')}</p>
+          </div>
+        )}
       </Section>
 
       {/* (7) signals, only when included, with their disclaimer */}
@@ -140,6 +177,10 @@ export default function PackPrintPage() {
               <ul className="list-disc pl-5">
                 {s.reasons.map((r) => <li key={r.key}>{t(`signals:reason.${r.key}`, { q: r.detail ? num(Number(r.detail), lang) : '' })}</li>)}
               </ul>
+              {s.ai && <>
+                <p className="mt-1 font-semibold">{t('signals:ai.title')}: {t(`signals:ai.state.${s.ai.state}`)}{s.ai.band && ` · ${t(`signals:ai.band.${s.ai.band}`)}`}</p>
+                <ul className="list-disc pl-5">{s.ai.reasons.map((r) => <li key={r}>{t(`signals:ai.reason.${r}`)}</li>)}</ul>
+              </>}
             </div>
           ))}
           <p className="text-sm">{t('signals:disclaimer')}</p>

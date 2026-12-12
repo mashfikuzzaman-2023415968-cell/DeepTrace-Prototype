@@ -1,15 +1,16 @@
 // /app/privacy (FR-12.1; proposal 9.6, 8.2): layered consent in plain words (this phone, the server, never collected),
 // withdraw what the server holds (the monitoring watch list, each hand-over), an honest PIN note, and Delete everything
 // with a typed confirmation.
-import { Ban, Check, KeyRound, Server, Smartphone, Trash2 } from 'lucide-react';
+import { Ban, Check, Clock, KeyRound, Server, Smartphone, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useUi } from '@/core/state/ui';
 import { caseStore } from '@/core/store';
 import type { Handover } from '@/core/contracts';
-import { Button, Card, date, Field, Sheet, StatusBadge, TextInput } from '@/core/ui';
+import { Button, Card, ChoiceChips, date, Field, Sheet, StatusBadge, TextInput } from '@/core/ui';
 import { Layer, Page } from '../components/bits';
+import { DELETE_AFTER, type DeleteAfter, readPolicy, setPolicy } from '../lib/deletion';
 import { isConfirmWord, withdrawHandover, withdrawnHandovers, withdrawWatch } from '../lib/privacy';
 
 const ON_PHONE = ['answers', 'evidence', 'plan', 'registry', 'ladder'] as const;
@@ -29,6 +30,12 @@ export default function PrivacyPage() {
   const [asking, setAsking] = useState(false);
   const [word, setWord] = useState('');
   const [busy, setBusy] = useState(false);
+  const [policy, setPolicyState] = useState<DeleteAfter>(readPolicy);
+  const choosePolicy = (p: DeleteAfter) => {
+    setPolicy(p);
+    setPolicyState(p);
+    toast(t('policy.saved'), 'success');
+  };
 
   useEffect(() => {
     let live = true;
@@ -136,6 +143,13 @@ export default function PrivacyPage() {
             </li>
           ))}
         </ul>
+      </Layer>
+
+      <Layer icon={<Clock size={18} />} title={t('policy.title')} testId="deletion-policy">
+        <p className="font-ui text-base text-ink">{t('policy.body')}</p>
+        <ChoiceChips<string> label={t('policy.title')} value={String(policy)} onChange={(v) => choosePolicy(v === 'never' ? 'never' : (Number(v) as 30 | 90))}
+          options={DELETE_AFTER.map((p) => ({ value: String(p), label: t(`policy.${p}`) }))} />
+        <p className="font-ui text-sm text-muted">{t('policy.how')}</p>
       </Layer>
 
       <section className="flex items-start gap-3 rounded-input bg-[var(--warn-bg)] px-4 py-3 font-ui text-base text-accent-ink">

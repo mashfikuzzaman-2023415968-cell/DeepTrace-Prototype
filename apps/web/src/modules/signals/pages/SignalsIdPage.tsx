@@ -1,5 +1,6 @@
 // `/app/signals/:id` S6: manipulation signals for one sealed picture (FR-4.1 to 4.4, 4.6; proposal 15.3).
 // Weak hints, never a verdict: three states, the reasons in plain words, a band but never a number.
+// CP-14 adds a second layer, the AI check (FR-4.7, FR-4.8), run only with the person's consent.
 // Quiet Dawn "Layers of Clarity": the headline sits on an Observatory panel whose planes scan only while the real
 // check runs and align once its result is in; the art never shows a finding of its own.
 import { useEffect, useRef, useState } from 'react';
@@ -12,6 +13,7 @@ import { useUi } from '@/core/state/ui';
 import { AnalysisPlanes, TraceLoader } from '@/core/graphics';
 import { Button, Card, EmptyState, num, PageHeader, Sheet, SimulatedBadge, StatusBadge, Toggle } from '@/core/ui';
 import { analyse } from '../lib/analyse';
+import { AiLayer } from '../components/AiLayer';
 
 type View = { kind: 'loading' } | { kind: 'missing' } | { kind: 'no_file' } | { kind: 'pick'; mismatch?: boolean }
   | { kind: 'done'; result: SignalResult };
@@ -36,6 +38,7 @@ export default function SignalsIdPage() {
   const [view, setView] = useState<View>({ kind: 'loading' });
   const [expert, setExpert] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
+  const picked = useRef<Blob | null>(null); // a file chosen again on this visit: memory only, gone when the page closes
 
   /** Saves the result on the item and shows it. */
   const save = async (it: EvidenceItem, result: SignalResult) => {
@@ -82,6 +85,7 @@ export default function SignalsIdPage() {
     if (!file || !item) return;
     const bytes = new Uint8Array(await file.arrayBuffer());
     if ((await sha256Hex(bytes)) !== item.sha256) return setView({ kind: 'pick', mismatch: true });
+    picked.current = file;
     await run(item, file, bytes);
   };
 
@@ -151,6 +155,12 @@ export default function SignalsIdPage() {
         <Link to="/app/law/csa-25" className="self-start font-semibold text-primary underline underline-offset-4">{t('lawLink')}</Link>
         <p className="text-sm text-muted">{t('weakHints')}</p>
       </Card>
+
+      {/* CP-14: the AI check, the second layer of the same result. Nothing is sent until the person ticks and taps. */}
+      {item && (
+        <AiLayer item={item} result={result} onDone={(r) => setView({ kind: 'done', result: r })}
+          file={async () => picked.current ?? (await caseStore.getBlob(item.id))} />
+      )}
 
       <Toggle checked={result.includeInPack} onCheckedChange={(on) => void include(on)} label={t('include')} description={t('includeHint')} />
 

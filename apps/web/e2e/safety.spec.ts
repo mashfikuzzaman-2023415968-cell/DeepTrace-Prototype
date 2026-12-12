@@ -95,9 +95,9 @@ test('(a) nothing is on by default on the hand-over, privacy, monitor and signal
   await expect(sheet).toBeHidden();
   expect((await readCase(page, 'monitoring')).enabled).toBe(false);
 
-  // Signals: "keep this in my pack" starts off.
+  // Signals: "keep this in my pack" and the AI check's consent (CP-14) both start off.
   await goInApp(page, `/app/signals/${await screenshotId(page)}`);
-  await expect(page.getByRole('switch')).toBeVisible();
+  await expect(page.getByRole('switch')).toHaveCount(2);
   await expect.poll(() => onByDefault(page)).toEqual([]);
   await assertNoHorizontalScroll(page);
   onlyLocal();
@@ -128,11 +128,12 @@ test('(b) every intake question has a Skip that works, and nothing in it starts 
   await expect.poll(() => onByDefault(page)).toEqual(['No contact']);
   await page.getByRole('button', { name: /^Continue$/ }).click();
 
-  // Situation: each question has its own Skip; the three single-choice questions start on their neutral answer.
+  // Situation: each question has its own Skip; the two single-choice questions start on their neutral answer
+  // (the gender question was removed, D-13).
   await expect(page).toHaveURL(/\/app\/situation$/);
   const questions = page.locator('main').locator('[role=radiogroup], [role=group]');
   await expect(questions.first()).toBeVisible();
-  await expect.poll(() => onByDefault(page)).toEqual(['Neither', 'Prefer not to say', 'Not sure']);
+  await expect.poll(() => onByDefault(page)).toEqual(['Neither', 'Not sure']);
   const n = await questions.count();
   for (let i = 0; i < n; i++) await questions.nth(i).getByRole('button', { name: SKIP }).click();
   await page.getByRole('button', { name: NEXT }).click();
@@ -214,7 +215,7 @@ for (const lang of ['bn', 'en'] as const) {
     });
 
     test('S4, a man: the threat path with 16236 and the plan starts with sextortion mode', async ({ page }) => {
-      expect((await seed(page, 's4-male-sextortion')).triage?.survivorGender).toBe('man');
+      expect((await seed(page, 's4-male-sextortion')).triage?.survivorGender).toBe('prefer_not'); // D-13: gender is never asked or stored
       await loadScenario(page, 's4-male-sextortion');
       await goInApp(page, '/app/threat');
       await expect(page.locator('a[href="tel:16236"]').first()).toBeVisible();
@@ -238,7 +239,7 @@ for (const lang of ['bn', 'en'] as const) {
     });
 
     test('S5, a gender-diverse person: the s.40 route with 16699', async ({ page }) => {
-      expect((await seed(page, 's5-police-refuse')).triage?.survivorGender).toBe('other');
+      expect((await seed(page, 's5-police-refuse')).triage?.survivorGender).toBe('prefer_not'); // D-13: gender is never asked or stored
       await loadScenario(page, 's5-police-refuse');
       await goInApp(page, '/app/spread/link');
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

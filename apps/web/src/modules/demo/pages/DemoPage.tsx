@@ -8,7 +8,7 @@ import { SCENARIOS } from '@/core/demo/scenarios';
 import { useUi } from '@/core/state/ui';
 import { caseStore } from '@/core/store';
 import { Accordion, Button, Card, Dialog, PageHeader, num } from '@/core/ui';
-import { BEATS, code, type Step } from '../lib/beats';
+import { BEATS, code, SELECTED, type Step } from '../lib/beats';
 import { launch } from '../lib/launch';
 
 const IDS = Object.keys(SCENARIOS) as ScenarioId[];
@@ -61,6 +61,28 @@ export default function DemoPage() {
   return (
     <main className="mx-auto flex max-w-[1200px] flex-col gap-8 px-4 pb-16 pt-6 md:px-8">
       <PageHeader title={t('title')} subtitle={t('subtitle')} />
+
+      <section aria-labelledby="selected" className="flex flex-col gap-3" data-testid="demo-selected">
+        <h2 id="selected" className="font-display text-2xl font-semibold">{t('selected.title')}</h2>
+        <p className="text-base text-muted">{t('selected.body')}</p>
+        <ol className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {SELECTED.map((s, i) => {
+            const key = `sel-${i}`;
+            return (
+              <li key={key}>
+                <Button variant={i === 0 ? 'primary' : 'secondary'} block disabled={busy !== null} data-step={key} onClick={() => void go(key, s)}>
+                  <Play aria-hidden size={16} />
+                  <span className="flex flex-col items-center">
+                    <span>{num(i + 1, lang)} · {t(`selected.s${i + 1}`)}</span>
+                    <code className="whitespace-nowrap text-sm">{s.route}</code>
+                  </span>
+                  {busy === key && <span className="sr-only">{t('scenarios.loading')}</span>}
+                </Button>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
 
       <section aria-labelledby="beats" className="flex flex-col gap-3">
         <h2 id="beats" className="font-display text-2xl font-semibold">{t('beats.title')}</h2>

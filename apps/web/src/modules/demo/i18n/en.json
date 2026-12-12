@@ -85,5 +85,15 @@
     "network": "The network panel shows only localhost.",
     "zoom": "Chrome at 1440 px wide, zoom 110 percent.",
     "video": "The backup video is on the laptop and on both USB sticks."
+  },
+  "selected": {
+    "title": "Selected workflow · six steps on S1",
+    "body": "Step 1 loads S1 fresh; steps 2 to 6 keep the case open, so what you add on one step shows on the next.",
+    "s1": "Pseudonymous case",
+    "s2": "AI check",
+    "s3": "Find copies",
+    "s4": "Source graph",
+    "s5": "Response assistant",
+    "s6": "Redacted export"
   }
 }

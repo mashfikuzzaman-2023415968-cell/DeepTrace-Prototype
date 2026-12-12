@@ -27,7 +27,7 @@ function FactList({ title, lines, icon, testId, tone }: { title: string; lines: 
   );
 }
 
-const COUNTED = ['fingerprints', 'links', 'accounts', 'rules', 'notes'] as const;
+const COUNTED = ['fingerprints', 'links', 'accounts', 'rules', 'notes', 'posts'] as const;
 const NOT_RECEIVED = ['pictures', 'pin', 'name', 'location', 'other'] as const;
 
 /** "They will receive" (each line only when the summary holds it) and "They will NOT receive". */

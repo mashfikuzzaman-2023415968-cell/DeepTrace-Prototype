@@ -21,18 +21,19 @@ describe('T-RULES: each rule fires for its minimal triage', () => {
     ['R10', tri({ situations: ['image_online'] }), {}],
     ['R11', tri({ notReady: true }), {}],
     ['R12', tri({ helper: true }), {}],
-    ['R13', tri({ survivorGender: 'other' }), {}],
+    ['R13', EMPTY_TRIAGE, {}], // D-13: every adult case, gender never asked
     ['R14', tri({ wantsCounselling: true }), {}],
     ['R15', tri({ situations: ['threat_to_share'] }), {}],
     ['R16', EMPTY_TRIAGE, { pendingMatch: true }],
+    ['R17', tri({ situations: ['identity_exposure'] }), {}],
   ];
   it.each(cases)('%s', (rule, t, x) => {
     expect(route(t, x).firedRules).toContain(rule);
   });
 
-  it('the empty triage fires nothing and still gives seal_evidence and helplines', () => {
+  it('the empty triage fires only R13 (no step of its own) and still gives seal_evidence and helplines', () => {
     const r = route(EMPTY_TRIAGE);
-    expect(r.firedRules).toEqual([]);
+    expect(r.firedRules).toEqual(['R13']);
     expect(ids(r)).toEqual(['seal_evidence', 'helplines']);
     expect(ids(route(null))).toEqual(['seal_evidence', 'helplines']);
   });
@@ -77,13 +78,29 @@ describe('T-SCEN: the six scenarios give the exact rules and steps of spec 5.1',
   });
 });
 
+describe('T-R17: identity exposure', () => {
+  it('offers "support first, no police" before anything else, then the threat path; no police step first', () => {
+    const r = route(tri({ situations: ['identity_exposure'], wishes: ['police'] }));
+    expect(r.firedRules).toContain('R17');
+    expect(ids(r).slice(0, 2)).toEqual(['support_first', 'threat_path']);
+    expect(r.steps[0].action).toEqual({ kind: 'route', to: '/app/services' });
+    expect(r.steps[0].fromRules).toEqual(['R17']);
+  });
+
+  it('R13 never reads gender: every answer gives the same rules', () => {
+    for (const g of ['woman', 'man', 'other', 'prefer_not'] as const) {
+      expect(route(tri({ survivorGender: g, situations: ['fake_image'] })).firedRules).toEqual(route(tri({ situations: ['fake_image'] })).firedRules);
+    }
+  });
+});
+
 describe('T-R10: never mediation', () => {
-  const ALL: Situation[] = ['image_online', 'fake_image', 'threat_to_share', 'money_demand', 'helping_someone'];
-  const ABUSE = ALL.slice(0, 4);
+  const ALL: Situation[] = ['image_online', 'fake_image', 'threat_to_share', 'money_demand', 'identity_exposure', 'helping_someone'];
+  const ABUSE = ALL.slice(0, 5);
   const subsets = Array.from({ length: 1 << ALL.length }, (_, m) => ALL.filter((_, i) => m & (1 << i)));
 
-  it('covers all 32 subsets of the five situations', () => {
-    expect(subsets).toHaveLength(32);
+  it('covers all 64 subsets of the six situations', () => {
+    expect(subsets).toHaveLength(64);
     for (const situations of subsets) {
       const r = route(tri({ situations, wishes: ['remove', 'police'] }));
       expect(r.firedRules.includes('R10'), situations.join(',')).toBe(situations.some((s) => ABUSE.includes(s)));

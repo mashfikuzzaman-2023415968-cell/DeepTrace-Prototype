@@ -1,15 +1,15 @@
 // What the homepage shows, as i18n keys and proposal reference numbers ([n] of proposal section 26).
 // No visible text lives here: the words are in i18n/en.json and bn.json. Every figure is from the proposal.
 
-/** The anchor id of each of the 13 sections of spec 7, in page order. The e2e test checks every one. */
+/** The anchor id of each section of spec 7 (plus the P6 six-step section), in page order. The e2e test checks every one. */
 export const SECTION_IDS = [
-  'nav', 'hero', 'belief', 'highlights', 'numbers', 'abuse', 'how', 'spread', 'loop', 'law', 'promises', 'serves', 'institutions', 'faq', 'footer',
+  'nav', 'hero', 'belief', 'selected', 'highlights', 'numbers', 'abuse', 'how', 'spread', 'loop', 'law', 'promises', 'serves', 'institutions', 'faq', 'footer',
 ] as const;
 /** One of the homepage sections. */
 export type SectionId = (typeof SECTION_IDS)[number];
 
 /** Sections linked from the nav, in the order of spec 7 row 1; each label is `nav.<id>`. */
-export const NAV_IDS: SectionId[] = ['highlights', 'how', 'law', 'serves', 'institutions', 'faq'];
+export const NAV_IDS: SectionId[] = ['selected', 'highlights', 'how', 'law', 'serves', 'institutions', 'faq'];
 
 /** The 7 highlight cards (spec 7 row 3); `to` is the on-page section that explains more; `ref` cites the proposal. */
 export const HIGHLIGHTS: { id: string; to: SectionId; ref?: number }[] = [
@@ -66,3 +66,8 @@ export const HELPLINES: { key: string; tel: string }[] = [
 ];
 /** Bangladesh Bank hotline for money moved through mobile banking (proposal 6.5 B6) [12]. */
 export const BANGLADESH_BANK = '16236';
+
+/** The selected workflow (proposal 6.0, shortlisted [43]): its six steps, and the A-F idea list behind it. */
+export const SELECTED_STEPS = ['s1', 's2', 's3', 's4', 's5', 's6'] as const;
+/** The A-F idea list: what DeepTrace does for each. */
+export const IDEAS = ['a', 'b', 'c', 'd', 'e', 'f'] as const;

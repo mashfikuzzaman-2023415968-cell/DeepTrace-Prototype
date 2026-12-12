@@ -5,16 +5,15 @@ import type { Situation, TriageAnswers, Wish } from '@/core/contracts';
 export interface IntakeDraft {
   situations: Situation[];
   setting: TriageAnswers['setting'];
-  gender: TriageAnswers['survivorGender'];
   hasOriginal: TriageAnswers['hasOriginal'];
   freeText: string;
   wishes: Wish[]; // order = the order tapped (first = most wanted)
   notReady: boolean;
 }
 
-/** A draft with every question skipped. Gender defaults to "prefer not to say" (proposal 6.2). */
+/** A draft with every question skipped. Gender is never asked (D-13, proposal v3), so there is no gender field. */
 export const EMPTY_DRAFT: IntakeDraft = {
-  situations: [], setting: 'none', gender: 'prefer_not', hasOriginal: 'unknown', freeText: '', wishes: [], notReady: false,
+  situations: [], setting: 'none', hasOriginal: 'unknown', freeText: '', wishes: [], notReady: false,
 };
 
 /** Shapes a draft into TriageAnswers. "I am helping someone" is both a situation and the `helper` flag. */
@@ -24,7 +23,7 @@ export function toTriage(d: IntakeDraft, prev?: TriageAnswers | null): TriageAns
     situations: d.situations,
     wishes: d.wishes,
     setting: d.setting,
-    survivorGender: d.gender,
+    survivorGender: 'prefer_not', // never asked or inferred (D-13); kept only because contracts are additive-only
     helper: d.situations.includes('helping_someone'),
     notReady: d.notReady,
     wantsCounselling: d.wishes.includes('talk'),
@@ -39,7 +38,7 @@ export function toTriage(d: IntakeDraft, prev?: TriageAnswers | null): TriageAns
 export function fromTriage(t: TriageAnswers | null | undefined): IntakeDraft {
   if (!t) return EMPTY_DRAFT;
   return {
-    situations: t.situations, setting: t.setting, gender: t.survivorGender, hasOriginal: t.hasOriginal,
+    situations: t.situations, setting: t.setting, hasOriginal: t.hasOriginal,
     freeText: t.freeText ?? '', wishes: t.wishes, notReady: t.notReady,
   };
 }

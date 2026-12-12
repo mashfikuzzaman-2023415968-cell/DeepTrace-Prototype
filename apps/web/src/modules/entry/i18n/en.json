@@ -48,8 +48,8 @@
     "dangerQ": "Is someone in danger right now?"
   },
   "danger": {
-    "title": "Get help now",
-    "body": "If you are in danger now, call 999.",
+    "title": "In danger now? Call 999.",
+    "body": "Call 999 first. The other lines help with violence, threats and online abuse.",
     "call999": "Call 999 (emergency)",
     "call109": "Call 109 (women and children)",
     "callNote": "A call from this phone may show in its call history.",
@@ -57,7 +57,9 @@
     "callbackTitle": "Talk to a caseworker",
     "callbackBody": "A trained caseworker from a partner organisation can call you back when it is safe.",
     "callbackAsk": "Ask for a call back",
-    "callbackDone": "Request noted. In the real service a caseworker calls you back. In this prototype nothing is sent."
+    "callbackDone": "Request noted. In the real service a caseworker calls you back. In this prototype nothing is sent.",
+    "call1098": "Call 1098 (child helpline)",
+    "callPcsw": "Call PCSW (Police Cyber Support for Women)"
   },
   "age": {
     "title": "One question first",
@@ -110,16 +112,12 @@
     "fake_image": "Someone made a fake image of me",
     "threat_to_share": "Someone threatens to share an image",
     "money_demand": "Someone is asking for money",
+    "identity_exposure": "Someone threatens to reveal my gender identity or sexuality",
     "helping_someone": "I am helping someone else",
     "settingQ": "Did it happen around a university or a workplace?",
     "setting_none": "Neither",
     "setting_university": "University",
     "setting_factory": "Factory or workplace",
-    "genderQ": "How do you describe yourself? (optional)",
-    "gender_woman": "Woman",
-    "gender_man": "Man",
-    "gender_other": "Another identity",
-    "gender_prefer_not": "Prefer not to say",
     "originalQ": "Do you still have the original photo?",
     "original_yes": "Yes",
     "original_no": "No",

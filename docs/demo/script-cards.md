@@ -21,6 +21,23 @@ The times below are planned; replace them with the times measured in Sunday's re
 Links to paste in beat 3 (fictional, from the S5 seed):
 `https://t.me/demo_dhaka_gossip/412`, `https://t.me/demo_campus_talk/77`, `https://t.me/demo_city_updates/1305`
 
+## Selected workflow (the six shortlisted steps, on S1)
+
+Use this when the jury asks to see the selected concept, or instead of beats 3 and 4. Top of `/demo`, "Selected
+workflow". Step 1 loads S1 fresh; steps 2 to 6 keep the case open, so what you add shows on the next step. The AI
+check needs `npm run setup:ai` done once on the demo laptop; without it the screen says "cannot assess" and the rest works.
+
+| # | Click | Show | Say |
+|---|---|---|---|
+| 1 | Pseudonymous case (`/app/seal`) | The case code; no name, ID or gender anywhere. | "A case code and a PIN. Nothing that names you." |
+| 2 | AI check (`/app/signals/…`) | Tick the consent box, Run: a state, a band, the reasons, the model and its licence. | "An indicator, not a verdict. Checked in memory, not kept." |
+| 3 | Find copies (`/app/discover`) | Search: the original and edited copies; one "Earliest observed"; Add to my case. | "Only a small authorised collection. Not the internet, not faces." |
+| 4 | Source graph (`/app/spread/map`) | The new node; the dash-dot "Edited copy" edge; the Earliest observed chip. | "Earliest observed is not the creator." |
+| 5 | Response assistant (`/app/assist`) | Ask "How do I report on Facebook?": a verified answer with its source and date. | "Verified answers only. No legal advice, no takedown promise." |
+| 6 | Redacted export (`/app/pack`) | Select all, the redaction review, Preview, then the separate Save step. | "You decide what is hidden and whether it is shared." |
+
+The Emergency button (top right on every screen) opens 999, 109 and PCSW; typing a danger phrase in the assistant opens it too.
+
 ## If something goes wrong
 1. Press Back once: `/demo` reloads the beat with a fresh scenario. Never improvise on a broken screen.
 2. Offline: beat 1's Exit lands on a blank page instead of the weather search. Say "offline it goes to a blank page" and continue.

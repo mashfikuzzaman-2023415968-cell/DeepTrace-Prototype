@@ -4,7 +4,9 @@ import type { ScenarioId } from '@/core/contracts';
 
 /** One click of the presenter: an optional scenario to load, then a route (a ROUTES pattern; `:id` is filled in).
  *  `optIn`: turn monitoring on first, as if the survivor had opted in months ago (beat 7's alert needs it). */
-export interface Step { scenario?: ScenarioId; route: string; optIn?: boolean }
+export interface Step { scenario?: ScenarioId; route: string; optIn?: boolean;
+  /** Keep the case already open (so "Add to my case" on one step shows on the next); load the scenario only if none is. */
+  keep?: boolean }
 /** A beat: its number and its steps in order (its point is the i18n key `beat.<n>.point`). */
 export interface Beat { n: number; steps: Step[] }
 
@@ -16,6 +18,16 @@ export const BEATS: readonly Beat[] = [
   { n: 5, steps: [{ scenario: 's1-fake-page', route: '/app/plan' }, { scenario: 's5-police-refuse', route: '/app/plan' }] },
   { n: 6, steps: [{ scenario: 's1-fake-page', route: '/app/pack/print' }] },
   { n: 7, steps: [{ scenario: 's1-fake-page', route: '/app/ladder' }, { route: '/app/monitor', optIn: true }] },
+];
+
+/** The selected workflow (CP-14, proposal 6.0): its six steps on S1, one click each. Step 1 starts fresh. */
+export const SELECTED: readonly Step[] = [
+  { scenario: 's1-fake-page', route: '/app/seal' },
+  { scenario: 's1-fake-page', route: '/app/signals/:id', keep: true },
+  { scenario: 's1-fake-page', route: '/app/discover', keep: true },
+  { scenario: 's1-fake-page', route: '/app/spread/map', keep: true },
+  { scenario: 's1-fake-page', route: '/app/assist', keep: true },
+  { scenario: 's1-fake-page', route: '/app/pack', keep: true },
 ];
 
 /** The short code a presenter says aloud: "S1" for `s1-fake-page`. */

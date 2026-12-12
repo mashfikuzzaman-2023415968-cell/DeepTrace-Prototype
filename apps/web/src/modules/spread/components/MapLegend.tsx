@@ -1,13 +1,13 @@
 // The legend under the map, always visible (spec 8.2): each edge label by line style, colour AND words (spec 6.1:
-// never colour alone), plus the "Earliest seen" ribbon.
+// never colour alone), plus the "Earliest observed" chip and what it does not mean.
 import { Star } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { EdgeLabel } from '@/core/contracts';
 import { EDGE_STYLE } from '../lib/graph';
 
-const LABELS: EdgeLabel[] = ['observed_forward', 'matching_copy', 'survivor_reported'];
+const LABELS: EdgeLabel[] = ['observed_forward', 'matching_copy', 'edited_copy', 'survivor_reported'];
 
-/** The three line styles with their meaning, and the ribbon. */
+/** The four line styles with their meaning, and the chip. */
 export function MapLegend() {
   const { t } = useTranslation('spread');
   return (
@@ -31,7 +31,10 @@ export function MapLegend() {
               <Star aria-hidden size={12} />
             </span>
           </span>
-          <span className="font-ui text-base font-medium text-ink">{t('map.earliest')}</span>
+          <span className="flex flex-col">
+            <span className="font-ui text-base font-medium text-ink">{t('map.earliest')}</span>
+            <span className="font-ui text-sm text-muted">{t('map.earliestHelp')}</span>
+          </span>
         </li>
       </ul>
     </section>

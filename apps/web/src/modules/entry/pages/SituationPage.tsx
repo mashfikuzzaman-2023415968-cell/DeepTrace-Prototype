@@ -1,4 +1,5 @@
-// S3 `/app/situation`: tap-only situation, optional setting, gender, original photo and free text (FR-2.3).
+// S3 `/app/situation`: tap-only situation, optional setting, original photo and free text (FR-2.3). Gender is never
+// asked (D-13, proposal v3); a threat to reveal gender identity or sexuality is its own situation (FR-2.7, R17).
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import type { Situation, TriageAnswers } from '@/core/contracts';
@@ -7,14 +8,12 @@ import { Step } from '../components/Step';
 import { EMPTY_DRAFT, type IntakeDraft } from '../lib/triage';
 import { useIntake } from '../lib/useIntake';
 
-const SITUATIONS: Situation[] = ['image_online', 'fake_image', 'threat_to_share', 'money_demand', 'helping_someone'];
+const SITUATIONS: Situation[] = ['image_online', 'fake_image', 'threat_to_share', 'money_demand', 'identity_exposure', 'helping_someone'];
 const SETTINGS: TriageAnswers['setting'][] = ['none', 'university', 'factory'];
-const GENDERS: TriageAnswers['survivorGender'][] = ['woman', 'man', 'other', 'prefer_not'];
 const ORIGINAL: TriageAnswers['hasOriginal'][] = ['yes', 'no', 'unknown'];
-/** The three single-choice questions: draft field, its options, and the i18n key prefix. */
+/** The two single-choice questions: draft field, its options, and the i18n key prefix. */
 const SINGLE = [
   { field: 'setting', values: SETTINGS, key: 'setting' },
-  { field: 'gender', values: GENDERS, key: 'gender' },
   { field: 'hasOriginal', values: ORIGINAL, key: 'original' },
 ] as const satisfies readonly { field: keyof IntakeDraft; values: readonly string[]; key: string }[];
 

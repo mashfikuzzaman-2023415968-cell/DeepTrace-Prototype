@@ -41,5 +41,46 @@
     "title": "Expert review",
     "body": "In the real service, a qualified technical expert can examine the file for a court case, because the law accepts an expert's opinion, not an app's. In this prototype no request is sent."
   },
-  "again": "Check again"
+  "again": "Check again",
+  "ai": {
+    "title": "AI check",
+    "subtitle": "A second, separate check by a pretrained image classifier. Only if you choose it.",
+    "consent": "Check this picture with AI on this computer. It is checked in memory and not kept.",
+    "consentHint": "Off until you turn it on. Only this one picture is checked, once.",
+    "run": "Run the AI check",
+    "again": "Check again with AI",
+    "running": "Checking…",
+    "verdict": "An indicator, not a verdict. It cannot tell who made it, whether you consented, or what a court will decide.",
+    "state": {
+      "indicators_found": "The AI check found signs that this picture may have been made or changed with AI.",
+      "no_indicators": "The AI check found no clear signs of AI manipulation. This does not prove anything either way.",
+      "cannot_assess": "The AI check cannot assess this picture."
+    },
+    "band": {
+      "low": "Indicator: weak",
+      "medium": "Indicator: moderate",
+      "high": "Indicator: clear"
+    },
+    "reason": {
+      "model_indicators": "The model's answer leans towards manipulation.",
+      "model_no_indicators": "The model's answer leans away from manipulation.",
+      "model_uncertain": "The model's answer is too close to call, so we do not guess.",
+      "too_small": "The picture is too small to check (under 64 pixels on a side).",
+      "unsupported_format": "This type of file cannot be read by the AI check.",
+      "model_unavailable": "The AI check is not available on this computer right now. Everything else still works."
+    },
+    "model": "Pretrained open model, licence {{licence}}. Details in \"About this check\".",
+    "about": "About this check",
+    "aboutTitle": "About the AI check",
+    "aboutWhat": "A pretrained image classifier (a vision transformer) that was published openly by its author. DeepTrace did not train it and trains nothing on your pictures.",
+    "aboutModel": "Model",
+    "aboutLicence": "Licence",
+    "aboutHere": "Installed here",
+    "yes": "Yes",
+    "no": "No: the check says \"cannot assess\"",
+    "unknown": "Could not ask",
+    "aboutPrivacy": "The picture is sent once to the analysis service on this computer, checked in memory and dropped. It is not saved, logged or used for training.",
+    "aboutLimits": "Detectors make mistakes, more often on pictures unlike the ones they learned from, including South Asian faces. That is why the answer is an indicator with a band, never a percentage, and never proof.",
+    "aboutRef": "Proposal sections 6.0 and 15.6; detector limits [22][23]."
+  }
 }

@@ -75,6 +75,7 @@ services:
     hours: { en: "Online", bn: "অনলাইন" }
     cost: { en: "Not confirmed yet", bn: "এখনও নিশ্চিত নয়" }
   - id: take-it-down
+    url: "https://takeitdown.ncmec.org"
     owner: "DeepTrace team (Raisa)"
     last_verified: "2026-12-01"
     phone_verified: false

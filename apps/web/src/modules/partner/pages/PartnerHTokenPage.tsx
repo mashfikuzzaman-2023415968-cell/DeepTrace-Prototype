@@ -18,7 +18,7 @@ import {
 import { when } from '../lib/when';
 
 const PAGE = 'mx-auto flex max-w-site flex-col gap-6 px-4 pb-10 pt-6';
-const SITUATIONS: Situation[] = ['image_online', 'fake_image', 'threat_to_share', 'money_demand', 'helping_someone'];
+const SITUATIONS: Situation[] = ['image_online', 'fake_image', 'threat_to_share', 'money_demand', 'identity_exposure', 'helping_someone'];
 
 /** A titled light card on the dark page. */
 function Section({ title, children, testId }: { title: string; children: ReactNode; testId?: string }) {
@@ -79,6 +79,29 @@ function SummaryView({ s }: { s: PackSummary }) {
           </ul>
         ) : <p className="font-ui text-base text-muted">{t('view.none')}</p>}
       </Section>
+
+      {s.graph && (
+        <Section title={t('view.graph', { n: num(s.graph.nodes, lang) })} testId="summary-graph">
+          <ol className="flex flex-col gap-2">
+            {s.graph.posts.map((p) => (
+              <li key={p.n} className="flex flex-col gap-1 rounded-input border border-line p-3">
+                <p className="font-ui text-sm text-ink">
+                  <span className="font-semibold">{t('view.post', { n: num(p.n, lang) })}</span> · {t(`platform.${p.platform}`)} · {p.label}
+                  {p.earliest && <span className="font-semibold"> · {t('view.earliest')}</span>}
+                </p>
+                <p className="font-ui text-sm text-muted">{when(p.at, lang)}</p>
+                {p.url && <LinkText url={p.url} />}
+              </li>
+            ))}
+          </ol>
+          {s.graph.links.length > 0 && (
+            <ul className="flex flex-col gap-1 font-ui text-sm text-ink">
+              {s.graph.links.map((l, i) => <li key={i}>{t('view.link', { a: num(l.source, lang), b: num(l.target, lang), label: t(`view.edge.${l.label}`) })}</li>)}
+            </ul>
+          )}
+          <p className="font-ui text-sm text-muted">{t('view.graphNote')}</p>
+        </Section>
+      )}
     </div>
   );
 }

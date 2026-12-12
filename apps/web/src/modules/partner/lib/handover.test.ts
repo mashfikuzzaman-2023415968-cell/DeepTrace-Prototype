@@ -109,7 +109,7 @@ describe('summary for a recipient', () => {
   });
 
   it('counts what the person will send', async () => {
-    expect(summaryFacts(await summaryFor('pcsw'))).toEqual({ fingerprints: 1, links: 1, accounts: 1, rules: 0, notes: 1 });
+    expect(summaryFacts(await summaryFor('pcsw'))).toEqual({ fingerprints: 1, links: 1, accounts: 1, rules: 0, notes: 1, posts: 0 }); // no map in this case, so no source graph
   });
 });
 
