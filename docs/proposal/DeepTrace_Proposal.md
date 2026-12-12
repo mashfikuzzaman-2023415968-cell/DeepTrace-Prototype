@@ -65,6 +65,8 @@
 
 **What we will show on 14 December [P].** A complete journey on fictional, non-explicit demo data: safe entry with a one-tap **emergency window**, a pseudonymous case started from a file **or a suspicious URL**, on-device fingerprinting and blurring, an **AI manipulation assessment** (classifier band plus file signals, never a verdict), **"Find copies"**: hash-and-embedding discovery across an authorised collection of simulated public posts that finds resized, cropped and edited copies, a **source graph** (our distribution map) with public handles, timestamps and similarity edges, including fictional Telegram-style public links (forwarded and copied posts, first-seen order, platform-ready reports), an **AI-guided response assistant** with emergency keyword triggers, a **prevention screen** (StopNCII and Take It Down), a **redaction review** before export, a lawful routing engine with a visible rules table, a court-oriented evidence pack, a threat-response flow with an account-security checklist, a private account registry with four status labels, a simulated opt-in monitoring alert, a mock partner dashboard and a follow-up timeline. Everything else is on the roadmap in Section 20 and labelled **[R]**.
 
+**Where to find the case for DeepTrace.** Motivation and problem analysis: Sections 3.6-3.7. Why we are different and stronger: Section 4.4. Gender impact: Section 7.3. Business, marketing and the investment case: Sections 16-18 (market size 17.5, why buy 17.6, why invest 17.7, 12-month plan 17.9). Survivor benefit and impact: Sections 6.10 and 19.
+
 **What we ask of the jury.** Recognition that this is a fundable, deployable service with a named pilot path (universities under the 2009 High Court guideline [10], the RMG sector under ILO C190 [11], and NGO case-management), and support to begin partner conversations in January 2027.
 
 ---
@@ -153,6 +155,48 @@ DeepTrace is **accessible regardless of gender identity**: it never asks for gen
 
 Generative AI makes sexual deepfakes from a single public photo. The Grok "undressing" scandal in January 2026 (about 3 million images in days; EU DSA probe; Ofcom and ICO investigations; blocked in Indonesia, Malaysia and the Philippines) turned this into a mainstream regulatory issue [29]. Bangladesh's Cyber Suraksha Act 2026 now names deepfake nudification in its definition of sexual harassment [3]. Global rules are converging on fast removal: the US TAKE IT DOWN Act (48-hour removal, since May 2026), UK DUAA s.138 (creation offence, Feb 2026), EU AI Act Art.50 (from 2 Aug 2026) and Australia's 24-hour eSafety removal [21]. Bangladesh has the law on paper and no survivor-facing workflow to use it.
 
+### 3.6 Our motivation
+
+We are students. Classmates, friends and younger relatives live their social lives on Facebook, Messenger, Instagram and Telegram, and many of us have heard of cases where a photo was edited, shared or held over someone as a threat. The pattern we kept hearing was not "nobody cares", but **"I did not know what to do first, and by the time I knew, it had spread"**. The survey numbers say the same thing at national scale: fewer than half of women know where to report, and one in eight knows the 109 helpline [1].
+
+Three things convinced us to build rather than only write about it:
+
+1. **The law changed and the tools did not.** The Cyber Suraksha Act 2026 now names technology-made sexual imagery and threats to publish as offences [3], but a survivor has no step-by-step way to use those protections.
+2. **The technology to help, not just to harm, is now available.** The same generation of AI that makes sexual deepfakes cheap also makes it possible to find edited copies, organise evidence and guide a frightened person, if it is designed around the survivor's safety and control rather than around a verdict.
+3. **The harm is gendered, and it is close to home.** Young women carry most of it (16% of women aged 20-24 report TFGBV in their lifetime [1]), boys are targeted for sextortion [33], and gender-diverse people face targeted abuse [35]. A tool built by and for young people in Bangla can reach where formal services do not.
+
+Our motivation is therefore practical: **turn the worst ten minutes of someone's life into a sequence of safe, informed steps, and make the system around them answer back.**
+
+### 3.7 Problem analysis: causes, effects and who carries the cost
+
+**Problem tree.**
+
+```
+EFFECTS   Harm persists and spreads · survivors withdraw from study, work or online life · families blame ·
+          cases fail for weak evidence · offenders face little consequence · no data to fix the system
+             ▲
+CORE      A survivor of a sexual deepfake or image-based abuse cannot quickly recognise it, find where it is,
+PROBLEM   keep proof, and reach the right help safely and without exposing their identity
+             ▲
+CAUSES    C1 Low awareness of routes (48.5% / 12%) [1]          C5 Edited copies escape exact matching [19][39]
+          C2 Evidence lost or disputed as "fake" [18]           C6 Detectors unreliable and biased [22][23]
+          C3 Fragmented, one-by-one platform reporting [28][40] C7 Fear of reputation and retaliation [25]
+          C4 Wrong legal routes (e.g. mediation) [7]            C8 Shared phones and identity exposure [35]
+```
+
+**Who carries the cost today.**
+
+| Party | Cost of the problem today | What DeepTrace changes |
+|---|---|---|
+| Survivor | Repeated exposure to the material while searching; repeated retelling; legal costs (BDT 4,104 average when taking legal action [1]); fear of identity exposure | Finds copies for them, keeps proof once, tells the story once, free, pseudonymous |
+| Family | Argues about "is it real?" instead of protecting | Family card grounded in the law [3] |
+| PCSW and police | Incomplete complaints, missing links and times | Structured, redacted evidence report with source graph |
+| Universities and employers | A legal duty without a digital-evidence procedure [10][11] | A ready procedure and an inbox for handed-over cases |
+| Platforms | Fragmented, low-quality reports | Complete, platform-specific reports |
+| Policymakers | No outcome data on removal or referral [19] | Anonymised outcome dataset |
+
+**Why existing responses do not solve it.** Each existing tool addresses one cause: hashing addresses C5 for known images on partner platforms [19]; helplines address C1 by voice [12]; detectors address C6 badly [23]; platform reporting addresses C3 one item at a time [40]. No single service addresses the causes **together, in Bangla, for a survivor who must stay anonymous**. That combined gap is the problem DeepTrace is designed for (Section 4.3).
+
 ---
 
 ## 4. Literature review and how DeepTrace differs
@@ -206,6 +250,38 @@ No tool we found combines all of the following for a Bangladeshi survivor:
 9. **Help before publication and after the case seems closed**: a threat-response path with account security (Module B), a private per-case account registry with honest status labels (Module A), and survivor-controlled, off-by-default monitoring (Module C).
 10. **AI-assisted discovery inside an authorised collection**: perceptual hashes plus image embeddings find resized, cropped and edited copies, and a **source graph** shows potential matches, public URLs, handles, timestamps and similarity relationships, with the earliest observed upload labelled as such and never as the creator.
 11. **An AI-guided response assistant grounded in verified procedures**: it retrieves vetted steps (preserve evidence, find the platform's reporting route, choose the reporting category, reach confidential digital-safety or legal support) and opens the emergency window on danger keywords; it never invents legal advice or promises a takedown.
+
+### 4.4 Why DeepTrace is different, and why it is a stronger answer than the usual approaches
+
+Hackathon answers to image-based abuse tend to fall into a few familiar types. We respect all of them; each solves part of the problem. The table shows why we chose a combined design, judged on the four criteria the organisers use: **problem relevance, innovation, feasibility and team capacity** [2].
+
+| Usual approach | What it does well | Where it stops | What DeepTrace does instead |
+|---|---|---|---|
+| **"Deepfake detector" app** | Answers "is it fake?" | Detectors are near chance on real-world media [23]; a verdict can harm (false reassurance) and does not help the survivor act | An uncertainty-aware indicator **plus** discovery, evidence, routing and follow-up; the product works even when the AI says "cannot assess" |
+| **Reporting form or chatbot** | Collects a complaint | No evidence integrity, no discovery of copies; generative chatbots can invent legal advice | Sealed, hashed evidence; Find copies and source graph; retrieval-only assistant with sources and an emergency window |
+| **Evidence locker that stores images** | Keeps proof | Storing pornography is itself prohibited (PCA s.4) [4]; a breach would be catastrophic | Image-free sealing; AI analysis in memory with consent; zero-image-bytes test |
+| **Awareness campaign or helpline directory** | Raises awareness | Passive; no follow-up; the survivor still acts alone [1] | Proactive referral: warm hand-over, check-ins, escalation ladder (Section 10) |
+| **Crawler that searches the web for a face** | Finds content | Face search and scraping create surveillance and legal risk [42]; can be turned against survivors | Image-to-image matching only in an authorised collection; no face search; no person identification |
+
+**What makes DeepTrace different, in seven points.**
+
+1. **Detection, discovery and response in one survivor-controlled flow**: the six selected steps, from a suspicious file or URL to a redacted, survivor-approved report (Section 6.0).
+2. **It finds edited copies**, not only identical ones, and shows how they spread, without claiming who made them.
+3. **It is designed around Bangladeshi law from primary text**: PCA s.4 shapes the storage design, CSA s.25 and s.40 shape the routing, Evidence Act s.65B(4) shapes the pack [3][4][5].
+4. **It is honest AI**: indicators, bands and reasons; never "fake", "real" or "abusive"; every limit stated (Sections 15 and 25).
+5. **It acts before publication** (threat path) and **after the case seems closed** (monitoring), not only at the moment of upload.
+6. **It is safe on a shared phone and for gender-diverse survivors**: neutral "Notes" disguise, quick exit, no gender question, identity-exposure threats handled.
+7. **It has a sustainability model** that has worked locally (institutions pay, survivors never do) [25].
+
+**Why it is a stronger entry, against the judging criteria.**
+
+| Criterion | Our evidence |
+|---|---|
+| **Problem relevance** | Built on the official national survey [1], PCSW and tribunal data [13][14], and Bangladeshi cases including Telegram rings [36][37]; Theme 3 asks for empowerment and response, and every feature ends in an action the survivor controls |
+| **Innovation** | The combination: discovery of edited copies plus source graph plus law-aware routing plus image-free evidence plus a retrieval assistant with an emergency window; we found no tool that combines these for a Bangladeshi survivor (Section 4.3) |
+| **Feasibility** | A working prototype on fictional data, with automated tests for safety rules (zero image bytes, mediation guard, no cross-case matching, wording); standard, openly licensed components; a clear drop order (Section 20) |
+| **Team capacity** | Computer science, gender and SRHR, and law and policy leads, with named gaps and a plan to fill them (Section 21) |
+| **No unsupported claims** | Every figure is cited or labelled ESTIMATE or ASSUMPTION; Appendix A lists what we will re-verify; Section 25 lists 22 limitations |
 
 **Positioning in one line:** StopNCII asks "can this image be blocked?", detectors ask "is it fake?" and a helpline asks "how can we help?". DeepTrace asks "does this look manipulated, where else is it, what is the next safe step for *you*, and did it work?". We integrate with StopNCII and refer to PCSW; we do not compete with them.
 
@@ -500,7 +576,27 @@ DeepTrace is for **any** survivor. This is a legal and an ethical choice: CSA s.
 - Before any pilot, we will recruit a **survivor and practitioner advisory group** (ESTIMATE: 8-10 people, with honoraria in the budget) and let them veto features. Sessions follow UNFPA guidance and Chayn's principle of power-sharing [30]. We do not recruit survivors for the hackathon; the prototype is built from published findings [18] and mentor feedback.
 - Our own data will be **disaggregated** (age band, gender where volunteered, district band, device type) only at group sizes of 10 or more, so we can see who we fail.
 
-### 7.3 Language that does no harm
+### 7.3 Why DeepTrace's gender impact is significant
+
+Image-based abuse is not gender-neutral in its effects. It is used to **shame women and girls through "honour"**, to **extort boys and young men**, and to **out or humiliate gender-diverse people**. DeepTrace is designed to shift power back to the person targeted, in each of these patterns.
+
+| Group | How the harm is gendered | What DeepTrace changes | Evidence |
+|---|---|---|---|
+| **Young women and girls** | Most exposed: 16% of women aged 20-24 report lifetime TFGBV; the Bangladeshi deepfake and Telegram cases we cite target women and girls; family "honour" turns the harm into blame | Proof kept without storing images; family card ("real or fake, it is an offence and not your fault"); private routes that do not depend on family permission; women-officer unit PCSW | [1][3][15][12] |
+| **Women workers and women on shared phones** | Less phone privacy and lower internet use (50.2% vs 56.6% for men); voice helplines under-used by women | Text-first, disguised "Notes" app, quick exit, no notifications; institutions (factories) pay so workers use it free | [16][25] |
+| **Boys and young men** | Main targets of financial sextortion internationally; shame ("this only happens to girls") stops them asking | Gender-neutral flows; sextortion mode tested with male scenarios; same protections | [33] |
+| **Hijra, transgender and gender-diverse people** | Targeted abuse; threats to reveal gender identity or sexuality; fear that police contact exposes them further | Never asks or infers gender; identity-exposure threat as its own incident type; redaction before export; "support first, no police" path | [35] |
+| **Women in public life** (activists, creators, students) | Deepfakes used to silence them (133 of 166 videos targeting one activist were deepfakes) | Find copies and source graph across many posts; reports ready for each platform | [15] |
+
+**Gender-transformative, not only gender-aware.** DeepTrace does more than avoid harm:
+- It **moves the burden of proof off the survivor** ("is it real?" becomes legally secondary [3]).
+- It **gives survivors control over evidence and disclosure**, the thing perpetrators of image abuse try to take away.
+- It **makes institutions answer**: universities and employers get a procedure, and outcome data shows where the system fails women and gender-diverse people (Section 10.5).
+- It **produces disaggregated evidence** (age band, gender where volunteered, at group sizes of 10 or more, Section 7.2) that policymakers do not have today.
+
+**Gender-impact indicators for the pilot** (no targets claimed yet): share of users who are women, men and gender-diverse (volunteered only); self-rated control before and after by group; share of hand-overs accepted by group; identity-exposure cases handled without police involvement where the survivor chose that path.
+
+### 7.4 Language that does no harm
 
 We do not use "victim" in the interface (it is used in this document for legal and market context). The interface says "you", "the person affected" or "survivor". We avoid "revenge porn" (CSA names the offence in law, but we say "sharing private images to hurt someone"), and avoid "leaked nude" in headings.
 
@@ -1246,7 +1342,90 @@ The model combines earned revenue with philanthropy, as Thorn's Safer does [31].
 | **3 Early scale** | Oct 2027-2028 | 10 universities, 4 NGOs, 1 RMG sponsor programme (base case) | Earned revenue covers at least 40% of operating cost (O9) |
 | **4 Regional adaptation** | 2029 | Open-source adaptation to another South Asian country (law and language swapped) | One external deployment |
 
-### 17.5 Why this is defensible against "student projects end"
+### 17.5 Market size (our arithmetic from cited figures; ESTIMATES, not forecasts)
+
+| Layer | Definition | Size | Source |
+|---|---|---|---|
+| **People affected (TAM, users)** | Women with technology access who report lifetime TFGBV (8.3%), plus men, boys and gender-diverse survivors not in that survey | A national population in the millions; not computed further because the survey base is women with technology access [1] | [1][16] |
+| **Serviceable users (pilot reach)** | Students in pilot universities; workers in pilot factory clusters | Set by each pilot; ~1.7M women work in RMG (our arithmetic: ~3.3M x ~52%) | [17] |
+| **Institutional market (SAM, revenue)** | 142 universities with harassment committees x Tk 1.5 lakh licence | **About Tk 213 lakh a year** if every committee licensed (our arithmetic; an upper bound) | [10] |
+| **Additional segments** | NGOs and legal aid (count to map in Q1 2027); RMG sponsor programmes (Tk 10 lakh each, hypothesis); MFS and telco CSR; insurers | Not sized: no defensible count yet (Section 16.2) | [25][31][32] |
+| **Obtainable (SOM, year 2 base case)** | 10 universities, 4 NGOs, 1 RMG programme | **Tk 29 lakh a year** (Section 18.3) | ESTIMATE |
+
+The point of this table is scale, not hype: even a small share of institutions that already carry a legal duty covers DeepTrace's running cost (Section 18.7).
+
+### 17.6 Why an institution would buy DeepTrace
+
+Each buyer has a duty, a pain and a measurable gain. We sell to that, never to survivors' distress.
+
+| Buyer | Their duty or mission | Their pain today | What they buy | Why it is worth paying for |
+|---|---|---|---|---|
+| **Universities and complaint committees** | 2009 High Court guideline; UGC enforcement; UGC-UN Women MoU [10] | Online image cases arrive as screenshots on phones; no lawful way to keep evidence (PCA s.4 [4]); no procedure; reputational risk | Licence: survivor app for students, committee inbox, redacted evidence reports, anonymised statistics for the UGC, training | A compliant digital-evidence procedure for about the cost of one staff month (hypothesis, Section 17.3); avoids storing pornography by mistake; shows the UGC a working mechanism |
+| **RMG factories and brands** | ILO C190 (ratified 2025); Labour Ordinance s.332 duty, s.307A fine Tk 20-50k; r.361Ka committee [11] | Women under-use voice helplines (about 60% of Amader Kotha callers are men [25]); harassment under-reported [17] | Sponsor programme: free survivor access for a factory cluster, anonymised C190-ready reporting | Reaches women privately; evidence of a functioning channel for buyers' compliance audits |
+| **NGOs and legal-aid providers** | Case management; donor reporting | Repeated intake interviews; incomplete evidence; no outcome data for donors | Licence: hand-over inbox, structured packs, outcome dashboard, and later a **partner-hosted AI analysis and discovery node** under agreement | Saves caseworker time (to be measured in the pilot, Section 18.4); donor-ready outcome data nobody else has [19] |
+| **PCSW and police** (partner, not a buyer) | Receive complaints | Complaints without links, times or hashes | Free access to packs survivors choose to send | Better-prepared cases [13] |
+| **MFS providers and telcos (CSR)** | Fraud prevention; CSR | Sextortion payments and customer harm [16] | Sponsorship of free access and awareness | Visible, measurable CSR in a high-concern area |
+| **Funders** | Impact | Hard to see outcomes in GBV tech | Grants tied to the outcome dataset | Measurable outcomes and an open-source public good [32] |
+
+**The cost of doing nothing**, for a buyer: a legal duty without a procedure; the risk of staff storing explicit images on office phones; cases that fail for weak evidence; and no data to show regulators, donors or buyers that the duty is being met [4][10][11].
+
+### 17.7 Why someone would invest in DeepTrace
+
+**The investment case in six points.**
+
+1. **A large, urgent, growing problem.** Generative AI made sexual deepfakes cheap [29]; Bangladesh's own cases include Telegram rings selling images of students [36][37] and deepfake campaigns against activists [15].
+2. **Timing.** The Cyber Suraksha Act 2026 created the offence [3]; ILO C190 and the UGC-UN Women MoU created institutional duties [10][11]; global rules are converging on fast removal [21]. Demand for a compliant procedure is arriving now.
+3. **A proven local business model.** Institutions pay and the people who need help use it free: the Amader Kotha model, running since 2014 [25], and Thorn's earned-plus-philanthropic model [31].
+4. **Low marginal cost.** No images are stored, so hosting barely grows with users (Section 18.4); each extra licence above break-even is mostly surplus (Section 18.7).
+5. **Defensible assets.** A lawyer-signed rules table, a verified directory and knowledge base, an authorised discovery collection and partner agreements, and the only Bangladeshi outcome dataset on removal and referral (Section 16.4). These take time and trust to copy.
+6. **Global relevance.** Investors already fund likeness protection (Loti AI, $16.2M Series A [24]); DeepTrace is a survivor-first, law-adaptable model for South Asia (Section 19.3).
+
+**What we are asking for, and what it buys (ESTIMATES).**
+
+| Ask | Amount | Use of funds | Milestones it unlocks |
+|---|---|---|---|
+| Year-1 pilot funding (grant or impact investment) | **Tk 32.5 lakh** (lean Tk 15 lakh) | Team stipends 46%; legal, DPIA and audit 14%; survivor advisory and psychosocial review 9%; local evaluation dataset 6%; training and launch 8%; hosting 5%; entity and contingency 12% (Section 18.2) | Signed rule table; audit passed; 2-4 pilots running; first outcome report; 3 paid or sponsor commitments |
+| Year-2 bridge (conservative case only) | Up to Tk 24.5 lakh | Cover the gap if earned revenue is below target (Section 18.3) | Earned revenue at 40% or more of cost (O9) |
+
+**What an investor gets back.** DeepTrace is a social enterprise, so the return is **impact plus sustainability**, not dividends from survivors: measurable outcomes (Section 19.2), an open-source public good that outlives the grant, a reserve so the service cannot vanish (Section 18.7), and a credible path to covering its own costs. For impact investors and CSR programmes the return is reported against the KPIs in Section 19.2. We do not offer equity returns from survivor data or advertising, ever.
+
+**Key risks an investor should weigh**, and our mitigation: willingness to pay is untested (pilot converts 3 institutions before scale); partner dependence (multiple partners per route); legal change (versioned rules, counsel on retainer); AI limits (indicators only; product works without the classifier). Full register: Section 22.
+
+### 17.8 Offers and product tiers
+
+| Offer | For | Includes | Price (hypothesis) |
+|---|---|---|---|
+| **Survivor app** | Anyone affected | Everything a survivor uses, including AI assessment, Find copies, assistant, emergency window, pack, hand-over | **Free, always** |
+| **Campus licence** | University committee | Student access, committee inbox, anonymised statistics, training | Tk 1.5 lakh/year (90-day free pilot) |
+| **Partner licence** | NGO or legal aid | Hand-over inbox, packs, outcome dashboard | Tk 1.0 lakh/year |
+| **Sponsor programme** | RMG brand, telco, MFS | Free access for a named population; anonymised reporting | Tk 10 lakh/year per programme |
+| **Partner analysis node** [R] | Large NGO or authorised body | Partner-hosted AI analysis and discovery under agreement and counsel review (AD-1) | To be priced after the pilot |
+| **Training and compliance workshops** | Committees, HR, NGO staff | Handling digital evidence lawfully; trauma-informed response | Per workshop (to be priced) |
+
+### 17.9 Twelve-month marketing and sales plan (2027)
+
+| Months | Marketing (trust and awareness) | Sales and partnerships | Metric |
+|---|---|---|---|
+| **Jan-Mar** | Bangla explainer content reviewed by the SRHR lead; helper guide; campus-safe messaging kit | Briefings with UGC focal points and the 5 MoU universities [10]; PCSW and NLASO pack-format sessions; Phulki / Amader Kotha introduction [25] | 3 pilot agreements signed; pack format agreed with 1 receiving body |
+| **Apr-Jun** | Helper workshops on pilot campuses (counsellors, teachers, student welfare); posters with QR codes in counselling offices, not public walls | Pilot onboarding; weekly check-ins with focal points; one NGO partner live | Helpers trained; referrals through helpers; partner "usable" rate |
+| **Jul-Sep** | Results brief (anonymised, group size 10 or more); media kit with safe-reporting guidelines | Pilot reviews against KPIs; licence proposals; first sponsor conversation with a brand or MFS CSR team | 3 paid or sponsor commitments (go/no-go gate) |
+| **Oct-Dec** | 16 Days of Activism campaign with partners (awareness, not acquisition); open-source release note | Second-wave universities via UGC; grant applications [32]; regional conversations | Earned revenue pipeline toward O9 |
+
+**Sales playbook.** (1) Lead with the buyer's duty and a one-page compliance map; (2) demo on fictional data; (3) co-design workshop with the committee or welfare team; (4) free 90-day pilot with agreed KPIs; (5) review and convert to licence or sponsorship. **Partnership rules:** no exclusivity that would block another survivor service; partners never see survivor data beyond what the survivor hands over.
+
+**Marketing budget (year 1, ESTIMATE).** About Tk 2.5 lakh within the training and launch line (Section 18.2): helper workshops, printed QR materials for counselling offices, content production in Bangla, and the results brief. No paid advertising aimed at survivors.
+
+**Messaging pillars.** *Private* (no name, no image stored, quick exit) · *Honest* (an indicator, not a verdict) · *Practical* (find it, keep proof, act today) · *Not your fault* · *Free for survivors*.
+
+### 17.10 SWOT
+
+| Strengths | Weaknesses |
+|---|---|
+| Combined detection, discovery and response; law-aware design; image-free evidence; Bangla-first; working prototype with safety tests | Student team; no signed partners yet; willingness to pay untested; AI not yet calibrated on South Asian data |
+| **Opportunities** | **Threats** |
+| New CSA offences [3]; ILO C190 and UGC-UN Women MoU [10][11]; global fast-removal rules [21]; donor focus on TFGBV [32] | Partner non-response; platform policy changes; legal amendments [15]; a well-funded competitor; misuse attempts (Section 22) |
+
+### 17.11 Why this is defensible against "student projects end"
 
 We copy what worked: Amader Kotha's institution-pays model, Thorn's earned plus philanthropic funding, and a design that survives the founders' departure (Section 18.5) [25][27][31].
 
@@ -1392,7 +1571,22 @@ All "target" values are **accountability targets for the pilot, not claims of re
 
 We do **not** forecast the number of lives changed. Instead we offer a *conditional illustration*: if one pilot university receives even a small number of online image-abuse cases per year, each case that reaches an accepted pack and a warm referral replaces what is today a manual, repeated retelling. The pilot measures this. Anything more precise would be an unsubstantiated claim.
 
-### 19.5 Measurement ethics
+### 19.5 How much difference it makes to a survivor (before and after)
+
+| Moment | Today, without DeepTrace | With DeepTrace | Why it matters |
+|---|---|---|---|
+| **First minutes** | Panic; searching the web; may pay a sextortionist | Emergency window if in danger; a calm plan in about ten minutes (O3); "do not pay" script | Prevents escalation and payment [33] |
+| **Is it manipulated?** | Family and officials demand proof it is fake | An indicator with reasons, and the law card that says it is an offence either way [3] | Moves the burden off the survivor |
+| **Where is it?** | Scrolls through groups and channels, re-exposed to the material each time | Find copies and source graph show copies, including edited ones, from a blurred view | Fewer exposures; nothing missed in reports |
+| **Proof** | Random screenshots, lost when posts vanish; risk of storing explicit files | Sealed fingerprints, times and links; nothing explicit stored [4] | Evidence survives deletion; no legal exposure |
+| **Reporting** | One platform, one message at a time; wrong categories | Platform-specific report text and categories from the assistant | Higher chance of action [28] |
+| **Help** | Goes office to office, retelling each time; may be pushed to mediation | One warm hand-over with a redacted pack; R10 blocks mediation [7] | Tells the story once |
+| **Afterwards** | Nobody checks; if it resurfaces, starts from zero | Check-ins, escalation ladder, opt-in monitoring | Someone follows up; no restart |
+| **Identity** | Must give name, sometimes gender; fears exposure | Pseudonymous; never asks gender; redaction before export | Safe to seek help |
+
+**Depth and breadth.** Depth: for one survivor, the change is from isolated, repeated exposure to a controlled, documented response. Breadth: every institution that adopts DeepTrace extends the same procedure to everyone it serves, and the outcome data improves the system for survivors who never use the app. We will measure both through the KPIs in Section 19.2 rather than claim them in advance.
+
+### 19.6 Measurement ethics
 
 Survivor data is never used for evaluation without opt-in. Reports show groups of 10 or more. Surveys are optional and short. Partners see only aggregate results. An ethics review precedes any survey of real survivors. Attribution is cautious: DeepTrace contributes to outcomes but does not claim sole credit.
 
