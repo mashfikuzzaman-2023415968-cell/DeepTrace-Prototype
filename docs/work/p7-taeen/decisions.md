@@ -24,3 +24,4 @@
 - Demo samples stay outside the repository (`tgbv/demo-samples/`): two StyleGAN faces from the 140k test split (nobody
   real, never trained on) for "indicators found", and the S1 screenshot to post on the team's Telegram channels.
 - 12 Dec: Know the law replaces the four homepage law cards. Its text is the home module's own (from proposal 9.1 to 9.5), not the legal module's cards.yaml, so no cross-module import or contract patch; the in-app law cards stay the lawyer-signed source for the plan. Search treats a number as a whole number ("25" finds s.25, not 2025). New references [6] [8] [9] [19] added to the home reference list.
+- 12 Dec: Support places are shown without phone numbers: official DMP pages give different numbers and OCC counts differ between reports, so names, services and sources only until the team checks by calling. The DMP centre is named by its division, since "victim" is a banned on-screen word.

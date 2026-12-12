@@ -183,7 +183,9 @@
       "situation": "Your situation",
       "acts": "The laws",
       "court": "Complaint to verdict",
-      "who": "Who does what"
+      "who": "Who does what",
+      "ready": "Get ready",
+      "faq": "Questions"
     },
     "sit": {
       "pick": "What is happening? Pick the closest.",
@@ -233,6 +235,13 @@
         "first": "The complaint committee (2009 High Court guideline), or the factory anti-harassment committee (Labour Rules r.361Ka).",
         "also": "A counsellor; for factory workers, the Amader Kotha helpline.",
         "keep": "Seal first, so you decide later what to share with the committee."
+      },
+      "harass": {
+        "label": "Abusive comments, harassment or threats online",
+        "lead": "Repeated sexual demands, unwanted sexual images and threats after a refused proposal count as sexual harassment under the law.",
+        "first": "Report and block the account on the platform, and complain to PCSW. If you are in danger now, call 999.",
+        "also": "Free legal aid 16699, and the national helpline 109.",
+        "keep": "Seal the comments and messages with their links before you block, so the proof stays."
       }
     },
     "acts": {
@@ -567,6 +576,105 @@
     "cta": {
       "plan": "Get a private plan for your situation",
       "aid": "Free legal aid: call {{number}}"
+    },
+    "checked": "Checked: December 2026",
+    "review": "Lawyer review pending",
+    "ready": {
+      "title": "Get ready before you go",
+      "intro": "Tick what you have done. You do not have to finish every step.",
+      "progress": "{{done}} of {{total}} ready",
+      "reset": "Start again",
+      "private": "This list stays on this screen. Nothing is saved or sent.",
+      "pack": "Build your sealed evidence pack in the private space",
+      "seal": "Seal the screenshots, links and account names now, before anything is deleted.",
+      "dates": "Write down the dates: when it started, and when you saw each post or message.",
+      "accounts": "Note the names and links of the accounts that posted or threatened.",
+      "original": "Keep the original picture on your phone. Give it only to the police or PCSW, directly.",
+      "office": "Choose where to go: PCSW, the police station, or the committee at your university or work.",
+      "helper": "If someone will file for you, sign a written authorisation for them (CSA s.40).",
+      "refusal": "If the station refuses, write down the date, the station and the reason you were given.",
+      "aid": "Call free legal aid 16699 for advice before you file.",
+      "safety": "Think about your safety first. If you are in danger now, call 999."
+    },
+    "faq": {
+      "title": "Questions people ask",
+      "pick": "Pick a question",
+      "you": "You",
+      "bot": "DeepTrace",
+      "botSub": "Answers from the law cards, with sources",
+      "next": "Next question",
+      "toLaw": "Read it in the laws",
+      "toWho": "See who can help",
+      "count": "{{n}} of {{total}}",
+      "ai": {
+        "q": "Is a picture made with AI covered by the law?",
+        "a": "Yes. The Cyber Suraksha Act 2026 names turning a person's image into sexual material with technology, without permission, as sexual harassment, and section 25 covers AI-generated or AI-edited material. Whether the picture shows something that happened is legally secondary."
+      },
+      "threat": {
+        "q": "Is it an offence if they only threaten, and nothing is posted yet?",
+        "a": "Yes. Under CSA section 25, threatening to publish is itself an offence. You can act before anything is posted: seal the threats and go to PCSW or the police."
+      },
+      "police": {
+        "q": "What if the police station refuses my complaint?",
+        "a": "Under CSA section 40, a complaint with an affidavit can go directly to the Cyber Tribunal, through a lawyer. Write down the date, the station and the reason. Free legal aid 16699 can help."
+      },
+      "helper": {
+        "q": "Can a family member or friend file for me?",
+        "a": "Yes, if you authorise them in writing. Under CSA section 40, only the person harmed, someone they authorise in writing, or law enforcement may file. The app has an authorisation template."
+      },
+      "aid": {
+        "q": "Can I get free legal help?",
+        "a": "Yes. The national legal aid helpline 16699 gives free legal advice and can arrange a lawyer. It replaced the old number 16430."
+      },
+      "mediation": {
+        "q": "Can someone make me settle, or send me to mediation?",
+        "a": "No. Mandatory mediation at the Legal Aid Office does not cover cyber or pornography offences, and under CSA section 46 a compromise needs the court's consent. You never have to meet the person who did this."
+      },
+      "time": {
+        "q": "How long does a case take?",
+        "a": "The law sets 90 days for investigation (extendable by 15, then 30) and 180 working days for the trial (extendable by 90). The 8 cyber tribunals had 5,818 cases pending in August 2024, so expect months."
+      },
+      "compensation": {
+        "q": "Can I get compensation?",
+        "a": "The Cyber Tribunal can order compensation for the person harmed (CSA section 30). Ask your lawyer about it when the case reaches the tribunal."
+      },
+      "evidence": {
+        "q": "Will my screenshots count in court?",
+        "a": "Digital records can be used without the original when conditions are met. An official in a responsible position signs the section 65B(4) certificate; DeepTrace's pack includes a blank certificate page for them, and never signs it."
+      },
+      "picture": {
+        "q": "Do I have to hand over the picture?",
+        "a": "Keep the original on your phone, or give it directly to the police or PCSW if they ask. The law forbids storing such material, so DeepTrace keeps only a fingerprint, never the picture."
+      },
+      "child": {
+        "q": "What if the person is under 18?",
+        "a": "Children get stronger protection: the penalty for such material involving a child is up to 10 years plus Tk 5 lakh. Call 1098, 109 or 999, and tell an adult you trust. The child path in the app stores nothing."
+      },
+      "apps": {
+        "q": "Does this work for TikTok, imo, Viber, WhatsApp or Snapchat?",
+        "a": "You can seal a screenshot from any app. Live tracing checks public links on Facebook, Telegram, X, Instagram, TikTok and websites. Private chats such as imo, Viber, WhatsApp and Snapchat cannot be traced, but you can seal them, report inside the app, and follow the account-security steps."
+      },
+      "safe": {
+        "q": "Where can I stay safe, or get medical and police help in one place?",
+        "a": "One-Stop Crisis Centres in government medical college hospitals offer medical, police, legal and psychosocial help together. In Dhaka, the DMP Women Support and Investigation Division in Tejgaon supports women and children from any district. Government shelters offer a temporary safe stay; a caseworker, 109 or legal aid 16699 can help arrange one."
+      }
+    },
+    "support": {
+      "title": "Safe place, health and support",
+      "intro": "No phone number is shown here until our team has checked it by calling. Ask 109 or legal aid 16699 to refer you.",
+      "official": "Official page",
+      "occ": {
+        "name": "One-Stop Crisis Centres (OCC)",
+        "role": "In government medical college hospitals: medical care, police help, legal and psychosocial support in one place. The first opened at Dhaka Medical College Hospital in 2001."
+      },
+      "vsc": {
+        "name": "DMP Women Support and Investigation Division",
+        "role": "Tejgaon Thana compound, Dhaka. Police officers work with partner NGOs to support women and children, from any district."
+      },
+      "shelter": {
+        "name": "Government shelters",
+        "role": "A temporary safe stay of up to six months, with up to two children under 12; food, medicine and skills training. Access can be hard, so ask a caseworker or legal aid to arrange it."
+      }
     }
   },
   "promises": {
@@ -703,7 +811,10 @@
     "14": "Dhaka Tribune and The Daily Star, Dhaka Cyber Tribunal outcomes 2014-2022",
     "19": "StopNCII; NCMEC Take It Down",
     "23": "Chandra et al. (2025), Deepfake-Eval-2024",
-    "25": "Amader Kotha helpline (Phulki)"
+    "25": "Amader Kotha helpline (Phulki)",
+    "49": "One-Stop Crisis Centres (MoWCA); The Daily Star; UNB",
+    "50": "Dhaka Metropolitan Police, Women Support and Investigation Division",
+    "51": "The Daily Star; MoWCA, government shelters"
   },
   "sourceRef": "[{{n}}] {{title}}",
   "brand": "DeepTrace",

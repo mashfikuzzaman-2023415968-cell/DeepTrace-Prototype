@@ -55,6 +55,7 @@ export const SITUATIONS: { id: string; sections: string[] }[] = [
   { id: 'police', sections: ['csa-40', 'csa-32', 'csa-30'] },
   { id: 'child', sections: ['pca-8-6', 'csa-25', 'child-privacy', 'pdpo-sensitive'] },
   { id: 'campus', sections: ['hc-committee', 'labour-committee', 'labour-c190'] },
+  { id: 'harass', sections: ['csa-2', 'csa-25'] },
 ];
 
 /** Complaint to verdict under the Cyber Suraksha Act (9.1: s.40, s.32, s.45, s.30), in order. */
@@ -64,8 +65,8 @@ export const STEPS = ['file', 'investigate', 'trial', 'compensation'] as const;
 export const EVIDENCE = ['e1', 'e2', 'e3', 'e4', 'e5'] as const;
 export const LIMITS = ['takedown', 'blocking', 'interpretive', 'mediation'] as const;
 
-/** Who does what (proposal 9.4). `tel` only for numbers in the verified service directory [12]. */
-export const WHO: { id: string; ref: number; tel?: string }[] = [
+/** Who does what (proposal 9.4). `tel` only for numbers in the verified service directory [12]; `url` only official pages. */
+export const WHO: { id: string; ref: number; tel?: string; url?: string }[] = [
   { id: 'pcsw', ref: 12, tel: '01320000888' },
   { id: 'nlaso', ref: 12, tel: '16699' },
   { id: 'police', ref: 3 },
@@ -76,6 +77,36 @@ export const WHO: { id: string; ref: number; tel?: string }[] = [
   { id: 'campus', ref: 10 },
   { id: 'ndga', ref: 8 },
   { id: 'btrc', ref: 3 },
+];
+
+/** Safe place, health and support (proposal 9.4, refs [49] to [51]). No phone number until the team has checked one. */
+export const SUPPORT: { id: string; ref: number; url?: string }[] = [
+  { id: 'occ', ref: 49 },
+  { id: 'vsc', ref: 50, url: 'https://dmp.gov.bd/victim-support/' },
+  { id: 'shelter', ref: 51 },
+];
+
+/** "Get ready" checklist before going to the police, PCSW or a lawyer; each item cites where it comes from. */
+export const CHECKLIST: { id: string; ref: number }[] = [
+  { id: 'seal', ref: 5 }, { id: 'dates', ref: 5 }, { id: 'accounts', ref: 5 }, { id: 'original', ref: 4 },
+  { id: 'office', ref: 12 }, { id: 'helper', ref: 3 }, { id: 'refusal', ref: 3 }, { id: 'aid', ref: 12 }, { id: 'safety', ref: 12 },
+];
+
+/** Questions people ask, answered from proposal section 9; `section` links to the law, `tab` to another tab. */
+export const FAQ: { id: string; refs: number[]; section?: string; tab?: 'who' }[] = [
+  { id: 'ai', refs: [3], section: 'csa-2' },
+  { id: 'threat', refs: [3], section: 'csa-25' },
+  { id: 'police', refs: [3], section: 'csa-40' },
+  { id: 'helper', refs: [3], section: 'csa-40' },
+  { id: 'aid', refs: [12] },
+  { id: 'mediation', refs: [7, 3], section: 'aid-med' },
+  { id: 'time', refs: [3, 14], section: 'csa-32' },
+  { id: 'compensation', refs: [3], section: 'csa-30' },
+  { id: 'evidence', refs: [5], section: 'ev-65b4' },
+  { id: 'picture', refs: [4], section: 'pca-4' },
+  { id: 'child', refs: [4, 12], section: 'pca-8-6' },
+  { id: 'apps', refs: [] },
+  { id: 'safe', refs: [49, 50, 51], tab: 'who' },
 ];
 
 const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
