@@ -56,8 +56,8 @@ export const BREAK_EVEN = { rmg: 2, uni: 6, ngo: 5, totalLakh: 34 } as const;
 /** The free pilot for universities (proposal 13.1). */
 export const PILOT_DAYS = 90;
 
-/** FAQ items (spec 7 row 12): q1..q8 with answers a1..a8. */
-export const FAQ = ['1', '2', '3', '4', '5', '6', '7', '8'] as const;
+/** FAQ items (spec 7 row 12): q1..q10 with answers a1..a10. */
+export const FAQ = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'] as const;
 
 /** Helplines of the proposal [12], in the order of spec 7 row 13. `tel` stays ASCII digits. */
 export const HELPLINES: { key: string; tel: string }[] = [

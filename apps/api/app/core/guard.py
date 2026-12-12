@@ -7,11 +7,17 @@ Never weaken it.
 CP-14 makes exactly ONE exception (spec 4.5): `POST /api/analysis/image` may carry an image (JPEG, PNG or WebP) of at
 most 5,000,000 bytes, and only with the header `X-DeepTrace-Consent: analyse-in-memory` (428 without it). The bytes
 are counted while streaming just like JSON, and the analysis module keeps nothing. Every other path is unchanged.
+
+CP-15 adds a second image path with its OWN consent value: `POST /api/trace/web` (search the open web for copies)
+needs `X-DeepTrace-Consent: search-the-web`, because there the picture is sent on to a search provider. The consent
+for one path never opens the other.
 """
 import json
 
 MAX_BODY = 65_536  # bytes; spec 4.5
-IMAGE_PATH = "/api/analysis/image"  # the single binary exception (CP-14)
+IMAGE_PATH = "/api/analysis/image"  # the binary exception of CP-14
+WEB_SEARCH_PATH = "/api/trace/web"  # CP-15
+WEB_SEARCH_CONSENT = "search-the-web"
 IMAGE_MAX = 5_000_000
 IMAGE_TYPES = ("image/jpeg", "image/png", "image/webp")
 CONSENT_HEADER = "x-deeptrace-consent"
@@ -56,8 +62,9 @@ class BodyGuard:
         has_body = "transfer-encoding" in headers or (declared.strip() not in ("", "0"))
 
         # 0. The one exception (CP-14): exact path and method, and the person's consent, or nothing is read.
-        image = scope["method"] == "POST" and scope["path"] == IMAGE_PATH
-        if image and headers.get(CONSENT_HEADER, "") != CONSENT_VALUE:
+        consent = {IMAGE_PATH: CONSENT_VALUE, WEB_SEARCH_PATH: WEB_SEARCH_CONSENT}.get(scope["path"])
+        image = scope["method"] == "POST" and consent is not None
+        if image and headers.get(CONSENT_HEADER, "") != consent:
             return await _reject(send, 428, "Consent header required")
         allowed, limit, too_big = (_is_image, IMAGE_MAX, "Image over 5 MB") if image else (_is_json, MAX_BODY, "Body over 64 KB")
         refused = "JPEG, PNG or WebP only" if image else "JSON only"

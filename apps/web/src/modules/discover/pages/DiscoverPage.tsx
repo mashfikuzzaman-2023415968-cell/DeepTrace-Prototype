@@ -1,7 +1,8 @@
 // `/app/discover` Find copies (CP-14, spec 8.6 step 3; proposal 6.0 steps 1 and 3; FR-1.7, FR-5.4, FR-5.8).
 // From a sealed picture or a pasted link, look for copies and edited copies in a small, authorised, fictional
-// collection. Fingerprints only; a link is never opened; edited copies need the AI check, which runs only after an
-// unticked consent box is ticked. Nothing joins the case until the person taps "Add to my case".
+// collection (fingerprints only), and trace the picture across public links on the live internet (CP-15, TraceSection).
+// Edited copies need the AI check, which runs only after an unticked consent box is ticked. Nothing joins the case
+// until the person taps "Add to my case".
 import { ExternalLink, Search, Star } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -12,6 +13,7 @@ import { getModuleApi } from '@/core/module';
 import { useUi } from '@/core/state/ui';
 import { caseStore } from '@/core/store';
 import { Button, Card, ChoiceChips, date, EmptyState, Field, num, PageHeader, SimulatedBadge, Skeleton, StatusBadge, TextInput, time, Toggle } from '@/core/ui';
+import { TraceSection } from '../components/TraceSection';
 import { lookUp, saveLink, search, searchable, type SearchResult, type UrlResult } from '../lib/discover';
 
 type SignalsApi = { runAiCheck: (item: EvidenceItem, file: Blob) => Promise<{ embedding?: number[] }> };
@@ -164,7 +166,14 @@ export default function DiscoverPage() {
         )}
       </Card>
 
-      {/* 3. results */}
+      {/* 3. live: trace it on the internet (CP-15) */}
+      <TraceSection
+        fp={item?.phash ? { phash: item.phash, sha256: item.sha256, embedding: item.embedding } : found ? { phash: found.phash, sha256: found.sha256, embedding: found.embedding } : null}
+        evidenceId={item?.id ?? savedLink ?? undefined}
+        picture={async () => (item ? (await caseStore.getBlob(item.id)) ?? null : null)}
+      />
+
+      {/* 4. results */}
       {failed && <p role="alert" className="text-danger">{t('offline')}</p>}
       {result && (
         <section className="flex flex-col gap-3" aria-labelledby="discover-results" data-testid="discover-results">

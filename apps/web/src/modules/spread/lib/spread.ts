@@ -275,3 +275,46 @@ export async function addCollectionMatch(m: CollectionMatch, evidenceId?: string
   await caseStore.appendCustody({ ...(evidenceId ? { evidenceId } : {}), action: 'match_approved', detail: `find_copies:${m.matchType}` });
   return node;
 }
+
+/** A link DeepTrace opened live and found the case's picture on (CP-15, `trace` API). Words, never proof. */
+export interface TraceHit {
+  url: string; status: 'likely_same' | 'possibly_edited'; title?: string; postedAt?: string; forwardedFrom?: string; phashDistance?: number;
+}
+
+/**
+ * "Add to my case" on a live tracing result, only on the person's tap: a post node (not simulated: it was opened on
+ * the real internet), an "observed forward" edge from the post the platform says it was forwarded from when that post
+ * is on the map, otherwise a matching (or edited) copy edge from the earlier of it and the earliest observed node;
+ * an `observed` registry entry and custody `match_approved`.
+ */
+export async function addTraceResult(h: TraceHit, evidenceId?: string): Promise<DistNode> {
+  childStop();
+  const [c, { nodes }] = await Promise.all([activeCase(), caseStore.getGraph()]);
+  const idFor = (u: string) => { const ch = tgChannel(u); return ch ? postNodeId(c.id, ch, Number(u.split('/').pop())) : linkNodeId(c.id, u); };
+  const channel = tgChannel(h.url);
+  const id = idFor(h.url);
+  const existing = nodes.find((n) => n.id === id);
+  if (existing) return existing;
+
+  const now = new Date().toISOString();
+  const base = linkNode(c.id, h.url, now);
+  const node: DistNode = {
+    ...base, id, kind: 'post', label: channel ? `${channel}/${h.url.split('/').pop()}` : base.label,
+    ...(h.postedAt ? { postedAt: h.postedAt } : {}), simulated: false, ...(evidenceId ? { evidenceId } : {}),
+  };
+  const source = h.forwardedFrom ? nodes.find((n) => n.id === idFor(h.forwardedFrom!)) : undefined;
+  let edges: DistEdge[] = [];
+  if (source) edges = [edge(c.id, source.id, node.id, 'observed_forward')];
+  else {
+    const first = earliest(nodes);
+    const [from, to] = !first ? [] : observedAt(node) < observedAt(first) ? [node, first] : [first, node];
+    if (from && to) edges = [h.status === 'possibly_edited' ? edge(c.id, from.id, to.id, 'edited_copy') : edge(c.id, from.id, to.id, 'matching_copy', h.phashDistance)];
+  }
+  await save([node], edges);
+  await saveRegistryEntry({
+    platform: node.platform, postUrl: h.url, observedAt: h.postedAt ?? now, incident: 'distribution',
+    label: 'observed', evidenceIds: evidenceId ? [evidenceId] : [], includeIn: [],
+  });
+  await caseStore.appendCustody({ ...(evidenceId ? { evidenceId } : {}), action: 'match_approved', detail: `live_trace:${h.status}` });
+  return node;
+}

@@ -1,0 +1,14 @@
+# Decisions (p7-taeen)
+
+- Full fine-tuning was dropped: on CPU the loss stayed at about 0.7 after an epoch (30 min). A linear head on frozen
+  features (layers 4, 8, 12 CLS + mean patch token) trains in minutes and leaves the Find-copies embedding unchanged.
+- Every training and test image is re-encoded the same way (512 px, JPEG q90): HiDF's reals mix PNG and JPEG and its
+  fakes are JPEG, so the model could otherwise learn the file format.
+- Out-of-scope guard: a picture whose features sit far from the training pictures (mean |z| above the 99th percentile)
+  is answered "cannot assess" instead of guessed (screenshots, for example).
+- HiDF is CC BY-NC 4.0: the head is for the non-commercial prototype and competition only.
+- No ML on Telegram pictures (Telegram's terms [42]); only fingerprints are compared.
+- Facebook posts behind a login are reported as "needs a login", never as "no match".
+- Web search needs a Google Cloud key with billing; without one the option is hidden. No free reverse-image API exists.
+- LLM: Claude Haiku through the official SDK, structured output restricted to the candidate ids; off by default and
+  asked per question.

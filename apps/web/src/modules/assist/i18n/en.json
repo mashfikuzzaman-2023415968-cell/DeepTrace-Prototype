@@ -5,7 +5,7 @@
   },
   "title": "Ask what to do next",
   "subtitle": "Answers come only from a checked list of reporting procedures and support services.",
-  "honesty": "Verified answers only. This is information, not legal advice. Takedown is never guaranteed. Your questions stay on this phone and are not saved.",
+  "honesty": "Verified answers only. This is information, not legal advice. Takedown is never guaranteed. To understand your question, DeepTrace matches it by meaning on its own server, in memory; it is never saved.",
   "start": "Common questions",
   "label": "Your question",
   "hint": "No names, phone numbers or addresses needed. In danger now? Say so, and the emergency numbers open.",
@@ -20,5 +20,9 @@
     "pcsw": "Police Cyber Support for Women 01320000888",
     "h16699": "Free legal aid 16699"
   },
-  "services": "See all help services"
+  "services": "See all help services",
+  "llm": {
+    "label": "Also ask the AI language model",
+    "body": "Only for this question: your words are sent to an outside AI service, which may only pick from the verified answers. Leave it off to keep your question on DeepTrace."
+  }
 }

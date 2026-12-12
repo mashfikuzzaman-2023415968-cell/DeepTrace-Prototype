@@ -1,5 +1,5 @@
 // Find copies (CP-14, spec 8.6 step 3, proposal 6.0 steps 1 and 3): the phone sends fingerprints only and the server
-// searches only its small, authorised, fictional collection. A pasted link is looked up there, never fetched.
+// searches only its small, authorised, fictional collection. A pasted link is looked up there (live tracing: trace.ts).
 import { api } from '@/core/api';
 import type { CollectionPost, DiscoverMatch, EvidenceItem } from '@/core/contracts';
 import { caseStore } from '@/core/store';
@@ -32,7 +32,7 @@ export function isHttps(url: string): boolean {
   }
 }
 
-/** Looks a pasted link up in the authorised collection. The server never opens the link. */
+/** Looks a pasted link up in the authorised collection (no fetch here; live tracing is lib/trace.ts). */
 export async function lookUp(url: string): Promise<Lookup> {
   if (!isHttps(url)) return { ok: false, reason: 'shape' };
   const r = await api.post<UrlResult>('/discover/by-url', { url: url.trim() });

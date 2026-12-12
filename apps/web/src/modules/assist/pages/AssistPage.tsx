@@ -8,8 +8,8 @@ import { useNavigate } from 'react-router-dom';
 import type { Platform } from '@/core/contracts';
 import { useUi } from '@/core/state/ui';
 import { caseStore } from '@/core/store';
-import { Button, Card, date, PageHeader, TextArea } from '@/core/ui';
-import { answer, digits, suggestions, type Answer, type CaseContext, type KbEntry } from '../lib/assist';
+import { Button, Card, date, PageHeader, TextArea, Toggle } from '@/core/ui';
+import { answer, digits, isEmergency, llmOffered, semantic, suggestions, type Answer, type CaseContext, type KbEntry } from '../lib/assist';
 
 /** Helplines shown when there is no verified answer (numbers from the legal directory, proposal [12][13]). */
 const HELP = [
@@ -26,6 +26,11 @@ export default function AssistPage() {
   const [ctx, setCtx] = useState<CaseContext>({ situations: [], platforms: [] });
   const [text, setText] = useState('');
   const [turns, setTurns] = useState<Turn[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [offerLlm, setOfferLlm] = useState(false);
+  const [useLlm, setUseLlm] = useState(false); // consent for the next question only; never pre-ticked
+
+  useEffect(() => { llmOffered().then(setOfferLlm).catch(() => undefined); }, []);
 
   // The case boosts the ranking; it is read here and never leaves the phone.
   useEffect(() => {
@@ -40,11 +45,15 @@ export default function AssistPage() {
     return () => { live = false; };
   }, []);
 
-  const ask = (q: string) => {
-    const a = answer(q, lang, ctx);
-    if (a.kind === 'emergency') return navigate('/app/danger', { state: { back: true } }); // before any answer (T-EMERGENCY-KW)
-    setTurns((all) => [...all, { id: all.length, q, a }]);
+  const ask = async (q: string) => {
+    // Emergency words open the window before anything is sent anywhere (T-EMERGENCY-KW).
+    if (isEmergency(q)) return navigate('/app/danger', { state: { back: true } });
+    setBusy(true);
+    const sem = await semantic(q, offerLlm && useLlm).catch(() => undefined); // unavailable: keywords alone
+    setBusy(false);
+    setTurns((all) => [...all, { id: all.length, q, a: answer(q, lang, ctx, sem) }]);
     setText('');
+    setUseLlm(false);
   };
 
   const show = (e: KbEntry) => setTurns((all) => [...all, { id: all.length, q: e.title[lang], a: { kind: 'answers', entries: [e] } }]);
@@ -75,12 +84,15 @@ export default function AssistPage() {
         ))}
       </ol>
 
-      <form className="flex flex-col gap-3" onSubmit={(ev) => { ev.preventDefault(); if (text.trim()) ask(text); }}>
+      <form className="flex flex-col gap-3" onSubmit={(ev) => { ev.preventDefault(); if (text.trim()) void ask(text); }}>
         <label htmlFor="assist-q" className="font-ui text-base font-medium text-ink">{t('label')}</label>
         <TextArea id="assist-q" rows={3} maxLength={500} autoComplete="off" value={text} onChange={(e) => setText(e.target.value)}
           aria-describedby="assist-q-hint" data-testid="assist-input" />
         <p id="assist-q-hint" className="text-sm text-muted">{t('hint')}</p>
-        <Button type="submit" className="self-start" disabled={!text.trim()} data-testid="assist-ask">
+        {offerLlm && (
+          <Toggle checked={useLlm} onCheckedChange={setUseLlm} label={t('llm.label')} description={t('llm.body')} />
+        )}
+        <Button type="submit" className="self-start" disabled={!text.trim() || busy} data-testid="assist-ask">
           <Send aria-hidden size={18} />{t('ask')}
         </Button>
       </form>

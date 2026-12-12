@@ -1,0 +1,19 @@
+# Progress (p7-taeen)
+
+## AI check, measured 12 Dec 2026 (images never used in training)
+
+| Test set | Pretrained only | Recalibrated head |
+|---|---|---|
+| HiDF held-out (n = 48) | AUC 0.556 | **AUC 0.785** |
+| 140k test split (n = 300) | AUC 0.550, 37% of real flagged | **AUC 0.921, 7% of real flagged** |
+
+States with the head, 140k: real 116 no indicators / 23 cannot assess / 11 indicators; fake 107 indicators / 33
+cannot assess / 10 no indicators. The two signals fixtures and app screenshots now answer "cannot assess".
+
+## Assistant
+50 paraphrased questions: 38/42 right answer first, 41/42 in the top three; 1 of 8 off-topic answered.
+
+## Tracing (live)
+Wikipedia page: same picture at distance 0; unrelated page: no match; localhost, LAN and cloud-metadata addresses
+refused; t.me/durov/400 dated; channel scan of @telegram found the picture among 40 posts; m.facebook.com → needs a
+login.

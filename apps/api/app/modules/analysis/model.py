@@ -1,9 +1,12 @@
 """The pretrained manipulation classifier (spec 8.6, proposal 6.0 step 2). In memory only; nothing is written anywhere.
 
-One network serves two jobs: its softmax gives the manipulation indicator, and its 768-number CLS vector is the image
-embedding that Find copies compares (step 3). The heavy packages (torch, transformers, OpenCV) are optional
+One network serves two jobs: a small head on its features gives the manipulation indicator, and its 768-number CLS
+vector is the image embedding that Find copies compares (step 3). The head (`probe.npz` beside this file, made by tools/finetune.py) was
+recalibrated on public research datasets (HiDF, CC BY-NC 4.0, non-commercial; 140k Real and Fake Faces); the network
+itself is unchanged and no survivor picture is ever used for training. Without the head file the network's own
+classifier is used. The heavy packages (torch, transformers, OpenCV) are optional
 (`requirements-ai.txt`): without them, or without the model folder, every check answers `cannot_assess` +
-`model_unavailable` and the rest of DeepTrace works as before. No training code exists anywhere in the repository.
+`model_unavailable` and the rest of DeepTrace works as before.
 """
 import os
 import threading
@@ -20,9 +23,10 @@ os.environ.setdefault("OPENCV_IO_MAX_IMAGE_PIXELS", "40000000")
 MODEL_ID = "prithivMLmods/Deep-Fake-Detector-v2-Model"
 LICENCE = "Apache-2.0"
 CARD = ("A ViT-Base/16 image classifier, published by its author under Apache-2.0, trained to separate realistic "
-        "photographs from synthetic ones. Here it gives an indicator only: it cannot tell who made a picture, whether "
+        "photographs from synthetic ones; its final step was recalibrated on public research face datasets. Here it gives an indicator only: it cannot tell who made a picture, whether "
         "anyone consented, or what a court will decide. Nothing you check is kept or used for training.")
 MODEL_DIR = Path(os.environ.get("DEEPTRACE_MODEL_DIR", Path(__file__).resolve().parents[3] / "models" / "deepfake-v2"))
+HEAD = Path(__file__).with_name("probe.npz")  # about 40 KB, so it ships in the repository
 SIZE = 224        # the network's input side
 MIN_SIDE = 64     # a smaller picture holds too little to say anything (too_small)
 
@@ -69,9 +73,20 @@ def _load():
         m = ViTForImageClassification.from_pretrained(str(MODEL_DIR), local_files_only=True).eval()
         # The labels ("Realism", "Deepfake") are read only to find the right column; they are never shown.
         idx = next(int(i) for i, label in m.config.id2label.items() if "fake" in label.lower())
-        return (m, torch, idx)
+        return (m, torch, idx, _head())
     except Exception:  # missing packages, folder or a broken file: fail closed to "cannot assess"
         return False
+
+
+def _head() -> dict | None:
+    """The head recalibrated on public deepfake datasets (tools/finetune.py probe; HiDF and 140k Real and Fake
+    Faces, never survivor material), when its file is present; else the network's own classifier is used."""
+    try:
+        import numpy as np
+        z = np.load(HEAD)
+        return {k: z[k] for k in z.files}
+    except Exception:
+        return None
 
 
 def warm() -> None:
@@ -107,15 +122,21 @@ def infer(rgb) -> tuple[float, list[float]]:
     import cv2
     import numpy as np
 
-    m, torch, idx = _model()
+    m, torch, idx, head = _model()
     x = cv2.resize(rgb, (SIZE, SIZE), interpolation=cv2.INTER_LINEAR).astype(np.float32) / 255.0
     x = (x - 0.5) / 0.5  # the preprocessor's mean and std (0.5, 0.5)
     t = torch.from_numpy(np.ascontiguousarray(x.transpose(2, 0, 1)))[None]
     with _lock, torch.inference_mode():
         out = m(pixel_values=t, output_hidden_states=True)
-    p = float(torch.softmax(out.logits, -1)[0, idx])
-    emb = [round(float(v), 4) for v in out.hidden_states[-1][0, 0]]
-    return p, emb
+    hs = out.hidden_states
+    emb = [round(float(v), 4) for v in hs[-1][0, 0]]  # unchanged by the head, so Find copies keeps its calibration
+    if head is None:
+        return float(torch.softmax(out.logits, -1)[0, idx]), emb
+    f = torch.cat([hs[int(i)][0, 0] for i in head["layers"]] + [hs[-1][0, 1:].mean(0)]).numpy()
+    z = (f - head["mu"]) / head["sd"]
+    if float(np.abs(z).mean()) > float(head["ood"]):
+        return 0.5, emb  # unlike every picture the head was tested on: "cannot assess", never a guess
+    return float(1 / (1 + np.exp(-(z @ head["w"] + head["b"])))), emb
 
 
 def state_for(p: float) -> tuple[str, str | None, str]:
