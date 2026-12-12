@@ -5,7 +5,7 @@ import { SCENARIOS } from '@/core/demo/scenarios';
 import { ROUTES } from '@/core/routes';
 import { BEATS, SELECTED } from './beats';
 
-const resolves = (url: string) => ROUTES.some((r) => matchPath({ path: r.path, end: true }, url));
+const resolves = (url: string) => ROUTES.some((r) => matchPath({ path: r.path, end: true }, url.split('#')[0])); // a #part scrolls, it is not a route
 
 describe('demo beats', () => {
   it('has the seven beats of spec 10.3, in order', () => {
@@ -19,9 +19,9 @@ describe('demo beats', () => {
     }
   });
 
-  it('the selected workflow has six steps; only the first starts fresh', () => {
-    expect(SELECTED).toHaveLength(6);
-    expect(SELECTED.map((s) => Boolean(s.keep))).toEqual([false, true, true, true, true, true]);
+  it('the selected workflow has six steps plus two live ones; only the first starts fresh', () => {
+    expect(SELECTED).toHaveLength(8);
+    expect(SELECTED.map((s) => Boolean(s.keep))).toEqual([false, true, true, true, true, true, true, true]);
   });
 
   it('every scenario opens at a route in core/routes.ts', () => {

@@ -3,10 +3,12 @@ about 100 languages including Bangla), read from the local folder only. In memor
 Without torch/transformers or the folder, `available()` is False and the app keeps its keyword search.
 """
 import json
+import logging
 import os
 import threading
-from functools import lru_cache
 from pathlib import Path
+
+from app.modules.analysis.model import TORCH_LOCK as _lock  # shared: see its comment (loading moves the default device)
 
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
@@ -16,7 +18,6 @@ ROOT = Path(__file__).resolve().parents[5]
 MODEL_DIR = Path(os.environ.get("DEEPTRACE_TEXT_MODEL_DIR", ROOT / "apps/api/models/e5-small"))
 KB = ROOT / "apps/web/src/modules/assist/data/kb.json"  # the one verified knowledge base, shared with the app
 
-_lock = threading.Lock()
 _loaded: tuple | bool | None = None
 
 
@@ -36,14 +37,17 @@ def _model():
         if _loaded is None:
             try:
                 import torch
-                from transformers import AutoModel, AutoTokenizer
+                # the submodules, not `transformers`' lazy top level, which is not thread-safe (the AI check loads too)
+                from transformers.models.auto.modeling_auto import AutoModel
+                from transformers.models.auto.tokenization_auto import AutoTokenizer
                 if not available():
                     raise FileNotFoundError(MODEL_DIR)
                 tok = AutoTokenizer.from_pretrained(str(MODEL_DIR), local_files_only=True)
                 m = AutoModel.from_pretrained(str(MODEL_DIR), local_files_only=True).eval()
                 _loaded = (tok, m, torch)
             except Exception:  # fail closed: the app falls back to keywords
-                _loaded = False
+                logging.getLogger(__name__).exception("text model did not load")
+                _loaded = False if not available() else None  # missing files stay off; a one-off error is retried
     return _loaded or None
 
 
@@ -73,16 +77,23 @@ def _rows(e: dict) -> list[str]:
     return text + [f"query: {a}" for a in e.get("asks", [])]
 
 
-@lru_cache(maxsize=1)
+_index_lock = threading.Lock()  # the warm-up thread and a first question never build the index twice
+_built = None
+
+
 def _index():
-    """(the entry id of each row, the row vectors), built on first use (a few seconds on a laptop)."""
-    owner, texts = [], []
-    for e in entries():
-        rows = _rows(e)
-        owner += [e["id"]] * len(rows)
-        texts += rows
-    vecs = encode(texts)
-    return (owner, vecs) if vecs is not None else None
+    """(the entry id of each row, the row vectors), built once (a few seconds on a laptop); None while unavailable."""
+    global _built
+    with _index_lock:
+        if _built is None:
+            owner, texts = [], []
+            for e in entries():
+                rows = _rows(e)
+                owner += [e["id"]] * len(rows)
+                texts += rows
+            vecs = encode(texts)
+            _built = (owner, vecs) if vecs is not None else None  # a failure is not kept: the next question retries
+        return _built
 
 
 def scores(question: str) -> dict[str, float] | None:

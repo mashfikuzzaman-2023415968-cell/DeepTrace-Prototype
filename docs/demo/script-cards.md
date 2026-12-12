@@ -21,10 +21,10 @@ The times below are planned; replace them with the times measured in Sunday's re
 Links to paste in beat 3 (fictional, from the S5 seed):
 `https://t.me/demo_dhaka_gossip/412`, `https://t.me/demo_campus_talk/77`, `https://t.me/demo_city_updates/1305`
 
-## Selected workflow (the six shortlisted steps, on S1)
+## Selected workflow (the six shortlisted steps on S1, then two live steps)
 
 Use this when the jury asks to see the selected concept, or instead of beats 3 and 4. Top of `/demo`, "Selected
-workflow". Step 1 loads S1 fresh; steps 2 to 6 keep the case open, so what you add shows on the next step. The AI
+workflow". Step 1 loads S1 fresh; steps 2 to 8 keep the case open, so what you add shows on the next step. The AI
 check needs `npm run setup:ai` done once on the demo laptop; without it the screen says "cannot assess" and the rest works.
 
 | # | Click | Show | Say |
@@ -35,10 +35,22 @@ check needs `npm run setup:ai` done once on the demo laptop; without it the scre
 | 4 | Source graph (`/app/spread/map`) | The new node; the dash-dot "Edited copy" edge; the Earliest observed chip. | "Earliest observed is not the creator." |
 | 5 | Response assistant (`/app/assist`) | Ask "How do I report on Facebook?": a verified answer with its source and date. | "Verified answers only. No legal advice, no takedown promise." |
 | 6 | Redacted export (`/app/pack`) | Select all, the redaction review, Preview, then the separate Save step. | "You decide what is hidden and whether it is shared." |
+| 7 | Trace it on the internet (`/app/discover#trace`, live) | Choose the sealed screenshot; paste the post link on channel B; Trace. B is "Likely the same image" with its date; DeepTrace follows "forwarded from" back to channel A and scans both channels, finding the second post. Add the results: the map grows. | "Fingerprints only, public posts only. It follows the forwards back to the earliest observed post." |
+| 8 | Was it taken down? (`/app/registry`, live) | On Prepare reports, Mark Telegram as submitted. Delete the spare post on channel B from a phone (it must be one that step 7 found and added). Back here: "Check if reported posts were removed": that post is Removed, with today's date. | "Reporting is not the end: DeepTrace checks the takedown and keeps the date." |
+
+**AI check that finds something.** A screenshot gets "cannot assess", which is honest: it is not a face. To show
+"indicators found", on step 1 seal `ai-made-face-1.jpg` (a face made by AI: nobody real) and run the AI check on it.
+Say: "This face was made by AI. The check finds the signs, and still says it is an indicator, not a verdict."
+
+**Assistant as a chat.** Ask "someone posted my photo on facebook, how do I get it removed?". Then tap "Also related".
+To show the AI model, switch "Also ask the AI model" on first: say that only the question goes, and the model can only
+pick among the checked answers.
 
 The Emergency button (top right on every screen) opens 999, 109 and PCSW; typing a danger phrase in the assistant opens it too.
 
 ## If something goes wrong
 1. Press Back once: `/demo` reloads the beat with a fresh scenario. Never improvise on a broken screen.
-2. Offline: beat 1's Exit lands on a blank page instead of the weather search. Say "offline it goes to a blank page" and continue.
-3. Fallbacks, in this order: the offline build, the backup video (about 2:30), the printed architecture page, the Q&A cards.
+2. No internet: steps 7 and 8 say "Could not open" or "Could not check". Say "this part needs the internet" and move on;
+   the assistant still answers without the AI model.
+3. Offline: beat 1's Exit lands on a blank page instead of the weather search. Say "offline it goes to a blank page" and continue.
+4. Fallbacks, in this order: the offline build, the backup video (about 2:30), the printed architecture page, the Q&A cards.

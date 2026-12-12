@@ -173,12 +173,13 @@ test('the AI check is one tap from Find copies', async ({ page }) => {
   await s1(page);
   const id = await shotId(page);
   await goInApp(page, '/app/discover');
-  await expect(page.getByRole('radio').first()).toBeVisible();
-  for (const r of await page.getByRole('radio').all()) { // the link shows for the sealed picture only
-    await r.click();
-    await expect(r).toBeChecked();
-    if (await page.getByTestId('discover-ai-check').waitFor({ timeout: 2000 }).then(() => true, () => false)) break;
-  }
+  await expect(async () => { // the case may still be settling and re-render the list: retry the whole choice
+    for (const r of await page.getByRole('radio').all()) { // the link shows for the sealed picture only
+      await r.click();
+      if (await page.getByTestId('discover-ai-check').isVisible()) break;
+    }
+    await expect(page.getByTestId('discover-ai-check')).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 30_000 });
   await page.getByTestId('discover-ai-check').click();
   await expect(page).toHaveURL(new RegExp(`/app/signals/${id}$`));
 });

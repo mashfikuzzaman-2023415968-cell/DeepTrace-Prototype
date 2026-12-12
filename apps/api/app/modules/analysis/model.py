@@ -30,8 +30,11 @@ HEAD = Path(__file__).with_name("probe.npz")  # about 40 KB, so it ships in the 
 SIZE = 224        # the network's input side
 MIN_SIDE = 64     # a smaller picture holds too little to say anything (too_small)
 
-_load_lock = threading.Lock()  # the model is loaded once, even when two requests arrive together
-_lock = threading.Lock()  # one inference at a time (memory stays under about 1 GB on the demo laptop)
+# One lock for all model work in this process, shared with the assistant's text model (assist/embed.py): while
+# `transformers` loads a model it switches PyTorch's default device for every thread, so no model may compute while
+# another loads. It also keeps loading once, and one inference at a time (memory under about 1 GB on the demo laptop).
+TORCH_LOCK = threading.RLock()
+_load_lock = _lock = TORCH_LOCK
 _loaded: tuple | bool | None = None  # (model, torch, index of the manipulation class), False when unavailable
 
 
@@ -68,7 +71,8 @@ def _load():
         if not available():
             raise FileNotFoundError(MODEL_DIR)
         import torch
-        from transformers import ViTForImageClassification
+        # the submodule, not `transformers`' lazy top level, which is not thread-safe (the assistant loads its model too)
+        from transformers.models.vit.modeling_vit import ViTForImageClassification
 
         m = ViTForImageClassification.from_pretrained(str(MODEL_DIR), local_files_only=True).eval()
         # The labels ("Realism", "Deepfake") are read only to find the right column; they are never shown.
