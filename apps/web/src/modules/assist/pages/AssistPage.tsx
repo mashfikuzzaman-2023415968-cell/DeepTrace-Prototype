@@ -2,13 +2,13 @@
 // Verified answers only, each with its source and date; emergency words open the emergency window before any answer;
 // questions stay in this screen's memory (never stored, never sent) and vanish when it closes.
 import { BookCheck, Phone, Send } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import type { Platform } from '@/core/contracts';
 import { useUi } from '@/core/state/ui';
 import { caseStore } from '@/core/store';
-import { Button, Card, date, PageHeader, TextArea, Toggle } from '@/core/ui';
+import { BottomActionBar, Button, Card, date, IconButton, PageHeader, TextArea, Toggle } from '@/core/ui';
 import { answer, digits, isEmergency, llmOffered, semantic, suggestions, type Answer, type CaseContext, type KbEntry } from '../lib/assist';
 
 /** Helplines shown when there is no verified answer (numbers from the legal directory, proposal [12][13]). */
@@ -27,10 +27,19 @@ export default function AssistPage() {
   const [text, setText] = useState('');
   const [turns, setTurns] = useState<Turn[]>([]);
   const [busy, setBusy] = useState(false);
+  const [pending, setPending] = useState<string | null>(null);
   const [offerLlm, setOfferLlm] = useState(false);
   const [useLlm, setUseLlm] = useState(false); // consent for the next question only; never pre-ticked
 
+  const lastRef = useRef<HTMLLIElement>(null);
+
   useEffect(() => { llmOffered().then(setOfferLlm).catch(() => undefined); }, []);
+  // the newest question scrolls to the top, so its answer reads from the start (smooth only when motion is welcome)
+  useEffect(() => {
+    if (!turns.length && !busy) return;
+    const smooth = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    lastRef.current?.scrollIntoView?.({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+  }, [turns.length, busy]);
 
   // The case boosts the ranking; it is read here and never leaves the phone.
   useEffect(() => {
@@ -49,60 +58,120 @@ export default function AssistPage() {
     // Emergency words open the window before anything is sent anywhere (T-EMERGENCY-KW).
     if (isEmergency(q)) return navigate('/app/danger', { state: { back: true } });
     setBusy(true);
-    const sem = await semantic(q, offerLlm && useLlm).catch(() => undefined); // unavailable: keywords alone
-    setBusy(false);
-    setTurns((all) => [...all, { id: all.length, q, a: answer(q, lang, ctx, sem) }]);
+    setPending(q); // shown as sent at once, like any chat
     setText('');
+    const sem = await semantic(q, offerLlm && useLlm).catch(() => undefined); // unavailable: keywords alone
+    setTurns((all) => [...all, { id: all.length, q, a: answer(q, lang, ctx, sem) }]);
+    setPending(null);
+    setBusy(false);
     setUseLlm(false);
   };
 
   const show = (e: KbEntry) => setTurns((all) => [...all, { id: all.length, q: e.title[lang], a: { kind: 'answers', entries: [e] } }]);
 
   return (
-    <main className="mx-auto flex max-w-app flex-col gap-6 px-4 pb-16 pt-2">
-      <PageHeader title={t('title')} subtitle={t('subtitle')} onBack={() => navigate('/app/home')} />
-      <p role="note" className="rounded-card border border-line bg-surface p-4 text-ink" data-testid="assist-honesty">
-        <BookCheck aria-hidden size={18} className="mr-2 inline-block text-primary" />
-        {t('honesty')}
-      </p>
+    <>
+      <main className="mx-auto flex max-w-app flex-col gap-4 px-4 pb-6 pt-2">
+        <PageHeader title={t('title')} subtitle={t('subtitle')} onBack={() => navigate('/app/home')} />
+        <p role="note" className="flex items-start gap-2 text-sm text-muted" data-testid="assist-honesty">
+          <BookCheck aria-hidden size={16} className="mt-0.5 shrink-0 text-primary" />
+          {t('honesty')}
+        </p>
 
-      <section className="flex flex-col gap-2" aria-labelledby="assist-start">
-        <h2 id="assist-start" className="font-ui text-base font-medium text-ink">{t('start')}</h2>
-        <div className="flex flex-wrap gap-2">
-          {suggestions(ctx).map((e) => (
-            <Button key={e.id} variant="secondary" onClick={() => show(e)}>{e.title[lang]}</Button>
+        <ol className="flex flex-col gap-4" aria-live="polite" data-testid="assist-turns">
+          {/* the assistant opens the conversation, with the common questions as quick replies */}
+          <li className="flex flex-col gap-3">
+            <Bot>
+              <p className="text-ink">{t('greeting')}</p>
+            </Bot>
+            <QuickReplies label={t('start')} entries={suggestions(ctx)} />
+          </li>
+          {turns.map((turn, i) => (
+            <li key={turn.id} ref={!busy && i === turns.length - 1 ? lastRef : undefined} className="flex scroll-mt-28 flex-col gap-3">
+              <Mine q={turn.q} />
+              {turn.a.kind === 'answers' ? (
+                <>
+                  <Bot><p className="text-ink">{t('found_one')}</p></Bot>
+                  <AnswerCard e={turn.a.entries[0]} />
+                  {turn.a.entries.length > 1 && <QuickReplies label={t('related')} entries={turn.a.entries.slice(1)} />}
+                </>
+              ) : <Fallback />}
+            </li>
+          ))}
+          {busy && (
+            <li ref={lastRef} className="flex scroll-mt-28 flex-col gap-3">
+              {pending && <Mine q={pending} />}
+              <Bot>
+                <span className="flex items-center gap-1 py-1" role="status" aria-label={t('thinking')}>
+                  {[0, 1, 2].map((i) => <span key={i} className="h-2 w-2 rounded-full bg-muted motion-safe:animate-pulse" style={{ animationDelay: `${i * 0.2}s` }} />)}
+                </span>
+              </Bot>
+            </li>
+          )}
+        </ol>
+      </main>
+
+      <BottomActionBar className="pb-3">
+        <form className="flex flex-col gap-2" onSubmit={(ev) => { ev.preventDefault(); if (text.trim()) void ask(text); }}>
+          {offerLlm && <Toggle checked={useLlm} onCheckedChange={setUseLlm} label={t('llm.label')} description={t('llm.body')} />}
+          <label htmlFor="assist-q" className="sr-only">{t('label')}</label>
+          <div className="flex items-end gap-2">
+            <TextArea id="assist-q" rows={1} maxLength={500} autoComplete="off" value={text} placeholder={t('placeholder')}
+              onChange={(e) => setText(e.target.value)} aria-describedby="assist-q-hint" data-testid="assist-input"
+              onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (text.trim() && !busy) void ask(text); } }}
+              className="!min-h-11 max-h-32 flex-1 resize-none rounded-[22px] px-4 py-2.5" />
+            <IconButton type="submit" variant="primary" label={t('ask')} disabled={!text.trim() || busy} data-testid="assist-ask" className="shrink-0 rounded-full">
+              <Send aria-hidden size={18} />
+            </IconButton>
+          </div>
+          <p id="assist-q-hint" className="text-xs text-muted">{t('hint')}</p>
+        </form>
+      </BottomActionBar>
+    </>
+  );
+
+  /** Tappable follow-ups under the assistant's message; a tap asks that question. */
+  function QuickReplies({ label, entries }: { label: string; entries: KbEntry[] }) {
+    return (
+      <div className="flex flex-col gap-2 pl-11">
+        <p className="text-sm text-muted">{label}</p>
+        <div className="flex flex-wrap gap-2" role="group" aria-label={label}>
+          {entries.map((e) => (
+            <button key={e.id} type="button" onClick={() => show(e)}
+              className="min-h-11 rounded-full border border-edge bg-surface px-4 py-2 text-left font-ui text-sm text-primary hover:bg-primary-soft">
+              {e.title[lang]}
+            </button>
           ))}
         </div>
-      </section>
+      </div>
+    );
+  }
 
-      <ol className="flex flex-col gap-4" aria-live="polite" data-testid="assist-turns">
-        {turns.map((turn) => (
-          <li key={turn.id} className="flex flex-col gap-3">
-            <p className="self-end rounded-card bg-primary px-4 py-2 text-surface">{turn.q}</p>
-            {turn.a.kind === 'answers' ? turn.a.entries.map((e) => <AnswerCard key={e.id} e={e} />) : <Fallback />}
-          </li>
-        ))}
-      </ol>
+  /** One message from the person: a bubble on the right. */
+  function Mine({ q }: { q: string }) {
+    return (
+      <p className="max-w-[85%] self-end whitespace-pre-wrap break-words rounded-card rounded-br-md bg-primary px-4 py-2 text-surface">
+        <span className="sr-only">{t('you')}: </span>{q}
+      </p>
+    );
+  }
 
-      <form className="flex flex-col gap-3" onSubmit={(ev) => { ev.preventDefault(); if (text.trim()) void ask(text); }}>
-        <label htmlFor="assist-q" className="font-ui text-base font-medium text-ink">{t('label')}</label>
-        <TextArea id="assist-q" rows={3} maxLength={500} autoComplete="off" value={text} onChange={(e) => setText(e.target.value)}
-          aria-describedby="assist-q-hint" data-testid="assist-input" />
-        <p id="assist-q-hint" className="text-sm text-muted">{t('hint')}</p>
-        {offerLlm && (
-          <Toggle checked={useLlm} onCheckedChange={setUseLlm} label={t('llm.label')} description={t('llm.body')} />
-        )}
-        <Button type="submit" className="self-start" disabled={!text.trim() || busy} data-testid="assist-ask">
-          <Send aria-hidden size={18} />{t('ask')}
-        </Button>
-      </form>
-    </main>
-  );
+  /** One message from the assistant: a small avatar and a bubble on the left. */
+  function Bot({ children }: { children: ReactNode }) {
+    return (
+      <div className="flex items-end gap-2">
+        <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary"><BookCheck size={18} /></span>
+        <div className="max-w-[85%] rounded-card rounded-bl-md border border-line bg-surface px-4 py-3 shadow-soft">
+          <span className="sr-only">{t('assistant')}: </span>{children}
+        </div>
+      </div>
+    );
+  }
 
   function AnswerCard({ e }: { e: KbEntry }) {
     return (
-      <Card className="flex flex-col gap-3 p-5" data-testid="assist-answer" data-entry={e.id}>
-        <h3 className="font-display text-lg text-ink">{e.title[lang]}</h3>
+      <Card className="ml-11 flex flex-col gap-3 rounded-bl-md p-4" data-testid="assist-answer" data-entry={e.id}>
+        <h3 className="font-ui text-base font-semibold text-ink">{e.title[lang]}</h3>
         <ol className="flex list-decimal flex-col gap-1 pl-5 text-ink">{e.steps[lang].map((s) => <li key={s}>{s}</li>)}</ol>
         <p className="text-sm text-muted">{t('source', { source: e.source, date: date(e.lastVerified, lang) })}</p>
         <div className="flex flex-wrap gap-2">
@@ -119,8 +188,8 @@ export default function AssistPage() {
 
   function Fallback() {
     return (
-      <Card className="flex flex-col gap-3 p-5" data-testid="assist-fallback">
-        <p className="font-display text-lg text-ink">{t('fallback')}</p>
+      <Card className="ml-11 flex flex-col gap-3 rounded-bl-md p-4" data-testid="assist-fallback">
+        <p className="text-ink">{t('fallback')}</p>
         <ul className="flex flex-col gap-2">
           {HELP.map((h) => (
             <li key={h.key}>

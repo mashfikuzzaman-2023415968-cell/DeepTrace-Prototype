@@ -22,7 +22,14 @@
   },
   "services": "See all help services",
   "llm": {
-    "label": "Also ask the AI language model",
-    "body": "Only for this question: your words are sent to an outside AI service, which may only pick from the verified answers. Leave it off to keep your question on DeepTrace."
-  }
+    "label": "Also ask the AI model",
+    "body": "Sends only this question to an outside AI service, which can only pick from the checked answers."
+  },
+  "greeting": "Welcome. Ask me what to do next: reporting a post, keeping proof, stopping a picture spreading, or getting help. I answer only from checked guidance, and I always show the source.",
+  "placeholder": "Type your question…",
+  "found_one": "Here is what the checked guidance says:",
+  "thinking": "Finding the checked answer",
+  "you": "You",
+  "assistant": "DeepTrace",
+  "related": "Also related:"
 }
