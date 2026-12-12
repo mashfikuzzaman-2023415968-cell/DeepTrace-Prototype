@@ -747,6 +747,9 @@ CSA s.2 and s.25 expressly cover AI-generated and AI-edited material and name "t
 | **NLASO legal aid (16699)** [12] | Free legal services | Referral; mediation guard | Candidate |
 | **NGOs** (BLAST, Cybercrime Awareness Foundation, Naripokkho, ASK) [12] | Legal, psychosocial and case-management | Case-hand-over channel; licence | Candidate |
 | **Platforms** (Meta, TikTok, Google and others) | Remove content | Step-by-step reporting; logged timings | No privileged access; ordinary reporting channels |
+| **One-Stop Crisis Centres (OCC)** in government medical college hospitals (Multi-Sectoral Programme on Violence Against Women, MoWCA) [49] | Medical care, police help, legal and psychosocial support in one place; the first opened at Dhaka Medical College Hospital in 2001 and the government plans one in every public medical college | Information and referral only; sites to be confirmed with MoWCA | None |
+| **DMP Victim Support Centre** (Women Support and Investigation Division, Tejgaon Thana compound, Dhaka) [50] | Police officers with partner NGOs support women and children; serves people from any district | Information and referral only; phone numbers differ between official pages, so none is shown until checked | None |
+| **Government shelters** (MoWCA and Department of Social Services) [51] | Temporary safe stay, up to six months with up to two children under 12; food, medicine and skills training; access is reported to be difficult, so a caseworker or legal aid should arrange it | Information only; locations to be confirmed | None |
 | **StopNCII / Take It Down** [19] | Hash-block on partner platforms | Guide the survivor to create hashes on their own device; record the case ID they get | Public service, no agreement needed |
 | **Universities and UGC** [10] | Committees under the 2009 guideline; UGC-UN Women MoU | Committee workbench | Candidate pilot |
 | **RMG employers, brands, and Amader Kotha / Phulki** [11][25] | Anti-harassment cells; helpline | Factory workbench; referral to the helpline | Candidate pilot |
@@ -1923,6 +1926,9 @@ Numbers match in-text citations. Items marked (primary) were read as primary tex
 46. Wang, L. et al. (2024). *Multilingual E5 Text Embeddings: A Technical Report.* arXiv:2402.05672; model intfloat/multilingual-e5-small (MIT licence).
 47. Google Cloud. *Detect web entities and pages* (Cloud Vision API, WEB_DETECTION), cloud.google.com/vision/docs/detecting-web.
 48. Google Search Help. *Remove personal sexual content from Google Search*, support.google.com/websearch/answer/6302812 (accessed 12 December 2026).
+49. One-Stop Crisis Centres: The Daily Star, "All public medical colleges to have one-stop crisis centres"; UNB, "One-stop crisis centres to be established at all public medical college hospitals"; Multi-Sectoral Programme on Violence Against Women (MoWCA). Site counts differ between reports (14 to 15 centres); accessed 12 December 2026.
+50. Dhaka Metropolitan Police, *Victim Support* and *Women Support & Investigation Division*, dmp.gov.bd/victim-support/ and dmp.gov.bd/women-support-investigation-division/; UNB, "Women Support Division to support victims from any district". Accessed 12 December 2026.
+51. The Daily Star (node 3191906) on ministry-run shelters (six-month stay, up to two children under 12; BLAST on access); MoWCA presentation (shelter, counselling and rehabilitation services), mowca.portal.gov.bd. Accessed 12 December 2026.
 
 ---
 

@@ -1,7 +1,7 @@
 // "The laws" tab of Know the law: ten instruments, each opening to its sections (what it says, what it means for you,
 // the penalty where the proposal gives one), with search in either language and a topic filter. Proposal 9.1.
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, ExternalLink, Gavel, Scale, Search } from 'lucide-react';
+import { CalendarCheck, ChevronDown, ExternalLink, Gavel, Scale, Search, UserCheck } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cx, Field, num, StatusBadge, TextInput, type BadgeTone } from '@/core/ui';
@@ -35,12 +35,26 @@ export function Pill({ group, on, onClick, children }: { group: string; on: bool
   );
 }
 
+/** "Checked: December 2026" and "Lawyer review pending", shown on every fact (proposal 26: texts read Dec 2026). */
+export function FactMeta() {
+  const { t } = useTranslation('home');
+  return (
+    <span className="flex flex-wrap gap-2">
+      <StatusBadge tone="info" icon={<CalendarCheck aria-hidden size={14} />}>{t('law.checked')}</StatusBadge>
+      <StatusBadge tone="warn" icon={<UserCheck aria-hidden size={14} />}>{t('law.review')}</StatusBadge>
+    </span>
+  );
+}
+
 /** One section: name, penalty, what it says and what it means. `focus` rings it when reached from a situation. */
 export function LawSection({ id, focus }: { id: string; focus?: boolean }) {
   const { t } = useTranslation('home');
   return (
     <li id={`law-sec-${id}`} data-law-section={id} className={cx('scroll-mt-28 rounded-input bg-paper p-4', focus && 'ring-2 ring-primary ring-offset-2')}>
-      <h4 className="font-display text-base font-semibold text-ink md:text-lg">{t(`law.sec.${id}.name`)}</h4>
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <h4 className="font-display text-base font-semibold text-ink md:text-lg">{t(`law.sec.${id}.name`)}</h4>
+        <FactMeta />
+      </div>
       {WITH_PENALTY.has(id) && (
         <p className="mt-2 flex items-start gap-2 rounded-input bg-sun px-3 py-2 text-sm text-ink">
           <Gavel aria-hidden size={16} className="mt-0.5 shrink-0" />

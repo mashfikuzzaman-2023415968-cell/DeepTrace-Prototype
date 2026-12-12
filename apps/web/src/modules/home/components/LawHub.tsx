@@ -3,8 +3,8 @@
 // (9.4). Every fact is the proposal's, with its [n]; nothing here is legal advice.
 import { AnimatePresence, motion, type Variants } from 'framer-motion';
 import {
-  ArrowRight, BookOpenCheck, CircleAlert, ClipboardCheck, Compass, Gavel, HandHeart, Info, Landmark, Library,
-  MapPin, Phone, Quote, RefreshCw, UserCheck, Users,
+  ArrowRight, BookOpenCheck, CircleAlert, ClipboardCheck, Compass, ExternalLink, Gavel, HandHeart, Info, Landmark,
+  Library, ListChecks, MapPin, MessagesSquare, Phone, Quote, RefreshCw, ShieldPlus, UserCheck, Users,
 } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -12,9 +12,11 @@ import { num, Tabs } from '@/core/ui';
 import { EASE_DAWN, useMotion } from '@/core/theme/motion';
 import { useUi } from '@/core/state/ui';
 import { digits } from '../digits';
-import { actOf, EVIDENCE, LIMITS, SITUATIONS, STEPS, WHO, WITH_PENALTY } from '../law';
+import { actOf, EVIDENCE, LIMITS, SITUATIONS, STEPS, SUPPORT, WHO, WITH_PENALTY } from '../law';
 import { ButtonLink } from './ButtonLink';
-import { LawActs, Pill } from './LawActs';
+import { FactMeta, LawActs, Pill } from './LawActs';
+import { LawFaq } from './LawFaq';
+import { LawReady } from './LawReady';
 import { Section } from './Section';
 import { Source } from './Source';
 
@@ -90,7 +92,10 @@ function Situations({ onRead }: { onRead: (section: string) => void }) {
                       animate={{ opacity: 1, x: 0, transition: { delay: m.reduced ? 0 : 0.08 * i, duration: 0.35, ease: EASE_DAWN } }}
                       className="flex flex-col gap-2 rounded-card border border-line bg-surface p-4 shadow-soft"
                     >
-                      {act && <span className="text-sm font-semibold text-muted">{t(`law.acts.${act.id}.name`)}</span>}
+                      <span className="flex flex-wrap items-center justify-between gap-2">
+                        {act && <span className="text-sm font-semibold text-muted">{t(`law.acts.${act.id}.name`)}</span>}
+                        <FactMeta />
+                      </span>
                       <span className="font-display text-base font-semibold text-ink md:text-lg">{t(`law.sec.${s}.name`)}</span>
                       <span className="text-base text-ink">{t(`law.sec.${s}.means`)}</span>
                       {WITH_PENALTY.has(s) && (
@@ -224,6 +229,27 @@ function Who() {
           </Item>
         ))}
       </Stagger>
+      <div className="mt-4 flex flex-col gap-1">
+        <h3 className="flex items-center gap-2 font-display text-xl font-semibold text-ink"><ShieldPlus aria-hidden size={22} className="text-primary" />{t('law.support.title')}</h3>
+        <p className="text-base text-muted">{t('law.support.intro')}</p>
+      </div>
+      <Stagger className="grid gap-3 md:grid-cols-3">
+        {SUPPORT.map((w) => (
+          <Item key={w.id} data-support={w.id} className="flex flex-col gap-2 rounded-card border border-line bg-mint p-4 shadow-soft">
+            <span className="font-display text-lg font-semibold text-ink">{t(`law.support.${w.id}.name`)}</span>
+            <span className="text-base text-ink">{t(`law.support.${w.id}.role`)}</span>
+            <span className="mt-auto flex flex-wrap items-center justify-between gap-2">
+              <Source n={w.ref} />
+              {w.url && (
+                <a href={w.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary underline-offset-4 hover:underline">
+                  <ExternalLink aria-hidden size={16} />
+                  {t('law.support.official')}
+                </a>
+              )}
+            </span>
+          </Item>
+        ))}
+      </Stagger>
     </div>
   );
 }
@@ -267,6 +293,8 @@ export function LawHub() {
         tabs={[
           { value: 'situation', label: label(<Compass aria-hidden size={18} />, t('law.tabs.situation')), content: panel(<Situations onRead={read} />) },
           { value: 'acts', label: label(<Library aria-hidden size={18} />, t('law.tabs.acts')), content: panel(<LawActs focus={focus} />) },
+          { value: 'ready', label: label(<ListChecks aria-hidden size={18} />, t('law.tabs.ready')), content: panel(<LawReady />) },
+          { value: 'faq', label: label(<MessagesSquare aria-hidden size={18} />, t('law.tabs.faq')), content: panel(<LawFaq onRead={read} onTab={setTab} />) },
           { value: 'court', label: label(<Gavel aria-hidden size={18} />, t('law.tabs.court')), content: panel(<Court />) },
           { value: 'who', label: label(<Users aria-hidden size={18} />, t('law.tabs.who')), content: panel(<Who />) },
         ]}
