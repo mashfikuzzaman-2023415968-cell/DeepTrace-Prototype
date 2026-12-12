@@ -24,11 +24,12 @@ their own branch `pN/<person>` (for example `p2/sara`). Only Taeen merges to `ma
 - Before the PR: `code-review` (low) and `simplify`. API slices also `security-review`. Visual checks: browser tools at 390x844 and 1440x900.
 
 ## Hard rules
-- No image pixels leave the device. The API takes JSON only, 64 KB at most. Never weaken the guard.
+- No image pixels are stored outside the device. The API takes JSON only, 64 KB at most, with one exception (CP-14): `POST /api/analysis/image` takes an image only with the consent header, at most 5 MB, analyses it in memory and stores nothing. Never weaken the guard further.
+- AI output is an indicator, never a verdict: three states, a band, reasons; never a percentage, "fake", "real", "authentic", "abusive", "creator" or "original source". Earliest observed is never the creator.
 - Fail closed: classifier unsure or erroring means blur. Wrong PIN shows nothing. Rule cannot run means show helplines.
 - Never invent a statistic, law section or phone number. Use only the proposal and keep its [n] reference.
 - Demo data is fictional and non-explicit. Simulated things carry the Simulated badge.
-- Never say an image is "real" or "fake". Never "your fault", "victim", "perpetrator" or "dangerous".
+- Never say an image is "real" or "fake". Never "your fault", "victim", "perpetrator" or "dangerous". Never ask for or infer legal name, ID, gender or precise location.
 - Every visible string goes through i18n in both `bn` and `en`. Bangla is the default in `/app`. Digits via `core/ui/format`.
 - Every question has Skip or Not now. No pre-ticked consent. Images blurred by default. No autoplay, no push notifications.
 - No analytics, trackers, CDNs or remote fonts. In the demo the network panel shows only localhost.

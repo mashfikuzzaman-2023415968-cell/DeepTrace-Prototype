@@ -1,6 +1,8 @@
 # DeepTrace: Prototype Build Specification
 
-**Version 2.1 · Monday 7 December 2026 · for the AI & TGBV Hackathon (Share-Net, Hotel Sheraton Dhaka, Monday 14 December 2026)**
+**Version 2.2 · Saturday 12 December 2026 · for the AI & TGBV Hackathon (Share-Net, Hotel Sheraton Dhaka, Monday 14 December 2026)**
+
+> **v2.2 adds Phase 6, "the selected concept" (section 8.6).** The proposal is now v3.0: it fuses the application the jury shortlisted (AI manipulation assessment, discovery of edited copies, a source graph, an AI-guided response assistant, a redaction step) and the mentor's emergency window with everything built in P0-P5. Nothing built in P0-P5 is removed. Where v2.1 text below says "no server AI", "no pixel upload" or "R1 to R16", section 8.6 and contract patch CP-14 win.
 
 Builders: Mashfikuzzaman Taeen (lead, the only person who merges to `main`), Sara Binte Shafayet, Raisa Tabassum, Salwa Baki.
 Each builds with Claude Code (Opus 5.5, medium effort) on their own laptop and their own branch.
@@ -16,6 +18,7 @@ This document says **how** to build. The proposal (`docs/proposal/DeepTrace_Prop
 | **Plan mode** | Claude enters plan mode before every phase and before every extra module in it; the person approves the plan before any code (section 0.2). |
 | **Testing** | Just enough: about 30 named tests that protect the live demo and the jury answers (section 9). No coverage targets. |
 | **UI** | Deep green, off-white and black; serif display type; Bangla and English; designed at 360 to 430 px first (section 6). Homepage modelled on the sample site (section 7). |
+| **Phase 6 (Sat 12 - Sun 13)** | The selected concept: AI assessment, Find copies + source graph, response assistant + emergency window, redaction review, prevention screen, identity-exposure path (section 8.6). Built by Taeen with Claude Code on one slice, `p6-taeen`; freeze unchanged (Sun 13, 18:00). |
 | **Demo** | Six fictional scenarios, a presenter launcher at `/demo`, an offline build (`npm run demo`), a backup video, and a live proof for every jury question in proposal section 24 (section 10). |
 
 ## Contents
@@ -96,11 +99,11 @@ Keep `CLAUDE.md` short (it is). Read only the sections your brief names. `/clear
 
 **Seal it. Prove it. Get help.** A Bangla-first, free, no-install web app. A survivor of image-based abuse (a real, AI-generated or edited sexual image; a threat to share one; sextortion) can, without giving a name and without uploading a single intimate pixel:
 1. **seal** evidence on their own phone (SHA-256 and perceptual hash, context, a hash-chained custody log);
-2. get **signals, not verdicts** about manipulation;
-3. **map the spread**, including on Telegram public channels, from one public link;
-4. get a **legally correct route** (rules R1 to R16, never mediation for image abuse, R10), an evidence pack with a blank Evidence Act s.65B(4) page, a warm hand-over and follow-up.
+2. get an **AI assessment that is an indicator, not a verdict**: file signals plus a pretrained manipulation classifier, run only with consent and in memory (8.6);
+3. **find copies and map the spread**: pHash plus image embeddings over an authorised (simulated) collection find resized, cropped and edited copies; the source graph shows handles, times and the earliest *observed* post; Telegram public links too;
+4. get a **legally correct route** (rules R1 to R17, never mediation for image abuse, R10), a **response assistant** grounded in verified procedures, an **emergency window** one tap away, an evidence pack that passes a **redaction review** and has a blank Evidence Act s.65B(4) page, a warm hand-over and follow-up.
 
-Seven design promises are shown to the survivor and on the homepage (proposal 6.1): tap instead of telling the story; images never uploaded; you decide each step; leave in one tap; say "not yet"; never "your fault" and never "this is real"; delete everything any time.
+Nine design promises are shown to the survivor and on the homepage (proposal 6.1): tap instead of telling the story; images never stored (an AI check happens in memory, with consent); you decide each step; leave in one tap; say "not yet"; never "your fault" and never "this is real"; delete everything any time; AI gives indicators, not judgements; help is one tap away (emergency window).
 
 ### 1.2 How a survivor actually uses it and what they gain (worked example: Mitu, scenario S1)
 
@@ -136,9 +139,22 @@ The proposal handles re-spreading in Module B, the Telegram map (6.8) and Module
 
 ### 1.4 Scope (proposal 11.2 and 20.1)
 
-Everything tagged **P** or **S** is built: 64 requirements, each assigned to one slice in `ownership.yaml` (section 10.1 lists them). **R** items are roadmap and never built: FR-1.6, 2.5, 3.7, 4.5, 5.4, 5.8, 6.5, 9.3, 12.2, 13.7, 15.6. If a juror asks, say "roadmap" and show proposal 20.4.
+Everything tagged **P** or **S** is built: 64 requirements in P0-P3, each assigned to one slice in `ownership.yaml` (section 10.1 lists them). **R** items are roadmap and never built: FR-1.6, 2.5, 3.7, 4.5, 9.3, 12.2, 13.7, 15.6. Phase 6 adds 18 requirements of proposal v3.0 (FR-1.7, 2.6, 2.7, 4.7, 4.8, 5.4, 5.8, 5.10, 6.5, 7.5, 7.6, 7.7, 16.1 to 16.5, 17.1, plus the AI parts of 4.2 and the deletion-policy part of 12.1 already owned), listed in 8.6 and 10.1; total in scope: 82. If a juror asks, say "roadmap" and show proposal 20.4.
 
-**Slip order** (drop from the bottom first, proposal 20.2): 1 monitoring simulation (keep the settings screen); 2 re-post clustering; 3 signals panel (leave a "cannot assess" stub); 4 pack variants beyond PCSW and lawyer; 5 the English toggle. **Never dropped:** safe entry, hash-first sealing, threat intake with the account-security checklist, registry labels, the distribution map on fictional data, routing with R10, the pack with the blank certificate, the ladder, the zero-image test.
+**Slip order** (drop in this order, proposal 20.2 v3.0): 1 monitoring simulation (keep the settings screen); 2 re-post clustering of own items; 3 pack variants beyond PCSW and lawyer; 4 the English toggle. **Never dropped:** the emergency window, the six selected steps (the classifier falls back to "cannot assess" if the model cannot load), safe entry, hash-first sealing, threat intake with the account-security checklist, registry labels, the distribution map on fictional data, routing with R10, the pack with the blank certificate, the ladder, the zero-image test.
+
+### 1.5 The selected concept: six steps, screens and endpoints (proposal 6.0)
+
+| Step (proposal 6.0) | Screen | Endpoint | Proof |
+|---|---|---|---|
+| 1 Pseudonymous case from a file or a suspicious URL | `/app/pin` (code + PIN, nothing else); `/app/seal` (file); `/app/discover` "Paste a link" | `POST /api/discover/by-url` (lookup in the authorised collection, never a fetch) | T-NONAME, T-BYURL |
+| 2 AI manipulation assessment | `/app/signals/:id`: file-signals layer + "AI check" layer after a consent card | `POST /api/analysis/image` (the single binary exception, in memory) | T-AI-STATES, T-AI-NOSTORE, T-AI-FALLBACK, T-WORDING |
+| 3 Find related copies | `/app/discover` | `POST /api/discover/search` | T-DISCOVER |
+| 4 Source graph | `/app/spread/map` (new edge `edited_copy`; "Earliest observed" chip) | (client) | T-EARLIEST |
+| 5 AI-guided response assistant | `/app/assist`; emergency window `/app/danger` reachable from every screen | (client; knowledge base bundled) | T-ASSIST, T-EMERGENCY |
+| 6 Survivor-controlled export | `/app/pack` "Review what is shared" step → `/app/pack/print` | (client) | T-REDACT, T-PACK |
+| D Prevent distribution | `/app/prevent` | (external links only) | T-PREVENT |
+| F Identity-exposure threat | `/app/situation`, `/app/threat`, rule R17 | (client) | T-R17 |
 
 ---
 
@@ -363,6 +379,21 @@ export interface MonitoringAlert { id: string; caseId: string; foundAt: ISODate;
   similarity: 'likely_same'|'possibly_same'; phash: Hex; status: 'pending_review'|'approved'|'dismissed'; simulated: true }
 export interface LinkWatchResult { url: string; status: 'live'|'removed'|'unknown'; checkedAt: ISODate; simulated: true }
 
+// ---- CP-14 (Phase 6, additive only) ----
+// Situation gains 'identity_exposure'; RuleId gains 'R17'; R10's abuse list gains 'identity_exposure'; ModuleId gains 'discover'|'assist'|'prevent';
+// CustodyAction gains 'ai_run'|'redaction_applied'; EdgeLabel gains 'edited_copy'.
+export interface AiAssessment { state: SignalState; band: 'low'|'medium'|'high'|null;   // never a percentage
+  reasons: ('model_indicators'|'model_no_indicators'|'model_uncertain'|'too_small'|'unsupported_format'|'model_unavailable')[];
+  model: { id: string; licence: string }; ranAt: ISODate }
+// SignalResult gains `ai?: AiAssessment` (file signals and the AI check are two layers of one result; includeInPack covers both).
+// EvidenceItem gains `embedding?: number[]` (768 floats, rounded to 4 decimals; a vector, not an image; never in PackSummary).
+export type MatchType = 'exact'|'near'|'edited';
+export interface CollectionPost { id: string; platform: Platform; url: string; handle: string; postedAt: ISODate; caption?: string; simulated: true }
+export interface DiscoverMatch extends CollectionPost { matchType: MatchType; phashDistance: number;
+  similarity: 'likely_same'|'possibly_edited'; earliestObserved: boolean }
+// PackSummary gains `redactions?: { kind: 'phone'|'email'|'address'|'own_profile'|'image_preview'|'other'; count: number }[]`
+// and `graph?: { nodes: number; edges: number; earliestObservedUrl?: string }`. Values are redacted before the summary is built.
+
 export interface DistNode { id: string; caseId: string; kind: 'post'|'channel'|'page'; platform: Platform; label: string;
   url?: string; postedAt?: ISODate; firstSeenAt: ISODate; views?: number; evidenceId?: string; registryId?: string; simulated: boolean }
 export type EdgeLabel = 'observed_forward'|'matching_copy'|'survivor_reported';
@@ -438,7 +469,7 @@ export function getModuleApi<T = Record<string, unknown>>(id: ModuleId): T | und
 
 **QuickExit (FR-1.2):** `bus.emit('session:locked')` → drop the key → `sessionStorage.clear()` → clear in-memory triage (`danger`, `under18`) → set `dt.exit` → `location.replace('https://www.google.com/search?q=weather')`, or `about:blank` when `navigator.onLine` is false. Data stays encrypted on the device; only delete-all is irreversible. **Limit, stated on the safety page:** a browser's history entries cannot be erased by a web page, so the page says "For the most privacy, use a private window". The URL path of an intake screen in the history is neutral (`/app/...`) and the title is "Notes".
 
-### 4.4 Routes (43; each built by exactly one slice; `core/routes.ts` must list exactly these, the yaml lint checks it)
+### 4.4 Routes (43, plus 3 in Phase 6 = 46; each built by exactly one slice; `core/routes.ts` must list exactly these, the yaml lint checks it)
 
 | Module (slice) | Shell | Routes |
 |---|---|---|
@@ -457,6 +488,11 @@ export function getModuleApi<T = Record<string, unknown>>(id: ModuleId): T | und
 | privacy (p3-raisa) | app | `/app/privacy` |
 | demo (p3-salwa) | public | `/demo` |
 | dashboard (p3-salwa) | partner | `/dashboard` |
+| discover (p6-taeen) | app | `/app/discover` (Find copies; URL intake) |
+| assist (p6-taeen) | app | `/app/assist` (response assistant) |
+| prevent (p6-taeen) | app | `/app/prevent` (StopNCII / Take It Down) |
+
+**Phase 6 (CP-14) adds three routes, 46 in total.** The emergency window is the existing `/app/danger` (rebuilt in P6) plus a header button on every `/app` screen; the redaction review is a step inside `/app/pack`; the source graph is the existing `/app/spread/map`.
 
 Seal's query parameter: `/app/seal?source=threat` sets `EvidenceItem.source='threat'` and the heading "Seal the threatening messages". Dev only: `core/ui/Gallery.tsx` (P0 Raisa) is routed at `/__gallery` by the router when `import.meta.env.DEV`; it is not in the table.
 
@@ -483,8 +519,12 @@ Seal's query parameter: `/app/seal?source=threat` sets `EvidenceItem.source='thr
 | `POST /referral/partner/handovers/{id}/ack` | p3-sara | `{by, note}` → `{ack}` with `simulated: true` | second ack → 409 |
 | `POST /referral/outcomes` | p3-sara | `OutcomeRow` → 201 (writes core table `outcome`) | bad enum → 422 |
 | `GET /stats/anonymised` | p3-salwa | → counts by `caseType × outcome`; **any group with n under 10 is omitted** | |
+| `POST /analysis/image` | p6-taeen | **The only binary endpoint (CP-14).** Body = the image bytes (`image/jpeg`, `image/png` or `image/webp`), at most **5,000,000 bytes**, with header `X-DeepTrace-Consent: analyse-in-memory`. Decoded with OpenCV from memory, classified by the pretrained model, embedded, and dropped: nothing is written to disk, database, log or cache. → `{assessment: AiAssessment, embedding: number[768]}` | missing consent header → 428; other type → 415; over 5 MB → 413; undecodable → 200 with `cannot_assess` + `unsupported_format`; model missing → 200 with `cannot_assess` + `model_unavailable` |
+| `GET /analysis/model` | p6-taeen | → `{available, id, licence, card}` (model card shown in the "About this check" sheet) | |
+| `POST /discover/search` | p6-taeen | `{sha256?, phash, embedding?: number[768], limit?: ≤20}` → `{matches: DiscoverMatch[], collection: {name, size, simulated: true}}` searched **only** in the authorised collection | bad hex → 422; embedding not 768 → 422; extra field → 422 |
+| `POST /discover/by-url` | p6-taeen | `{url}` (https, at most 300 chars) → `{post: CollectionPost, phash, sha256, embedding}` when the URL is a post of the authorised collection; the server **never fetches** the URL | not https → 422; not in the collection → 404 with "not in the authorised collection" |
 
-Every request model uses pydantic `extra='forbid'`, so a stray `image` field is a 422. Settings: `DEEPTRACE_SECRET` from `apps/api/.env` (git-ignored; `.env.example` has a fixed "demo only" value), `DEEPTRACE_DB` default `apps/api/deeptrace.db`, `DEEPTRACE_SERVE_WEB=1` to serve `apps/web/dist` with an SPA fallback, CORS allows `http://localhost:5173`. The `outcome` table and its 240 seeded fictional rows (including one group of 7 that must stay hidden) are created by core at start-up, so `stats` has data from day one.
+Every request model uses pydantic `extra='forbid'`, so a stray `image` field is a 422. **Guard exception (CP-14):** `BodyGuard` lets exactly one path, `POST /api/analysis/image`, carry an image body, only with the consent header, only up to 5,000,000 bytes counted while streaming; every other path keeps the JSON-only, 64 KB rule and T-GUARD stays unchanged. Settings: `DEEPTRACE_SECRET` from `apps/api/.env` (git-ignored; `.env.example` has a fixed "demo only" value), `DEEPTRACE_DB` default `apps/api/deeptrace.db`, `DEEPTRACE_SERVE_WEB=1` to serve `apps/web/dist` with an SPA fallback, CORS allows `http://localhost:5173`. The `outcome` table and its 240 seeded fictional rows (including one group of 7 that must stay hidden) are created by core at start-up, so `stats` has data from day one.
 
 ---
 
@@ -513,7 +553,7 @@ The plan holds 2 to 5 steps (3 to 5 in all six scenarios; 2 is the floor, an emp
 
 | Rule | Fires when | Proposal 10.3 meaning |
 |---|---|---|
-| R1 | `extras.danger` (or a self-harm choice) | 999 and 109 full screen; offer a caseworker call |
+| R1 | `extras.danger` (or a self-harm choice, or an emergency keyword in the assistant, P6) | Open the emergency window: 999, 109, PCSW (1098 on the child path); offer a caseworker call |
 | R2 | `extras.under18` is `yes` or `unsure` | Child path; **returns only R2** (plus R1 if danger), stores nothing |
 | R3 | wishes include `remove` | Platform report guide; StopNCII hash if `hasOriginal = yes`; log timings |
 | R4 | situations include `fake_image` | Family card; platform report; PCSW; CSA s.2 and s.25 summary |
@@ -524,10 +564,11 @@ The plan holds 2 to 5 steps (3 to 5 in all six scenarios; 2 is the floor, an emp
 | **R10** | any of image_online, fake_image, threat_to_share, money_demand | **Never route to pre-case mediation.** The engine has no mediation step at all, and `Plan.mediationAllowed` is the literal type `false` |
 | R11 | wishes include `not_sure`, or `notReady` | Seal evidence; gentle check-in or none; show the helpline |
 | R12 | `helper` | Written authorisation template (CSA s.40) |
-| R13 | `survivorGender` is `man` or `other` | Same routes; lawyer summary lists CSA s.25 (lower tier) and PCA s.8(2) |
+| R13 | P0-P5: `survivorGender` is `man` or `other`. **P6 (D-13): every adult case**; gender is no longer asked | Same routes; lawyer summary lists both CSA s.25 tiers and PCA s.8(2) |
 | R14 | wishes include `talk`, or `wantsCounselling` | Partner psychosocial service; 109 |
 | R15 | `threat_to_share` and not `image_online` | Threat path (Module B); StopNCII pre-emptive hash (adults with the original) |
 | R16 | `extras.pendingMatch` | Show the match to the survivor; never auto-accuse, auto-report or auto-file |
+| **R17** (P6) | situations include `identity_exposure` | Threat path; "support first, no police" offered first; redaction review removes identity details; PCSW and NGO legal partners as options (proposal 10.3) |
 
 **Step catalogue** (id · fires from · class · wish it answers · action). Plan = every catalogue step whose rule fired, sorted by class (0 urgent, 1 answers a wish, 2 support), then by the position of its wish in `triage.wishes`, then catalogue order; first 5 become `steps`, the rest `more`; `done` is true for `seal_evidence` when evidence exists. **Floor (the plan is never empty):** every intake question is skippable, so `triage` may be empty. If fewer than 2 steps result (the child path excepted), append `seal_evidence` if absent, then `helplines`, so a survivor who skipped everything still sees "keep what you have" and the helplines. Fired-rule list stays as computed (possibly empty); the "Why am I seeing this?" sheet then says "No answers were given, so this is the starting plan".
 
@@ -590,6 +631,21 @@ The flip lists were checked by script: the sets have exactly 3, 5, 4, 6, 2, 12, 
 ### 5.4 What "demo-ready" means for the data
 
 Every seeded record carries `demo: <scenario>`; the Prototype ribbon shows on every `/app`, `/partner` and `/dashboard` screen; account names and links are obviously fake (`@fake_profile_21`, `facebook.com/fake.page.demo`, `t.me/demo_*`); the only phone numbers are the real helplines of the proposal (999, 109, 1098, 16699, 16236, PCSW 01320000888) and `01XXXXXXXXX` for anything personal; the six placeholder pictures in `core/demo/img/` are neutral (landscapes, objects), **all lossless PNG**, flat-colour illustrations, at most 30 KB each (the format matters for signals, 8.2).
+
+
+### 5.5 The authorised collection for Find copies (Phase 6)
+
+`apps/api/app/modules/discover/data/collection.json`, built once by `apps/api/app/modules/discover/build_collection.py` and committed (the script is kept so a juror can see how). It stands in for the "limited, authorised collection of public or synthetic test material" of the selected concept; it is **fictional and badged Simulated**.
+
+| Family | Source picture (fictional, non-explicit) | Posts | Variants (what makes them "edited") |
+|---|---|---|---|
+| A (S1) | `apps/web/src/core/demo/img/s1-screenshot.png` | 6 | original (exact, by SHA-256) · resized 50% · JPEG quality 35 · centre crop 75% · crop + caption bar drawn on · mirrored + brightness +25% |
+| B (S5) | the S5 origin picture of 5.3 | 4 | original · resized 60% · crop 70% · colour shift + border |
+| U (decoys) | home-page photographs of `modules/home/assets` (credited) | 6 | none; must **not** match |
+
+Each post has a fictional platform, `https://` URL under a reserved demo domain or `t.me/<fictional>`, a fictional handle and a `postedAt` (the family order is fixed so the "earliest observed" post is known). Stored per post: `sha256`, `phash` (Python port of the 4.2 recipe: white background, 32x32 bilinear, luma, DCT-II, median), `embedding` (768 floats from the same model as `/analysis/image`, rounded to 4 decimals). Pictures are read only by the build script; they are never served.
+
+**Matching rule (T-DISCOVER).** `exact` when SHA-256 is equal; `near` when pHash distance ≤ `HAMMING_LIKELY` (10); `edited` when cosine similarity of embeddings ≥ `EDIT_COSINE` (starting value 0.85; set by the calibration in 8.6 step 3 to sit between the lowest family variant and the highest decoy, and written to `docs/work/p6-taeen/decisions.md`). Similarity words: `exact`/`near` → "likely the same image"; `edited` → "possibly an edited copy". Never "same", never proof. Results sorted by `postedAt`; the earliest matched post carries `earliestObserved: true` and is shown as **"Earliest observed (not necessarily the first or the creator)"**.
 
 ---
 
@@ -869,6 +925,32 @@ All slices extend their person's modules (`extends: person_modules`); new files 
 
 Two merge rounds on Saturday (13:00 and 18:00). Sunday 13: fix only what rehearsal shows, freeze at 18:00, tag `demo-final`, prepare the Monday sprint branches (10.5).
 
+### 8.6 Phase 6: the selected concept (Saturday 12 to Sunday 13 December, freeze 18:00)
+
+**Why.** The jury shortlisted the application in proposal 6.0: AI-assisted detection, discovery of related copies, a source graph, an AI-guided response assistant and survivor-controlled, redacted export. Mentors asked for an emergency window and emergency keywords. P0-P5 built the safety, legal and referral layers; P6 adds the selected concept on top without removing anything. One slice, **`p6-taeen`**, branch `p6/taeen`, built by Taeen with Claude Code; teammates' redesign branches stay unmerged until Taeen decides.
+
+**Contract patch CP-14 (one commit, first on the branch):** the type additions of 4.1; `core/routes.ts` + three routes; `BodyGuard` exception for `POST /api/analysis/image` (5 MB, consent header) with tests; `apps/api/requirements-ai.txt` (torch CPU, transformers, safetensors, opencv-python-headless, numpy; optional: without it the API runs and the AI layer says "cannot assess"); `.gitignore` adds `apps/api/models/`; AppShell header gains the emergency button; `dev:api` and `demo` start uvicorn with `--no-access-log` (proposal 15.6: no IP addresses logged); `ownership.yaml` and `scripts/ownership_check.py` learn phase 6; `CLAUDE.md` hard rule reworded (Appendix A). Logged in `docs/contract-patches.md`.
+
+**The model.** `prithivMLmods/Deep-Fake-Detector-v2-Model` (Hugging Face; ViT-Base/16 image classifier, 224 px, Apache-2.0; 343 MB `model.safetensors` + `config.json` + `preprocessor_config.json`), stored in `apps/api/models/deepfake-v2/` (git-ignored; `npm run setup:ai` or the README line downloads it). Its labels (`Realism`, `Deepfake`) are **never shown**; they map to our three states. The same network's 768-d CLS vector is the image embedding, so one model serves steps 2 and 3. Licence and card are recorded in `docs/work/p6-taeen/model-card.md` (proposal Appendix A item 33). **No training or fine-tuning code exists in the repository**, and nothing a survivor analyses is kept, so nothing can be trained on (proposal 15.6).
+
+**Mapping the model output to our words (T-AI-STATES).** `p` = softmax probability of the model's manipulation class. Shorter side under 64 px → `cannot_assess` + `too_small`. `p ≥ 0.85` → `indicators_found`, band `high`; `0.65 ≤ p < 0.85` → `indicators_found`, `medium`; `0.35 < p < 0.65` → `cannot_assess` + `model_uncertain`; `0.15 < p ≤ 0.35` → `no_indicators`, `medium`; `p ≤ 0.15` → `no_indicators`, `high` (band = how clear the indicator is, never a probability). Every screen shows "An indicator, not a verdict. It cannot tell who made it, whether you consented, or what a court will decide."
+
+**Build order (each step ends green; if time runs out, stop after a step, never in the middle):**
+
+| # | Step | Files | Done when |
+|---|---|---|---|
+| 1 | CP-14 and the AI service: lazy model load (once, in a thread), OpenCV decode from bytes, preprocessing (resize 224, normalise 0.5/0.5), inference, CLS embedding, state mapping; `GET /analysis/model` | `apps/api/app/modules/analysis/**`, `apps/api/tests/analysis/**`, guard patch | T-AI-STATES, T-AI-NOSTORE, T-AI-FALLBACK, T-GUARD-AI pass; `cannot_assess` when the model folder is absent |
+| 2 | AI layer on `/app/signals/:id`: consent card ("Check this picture with AI on this computer. It is checked in memory and not kept.", unticked), runs only on tap; shows state, band, reasons, model name and licence; "About this check" sheet; stores `ai` on the result and `embedding` on the item; custody `ai_run` | `apps/web/src/modules/signals/**` | e2e: S1 picture → a state and band are shown; no image request without consent |
+| 3 | Authorised collection + Find copies: build script, `collection.json`, calibration of `EDIT_COSINE`, `POST /discover/search` and `/discover/by-url`; `/app/discover` page: pick an evidence item (or paste a URL), results with match type, similarity words, platform, handle, time, "Earliest observed"; "Add to my case" (only on tap) creates `DistNode` + `DistEdge` (`matching_copy` or `edited_copy`) + registry entry labelled Observed + custody `match_approved` | `apps/api/app/modules/discover/**`, `apps/api/tests/discover/**`, `apps/web/src/modules/discover/**` | T-DISCOVER, T-BYURL; all planted variants found, no decoy |
+| 4 | Source graph: `edited_copy` edge style (dash-dot, label "possibly an edited copy"), "Earliest observed" chip on the earliest node, legend updated; graph summary into the pack | `apps/web/src/modules/spread/**` | T-EARLIEST |
+| 5 | Emergency window: `/app/danger` rebuilt as the window ("এখন বিপদে? ৯৯৯ নম্বরে ফোন করুন।" / "In danger now? Call 999." + 999, 109, PCSW 01320000888, 1098 when the child path is active); header button "জরুরি / Emergency" on every `/app` screen; nothing stored | `apps/web/src/modules/entry/**`, AppShell (CP-14) | T-EMERGENCY (button on 5 random screens) |
+| 6 | Response assistant `/app/assist`: knowledge base `data/kb.json` (each entry: id, topic, bn/en title and steps, source, lastVerified, tags, situations); retrieval = keyword scoring over tags and text, boosted by the case's situations and platforms; emergency keyword list `data/emergency.json` (bn and en, reviewed by Raisa) checked **before** retrieval and on every message → opens the emergency window; unmatched → "I don't have a verified answer" + helplines; questions never leave the device and are not stored | `apps/web/src/modules/assist/**` | T-ASSIST, T-EMERGENCY-KW |
+| 7 | Redaction review in `/app/pack`: suggestions from regex over notes, captions and free text (Bangladeshi phone numbers, emails, street-address cues, the survivor's own profile links) and image previews (always off); each toggle unticked = keep, ticked = hide; preview; the summary and print use the redacted values; custody `redaction_applied`; explicit "Share or save" step (nothing automatic) | `apps/web/src/modules/pack/**` | T-REDACT |
+| 8 | Prevention `/app/prevent` (StopNCII for adults, Take It Down for images taken under 18, what each does and does not do, external links); identity-exposure: situation chip, threat-path option, rule R17 and its plan steps; **remove the optional gender question from `/app/situation`** (proposal v3: never asks or infers gender); R13 no longer reads gender and fires for every adult case (the lawyer summary always lists both CSA s.25 tiers and PCA s.8(2)); `survivorGender` stays in the type (additive-only rule) but is always `prefer_not`; update T-RULES and T-SCEN expectations; homepage A-F and six-step section; `/demo` "Selected workflow" button; docs/demo cards; **`/app/privacy` gains a configurable deletion policy** ("Delete this case automatically after: never · 30 days · 90 days without opening it", default never, checked at unlock, FR-12.1) | `apps/web/src/modules/{prevent,entry,threat,legal,home,demo,privacy}/**`, `docs/demo/**` | T-PREVENT, T-R17, home test |
+| 9 | Prove: full suite, zero-image and wording specs, mobile and desktop, `npm run demo` offline, `security-review` on analysis and discover | `apps/web/e2e/p6-taeen.spec.ts` | `check:all` green; DoD of 11.1 |
+
+**Honesty on screen.** Find copies: "Searches only a small authorised collection of fictional posts. It does not search the internet, faces or private groups." Source graph: "Earliest observed is not necessarily the first post or the creator." Assistant: "Verified answers only. This is information, not legal advice. Takedown is never guaranteed." AI check: model name, licence, "an indicator, not a verdict", band, never a percentage, never "fake", "real", "authentic" or "abusive".
+
 ---
 
 ## 9. Testing: just enough to keep the demo from breaking
@@ -886,7 +968,7 @@ We test only what would embarrass us live, or what a juror may ask us to prove. 
 | T-I18N | every module's `en` and `bn` files have identical, non-empty key sets | Vitest | p0-raisa |
 | T-LOCK, T-CHILD | idle timer locks at 120 s and the guard redirects; the child path writes nothing to IndexedDB or storage | Vitest | p1-taeen |
 | T-PHASH, T-FAILCLOSED | re-encode families stay within Hamming 10, unrelated above 18; classifier error or timeout blurs, a corrupt file seals nothing; receipts sign and verify | Vitest, pytest | p1-sara |
-| T-RULES, T-SCEN, T-R10, T-STALE | each of R1 to R16 fires for its minimal triage; **the empty triage and `helping_someone` with `not_sure` give at least `seal_evidence` and `helplines`**; the six scenarios give the exact rules and steps of 5.1; for every subset of the five situations R10 holds exactly when an abuse situation is present, no step is a mediation and `mediationAllowed` is `false`; a 91-day-old card shows the chip | Vitest | p1-raisa |
+| T-RULES, T-SCEN, T-R10, T-STALE | each of R1 to R17 fires for its minimal triage; **the empty triage and `helping_someone` with `not_sure` give at least `seal_evidence` and `helplines`**; the six scenarios give the exact rules and steps of 5.1; for every subset of the five situations R10 holds exactly when an abuse situation is present, no step is a mediation and `mediationAllowed` is `false`; a 91-day-old card shows the chip | Vitest | p1-raisa |
 | T-SIGNALS | each reason set maps to the state and band of 8.2; unsupported is `cannot_assess`; **the S1 seed screenshot (PNG) gives `no_indicators`**; every decodable file carries exactly one of `provenance_marker_found` / `no_provenance_marker`, and adding a fake `c2pa` byte block to a fixture flips it to found without changing the band; a committed JPEG without EXIF at quality 60 gives `indicators_found`, band medium, and a JPEG with EXIF at quality 92 gives `no_indicators`; no percentage anywhere | Vitest | p2-taeen |
 | T-REG1, T-NOXCASE | exactly one label; case A with `@x`, wipe, case B with `@x` lists only B's entry, and the module exports no cross-case function | Vitest | p2-taeen |
 | T-CLUSTER, T-EDGES, T-CHILDSTOP, T-ANCHOR | families cluster and unrelated pictures do not; `forwardedFrom` gives Observed forward, Hamming up to 10 Matching copy, manual Survivor-reported; a child sign halts processing; `related` returns only posts in the requested channels | Vitest, pytest | p2-sara |
@@ -899,6 +981,18 @@ We test only what would embarrass us live, or what a juror may ask us to prove. 
 | T-HASHLOCK | the S1 and S5 origin hashes recomputed in the browser equal the lock file; every distance of 5.3 is exact; unrelated hashes are more than 14 bits from both origins | Playwright | p0-salwa |
 | T-CREDITS | every homepage photograph has a credit with an accepted licence and an https source; at most 250 KB | Vitest | p1-salwa |
 | T-NOUPLOAD | during seal and hand-over no request has an image content type or a body over 64 KB, and every request goes to localhost | e2e | p1-sara, p3-sara, p5-sara |
+| T-AI-STATES | each `p` threshold maps to the state and band of 8.6; too-small and undecodable inputs give `cannot_assess` with the right reason; no response contains a probability, "fake", "real", "authentic" or "abusive" | pytest | p6-taeen |
+| T-AI-NOSTORE | after an analysis: no new file under the API folder or the temp dir, no BLOB or image bytes in SQLite, the audit row holds only method, path template, status, time | pytest | p6-taeen |
+| T-AI-FALLBACK, T-GUARD-AI | model folder absent → `cannot_assess` + `model_unavailable`; no consent header → 428; 5,000,001 bytes → 413; `image/png` to any **other** path still 415 (T-GUARD unchanged) | pytest | p6-taeen |
+| T-DISCOVER, T-BYURL | every planted variant of families A and B is returned with the expected match type; no decoy is returned; results are only from the collection; the earliest matched post is flagged; `by-url` finds a collection URL and gives 404 for any other URL without a network call | pytest | p6-taeen |
+| T-EARLIEST | the map marks exactly one "Earliest observed" node and never shows "original", "creator" or "source" | Vitest | p6-taeen |
+| T-ASSIST, T-EMERGENCY-KW | each kb entry has bn and en, a source and a date; a platform question returns that platform's entry first; every phrase of the emergency test list (bn and en) opens the window before any answer; an unknown question returns the fallback with helplines; nothing is written to IndexedDB or sent over the network | Vitest | p6-taeen |
+| T-EMERGENCY | the header button is on every `/app` screen and opens the window with 999, 109, PCSW in under 2 s | e2e | p6-taeen |
+| T-REDACT | a note with a phone number, an email and the survivor's own profile URL gets three suggestions; hiding them removes them from `PackSummary` and the print view; image previews are never included | Vitest + e2e | p6-taeen |
+| T-NONAME | no `/app` screen has an input or choice for legal name, ID, gender or precise location (the contact method at hand-over is optional and may be none) | e2e | p6-taeen |
+| T-DELPOLICY | a case unopened longer than its chosen policy is wiped at the next unlock (fake clock); "never" keeps it | Vitest | p6-taeen |
+| T-PREVENT, T-R17 | prevention screen shows StopNCII for adults and Take It Down for under-18 only; `identity_exposure` fires R17 with a "support first" step and no police step first | Vitest | p6-taeen |
+| T-WORDING | no screen, export or API response contains the banned AI words ("fake", "real", "authentic", "abusive", "creator", "original source") outside the sentences that negate them | e2e + pytest | p6-taeen |
 | E2E per slice | one Playwright spec per slice (the file named in `ownership.yaml`), on both projects, under 60 s | Playwright | all |
 | E2E scenarios | `scenario-s1..s6.spec.ts` (P4), `demo.spec.ts` with the seven beats (P5), `safety.spec.ts`, `responsive.spec.ts`, `zero-image.spec.ts` (P5) | Playwright | p4, p5 |
 
@@ -924,7 +1018,7 @@ Two Playwright projects: `mobile` (390x844, `isMobile`, touch) and `desktop` (14
 | Safety | QuickExit from 5 random screens, under 2 s each (e2e plus stopwatch) |
 | Agency | no pre-ticked consent box on handover, privacy, monitor, signals; delete-all works |
 | Equity | runs on the cheapest Android phone in the team (Chrome, via `adb reverse` or tunnel) |
-| Privacy | server holds zero image bytes: T-GUARD, T-NOUPLOAD, no BLOB column in the SQLite file |
+| Privacy | server **stores** zero image bytes: T-GUARD, T-NOUPLOAD (except the consented analysis request), T-AI-NOSTORE, no BLOB column in the SQLite file |
 | Accountability | every hand-over has a status in `/partner` |
 | Plurality | scenarios include a man (S4), a minor (S3), a gender-diverse person (S5), a shared phone (S2) |
 | Hope | Raisa's aloud review of the Bangla copy; no blame wording anywhere (grep for the banned words list in `deeptrace-ui`) |
@@ -934,7 +1028,7 @@ Two Playwright projects: `mobile` (390x844, `isMobile`, touch) and `desktop` (14
 
 ## 10. Demo and jury defence
 
-### 10.1 Traceability of every in-scope requirement (64 = every P and S item of proposal 11.2; `lint:spec` proves each is assigned once)
+### 10.1 Traceability of every in-scope requirement (64 from P0-P3 + 18 from P6 = 82, every P and S item of proposal v3.0 section 11.2; `lint:spec` proves each is assigned once)
 
 | FR | Requirement (short) | Slice | Where shown · proof |
 |---|---|---|---|
@@ -963,7 +1057,7 @@ Two Playwright projects: `mobile` (390x844, `isMobile`, touch) and `desktop` (14
 | 5.7 | Platform report preparation | p2-sara | `/app/reports` · e2e |
 | 5.9 | Child-content stop | p2-sara | hook to `/app/child` · T-CHILDSTOP |
 | 6.1 | Plain-Bangla legal cards, citation, date | p1-raisa | `/app/law` · e2e |
-| 6.2 | Routing R1 to R16 with "why" link | p1-raisa | `/app/plan` · T-RULES, T-SCEN |
+| 6.2 | Routing R1 to R17 (R17 added in P6) with "why" link | p1-raisa | `/app/plan` · T-RULES, T-SCEN |
 | 6.3 | Mediation guard R10 | p1-raisa | plan banner · T-R10 |
 | 6.4 | Family card, printable | p1-raisa | `/app/family-card` · e2e |
 | 7.1 to 7.4 | Pack contents; blank s.65B(4) page; no pixels; two variants | p3-taeen | `/app/pack/print` · T-PACK |
@@ -981,6 +1075,22 @@ Two Playwright projects: `mobile` (390x844, `isMobile`, touch) and `desktop` (14
 | 13.1 to 13.6 | Threat intake incl. "already paid"; safety check; seal threats; account checklist; rule-based plan; report text | p2-raisa | `/app/threat/*` · T-THREAT |
 | 14.1 to 14.5 | Registry fields; one label; link evidence; pack choice; no cross-case matching | p2-taeen | `/app/registry*` · T-REG1, T-NOXCASE |
 | 15.1 to 15.5 | Monitoring off by default; pause and stop; link watch; review on approval; content-free notice | p2-salwa | `/app/monitor*` · T-MON-* |
+| **Phase 6 (proposal v3.0)** | | | |
+| 1.7 | Emergency window one tap from every screen; about six words; 999, 109, PCSW (1098 on the child path); nothing stored | p6-taeen | header button, `/app/danger` · T-EMERGENCY |
+| 2.6 | Case from a file or a suspicious URL; never name, ID, gender or location | p6-taeen | `/app/seal`, `/app/discover` · T-NONAME, T-BYURL |
+| 2.7 | Incident type "threat to reveal my gender identity or sexuality" | p6-taeen | `/app/situation`, `/app/threat` · T-R17 |
+| 4.7 | Pretrained PyTorch classifier + OpenCV; consent; in memory; fused with file signals | p6-taeen | `/app/signals/:id` · T-AI-STATES, T-AI-NOSTORE |
+| 4.8 | Uncertainty handling: "cannot assess"; never fake, real or abusive | p6-taeen | same · T-AI-STATES, T-WORDING |
+| 5.4 | Image embeddings with pHash, in memory with consent; vectors kept in the case only | p6-taeen | `/app/discover` · T-DISCOVER |
+| 5.8 | Find copies in the authorised collection: match type and band; no open-web index | p6-taeen | `/app/discover` · T-DISCOVER |
+| 5.10 | Source graph: matches, URLs, handles, times, similarity; "earliest observed"; survivor confirms | p6-taeen | `/app/spread/map` · T-EARLIEST |
+| 6.5 | Retrieval-only law questions inside the assistant | p6-taeen | `/app/assist` · T-ASSIST |
+| 7.5 | Redaction review with suggestions; survivor approves each; preview | p6-taeen | `/app/pack` · T-REDACT |
+| 7.6 | Structured report: URLs, times, hashes, notes, source graph, AI indicators only if included | p6-taeen | `/app/pack/print` · T-PACK, T-REDACT |
+| 12.1 (P6 part) | Configurable deletion policy; session expiry (idle lock, FR-1.5) | p3-raisa, extended in p6-taeen | `/app/privacy` · T-WIPE, T-DELPOLICY |
+| 7.7 | Explicit share step; nothing automatic | p6-taeen | `/app/pack`, `/app/handover` · e2e |
+| 16.1 to 16.5 | Assistant: verified KB with source and date; ranked by case; emergency keywords first; never advice or takedown promises; questions stay on the device | p6-taeen | `/app/assist` · T-ASSIST, T-EMERGENCY-KW |
+| 17.1 | Prevention screen: StopNCII and Take It Down; external links only | p6-taeen | `/app/prevent` · T-PREVENT |
 
 **NFRs (proposal 12):** NFR-1 T-GUARD, T-NOUPLOAD · NFR-2 PBKDF2 and AES-GCM in P0, secret in `.env` · NFR-3 roadmap, "pending counsel review" on `rules.yaml` · NFR-4 lazy model and map, precached build · NFR-5 service worker, `npm run demo` with Wi-Fi off · NFR-6 usability session in P4 · NFR-7 axe in P5, tokens of 6.1 · NFR-8 fonts self-hosted, so the printed PDF shapes Bangla · NFR-9 T-STALE · NFR-10 T-FAILCLOSED · NFR-11 open repository, this spec, per-slice docs; licence file chosen in P0 · NFR-12 T-NOUPLOAD localhost check · NFR-13 roadmap.
 
@@ -989,7 +1099,10 @@ Two Playwright projects: `mobile` (390x844, `isMobile`, touch) and `desktop` (14
 | Question | Live proof | Backing test |
 |---|---|---|
 | Q-A1 Storing images is illegal (PCA s.4) | DevTools Network during sealing: small JSON only; Application tab shows ciphertext | T-GUARD, T-NOUPLOAD |
-| Q-A2, Q-N4 Detectors do not work; why not DINOv2 | `/app/signals/:id`: three states, band, "does not mean real"; AD-1 (no server AI on intimate pixels) | T-SIGNALS |
+| Q-A2, Q-N4 Detectors do not work; where is the AI; pixels on a server? | `/app/signals/:id`: file layer + AI layer after consent, three states, band, model name and licence, "an indicator, not a verdict"; DevTools shows one consented request to localhost; `apps/api` folder and SQLite unchanged after it (AD-1 revised) | T-SIGNALS, T-AI-STATES, T-AI-NOSTORE |
+| Q-N9 Does "earliest observed" mean the creator? | `/app/spread/map` chip text: "not necessarily the first or the creator" | T-EARLIEST |
+| Q-N10 Can the assistant give wrong legal advice? | `/app/assist`: every answer shows its source and date; unknown question → fallback + helplines; type a danger phrase → emergency window first | T-ASSIST, T-EMERGENCY-KW |
+| Q-N11 Do you search the whole internet? | `/app/discover`: "authorised collection of fictional posts" note; Network tab shows no external host; `by-url` 404 for any outside URL | T-DISCOVER, T-BYURL |
 | Q-A3 Will a court accept the pack? | `/app/pack/print`: custody chain, receipt, blank s.65B(4) page, "supports, does not replace" | T-PACK |
 | Q-A4 Student apps die | Homepage institutions section; proposal 18.5 exit plan; open repository | none |
 | Q-A5, Q-N8 Who pays; business or charity | Homepage section 11 (hypotheses labelled, break-even line); `/dashboard` | none |
@@ -1012,10 +1125,22 @@ Two Playwright projects: `mobile` (390x844, `isMobile`, touch) and `desktop` (14
 | Q17 Evidence of demand | Homepage numbers band with sources | none |
 | Q18 Police are the problem | Ladder step 4 and `/app/authorisation` | T-RULES (R7) |
 | Q20 Why a PWA | Opens in a phone browser; "Add to home screen" shows "Notes" | e2e title |
-| Q21 What is the AI | On-device blur classifier and heuristics only; "rules, not AI" line on the plan | none |
+| Q21 What is the AI | Four uses: blur classifier on the device; manipulation classifier (consented, in memory); embeddings for Find copies; retrieval assistant. "Rules, not AI" line on the plan | T-AI-STATES, T-DISCOVER, T-ASSIST |
 | "The proposal says ReportLab and PostgreSQL" | Decisions D-1, D-2 (11.3): same design, simpler runtime; pilot architecture unchanged | none |
 
-### 10.3 Demo script (proposal Appendix B, seven beats of about 15 s, inside the 5-minute pitch)
+### 10.3 Demo script (proposal v3.0 Appendix B: the six selected steps, about 20 s each, then 15 s of follow-through)
+
+| Beat | Scenario and route | Show | Land the point |
+|---|---|---|---|
+| 1 | S1 `/app` → header "Emergency" | "Notes" disguise; the emergency window (999, 109, PCSW); back; unlock 2468; case code, no name | Safe, pseudonymous, help one tap away |
+| 2 | S1 `/app/signals/:id` | Consent card → AI layer: state, band, reasons, model and licence; "an indicator, not a verdict" | Detect with AI, honestly |
+| 3 | S1 `/app/discover` | Find copies: resized, cropped, edited copies from the authorised collection with match types; "Add to my case" | Finds edited copies, not only identical ones |
+| 4 | S1 `/app/spread/map` | Source graph grows; "Earliest observed (not the creator)" | Where it spread, without accusing anyone |
+| 5 | S1 `/app/assist` | "How do I report on Facebook?" → verified steps with source; type "he is coming to my house" → emergency window | Grounded guidance; danger first |
+| 6 | S1 `/app/pack` → print | Redaction suggestions (phone, own profile) hidden; preview; blank s.65B(4) page; share step | Survivor decides what leaves |
+| 7 | S1/S5 `/app/plan`, `/app/ladder` | R10 banner; s.40 route; hand-over and simulated partner reply | It does not end at the report |
+
+**Earlier seven-beat script (P5), kept for the threat and Telegram questions:**
 
 Run from `/demo` on the presenter laptop (Chrome, 1440 px, zoom 110 percent); mirror a phone for beat 1 if possible.
 
@@ -1045,9 +1170,11 @@ Pre-agreed menu, each a branch from `demo-final` with an approved plan already i
 
 ### 11.1 Definition of done (Sunday 13 December, 18:00)
 
+- [ ] P6: every row of 8.6 done or explicitly dropped by the slip order; T-AI-*, T-DISCOVER, T-BYURL, T-EARLIEST, T-ASSIST, T-EMERGENCY*, T-REDACT, T-PREVENT, T-R17, T-NONAME, T-WORDING green; the new demo script (10.3) rehearsed; the model folder present on the demo laptop and its absence tested (falls back to "cannot assess").
+
 - [ ] P0 to P5 merged; tag `demo-final`; `npm run check:all` green on `main`.
 - [ ] Every route correct at 360, 390, 430, 768, 1440 px in `bn` and `en`: no overflow, no missing key, no English inside a Bangla screen.
-- [ ] A full demo run with DevTools open shows no request carrying image bytes and only `localhost` hosts; IndexedDB holds ciphertext only.
+- [ ] A full demo run with DevTools open shows no request carrying image bytes **except the consented `POST /api/analysis/image` to localhost**, only `localhost` hosts, and no image bytes stored anywhere on the server; IndexedDB holds ciphertext only.
 - [ ] `npm run demo` works with Wi-Fi off; a real phone sealed one image over `adb reverse` or a tunnel.
 - [ ] Every figure, law section and helpline traces to the proposal; every photo is credited; the honesty markers of 10.4 are present.
 - [ ] The safety checks of 9.4 are ticked; the usability session is recorded in `docs/qa/usability.md`.
@@ -1076,8 +1203,16 @@ Pre-agreed menu, each a branch from `demo-final` with an approved plan already i
 | D-6 | Telegram flow runs on server fixtures marked `simulated: true` | Telegram's terms (6.8); time | Live lookups after counsel review |
 | D-7 | Age answer kept in memory only; the child path writes nothing | Proposal 8.4, PDPO | none |
 | D-8 | Phases are days, slices are people; modules keep one owner | The user's "phase wise, not role wise" with conflict-free merges | none |
+| D-9 | AI analysis runs in a FastAPI worker on the same laptop (localhost), in memory, after consent; not on-device in the browser | PyTorch and OpenCV as in the selected concept; pixels never cross a network; AD-1 revised (proposal 14.1) | On-device export or partner-hosted node in the pilot |
+| D-10 | One pretrained model (ViT, Apache-2.0) gives both the manipulation indicator and the 768-d embedding | One download (343 MB) on a 6 GB laptop; explainable | A dedicated embedding model (DINOv2-class) and FAISS at scale |
+| D-11 | The authorised collection is a committed fixture of fictional posts (5.5), not a live source | No scraping, no real people; the concept's "limited, authorised collection" | Partner or platform sources under agreement |
+| D-12 | The assistant is retrieval over a bundled, versioned knowledge base with keyword ranking; no generative model | No invented advice; works offline; questions never leave the phone | Semantic ranking (sentence embeddings) over the same entries |
+| D-13 | The gender question is removed; R13 fires for every adult case | Proposal v3.0 promises the app never asks or infers gender | none |
 
 ### 11.4 What changed from draft 1.0
+
+**v2.2 (12 Dec):** Phase 6 and CP-14 for the selected concept (8.6); 18 more requirements (82 in scope); three new routes (46); four API endpoints and the single consented binary exception to the guard; tests T-AI-*, T-DISCOVER, T-BYURL, T-EARLIEST, T-ASSIST, T-EMERGENCY*, T-REDACT, T-PREVENT, T-R17, T-NONAME, T-WORDING; decisions D-9 to D-13; new demo script; CLAUDE.md hard rule reworded.
+
 
 Slices rotate through kinds of work (the draft gave each person a fixed block of modules); P0 uses all four people (the draft had three people idle on Monday); the companion files are included in full; the pack and hand-over screens moved with their data (hand-over lives with the partner inbox); the real-phone test no longer relies on a plain-http LAN address, which cannot use Web Crypto or service workers; re-spreading has its own section (1.3) and homepage section; the document is shorter and every requirement, route and module is assigned by a script that was run. Version 2.1 (after review): the survivor walk-through uses a computed fingerprint, so a live seal of the bundled picture really clusters with the seeded copies (5.3, T-HASHLOCK); Monday's work is budgeted in hours and the late-P0 list is longer; photographs are sourced in P1 by a defined path with a licence list and a test (7.1); the Saturday sweeps hand findings to the module owners by a protocol (2.2) and Raisa keeps `docs/qa/**` in P5; the backup video moved to Sunday after the freeze; the Hamming bands are calibrated once in P1 and then frozen.
 
@@ -1114,11 +1249,12 @@ their own branch `pN/<person>` (for example `p2/sara`). Only Taeen merges to `ma
 - Before the PR: `code-review` (low) and `simplify`. API slices also `security-review`. Visual checks: browser tools at 390x844 and 1440x900.
 
 ## Hard rules
-- No image pixels leave the device. The API takes JSON only, 64 KB at most. Never weaken the guard.
+- No image pixels are stored outside the device. The API takes JSON only, 64 KB at most, with one exception (CP-14): `POST /api/analysis/image` takes an image only with the consent header, at most 5 MB, analyses it in memory and stores nothing. Never weaken the guard further.
+- AI output is an indicator, never a verdict: three states, a band, reasons; never a percentage, "fake", "real", "authentic", "abusive", "creator" or "original source". Earliest observed is never the creator.
 - Fail closed: classifier unsure or erroring means blur. Wrong PIN shows nothing. Rule cannot run means show helplines.
 - Never invent a statistic, law section or phone number. Use only the proposal and keep its [n] reference.
 - Demo data is fictional and non-explicit. Simulated things carry the Simulated badge.
-- Never say an image is "real" or "fake". Never "your fault", "victim", "perpetrator" or "dangerous".
+- Never say an image is "real" or "fake". Never "your fault", "victim", "perpetrator" or "dangerous". Never ask for or infer legal name, ID, gender or precise location.
 - Every visible string goes through i18n in both `bn` and `en`. Bangla is the default in `/app`. Digits via `core/ui/format`.
 - Every question has Skip or Not now. No pre-ticked consent. Images blurred by default. No autoplay, no push notifications.
 - No analytics, trackers, CDNs or remote fonts. In the demo the network panel shows only localhost.
@@ -1165,7 +1301,7 @@ people:
   raisa: Raisa Tabassum
   salwa: Salwa Baki
 
-# Every in-scope functional requirement of proposal 11.2 (tag P or S): 64 ids. Each must appear in
+# Every in-scope functional requirement of proposal 11.2 (tag P or S): 64 ids, plus 18 in phase 6 = 82. Each must appear in
 # exactly one slice's `frs` list below, and only in phases 0-3 (no new FRs in phases 4-5).
 required_frs: [
   FR-1.1, FR-1.2, FR-1.3, FR-1.4, FR-1.5,
@@ -1183,6 +1319,9 @@ required_frs: [
   FR-13.1, FR-13.2, FR-13.3, FR-13.4, FR-13.5, FR-13.6,
   FR-14.1, FR-14.2, FR-14.3, FR-14.4, FR-14.5,
   FR-15.1, FR-15.2, FR-15.3, FR-15.4, FR-15.5,
+  # Phase 6 (proposal v3.0, CP-14): the selected concept
+  FR-1.7, FR-2.6, FR-2.7, FR-4.7, FR-4.8, FR-5.4, FR-5.8, FR-5.10, FR-6.5,
+  FR-7.5, FR-7.6, FR-7.7, FR-16.1, FR-16.2, FR-16.3, FR-16.4, FR-16.5, FR-17.1,
 ]
 
 # Every route of the app (43). Each must be built by exactly one slice (`routes:` below) and be listed in
@@ -1199,6 +1338,7 @@ required_routes: [
   "/app/monitor", "/app/monitor/review/:alertId", "/app/pack", "/app/pack/print",
   "/app/handover", "/partner", "/partner/h/:token", "/app/ladder",
   "/app/privacy", "/demo", "/dashboard",
+  "/app/discover", "/app/assist", "/app/prevent",
 ]
 
 # Files that are frozen once phase 0 is tagged. A builder who touches one gets a "frozen" message.
@@ -1550,9 +1690,45 @@ slices:
     paths:
       - apps/web/e2e/responsive.spec.ts
       - docs/work/p5-salwa/**
+
+  # ---------------------------------------------------------------- phase 6: the selected concept (Sat 12 - Sun 13 Dec)
+  # One slice, built by Taeen with Claude Code. It may touch the existing modules it extends (listed); the
+  # one-person-per-phase rule of the lint applies to phases 0-5 only (CP-14).
+  p6-taeen:
+    phase: 6
+    person: taeen
+    title: Selected concept (AI assessment, Find copies, source graph, assistant, emergency window, redaction, prevention)
+    web_modules: [discover, assist, prevent]
+    api_modules: [analysis, discover]
+    frs: [FR-1.7, FR-2.6, FR-2.7, FR-4.7, FR-4.8, FR-5.4, FR-5.8, FR-5.10, FR-6.5,
+          FR-7.5, FR-7.6, FR-7.7, FR-16.1, FR-16.2, FR-16.3, FR-16.4, FR-16.5, FR-17.1]
+    routes: ["/app/discover", "/app/assist", "/app/prevent"]
+    paths:
+      - apps/web/src/modules/discover/**
+      - apps/web/src/modules/assist/**
+      - apps/web/src/modules/prevent/**
+      - apps/web/src/modules/signals/**
+      - apps/web/src/modules/spread/**
+      - apps/web/src/modules/pack/**
+      - apps/web/src/modules/entry/**
+      - apps/web/src/modules/threat/**
+      - apps/web/src/modules/legal/**
+      - apps/web/src/modules/home/**
+      - apps/web/src/modules/demo/**
+      - apps/web/src/modules/privacy/**
+      - apps/api/app/modules/analysis/**
+      - apps/api/app/modules/discover/**
+      - apps/api/tests/analysis/**
+      - apps/api/tests/discover/**
+      - apps/api/requirements-ai.txt
+      - apps/web/e2e/**
+      - docs/demo/**
+      - docs/work/p6-taeen/**
 ````
 
 ### Appendix C. `scripts/ownership_check.py`
+
+**CP-14 change (Phase 6):** check 1 (one slice per person) runs for phases 0-5 only; check 3 refuses new FRs only in phases 4 and 5 (phase 6 adds features). Everything else is unchanged.
 
 Needs PyYAML (in `apps/api/requirements.txt`). It was run against the yaml above: `--lint` prints `lint OK` (the carry-over paths of phases 2 and 3 are included in the overlap check); `slice_paths('p2-taeen')` matches `apps/web/src/modules/entry/pages/Pin.tsx` (his P1 module) and not Raisa's `modules/legal`; injected faults (an overlapping path, a doubled requirement, a dropped route, a wildcard that swallows a neighbour's file) are each reported; a throwaway git repository confirmed that a branch `p2/sara` passes while a stray edit to `core/ui` is flagged "FROZEN" and a branch not named `pN/<person>` is refused.
 
