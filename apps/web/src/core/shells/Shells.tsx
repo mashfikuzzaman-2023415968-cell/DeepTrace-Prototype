@@ -1,9 +1,10 @@
 // The four shells of spec 4.3.
 import { motion } from 'framer-motion';
 import type { Lang } from '../contracts';
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState, type ComponentType } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import { getModuleApi } from '../module';
 import { session } from '../store';
 import { MeshBackdrop } from '../graphics/atmosphere';
 import { JamdaniLattice } from '../graphics/motifs';
@@ -21,6 +22,9 @@ import { useHead } from './head';
 /** Intake and entry screens reachable while locked. After a QuickExit only `/app` and `/app/unlock` stay open. */
 const OPEN = ['/app', '/app/start', '/app/danger', '/app/age', '/app/child', '/app/pin', '/app/unlock'];
 const OPEN_AFTER_EXIT = ['/app', '/app/unlock'];
+
+/** The floating Law-Mate the home module offers the app (lazy); shown only after the PIN, like the sidebar. */
+const AppCompanion = getModuleApi<{ AppCompanion?: ComponentType }>('home')?.AppCompanion;
 
 /** Where a locked visitor goes: unlock if a PIN exists, else the neutral landing. Null while deciding. */
 function useLockRedirect(): string | null {
@@ -104,6 +108,7 @@ export function AppShell() {
         </motion.div>
       </div>
       {nav && <Guide />}
+      {nav && AppCompanion && <Suspense fallback={null}><AppCompanion /></Suspense>}
       <Toaster />
     </div>
   );
