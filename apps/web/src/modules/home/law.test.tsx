@@ -69,6 +69,18 @@ describe('know the law: screen', () => {
     expect(document.querySelector('[data-law-section="csa-40"]')).not.toBeNull();
   });
 
+  it('the under-18 switch adds the child sections and note, and stores nothing', async () => {
+    const setItem = vi.spyOn(Storage.prototype, 'setItem');
+    view();
+    fireEvent.click(screen.getByRole('button', { name: en.law.sit.stalking.label }));
+    expect(screen.queryByTestId('law-minor')).toBeNull();
+    await act(async () => fireEvent.click(screen.getByRole('switch', { name: en.law.sit.minor.label })));
+    expect((await screen.findByTestId('law-minor')).textContent).toContain('1098');
+    expect((await screen.findAllByText(en.law.sec['pca-8-6'].name)).length).toBeGreaterThan(0);
+    expect(setItem).not.toHaveBeenCalled();
+    setItem.mockRestore();
+  });
+
   it('search narrows the laws to the matching sections, and says when nothing matches', async () => {
     view();
     await act(async () => {

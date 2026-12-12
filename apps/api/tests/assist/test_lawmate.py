@@ -14,10 +14,11 @@ def test_corpus_has_every_part_of_know_the_law_in_both_languages():
     ids = lawmate.ids()
     parts = (sum(len(a["sections"]) for a in d["acts"]) + len(d["situations"]) + len(d["steps"]) + 3 + len(d["who"])
              + len(d["support"]) + 2 + len(d["faq"]))  # 3: tribunals, PCA note, evidence + limits are 2 of them; 2: ready, updated
-    assert len(ids) == len(set(ids)) == parts + 1
+    kb = len(lawmate.embed.entries())
+    assert len(ids) == len(set(ids)) == parts + 1 + kb
     assert {"csa-18", "penal-506", "const-43", "sit-hacked", "who-pcsw", "court-limits", "ready"} <= set(ids)
     for p in lawmate.corpus():
-        assert p["refs"] or p["id"] == "faq-apps", p["id"]
+        assert p["refs"] or p["id"] == "faq-apps" or p["id"].startswith("kb-"), p["id"]
         assert all(p["text"][lang].strip() for lang in ("bn", "en")), p["id"]
 
 
@@ -57,9 +58,10 @@ def test_without_consent_the_ai_is_never_called(client, monkeypatch):
 
 def test_with_consent_a_guarded_answer_comes_back_with_its_sources(client, monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
-    monkeypatch.setattr(lawmate, "ask_llm", lambda q, lang, m, h: {"answerable": True, "answer": "Go to the tribunal.", "ids": ["csa-40"]})
+    monkeypatch.setattr(lawmate, "ask_llm", lambda q, lang, m, h, c: {"answerable": True, "answer": "Go to the tribunal.", "ids": ["csa-40"]})
     body = client.post("/api/assist/law", json={"text": "police refused", "lang": "en", "llm": True}).json()
-    assert body == {"available": True, "mode": "llm", "ids": ["csa-40"], "answer": "Go to the tribunal.", "answerable": True}
+    assert {k: body[k] for k in ("available", "mode", "ids", "answer", "answerable")} == {"available": True, "mode": "llm", "ids": ["csa-40"], "answer": "Go to the tribunal.", "answerable": True}
+    assert body["cards"][0]["id"] == "csa-40" and body["cards"][0]["section"] == "csa-40" and body["cards"][0]["refs"][0]["n"] == 3
 
 
 def test_a_failed_ai_answer_falls_back_to_the_sections(client, monkeypatch):
@@ -74,7 +76,7 @@ def test_a_follow_up_carries_the_earlier_turn_to_search_and_to_the_ai(client, mo
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
     seen = {}
     monkeypatch.setattr(lawmate, "search", lambda q: [] if q == "and the penalty?" else ["csa-25"])
-    monkeypatch.setattr(lawmate, "ask_llm", lambda q, lang, m, h: seen.setdefault("h", h) and None)
+    monkeypatch.setattr(lawmate, "ask_llm", lambda q, lang, m, h, c: seen.setdefault("h", h) and None)
     body = client.post("/api/assist/law", json={"text": "and the penalty?", "lang": "en", "llm": True,
                                                  "history": [{"q": "someone threatens to share my photo", "a": "s.25 applies."}]}).json()
     assert body["ids"] == ["csa-25"]
@@ -109,3 +111,34 @@ def test_search_finds_the_law_for_real_questions_and_mostly_nothing_for_others()
     assert hits >= len(QUESTIONS) - 2, hits
     assert sum(bool(lawmate.search(q)) for q in OFF) <= 1
 
+
+
+def test_every_passage_has_a_card_in_both_languages():
+    for pid in lawmate.ids():
+        for lang in ("bn", "en"):
+            c = lawmate.card(pid, lang)
+            assert c and c["title"], (pid, lang)
+    assert lawmate.card("who-blast", "en")["tel"] == "01715220220"
+    assert lawmate.card("kb-stopncii", "bn")["steps"]
+
+
+def test_each_visitor_and_the_day_have_a_cap(monkeypatch):
+    monkeypatch.setattr(lawmate, "_calls", lawmate.deque())
+    monkeypatch.setattr(lawmate, "_clients", {})
+    assert all(lawmate._may_call("a") for _ in range(lawmate.PER_CLIENT))
+    assert not lawmate._may_call("a") and lawmate._may_call("b")  # one visitor's limit does not block another
+    monkeypatch.setattr(lawmate, "_spend", {"day": lawmate._today(), "usd": lawmate.DAILY_USD})
+    assert not lawmate._may_call("c") and not lawmate.budget_left()
+
+
+def test_spend_is_counted_from_the_real_token_counts(monkeypatch):
+    monkeypatch.setattr(lawmate, "_spend", {"day": "", "usd": 0.0})
+    usage = type("U", (), {"input_tokens": 100, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 40_000, "output_tokens": 600})()
+    lawmate._charge(usage)
+    assert abs(lawmate.spent_today() - (100 * 0.10 + 40_000 * 0.01 + 600 * 0.50) / 1e6) < 1e-12
+
+
+def test_the_ai_switch_is_hidden_when_the_budget_is_spent(client, monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
+    monkeypatch.setattr(lawmate, "budget_left", lambda: False)
+    assert client.get("/api/assist/info").json()["llm"] is False

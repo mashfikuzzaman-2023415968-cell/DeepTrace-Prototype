@@ -95,3 +95,30 @@ export function suggestions(ctx: CaseContext): KbEntry[] {
 
 /** A phone number in the reader's digits (Bangla digits for bn); `tel:` links keep ASCII. */
 export const digits = (s: string, lang: Lang) => (lang === 'bn' ? s.replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]) : s);
+
+/** One passage as the server's Law-Mate shows it (law section, situation, office, or a verified entry above). */
+export interface LawCard {
+  id: string; title: string; body?: string | null; pen?: string | null; steps?: string[] | null;
+  refs?: { n: number; label: string }[]; source?: string | null; checked?: string | null; route?: string | null; tel?: string | null;
+}
+/** Law-Mate's reply for the app: the AI's guarded answer (only with consent), the verified entries it used, the law. */
+export interface LawReply { ai: string | null; notCovered: boolean; entries: KbEntry[]; law: LawCard[] }
+
+/**
+ * Asks Law-Mate (the shared brain of the homepage and this screen): passages by meaning, and, only with `llm` consent,
+ * a short AI answer written from them and checked by the server. `history` carries earlier turns for follow-ups.
+ * Undefined when the server is unreachable (the keyword answer still works).
+ */
+export async function lawMate(text: string, lang: Lang, llm: boolean, history: { q: string; a: string | null }[]): Promise<LawReply | undefined> {
+  const r = await api.post<{ available: boolean; mode: string; answer: string | null; answerable: boolean | null; cards: LawCard[] }>(
+    '/assist/law', { text, lang, llm, history });
+  if (!r.ok || !r.data.available) return undefined;
+  const cards = r.data.cards ?? [];
+  const entries = cards.filter((c) => c.id.startsWith('kb-')).map((c) => ENTRIES.find((e) => `kb-${e.id}` === c.id)).filter((e): e is KbEntry => !!e);
+  return {
+    ai: r.data.mode === 'llm' ? r.data.answer : null,
+    notCovered: r.data.mode === 'llm' && r.data.answerable === false,
+    entries,
+    law: cards.filter((c) => !c.id.startsWith('kb-')),
+  };
+}

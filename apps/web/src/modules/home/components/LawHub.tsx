@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { num, Tabs } from '@/core/ui';
+import { num, Tabs, Toggle } from '@/core/ui';
 import { EASE_DAWN, useMotion } from '@/core/theme/motion';
 import { useUi } from '@/core/state/ui';
 import { digits } from '../digits';
@@ -56,7 +56,9 @@ function Situations({ onRead }: { onRead: (section: string) => void }) {
   const { t } = useTranslation('home');
   const m = useMotion();
   const [sit, setSit] = useState(SITUATIONS[0].id);
+  const [minor, setMinor] = useState(false); // an age answer is never stored (CLAUDE.md): component state only
   const cur = SITUATIONS.find((s) => s.id === sit) ?? SITUATIONS[0];
+  const sections = minor ? [...new Set([...cur.sections, 'pca-8-6', 'child-privacy'])] : cur.sections;
   const steps = [
     { k: 'first', icon: MapPin },
     { k: 'also', icon: HandHeart },
@@ -70,9 +72,10 @@ function Situations({ onRead }: { onRead: (section: string) => void }) {
           <Pill key={s.id} group="law-sit" on={s.id === sit} onClick={() => setSit(s.id)}>{t(`law.sit.${s.id}.label`)}</Pill>
         ))}
       </div>
+      <Toggle checked={minor} onCheckedChange={setMinor} label={t('law.sit.minor.label')} description={t('law.sit.minor.hint')} className="max-w-app rounded-card border border-line bg-surface p-3" />
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
-          key={cur.id}
+          key={`${cur.id}-${minor}`}
           data-situation={cur.id}
           initial={{ opacity: 0, y: m.reduced ? 0 : 14 }}
           animate={{ opacity: 1, y: 0, transition: { duration: m.reduced ? 0.2 : 0.4, ease: EASE_DAWN } }}
@@ -80,11 +83,12 @@ function Situations({ onRead }: { onRead: (section: string) => void }) {
           className="flex flex-col gap-4"
         >
           <p className="max-w-app font-display text-xl font-semibold leading-snug text-primary md:text-2xl">{t(`law.sit.${cur.id}.lead`)}</p>
+          {minor && <p className="max-w-app rounded-card bg-sun p-4 text-base text-ink" data-testid="law-minor">{t('law.sit.minor.note')}</p>}
           <div className="grid gap-4 lg:grid-cols-[1.25fr_1fr]">
             <div className="flex flex-col gap-3">
               <h3 className="flex items-center gap-2 font-display text-lg font-semibold text-ink"><Gavel aria-hidden size={20} className="text-primary" />{t('law.sit.laws')}</h3>
               <ul className="flex flex-col gap-3">
-                {cur.sections.map((s, i) => {
+                {sections.map((s, i) => {
                   const act = actOf(s);
                   return (
                     <motion.li

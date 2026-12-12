@@ -752,6 +752,7 @@ CSA s.2 and s.25 expressly cover AI-generated and AI-edited material and name "t
 | **Police stations / OCC** | Register complaints under CSA/PCA | Complaint-refusal log, then s.40 route | None |
 | **Cyber Tribunals** (8) [14] | Try CSA offences; order compensation (s.30) | Information only; lawyer files | None |
 | **NLASO legal aid (16699)** [12] | Free legal services | Referral; mediation guard | Candidate |
+| **BLAST (Bangladesh Legal Aid and Services Trust)** [55] | Free legal advice helpline 01715-220220 (9 am to 5 pm); legal aid and cases | Information and referral | Candidate |
 | **NGOs** (BLAST, Cybercrime Awareness Foundation, Naripokkho, ASK) [12] | Legal, psychosocial and case-management | Case-hand-over channel; licence | Candidate |
 | **Platforms** (Meta, TikTok, Google and others) | Remove content | Step-by-step reporting; logged timings | No privileged access; ordinary reporting channels |
 | **One-Stop Crisis Centres (OCC)** in government medical college hospitals (Multi-Sectoral Programme on Violence Against Women, MoWCA) [49] | Medical care, police help, legal and psychosocial support in one place; the first opened at Dhaka Medical College Hospital in 2001 and the government plans one in every public medical college | Information and referral only; sites to be confirmed with MoWCA | None |
@@ -1345,7 +1346,13 @@ The model combines earned revenue with philanthropy, as Thorn's Safer does [31].
 
 Two cautions. **ILO C190 and the 2009 guideline give institutions a reason to act; neither obliges anyone to buy a platform.** And **no partner or sponsor has signed** (Section 17.3 prices are hypotheses).
 
-**Running cost of the optional AI answer (Law-Mate).** With Claude Haiku 5.5 at USD 0.10 per million input tokens and USD 0.50 per million output tokens, a typical answer costs about USD 0.0005 to 0.002; the law text is sent as a cached prefix, so repeat questions pay the cached rate. Cost controls: search answers first and the AI only on the person's consent; a reused-answer cache keyed by a hash of the question (the question is never kept); a per-minute cap; a short answer limit; and lawyer-reviewed answers to the most common questions, which cost nothing to serve. ESTIMATE, to measure in the pilot.
+**Running cost of the optional AI answer (Law-Mate and the in-app assistant).** With Claude Haiku 5.5 at USD 0.10 per million input tokens, USD 0.01 for cached input and USD 0.50 per million output tokens, a typical answer costs about USD 0.0005 to 0.002 (measured about USD 0.0008 in the demo); 10,000 answers cost roughly USD 8. A public site must not let a shared key run up a bill, so the cost is capped by design:
+- **The key never reaches the browser.** It lives only on the server; the browser calls our API, which decides whether to call the model.
+- **AI is off by default.** The free local search (multilingual-e5 on our server, no per-question cost) always answers with the law sections and checked steps; the AI writes a summary only when the person switches it on, for that one question.
+- **Cheapest fit-for-purpose model, short answers:** Haiku, thinking off, low effort, a 1,500-token answer limit, a 500-character question, earlier turns trimmed.
+- **Caching:** the law text is a cached prefix (1-hour cache, cutting input cost by about 90 percent), and an identical question is answered from an exact-match cache keyed by a hash (the question is not kept). A cache by similar meaning was tested and rejected: "a man shares my photo" and "a woman shares my photo" score 0.98 alike, yet the CSA s.25 penalty differs by who was harmed [3].
+- **Hard limits:** 8 AI answers per visitor per 10 minutes (a salted hash of the address, held in memory only), 20 a minute for the whole server, and a daily budget (default USD 2, about 2,500 answers) after which the AI switch disappears and search continues.
+- **At deployment:** a bot challenge and rate rules at the network edge, and institution-funded keys (the B2B2C model above) so partner traffic is billed to the partner. ESTIMATE, to measure in the pilot.
 
 ### 17.2 Marketing strategy: how we "sell" a tool that survivors must trust
 
@@ -1960,6 +1967,7 @@ Numbers match in-text citations. Items marked (primary) were read as primary tex
 52. Team business-model brief (12 December 2026), drawing on a typology of social-enterprise business models (*Strategic Entrepreneurship Journal*, doi 10.1002/sej.1502) and the business model canvas for social platforms (*Journal of Business Models* 14(1)); policy bases for each group to be verified before use.
 53. Government of Bangladesh. *The Penal Code, 1860* (Act XLV of 1860), ss.383, 384, 499, 500, 503, 506, 507, 509. bdlaws.minlaw.gov.bd (act-11). Accessed 12 December 2026. (primary)
 54. Government of Bangladesh. *The Constitution of the People's Republic of Bangladesh*, art. 43. bdlaws.minlaw.gov.bd (act-367). Accessed 12 December 2026. (primary)
+55. Bangladesh Legal Aid and Services Trust (BLAST), blast.org.bd home and contact pages: "For free legal advice call 01715-220220 (9AM-5PM)"; head office 1/1 Pioneer Road, Kakrail, Dhaka. Accessed 12 December 2026.
 
 ---
 
