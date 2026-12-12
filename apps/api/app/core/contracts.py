@@ -6,7 +6,7 @@ Rules that need state or the clock (90-day limit, 404, 410, 409) live in the own
 """
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_serializer
 
 def Hex64(**kw):
     """A SHA-256 (or HMAC) value: 64 lowercase hex characters."""
@@ -21,9 +21,10 @@ def PHash(**kw):
 ISODate = str                                   # new Date().toISOString() on the client
 
 Platform = Literal["facebook", "telegram", "whatsapp", "imo", "instagram", "tiktok", "x", "website", "other"]
-Situation = Literal["image_online", "fake_image", "threat_to_share", "money_demand", "helping_someone"]
+Situation = Literal["image_online", "fake_image", "threat_to_share", "money_demand", "helping_someone",
+                    "identity_exposure"]  # identity_exposure: CP-14
 RegistryLabel = Literal["observed", "survivor_reported", "reported", "officially_verified"]
-RuleId = Literal["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R11", "R12", "R13", "R14", "R15", "R16"]
+RuleId = Literal["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R11", "R12", "R13", "R14", "R15", "R16", "R17"]  # R17: CP-14
 
 
 class Strict(BaseModel):
@@ -154,6 +155,51 @@ class PackSummary(Strict):
     evidence: list[PackEvidence]
     registry: list[PackRegistry]
     signalsIncluded: bool
+    redactions: list["PackRedaction"] | None = None  # CP-14: counts only; the values were removed before sending
+    graph: "PackGraph | None" = None                 # CP-14: source-graph summary
+
+    @model_serializer(mode="wrap")
+    def _omit_unset_cp14(self, handler):
+        """The CP-14 fields are left out when absent, so a pre-P6 summary round-trips unchanged."""
+        data = handler(self)
+        for k in ("redactions", "graph"):
+            if data.get(k) is None:
+                data.pop(k, None)
+        return data
+
+
+class PackRedaction(Strict):
+    """How many values of one kind the redaction review hid (CP-14). Never the values themselves."""
+    kind: Literal["phone", "email", "address", "own_profile", "image_preview", "other"]
+    count: int = Field(ge=0)
+
+
+class PackGraphPost(Strict):
+    """One observed post or channel on the source graph, numbered by when it was observed (P1 first)."""
+    n: int = Field(ge=1)
+    kind: Literal["post", "channel", "page"]
+    platform: Platform
+    label: str = Field(max_length=300)
+    url: str | None = Field(default=None, max_length=2048)
+    at: str
+    earliest: bool  # the earliest observed post: never the creator, hidden posts exist
+
+
+class PackGraphLink(Strict):
+    """One similarity or forwarding relationship between two numbered posts."""
+    source: int = Field(ge=1)
+    target: int = Field(ge=1)
+    label: Literal["observed_forward", "matching_copy", "survivor_reported", "edited_copy"]
+    hamming: int | None = Field(default=None, ge=0, le=64)
+
+
+class PackGraph(Strict):
+    """The observed source graph in a pack (CP-14). The earliest observed post is never called the creator."""
+    nodes: int = Field(ge=0)
+    edges: int = Field(ge=0)
+    earliestObservedUrl: str | None = None
+    posts: list[PackGraphPost] = Field(default_factory=list, max_length=200)
+    links: list[PackGraphLink] = Field(default_factory=list, max_length=400)
 
 
 class HandoverCreate(Strict):
@@ -208,3 +254,91 @@ class StatsRow(Strict):
     caseType: Situation
     outcome: Outcome
     n: int = Field(ge=10)
+
+
+# --- analysis and discover (p6-taeen, CP-14) -----------------------------------------------------------
+SignalState = Literal["indicators_found", "no_indicators", "cannot_assess"]
+AiReason = Literal["model_indicators", "model_no_indicators", "model_uncertain", "too_small", "unsupported_format",
+                   "model_unavailable"]
+
+
+class ModelRef(Strict):
+    """Which pretrained model answered, and its licence."""
+    id: str
+    licence: str
+
+
+class AiAssessment(Strict):
+    """The classifier's answer in our words: three states, a band, reasons. Never a probability (spec 8.6)."""
+    state: SignalState
+    band: Literal["low", "medium", "high"] | None
+    reasons: list[AiReason]
+    model: ModelRef
+    ranAt: ISODate
+
+
+class AnalysisResult(Strict):
+    """POST /analysis/image: the assessment and the 768-number embedding (absent when the model could not run)."""
+    assessment: AiAssessment
+    embedding: list[float] | None = None
+
+
+class ModelInfo(Strict):
+    """GET /analysis/model: shown in the "About this check" sheet."""
+    available: bool
+    id: str
+    licence: str
+    card: str
+
+
+class CollectionPost(Strict):
+    """One fictional post of the authorised collection (spec 5.5)."""
+    id: str
+    platform: Platform
+    url: str
+    handle: str
+    postedAt: ISODate
+    caption: str | None = None
+    simulated: Literal[True] = True
+
+
+class DiscoverMatch(CollectionPost):
+    """A collection post that matches; words, never proof."""
+    matchType: Literal["exact", "near", "edited"]
+    phashDistance: int = Field(ge=0, le=64)
+    similarity: Literal["likely_same", "possibly_edited"]
+    earliestObserved: bool
+
+
+class DiscoverSearchRequest(Strict):
+    """POST /discover/search: fingerprints only, never pixels."""
+    sha256: str | None = Hex64(default=None)
+    phash: str = PHash()
+    embedding: list[float] | None = Field(default=None, min_length=768, max_length=768)
+    limit: int = Field(default=20, ge=1, le=20)
+
+
+class CollectionInfo(Strict):
+    """What was searched: one small, fictional, authorised collection."""
+    name: str
+    size: int
+    simulated: Literal[True] = True
+
+
+class DiscoverSearchResult(Strict):
+    """POST /discover/search response."""
+    matches: list[DiscoverMatch]
+    collection: CollectionInfo
+
+
+class ByUrlRequest(Strict):
+    """POST /discover/by-url: a link the person pasted. The server never fetches it."""
+    url: str = Field(pattern=r"^https://", max_length=300)
+
+
+class ByUrlResult(Strict):
+    """The collection post behind a pasted link, with its fingerprints (so the phone can search for copies)."""
+    post: CollectionPost
+    phash: str = PHash()
+    sha256: str = Hex64()
+    embedding: list[float] | None = None

@@ -1,7 +1,7 @@
 /**
  * The six fictional demo scenarios (spec 5.1). Data only: `seed.ts` writes it through `caseStore`.
  * Every person, account and link here is invented and obviously fake; no picture shows a person.
- * `expectedRules` and `expectedSteps` are copied from the 5.1 table so P1's tests can assert them literally.
+ * `expectedRules` and `expectedSteps` are copied from the 5.1 table (R13 in every adult case since D-13, CP-14) so P1's tests can assert them literally.
  */
 import type {
   DistNode, EdgeLabel, EvidenceItem, LadderStep, ModuleId, RegistryEntry, RouteExtras, RuleId, ScenarioId, TriageAnswers,
@@ -168,17 +168,17 @@ export const S5_FACEBOOK_LINK = 'https://facebook.com/fake.page.demo';
 export const SCENARIOS: Record<ScenarioId, Scenario> = {
   's1-fake-page': {
     id: 's1-fake-page', persona: { name: 'Mitu', age: 21 },
-    triage: triage({ situations: ['fake_image', 'image_online'], wishes: ['remove', 'keep_proof', 'police'], survivorGender: 'woman', hasOriginal: 'unknown' }),
+    triage: triage({ situations: ['fake_image', 'image_online'], wishes: ['remove', 'keep_proof', 'police'], hasOriginal: 'unknown' }),
     extras: {}, opensAt: '/app/home',
-    expectedRules: ['R3', 'R4', 'R6', 'R10'],
+    expectedRules: ['R3', 'R4', 'R6', 'R10', 'R13'],
     expectedSteps: ['platform_report', 'seal_evidence', 'pcsw_pack', 'family_card'],
     records: s1Records,
   },
   's2-threat-shared-phone': {
     id: 's2-threat-shared-phone', persona: { name: 'Shathi', age: 29 },
-    triage: triage({ situations: ['threat_to_share'], wishes: ['keep_proof', 'police'], survivorGender: 'woman', hasOriginal: 'yes', sharedPhone: true }),
+    triage: triage({ situations: ['threat_to_share'], wishes: ['keep_proof', 'police'], hasOriginal: 'yes', sharedPhone: true }),
     extras: {}, opensAt: '/app',
-    expectedRules: ['R6', 'R10', 'R15'],
+    expectedRules: ['R6', 'R10', 'R13', 'R15'],
     expectedSteps: ['threat_path', 'seal_evidence', 'pcsw_pack'],
     records: s2Records,
   },
@@ -192,7 +192,7 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
   },
   's4-male-sextortion': {
     id: 's4-male-sextortion', persona: { name: 'Tanvir', age: 24 },
-    triage: triage({ situations: ['threat_to_share', 'money_demand'], wishes: ['keep_proof', 'police'], survivorGender: 'man', hasOriginal: 'yes' }),
+    triage: triage({ situations: ['threat_to_share', 'money_demand'], wishes: ['keep_proof', 'police'], hasOriginal: 'yes' }),
     extras: {}, opensAt: '/app/threat',
     expectedRules: ['R5', 'R6', 'R10', 'R13', 'R15'],
     expectedSteps: ['sextortion_mode', 'threat_path', 'seal_evidence', 'pcsw_pack'],
@@ -200,7 +200,7 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
   },
   's5-police-refuse': {
     id: 's5-police-refuse', persona: { name: 'Joya', age: 26 },
-    triage: triage({ situations: ['image_online', 'fake_image'], wishes: ['remove', 'police'], survivorGender: 'other', helper: true, policeRefused: true, hasOriginal: 'no' }),
+    triage: triage({ situations: ['image_online', 'fake_image'], wishes: ['remove', 'police'], helper: true, policeRefused: true, hasOriginal: 'no' }),
     extras: {}, opensAt: '/app/spread/link',
     expectedRules: ['R3', 'R4', 'R6', 'R7', 'R10', 'R12', 'R13'],
     expectedSteps: ['platform_report', 'pcsw_pack', 's40_route', 'family_card', 'authorisation'],
@@ -208,9 +208,9 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
   },
   's6-university': {
     id: 's6-university', persona: { name: 'Nabila', age: 20 },
-    triage: triage({ situations: ['image_online'], wishes: ['remove', 'keep_proof', 'police'], survivorGender: 'woman', setting: 'university' }),
+    triage: triage({ situations: ['image_online'], wishes: ['remove', 'keep_proof', 'police'], setting: 'university' }),
     extras: {}, opensAt: '/app/plan',
-    expectedRules: ['R3', 'R6', 'R8', 'R10'],
+    expectedRules: ['R3', 'R6', 'R8', 'R10', 'R13'],
     expectedSteps: ['platform_report', 'seal_evidence', 'pcsw_pack', 'committee'],
     records: s6Records,
   },

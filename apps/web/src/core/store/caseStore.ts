@@ -148,12 +148,12 @@ export const caseStore = {
     return ev;
   },
 
-  /** Updates only context, receipt, signals or nsfw. Hashes, blob and seal time never change after sealing. */
-  async updateEvidence(id: string, patch: Partial<Pick<EvidenceItem, 'context' | 'receipt' | 'signals' | 'nsfw'>>): Promise<EvidenceItem> {
+  /** Updates only context, receipt, signals, nsfw or the AI embedding (CP-14). Hashes, blob and seal time never change after sealing. */
+  async updateEvidence(id: string, patch: Partial<Pick<EvidenceItem, 'context' | 'receipt' | 'signals' | 'nsfw' | 'embedding'>>): Promise<EvidenceItem> {
     const caseId = await requireCase();
     const ev = await get<EvidenceItem>('evidence', id, caseId);
     if (!ev) throw new Error('evidence not found');
-    const allowed = Object.fromEntries(Object.entries(patch).filter(([k]) => ['context', 'receipt', 'signals', 'nsfw'].includes(k)));
+    const allowed = Object.fromEntries(Object.entries(patch).filter(([k]) => ['context', 'receipt', 'signals', 'nsfw', 'embedding'].includes(k)));
     const next = { ...ev, ...allowed };
     await put('evidence', id, caseId, next);
     emit('evidence:updated', { evidenceId: id });

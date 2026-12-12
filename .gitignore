@@ -11,3 +11,5 @@ __pycache__/
 *.db-shm
 .env
 .DS_Store
+# CP-14: the pretrained model (343 MB) is downloaded, never committed (npm run setup:ai)
+apps/api/models/

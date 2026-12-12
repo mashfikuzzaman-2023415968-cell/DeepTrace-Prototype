@@ -1716,6 +1716,8 @@ slices:
       - apps/web/src/modules/home/**
       - apps/web/src/modules/demo/**
       - apps/web/src/modules/privacy/**
+      - apps/web/src/modules/partner/**
+      - apps/web/src/modules/dashboard/i18n/**
       - apps/api/app/modules/analysis/**
       - apps/api/app/modules/discover/**
       - apps/api/tests/analysis/**

@@ -6,7 +6,7 @@ import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMotion } from '../theme/motion';
 
-const KEYS = ['seal', 'evidence', 'spread', 'monitor', 'pack', 'plan', 'handover', 'threat', 'ladder', 'signals'];
+const KEYS = ['seal', 'evidence', 'spread', 'monitor', 'pack', 'plan', 'handover', 'threat', 'ladder', 'signals', 'discover', 'assist', 'prevent'];
 
 /** The panel for a path's screen (its first segment after /app), or nothing for screens without one. */
 export function WhyPanel({ path }: { path: string }) {
@@ -42,7 +42,7 @@ export function WhyPanel({ path }: { path: string }) {
             </p>
           ))}
         </div>
-        <div className="mt-4 border-t border-line bg-silver px-5 py-4">
+        {law.length > 0 && <div className="mt-4 border-t border-line bg-silver px-5 py-4">
           <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink">
             <Scale aria-hidden className="h-4 w-4 text-primary" />
             {t('why.lawHeading')}
@@ -55,7 +55,8 @@ export function WhyPanel({ path }: { path: string }) {
               </p>
             ))}
           </div>
-        </div>
+        </div>}
+        {law.length === 0 && <div className="pb-4" />}
       </div>
     </motion.section>
   );

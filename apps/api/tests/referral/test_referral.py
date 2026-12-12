@@ -247,3 +247,30 @@ def test_expired_summary_text_is_emptied(client, app, later):
     assert client.get(f"/api/referral/handovers/{h['id']}").status_code == 410  # still 410, not 404
     (row,) = rows(app)
     assert row["summary"] == "{}" and "sha256" not in row["summary"]
+
+
+GRAPH = {
+    "nodes": 2, "edges": 1, "earliestObservedUrl": "https://t.me/demo_dhaka_gossip/412",
+    "posts": [
+        {"n": 1, "kind": "post", "platform": "telegram", "label": "demo_dhaka_gossip/412",
+         "url": "https://t.me/demo_dhaka_gossip/412", "at": "2026-11-02T18:20:00.000Z", "earliest": True},
+        {"n": 2, "kind": "post", "platform": "instagram", "label": "@demo_city_mirror", "at": "2026-11-04T09:00:00.000Z", "earliest": False},
+    ],
+    "links": [{"source": 1, "target": 2, "label": "edited_copy"}],
+}
+
+
+def test_a_hand_over_carries_the_source_graph_and_the_redaction_counts(client):
+    # CP-14: the observed source graph and what the survivor hid reach the partner exactly as sent
+    h = create(client, summary={**SUMMARY, "graph": GRAPH, "redactions": [{"kind": "phone", "count": 1}]})
+    seen = client.get(f"/api/referral/partner/handovers/by-token/{h['token']}").json()["summary"]
+    assert [(p["n"], p["label"], p["earliest"]) for p in seen["graph"]["posts"]] == [(1, "demo_dhaka_gossip/412", True), (2, "@demo_city_mirror", False)]
+    assert seen["graph"]["links"][0]["source"] == 1 and seen["graph"]["links"][0]["target"] == 2
+    assert seen["redactions"] == [{"kind": "phone", "count": 1}]
+
+
+def test_a_graph_link_with_an_unknown_label_or_an_extra_field_is_refused(client):
+    bad = {**GRAPH, "links": [{"source": 1, "target": 2, "label": "original_source"}]}
+    assert client.post("/api/referral/handovers", json={**BODY, "summary": {**SUMMARY, "graph": bad}}).status_code == 422
+    extra = {**GRAPH, "posts": [{**GRAPH["posts"][0], "creator": "x"}]}
+    assert client.post("/api/referral/handovers", json={**BODY, "summary": {**SUMMARY, "graph": extra}}).status_code == 422

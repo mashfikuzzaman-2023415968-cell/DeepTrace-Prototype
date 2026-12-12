@@ -11,7 +11,8 @@ import { cx, num } from '../ui';
 import { ICONS, NAV_NS, navItem, STAGES, type StageId } from './nav';
 
 /** The suggested order through a case: seal, check, understand the spread, plan, pack, hand over, follow up. */
-const PATH = ['/app/seal', '/app/evidence', '/app/spread', '/app/plan', '/app/pack', '/app/handover', '/app/ladder'];
+// CP-14: the selected workflow adds Find copies after the evidence and the assistant after the plan.
+const PATH = ['/app/seal', '/app/evidence', '/app/discover', '/app/spread', '/app/plan', '/app/assist', '/app/pack', '/app/handover', '/app/ladder'];
 
 /** Three connected stage pills: earlier stages ticked, the current one filled. */
 export function JourneyBar({ stage }: { stage: StageId }) {
@@ -33,7 +34,8 @@ export function JourneyBar({ stage }: { stage: StageId }) {
               <span className={cx('grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs', i === at ? 'bg-surface text-primary' : 'bg-paper')}>
                 {i < at ? <Check aria-hidden className="h-4 w-4" /> : num(i + 1, i18n.language as Lang)}
               </span>
-              <span className="truncate">{t(`nav.stage.${s.id}`)}</span>
+              {/* the label wraps to two lines on a 360 px phone, never truncates (spec 6.3 rule 5) */}
+              <span className="leading-tight [overflow-wrap:anywhere]">{t(`nav.stage.${s.id}`)}</span>
             </Link>
             {i < STAGES.length - 1 && <span aria-hidden className={cx('hidden h-0.5 w-4 rounded-full sm:block', i < at ? 'bg-coral' : 'bg-line')} />}
           </div>

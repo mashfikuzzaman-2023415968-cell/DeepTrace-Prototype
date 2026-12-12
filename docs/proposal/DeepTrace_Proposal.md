@@ -813,7 +813,7 @@ The engine is a plain table so a lawyer can read and sign it. It is **not** mach
 | R10 | **Any sexual-image abuse (cyber or pornography offence)** | **Never route to pre-case mediation** | Legal Aid Ordinance covers 9 laws, not these [7] |
 | R11 | Survivor says "not ready" | Seal evidence; schedule a gentle check-in or none; show the helpline | Fear of retaliation [25] |
 | R12 | Helper acting for the survivor | Written authorisation template for s.40 filing | CSA s.40 [3] |
-| R13 | Survivor is not a woman or child | Same routes; lawyer summary lists CSA s.25 (lower tier) and PCA s.8(2) | Inclusion |
+| R13 | Every adult case (gender is never asked) | Same routes; the lawyer summary lists both CSA s.25 tiers and PCA s.8(2) | Inclusion |
 | R14 | Counselling requested | Partner psychosocial service; 109 | [12] |
 | R15 | Threat to publish, image not yet shared | Threat path (Module B): seal threats; account-security checklist; StopNCII pre-emptive hash for adults with the original, Take It Down for under-18s; PCSW | CSA s.25 covers threatening to publish [3][19] |
 | R16 | Potential monitoring match | Show to survivor for review; never auto-accuse, auto-report or auto-file; on approval, seal and update the timeline and registry | Survivor control |

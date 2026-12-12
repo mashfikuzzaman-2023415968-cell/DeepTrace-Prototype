@@ -15,6 +15,7 @@ import { WhyPanel } from './WhyPanel';
 import { AppNav } from './AppNav';
 import { Guide } from './Guide';
 import { EXIT_FLAG, QuickExit } from './QuickExit';
+import { EmergencyButton } from './Emergency';
 import { useHead } from './head';
 
 /** Intake and entry screens reachable while locked. After a QuickExit only `/app` and `/app/unlock` stay open. */
@@ -77,9 +78,12 @@ export function AppShell() {
       <div className="relative min-w-0 flex-1">
         <header className={cx('sticky top-0 z-40 pt-[env(safe-area-inset-top)]', nav ? 'bg-[color-mix(in_srgb,var(--paper)_55%,transparent)] backdrop-blur-md' : 'bg-paper')}>
           <PrototypeRibbon />
-          <div className={cx('mx-auto flex max-w-app items-center justify-between gap-2 px-3 py-2', main && 'xl:max-w-[1180px] xl:px-6')}>
+          <div className={cx('mx-auto flex max-w-app items-center justify-between gap-1.5 px-2 py-2 min-[400px]:gap-2 min-[400px]:px-3', main && 'xl:max-w-[1180px] xl:px-6')}>
             <LanguageToggle />
-            <QuickExit />
+            <div className="flex shrink-0 items-center gap-1.5 min-[400px]:gap-2">
+              <EmergencyButton />
+              <QuickExit />
+            </div>
           </div>
         </header>
         {/* Main screens: the stage bar on top, "Next step" and "Why this matters" under the screen; on wide laptops

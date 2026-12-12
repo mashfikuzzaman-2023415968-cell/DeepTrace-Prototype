@@ -14,6 +14,6 @@ export default defineConfig({
   ],
   webServer: [
     { command: 'npx vite --port 5173 --strictPort', url: 'http://localhost:5173', reuseExistingServer: true, timeout: 60_000 },
-    { command: 'node ../../scripts/py.mjs -m uvicorn app.main:app --app-dir apps/api --port 8000', url: 'http://localhost:8000/api/health', reuseExistingServer: true, timeout: 60_000 },
+    { command: 'node ../../scripts/py.mjs -m uvicorn app.main:app --app-dir apps/api --port 8000 --no-access-log', url: 'http://localhost:8000/api/health', reuseExistingServer: true, timeout: 60_000 },
   ],
 });

@@ -34,6 +34,9 @@ required_frs: [
   FR-13.1, FR-13.2, FR-13.3, FR-13.4, FR-13.5, FR-13.6,
   FR-14.1, FR-14.2, FR-14.3, FR-14.4, FR-14.5,
   FR-15.1, FR-15.2, FR-15.3, FR-15.4, FR-15.5,
+  # Phase 6 (proposal v3.0, CP-14): the selected concept
+  FR-1.7, FR-2.6, FR-2.7, FR-4.7, FR-4.8, FR-5.4, FR-5.8, FR-5.10, FR-6.5,
+  FR-7.5, FR-7.6, FR-7.7, FR-16.1, FR-16.2, FR-16.3, FR-16.4, FR-16.5, FR-17.1,
 ]
 
 # Every route of the app (43). Each must be built by exactly one slice (`routes:` below) and be listed in
@@ -50,6 +53,7 @@ required_routes: [
   "/app/monitor", "/app/monitor/review/:alertId", "/app/pack", "/app/pack/print",
   "/app/handover", "/partner", "/partner/h/:token", "/app/ladder",
   "/app/privacy", "/demo", "/dashboard",
+  "/app/discover", "/app/assist", "/app/prevent",
 ]
 
 # Files that are frozen once phase 0 is tagged. A builder who touches one gets a "frozen" message.
@@ -401,3 +405,35 @@ slices:
     paths:
       - apps/web/e2e/responsive.spec.ts
       - docs/work/p5-salwa/**
+  p6-taeen:
+    phase: 6
+    person: taeen
+    title: Selected concept (AI assessment, Find copies, source graph, assistant, emergency window, redaction, prevention)
+    web_modules: [discover, assist, prevent]
+    api_modules: [analysis, discover]
+    frs: [FR-1.7, FR-2.6, FR-2.7, FR-4.7, FR-4.8, FR-5.4, FR-5.8, FR-5.10, FR-6.5,
+          FR-7.5, FR-7.6, FR-7.7, FR-16.1, FR-16.2, FR-16.3, FR-16.4, FR-16.5, FR-17.1]
+    routes: ["/app/discover", "/app/assist", "/app/prevent"]
+    paths:
+      - apps/web/src/modules/discover/**
+      - apps/web/src/modules/assist/**
+      - apps/web/src/modules/prevent/**
+      - apps/web/src/modules/signals/**
+      - apps/web/src/modules/spread/**
+      - apps/web/src/modules/pack/**
+      - apps/web/src/modules/entry/**
+      - apps/web/src/modules/threat/**
+      - apps/web/src/modules/legal/**
+      - apps/web/src/modules/home/**
+      - apps/web/src/modules/demo/**
+      - apps/web/src/modules/privacy/**
+      - apps/web/src/modules/partner/**
+      - apps/web/src/modules/dashboard/i18n/**
+      - apps/api/app/modules/analysis/**
+      - apps/api/app/modules/discover/**
+      - apps/api/tests/analysis/**
+      - apps/api/tests/discover/**
+      - apps/api/requirements-ai.txt
+      - apps/web/e2e/**
+      - docs/demo/**
+      - docs/work/p6-taeen/**

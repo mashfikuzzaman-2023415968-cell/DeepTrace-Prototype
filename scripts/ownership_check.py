@@ -87,7 +87,7 @@ def slice_paths(sid: str) -> list[str]:
 
 def lint() -> int:
     bad: list[str] = []
-    # 1. four slices per phase, one per person
+    # 1. four slices per phase, one per person (phases 0-5; phase 6 is one slice, CP-14)
     for ph in range(6):
         people = sorted(s["person"] for s in SLICES.values() if s["phase"] == ph)
         if people != sorted(CFG["people"]):
@@ -107,7 +107,7 @@ def lint() -> int:
     for sid, s in SLICES.items():
         for fr in s.get("frs", []):
             count.setdefault(fr, []).append(sid)
-            if s["phase"] > 3:
+            if s["phase"] in (4, 5):  # phase 6 (CP-14) adds the selected concept
                 bad.append(f"{sid} lists {fr}: phases 4-5 add no features")
     for fr in CFG["required_frs"]:
         if len(count.get(fr, [])) != 1:
