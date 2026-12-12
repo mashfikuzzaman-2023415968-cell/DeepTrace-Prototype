@@ -9,7 +9,7 @@ import { HeroImageCard } from '../components/HeroImageCard';
 import { HighlightsCarousel } from '../components/HighlightsCarousel';
 import { HowItWorks } from '../components/HowItWorks';
 import { InstitutionOffer } from '../components/InstitutionOffer';
-import { LawCards } from '../components/LawCards';
+import { LawHub } from '../components/LawHub';
 import { LoopSteps } from '../components/LoopSteps';
 import { NumbersBand } from '../components/NumbersBand';
 import { Promises } from '../components/Promises';
@@ -35,7 +35,7 @@ export default function IndexPage() {
         <HowItWorks />
         <SpreadMiniMap />
         <LoopSteps />
-        <LawCards />
+        <LawHub />
         <Promises />
         <ValueTabs />
         <InstitutionOffer />

@@ -15,3 +15,19 @@ Telegram and Facebook.
 4. Homepage and proposal v3.1 describe the above; PDF rebuilt.
 
 Tests: `tests/{trace,assist,analysis}`, `discover/lib/trace.test.ts`, `assist.test.tsx`, `e2e/p6-taeen.spec.ts`.
+
+## P7.5 Know the law (homepage), 12 Dec 2026
+Asked for by Taeen after comparing with Pashe Thakbo's law page: a refined, detailed, animated law section, more
+detailed than theirs, without copying it.
+- Replaces the four static `LawCards` with `LawHub` in the same `#law` section (home module only; no route, no core edit).
+- Content only from proposal section 9 (9.1 to 9.5) and references [3] to [14], [19]; every section shows its [n].
+- Four tabs (core/ui `Tabs`): (1) What is happening? six situations from 9.2/9.3, each with the sections that apply,
+  where to go first, what also helps, what to keep; (2) The laws: ten instruments, 35 sections, search and topic filter,
+  each section with what it says, what it means for you, the penalty where the proposal gives one, official text link
+  (bdlaws ids from [3][4][5]); (3) From complaint to verdict: CSA timeline (s.40, s.32, s.45, s.30), PCA s.5, the
+  honest evidence steps of 9.5, what the law does not do; (4) Who does what (9.4), numbers only from services.
+- Trust strip: primary texts read Dec 2026, every fact sourced, lawyer review pending, information not advice; note
+  that CSA 2026 repealed the Cyber Security Ordinance 2025.
+- Motion: sliding selection pill (layoutId), staggered cards, height-animated expand, timeline line draw; all through
+  `useMotion`, reduced motion fades only.
+- Tests: data integrity (every id has en and bn text, every situation points at real sections), situation switch, search.
