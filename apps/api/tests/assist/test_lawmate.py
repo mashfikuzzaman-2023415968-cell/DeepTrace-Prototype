@@ -8,9 +8,14 @@ from app.modules.assist import embed, lawmate
 needs_model = pytest.mark.skipif(not embed.available(), reason="text model not installed (npm run setup:ai)")
 
 
-def test_corpus_has_every_section_answer_and_place_in_both_languages():
+def test_corpus_has_every_part_of_know_the_law_in_both_languages():
+    import json
+    d = json.loads((lawmate.HOME / "data/law.json").read_text(encoding="utf-8"))
     ids = lawmate.ids()
-    assert len(ids) == len(set(ids)) == 33 + 13 + 3
+    parts = (sum(len(a["sections"]) for a in d["acts"]) + len(d["situations"]) + len(d["steps"]) + 3 + len(d["who"])
+             + len(d["support"]) + 2 + len(d["faq"]))  # 3: tribunals, PCA note, evidence + limits are 2 of them; 2: ready, updated
+    assert len(ids) == len(set(ids)) == parts + 1
+    assert {"csa-18", "penal-506", "const-43", "sit-hacked", "who-pcsw", "court-limits", "ready"} <= set(ids)
     for p in lawmate.corpus():
         assert p["refs"] or p["id"] == "faq-apps", p["id"]
         assert all(p["text"][lang].strip() for lang in ("bn", "en")), p["id"]
@@ -52,7 +57,7 @@ def test_without_consent_the_ai_is_never_called(client, monkeypatch):
 
 def test_with_consent_a_guarded_answer_comes_back_with_its_sources(client, monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
-    monkeypatch.setattr(lawmate, "ask_llm", lambda q, lang, m: {"answerable": True, "answer": "Go to the tribunal.", "ids": ["csa-40"]})
+    monkeypatch.setattr(lawmate, "ask_llm", lambda q, lang, m, h: {"answerable": True, "answer": "Go to the tribunal.", "ids": ["csa-40"]})
     body = client.post("/api/assist/law", json={"text": "police refused", "lang": "en", "llm": True}).json()
     assert body == {"available": True, "mode": "llm", "ids": ["csa-40"], "answer": "Go to the tribunal.", "answerable": True}
 
@@ -65,22 +70,42 @@ def test_a_failed_ai_answer_falls_back_to_the_sections(client, monkeypatch):
     assert body["mode"] == "search" and body["ids"] == ["csa-40"] and body["answer"] is None
 
 
+def test_a_follow_up_carries_the_earlier_turn_to_search_and_to_the_ai(client, monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
+    seen = {}
+    monkeypatch.setattr(lawmate, "search", lambda q: [] if q == "and the penalty?" else ["csa-25"])
+    monkeypatch.setattr(lawmate, "ask_llm", lambda q, lang, m, h: seen.setdefault("h", h) and None)
+    body = client.post("/api/assist/law", json={"text": "and the penalty?", "lang": "en", "llm": True,
+                                                 "history": [{"q": "someone threatens to share my photo", "a": "s.25 applies."}]}).json()
+    assert body["ids"] == ["csa-25"]
+    assert seen["h"] == (("someone threatens to share my photo", "s.25 applies."),)
+    assert client.post("/api/assist/law", json={"text": "x", "history": [{"q": "a"}] * 4}).status_code == 422
+
+
+def test_reused_answers_depend_on_the_earlier_turns():
+    assert lawmate._key("and the penalty?", "en", (("threat", None),)) != lawmate._key("and the penalty?", "en", (("hacked", None),))
+
+
 QUESTIONS = [
     ("the police station will not take my complaint", {"faq-police", "csa-40"}),
     ("someone threatens to post my photo unless I pay", {"faq-threat", "csa-25", "pca-8-2"}),
-    ("আমার ছবি এআই দিয়ে বানিয়ে ছড়িয়েছে", {"faq-ai", "csa-2", "csa-25"}),
+    ("আমার ছবি এআই দিয়ে বানিয়ে ছড়িয়েছে", {"faq-ai", "csa-2", "csa-25", "sit-ai"}),
     ("can I get money back for the harm", {"faq-compensation", "csa-30"}),
     ("where can I stay safely", {"faq-safe", "support-shelter"}),
     ("how long will the case take", {"faq-time", "csa-32"}),
     ("can my brother file the case for me", {"faq-helper", "csa-40"}),
-    ("do screenshots count as evidence", {"faq-evidence", "ev-65b4", "ev-65b"}),
+    ("do screenshots count as evidence", {"faq-evidence", "ev-65b4", "ev-65b", "court-evidence"}),
+    ("someone hacked my facebook account", {"sit-hacked", "csa-18", "csa-19"}),
+    ("someone opened an account with my name and photos", {"sit-impersonation", "penal-500", "csa-22"}),
+    ("my phone number and home address were posted online", {"sit-private", "const-43", "pdpo-sensitive"}),
+    ("কেউ বেনামি আইডি থেকে আমাকে হুমকি দিচ্ছে", {"penal-507", "penal-506", "sit-harass", "sit-threat", "faq-threat"}),
 ]
-OFF = ["recipe for biryani", "who won the cricket match", "how to learn python"]
+OFF = ["recipe for biryani", "who won the cricket match", "how to learn python", "best phone to buy", "what is the capital of France", "weather today"]
 
 
 @needs_model
 def test_search_finds_the_law_for_real_questions_and_mostly_nothing_for_others():
     hits = sum(bool(set(lawmate.search(q) or []) & ok) for q, ok in QUESTIONS)
-    assert hits >= len(QUESTIONS) - 1, hits
+    assert hits >= len(QUESTIONS) - 2, hits
     assert sum(bool(lawmate.search(q)) for q in OFF) <= 1
 

@@ -253,6 +253,27 @@
         "first": "Report and block the account on the platform, and complain to PCSW. If you are in danger now, call 999.",
         "also": "Free legal aid 16699, and the national helpline 109.",
         "keep": "Seal the comments and messages with their links before you block, so the proof stays."
+      },
+      "hacked": {
+        "label": "My account or phone was hacked",
+        "lead": "Getting into your account or phone without permission is an offence; stealing or changing your data, or phishing to get in, carries more.",
+        "first": "Recover the account through the platform's hacked-account help, change passwords and turn on two-step verification, then complain to PCSW or the police.",
+        "also": "Free legal aid 16699.",
+        "keep": "Note when you lost access, and seal login alerts, messages sent from your account and their links."
+      },
+      "impersonation": {
+        "label": "An account is pretending to be me",
+        "lead": "There is no separate offence for pretending to be someone online. Depending on what the account does, defamation, cyber fraud, or s.25 (if it shares or threatens sexual pictures) can apply.",
+        "first": "Report the account to the platform as impersonation, and complain to PCSW.",
+        "also": "Free legal aid 16699, and the national helpline 109.",
+        "keep": "Seal the profile page, its posts and messages with links and dates before reporting."
+      },
+      "private": {
+        "label": "My number, address or private details were shared",
+        "lead": "No offence names posting someone's address or number. Data-protection rules and your constitutional right to privacy apply, and a threat that comes with it is criminal intimidation.",
+        "first": "Report the post on the platform as private information, and complain to PCSW if threats come with it. If you are in danger now, call 999.",
+        "also": "Free legal aid 16699.",
+        "keep": "Seal the post and any threats with links and dates."
       }
     },
     "acts": {
@@ -314,7 +335,7 @@
       },
       "penal": {
         "name": "Penal Code",
-        "meta": "Reaches online abuse only through broad interpretation."
+        "meta": "Act XLV of 1860, official text. Threats, extortion and defamation apply to messages; the modesty sections reach online abuse only through broad interpretation."
       },
       "hc": {
         "name": "2009 High Court guideline (BNWLA v. Government)",
@@ -323,6 +344,10 @@
       "labour": {
         "name": "ILO C190 and labour law",
         "meta": "C190 ratified 20 November 2025, the first in South Asia."
+      },
+      "const": {
+        "name": "Constitution of Bangladesh",
+        "meta": "Fundamental rights, Part III. Article 43: privacy of home and correspondence."
       }
     },
     "sec": {
@@ -502,6 +527,59 @@
         "says": "Labour Rules r.361Ka require an anti-harassment committee chaired by a woman; s.307A sets a fine. A standalone sexual-harassment law is a finalised draft, not yet enacted.",
         "means": "Factory workers can go to the committee and the Amader Kotha helpline, alongside the police.",
         "pen": "Fine of Tk 20,000 to 50,000"
+      },
+      "csa-18": {
+        "name": "s.18 Getting into a device or account without permission",
+        "says": "Entering a computer, phone, system or network without permission is an offence. Doing it to commit another offence, or stealing, destroying or changing data, is more serious.",
+        "means": "Someone who logs into your account or phone without your permission can be reported under this section. The simpler forms are bailable and can be settled only with the court's consent; the data-theft form is non-bailable (s.46).",
+        "pen": "Up to 1 year or Tk 10 lakh; up to 2 years or Tk 20 lakh if done to commit an offence; up to 5 years or Tk 50 lakh if data is stolen, destroyed or changed"
+      },
+      "csa-19": {
+        "name": "s.19 Malware, phishing and damaging data",
+        "says": "Copying data without permission, planting malware, damaging computers or data, and sending unsolicited phishing or ransomware emails are offences.",
+        "means": "A phishing link used to take your password, or spying software put on your phone, can fall here. It is cognisable and non-bailable (s.46).",
+        "pen": "Up to 5 years or Tk 50 lakh"
+      },
+      "csa-21": {
+        "name": "s.21 Digital forgery",
+        "says": "Creating, changing or deleting data, programs or digital documents without right so that they become false.",
+        "means": "False digital records or documents made about you may fall here. It is bailable (s.46).",
+        "pen": "Up to 2 years or Tk 20 lakh"
+      },
+      "csa-22": {
+        "name": "s.22 Cyber fraud",
+        "says": "Using deceit or a ruse, or changing or deleting data, in cyberspace to gain a benefit or cause loss.",
+        "means": "Tricking you online, for example through an account that pretends to be someone else, to get money or another benefit can fall here. The Act has no separate offence for pretending to be someone. Non-bailable (s.46).",
+        "pen": "Up to 5 years or Tk 50 lakh"
+      },
+      "penal-506": {
+        "name": "ss.503, 506 Criminal intimidation (threats)",
+        "says": "Threatening someone with injury to their person, reputation or property, to alarm them or to make them do or stop doing something.",
+        "means": "A threat sent by message is still a threat, including a threat to harm your reputation.",
+        "pen": "Up to 2 years, or fine, or both"
+      },
+      "penal-507": {
+        "name": "s.507 Threats from a hidden sender",
+        "says": "Criminal intimidation by someone who hides their name or where they live.",
+        "means": "When an anonymous account sends the threats, this adds to the punishment for the threat.",
+        "pen": "Up to 2 more years, on top of the punishment under s.506"
+      },
+      "penal-384": {
+        "name": "ss.383, 384 Extortion",
+        "says": "Putting someone in fear of injury to make them hand over money, property or a signed document.",
+        "means": "Demanding money with a threat to share a picture is also extortion; a lawyer may cite it alongside CSA s.25.",
+        "pen": "Up to 3 years, or fine, or both"
+      },
+      "penal-500": {
+        "name": "ss.499, 500 Defamation",
+        "says": "Making or publishing a claim about a person, in words, signs or pictures, meaning to harm their reputation. There are exceptions.",
+        "means": "Posts made to damage your name may fall here; because of the exceptions, ask a lawyer.",
+        "pen": "Up to 2 years simple imprisonment, or fine, or both"
+      },
+      "const-43": {
+        "name": "Article 43 Privacy of home and correspondence",
+        "says": "Every citizen has the right to privacy of correspondence and other means of communication, within reasonable limits set by law.",
+        "means": "A right courts and lawyers can rely on. It is not a criminal offence by itself."
       }
     },
     "court": {
@@ -689,7 +767,7 @@
     },
     "mate": {
       "title": "Law-Mate: ask in your own words",
-      "intro": "Type a question about the law. Law-Mate finds the sections and answers from this page that fit it best, each with its source.",
+      "intro": "Ask about the law in your own words: threats, pictures shared or made with AI, hacking, accounts pretending to be you, the police, court, evidence or where to get help. Law-Mate answers from the 11 laws and guidelines and every part of this section, each with its source. You can ask follow-up questions.",
       "emergency": "If you are in danger now, call {{number}} first. Law-Mate is not an emergency service and not a lawyer.",
       "label": "Your question",
       "hint": "Up to {{max}} characters. Do not write names, phone numbers or addresses.",
@@ -702,7 +780,13 @@
       "cited": "The sections this answer is based on",
       "found": "Closest sections and answers",
       "local": "Closest matches (word search on your phone; the server is not reachable)",
-      "after": "This is general information, not legal advice. For your own case, call {{number}} for free legal aid."
+      "after": "This is general information, not legal advice. For your own case, call {{number}} for free legal aid.",
+      "bot": "Law-Mate",
+      "botSub": "Answers from the laws on this page, with sources",
+      "newChat": "New chat",
+      "try": "Try one of these, or write your own below.",
+      "followUp": "Ask a follow-up, or a new question",
+      "more": "Show {{n}} more sources"
     },
     "draft": {
       "title": "Build a complaint draft",
@@ -902,7 +986,9 @@
     "25": "Amader Kotha helpline (Phulki)",
     "49": "One-Stop Crisis Centres (MoWCA); The Daily Star; UNB",
     "50": "Dhaka Metropolitan Police, Women Support and Investigation Division",
-    "51": "The Daily Star; MoWCA, government shelters"
+    "51": "The Daily Star; MoWCA, government shelters",
+    "53": "Penal Code 1860, official text (bdlaws)",
+    "54": "Constitution of Bangladesh, art. 43 (bdlaws)"
   },
   "sourceRef": "[{{n}}] {{title}}",
   "brand": "DeepTrace",

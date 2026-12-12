@@ -20,6 +20,7 @@ export const ACTS = data.acts as Act[];
 /** Sections whose penalty the proposal states; they show `lawhub.sec.<id>.pen` as a pill. */
 export const WITH_PENALTY = new Set([
   'csa-25', 'pca-8-1', 'pca-8-2', 'pca-8-3', 'pca-8-6', 'pca-5', 'wcrp-10', 'wcrp-9b', 'penal-354', 'penal-509', 'pdpo-pen', 'labour-committee',
+  'csa-18', 'csa-19', 'csa-21', 'csa-22', 'penal-506', 'penal-507', 'penal-384', 'penal-500',
 ]);
 
 /** The act a section id belongs to. */
@@ -27,16 +28,20 @@ export function actOf(section: string): Act | undefined {
   return ACTS.find((a) => a.sections.includes(section));
 }
 
-/** Six situations (proposal 9.2 and 9.3), each with the sections that apply, most direct first. */
-export const SITUATIONS: { id: string; sections: string[] }[] = [
-  { id: 'threat', sections: ['csa-25', 'pca-8-2', 'csa-46', 'pca-10'] },
-  { id: 'posted', sections: ['csa-25', 'pca-8-2', 'pca-8-3', 'aid-med'] },
-  { id: 'ai', sections: ['csa-2', 'csa-25', 'ev-65b4'] },
-  { id: 'police', sections: ['csa-40', 'csa-32', 'csa-30'] },
-  { id: 'child', sections: ['pca-8-6', 'csa-25', 'child-privacy', 'pdpo-sensitive'] },
-  { id: 'campus', sections: ['hc-committee', 'labour-committee', 'labour-c190'] },
-  { id: 'harass', sections: ['csa-2', 'csa-25'] },
+/** Situations (proposal 9.2 and 9.3), each with the sections that apply, most direct first. */
+export const SITUATIONS = data.situations as { id: string; sections: string[] }[];
+
+/** Complaint draft: the offence sections a draft names for each kind of harm (a subset of SITUATIONS, offences only). */
+export const DRAFT_KINDS: { id: string; sections: string[] }[] = [
+  { id: 'threat', sections: ['csa-25', 'pca-8-2'] },
+  { id: 'posted', sections: ['csa-25', 'pca-8-2', 'pca-8-3'] },
+  { id: 'ai', sections: ['csa-2', 'csa-25'] },
+  { id: 'harass', sections: ['csa-2'] },
 ];
+/** Where a draft can be addressed (proposal 9.4) and what can be listed as kept. */
+export const DRAFT_OFFICES = ['pcsw', 'thana', 'tribunal', 'committee'] as const;
+export const DRAFT_PLATFORMS = ['facebook', 'messenger', 'whatsapp', 'imo', 'tiktok', 'telegram', 'other'] as const;
+export const DRAFT_KEPT = ['screens', 'links', 'dates', 'pack'] as const;
 
 /** Complaint draft: the offence sections a draft names for each kind of harm (a subset of SITUATIONS, offences only). */
 export const DRAFT_KINDS: { id: string; sections: string[] }[] = [
@@ -51,34 +56,20 @@ export const DRAFT_PLATFORMS = ['facebook', 'messenger', 'whatsapp', 'imo', 'tik
 export const DRAFT_KEPT = ['screens', 'links', 'dates', 'pack'] as const;
 
 /** Complaint to verdict under the Cyber Suraksha Act (9.1: s.40, s.32, s.45, s.30), in order. */
-export const STEPS = ['file', 'investigate', 'trial', 'compensation'] as const;
+export const STEPS = data.steps as string[];
 
 /** The honest evidence steps of proposal 9.5, and the limits under 9.1 "What the law does not do". */
-export const EVIDENCE = ['e1', 'e2', 'e3', 'e4', 'e5'] as const;
-export const LIMITS = ['takedown', 'blocking', 'interpretive', 'mediation'] as const;
+export const EVIDENCE = data.evidence as string[];
+export const LIMITS = data.limits as string[];
 
 /** Who does what (proposal 9.4). `tel` only for numbers in the verified service directory [12]; `url` only official pages. */
-export const WHO: { id: string; ref: number; tel?: string; url?: string }[] = [
-  { id: 'pcsw', ref: 12, tel: '01320000888' },
-  { id: 'nlaso', ref: 12, tel: '16699' },
-  { id: 'police', ref: 3 },
-  { id: 'tribunal', ref: 14 },
-  { id: 'ngo', ref: 12 },
-  { id: 'platforms', ref: 19 },
-  { id: 'stopncii', ref: 19 },
-  { id: 'campus', ref: 10 },
-  { id: 'ndga', ref: 8 },
-  { id: 'btrc', ref: 3 },
-];
+export const WHO = data.who as { id: string; ref: number; tel?: string; url?: string }[];
 
 /** Safe place, health and support (proposal 9.4, refs [49] to [51]). No phone number until the team has checked one. */
 export const SUPPORT = data.support as { id: string; ref: number; url?: string }[];
 
 /** "Get ready" checklist before going to the police, PCSW or a lawyer; each item cites where it comes from. */
-export const CHECKLIST: { id: string; ref: number }[] = [
-  { id: 'seal', ref: 5 }, { id: 'dates', ref: 5 }, { id: 'accounts', ref: 5 }, { id: 'original', ref: 4 },
-  { id: 'office', ref: 12 }, { id: 'helper', ref: 3 }, { id: 'refusal', ref: 3 }, { id: 'aid', ref: 12 }, { id: 'safety', ref: 12 },
-];
+export const CHECKLIST = data.checklist as { id: string; ref: number }[];
 
 /** Questions people ask, answered from proposal section 9; `section` links to the law, `tab` to another tab. */
 export const FAQ = data.faq as { id: string; refs: number[]; section?: string; tab?: 'who' }[];

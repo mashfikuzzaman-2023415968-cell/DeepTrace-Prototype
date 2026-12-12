@@ -119,12 +119,12 @@ describe('know the law: Law-Mate, complaint draft and fingerprint', () => {
   afterEach(() => vi.restoreAllMocks());
 
   it('Law-Mate sends no AI request until the person switches it on, then labels the AI answer and shows its sections', async () => {
-    const bodies: { llm: boolean }[] = [];
+    const bodies: { llm: boolean; history: { q: string; a: string | null }[] }[] = [];
     vi.spyOn(globalThis, 'fetch').mockImplementation((url, init) => {
       if (String(url).includes('/assist/info')) return json({ llm: true });
       bodies.push(JSON.parse(String(init?.body)));
       const llm = bodies[bodies.length - 1].llm;
-      return json({ available: true, mode: llm ? 'llm' : 'search', ids: ['csa-25', 'faq-threat'], answer: llm ? 'A short cited answer.' : null, answerable: true });
+      return json({ available: true, mode: llm ? 'llm' : 'search', ids: ['csa-25', 'faq-threat', 'who-pcsw', 'sit-hacked', 'court-limits'], answer: llm ? 'A short cited answer.' : null, answerable: true });
     });
     view();
     await open(en.law.tabs.mate);
@@ -138,11 +138,16 @@ describe('know the law: Law-Mate, complaint draft and fingerprint', () => {
     expect(document.querySelector('[data-mate-passage="csa-25"]')).not.toBeNull();
 
     fireEvent.click(sw);
+    fireEvent.change(screen.getByTestId('mate-input'), { target: { value: 'and the penalty?' } });
     fireEvent.click(screen.getByTestId('mate-ask'));
     expect(await screen.findByText('A short cited answer.')).toBeTruthy();
     expect(bodies[1].llm).toBe(true);
+    expect(bodies[1].history).toEqual([{ q: 'someone threatens to share my picture', a: null }]); // the follow-up carries the earlier turn
     expect(screen.getByText(en.law.mate.aiLabel)).toBeTruthy();
     expect(document.querySelector('[data-mate-passage="faq-threat"]')).not.toBeNull();
+    expect(document.querySelector('[data-mate-passage="who-pcsw"] a[href="tel:01320000888"]')).not.toBeNull();
+    fireEvent.click(screen.getAllByRole('button', { name: /more sources/ }).at(-1) as HTMLElement);
+    expect(document.querySelectorAll('[data-mate-passage="court-limits"]').length).toBeGreaterThan(0);
   });
 
   it('Law-Mate falls back to a word search on the phone when the server is unreachable, and says when nothing fits', async () => {
