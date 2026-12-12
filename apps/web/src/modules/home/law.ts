@@ -43,18 +43,6 @@ export const DRAFT_OFFICES = ['pcsw', 'thana', 'tribunal', 'committee'] as const
 export const DRAFT_PLATFORMS = ['facebook', 'messenger', 'whatsapp', 'imo', 'tiktok', 'telegram', 'other'] as const;
 export const DRAFT_KEPT = ['screens', 'links', 'dates', 'pack'] as const;
 
-/** Complaint draft: the offence sections a draft names for each kind of harm (a subset of SITUATIONS, offences only). */
-export const DRAFT_KINDS: { id: string; sections: string[] }[] = [
-  { id: 'threat', sections: ['csa-25', 'pca-8-2'] },
-  { id: 'posted', sections: ['csa-25', 'pca-8-2', 'pca-8-3'] },
-  { id: 'ai', sections: ['csa-2', 'csa-25'] },
-  { id: 'harass', sections: ['csa-2'] },
-];
-/** Where a draft can be addressed (proposal 9.4) and what can be listed as kept. */
-export const DRAFT_OFFICES = ['pcsw', 'thana', 'tribunal', 'committee'] as const;
-export const DRAFT_PLATFORMS = ['facebook', 'messenger', 'whatsapp', 'imo', 'tiktok', 'telegram', 'other'] as const;
-export const DRAFT_KEPT = ['screens', 'links', 'dates', 'pack'] as const;
-
 /** Complaint to verdict under the Cyber Suraksha Act (9.1: s.40, s.32, s.45, s.30), in order. */
 export const STEPS = data.steps as string[];
 
