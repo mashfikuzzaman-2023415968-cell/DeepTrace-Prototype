@@ -15,7 +15,8 @@ export interface SectionProps {
   children: ReactNode;
 }
 
-/** A full-width band with a 1200 px content column. Reveal only fades and lifts: the content is always in the DOM. */
+/** A full-width band with a 1200 px content column. The title, then the content, fade up as they scroll in; card lists
+ *  inside use Stagger so their cards follow one by one. Reveal only fades and lifts: the content is always in the DOM. */
 export function Section({ id, title, intro, tone = 'paper', children }: SectionProps) {
   const m = useMotion();
   return (
@@ -30,18 +31,19 @@ export function Section({ id, title, intro, tone = 'paper', children }: SectionP
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.05 }}
-        variants={m.reveal}
+        variants={m.stagger}
         className="relative mx-auto flex max-w-site flex-col gap-6 px-4 py-14 md:px-6 md:py-20 lg:px-8"
       >
-        <div className="flex max-w-app flex-col gap-3">
+        {/* The title arrives first, then the content (0.06 s later, from the stagger above). */}
+        <motion.div variants={m.reveal} className="flex max-w-app flex-col gap-3">
           {/* The Coral Thread in miniature: one short gradient stroke marks every section title. */}
           <span aria-hidden className="h-1 w-12 rounded-full bg-coral-thread" />
           <h2 id={`${id}-title`} className="font-display text-[28px] font-bold leading-tight tracking-[-0.015em] md:text-[40px]">
             {title}
           </h2>
           {intro && <p className={cx('text-base', tone === 'night' ? 'text-night-muted' : 'text-muted')}>{intro}</p>}
-        </div>
-        {children}
+        </motion.div>
+        <motion.div variants={m.reveal} className="flex flex-col gap-6">{children}</motion.div>
       </motion.div>
     </section>
   );

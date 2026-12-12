@@ -12,6 +12,7 @@ import s6 from '../assets/screens/s6.webp';
 import s7 from '../assets/screens/s7.webp';
 import { HOW_STEPS } from '../content';
 import { FingerprintDemo } from './FingerprintDemo';
+import { Item, Stagger } from './Stagger';
 import { PhoneFrame } from './PhoneFrame';
 import { Section } from './Section';
 
@@ -23,9 +24,9 @@ export function HowItWorks() {
   const lang = useUi((s) => s.lang);
   return (
     <Section id="how" title={t('how.title')} intro={t('how.intro')}>
-      <ol className="relative flex flex-col gap-8 border-l-2 border-primary-soft pl-6 md:ml-4 md:pl-10">
+      <Stagger as="ol" className="relative flex flex-col gap-8 border-l-2 border-primary-soft pl-6 md:ml-4 md:pl-10">
         {HOW_STEPS.map((s, i) => (
-          <li key={s} className="relative flex items-start gap-4 md:gap-8">
+          <Item key={s} lift={false} className="relative flex items-start gap-4 md:gap-8">
             <span
               aria-hidden="true"
               className="absolute -left-[43px] top-0 flex h-9 w-9 items-center justify-center rounded-full bg-primary font-ui text-base font-semibold text-surface md:-left-[59px]"
@@ -37,9 +38,9 @@ export function HowItWorks() {
               <p className="max-w-xl text-base text-muted">{t(`how.${s}.body`)}</p>
             </div>
             <PhoneFrame src={SCREENS[s]} alt={t(`how.${s}.alt`)} className="hidden xs:block" />
-          </li>
+          </Item>
         ))}
-      </ol>
+      </Stagger>
       <FingerprintDemo />
     </Section>
   );

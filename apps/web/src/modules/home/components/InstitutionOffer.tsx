@@ -6,6 +6,7 @@ import { useUi } from '@/core/state/ui';
 import { PILOT_EMAIL } from '../contact';
 import { BREAK_EVEN, PILOT_DAYS, PRICES } from '../content';
 import { ButtonLink } from './ButtonLink';
+import { Item, Stagger } from './Stagger';
 import { Section } from './Section';
 
 /** The pricing hypotheses, the break-even target and the pilot request. */
@@ -16,18 +17,18 @@ export function InstitutionOffer() {
   return (
     <Section id="institutions" title={t('inst.title')} intro={t('inst.model')}>
       <p className="text-lg font-semibold text-ink">{t('inst.pilot', { days: num(PILOT_DAYS, lang) })}</p>
-      <ul className="grid gap-4 md:grid-cols-3">
+      <Stagger className="grid gap-4 md:grid-cols-3">
         {PRICES.map((p) => (
-          <li key={p.id} data-price={p.id} className="flex flex-col gap-3 rounded-card border border-line bg-surface p-5 shadow-soft">
+          <Item key={p.id} data-price={p.id} className="flex flex-col gap-3 rounded-card border border-line bg-surface p-5 shadow-soft">
             <StatusBadge tone="warn" className="self-start">{t('inst.hypothesis')}</StatusBadge>
             <h3 className="font-display text-[19px] font-semibold text-ink md:text-[22px]">{t(`inst.${p.id}.name`)}</h3>
             <p className="font-display text-3xl font-bold text-primary">
               {t('inst.perYear', { amount: num(p.lakh, lang, { minimumFractionDigits: p.lakh < 10 ? 1 : 0 }) })}
             </p>
             <p className="text-base text-muted">{t(`inst.${p.id}.body`)}</p>
-          </li>
+          </Item>
         ))}
-      </ul>
+      </Stagger>
       <p className="text-base text-ink">
         {t('inst.breakeven', {
           rmg: num(BREAK_EVEN.rmg, lang), uni: num(BREAK_EVEN.uni, lang),
