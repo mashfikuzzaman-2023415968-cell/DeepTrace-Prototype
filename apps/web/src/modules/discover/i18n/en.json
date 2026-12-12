@@ -5,7 +5,7 @@
   },
   "title": "Find copies",
   "subtitle": "Start from a sealed picture or a link you saw. Nothing joins your case until you add it.",
-  "honesty": "Searches only a small authorised collection of fictional posts. It does not search the internet, faces or private groups.",
+  "honesty": "Find copies searches a small authorised collection of fictional posts. \"Trace it on the internet\" below opens the public links you choose on the real internet. Neither searches faces or private groups.",
   "pick": {
     "title": "Choose a sealed picture",
     "none": "You have not sealed a picture yet. Seal one first, or paste a link below.",
@@ -22,10 +22,10 @@
   "url": {
     "title": "Or paste a link you saw",
     "label": "Link (starts with https://)",
-    "hint": "DeepTrace never opens the link. It only checks whether the link is in the authorised collection.",
+    "hint": "First DeepTrace checks whether the link is in the authorised collection. To open it on the real internet, use \"Trace it on the internet\" below.",
     "button": "Look it up",
     "shape": "Paste a full link that starts with https://",
-    "notFound": "This link is not in the authorised collection. DeepTrace does not open links or search the internet, so nothing more can be found from it here.",
+    "notFound": "This link is not in the authorised collection. You can still trace it on the internet below.",
     "offline": "Could not reach the service. Try again.",
     "found": "Found in the authorised collection",
     "save": "Save this link to my case",
@@ -56,5 +56,31 @@
     "title": "Find copies is turned off",
     "body": "When someone under 18 is involved, the app stops processing and shows only the child helpline path.",
     "go": "See the right help"
+  },
+  "trace": {
+    "title": "Trace it on the internet",
+    "body": "Paste the links where you saw the picture, or where you think it may be. DeepTrace opens each public link once and checks whether the same picture is there, when it was posted, and on Telegram, where it was forwarded from. It then follows that trail back.",
+    "honesty": "Live, on the real internet. Only the picture's fingerprint is compared; your picture is not sent. DeepTrace cannot see private groups, chats or anything behind a login, and it never searches for faces. Nothing is saved until you add it.",
+    "needPicture": "Choose a sealed picture above, or look up a link, first.",
+    "label": "Links to check, one per line",
+    "hint": "Up to {{n}} links, each starting with https://. Links already on your source graph are filled in.",
+    "web": "Also search the open web with Google",
+    "webHint": "Only for this search: your picture is sent to Google Cloud Vision to find public pages that show it. Google may process it under its own terms. Leave this off to keep your picture on DeepTrace.",
+    "webFailed": "The web search did not answer. The links you gave were still checked.",
+    "needFile": "This picture is not kept on this phone, so it cannot be sent to the web search. The links you gave were still checked.",
+    "noLinks": "Paste at least one link that starts with https://",
+    "run": "Trace now",
+    "running": "Tracing…",
+    "summary": "The picture was found on {{found}} of {{total}} links checked",
+    "hop": "Followed {{n}} forward(s) back",
+    "forwarded": "The platform says this was forwarded from {{url}}",
+    "status": {
+      "likely_same": "Likely the same image",
+      "possibly_edited": "Possibly an edited copy",
+      "no_match": "Not found on this page",
+      "no_picture": "No picture could be read here (it may need a login, or be private)",
+      "unreachable": "Could not open (removed, private or offline)",
+      "refused": "Not a public https link, so it was not opened"
+    }
   }
 }

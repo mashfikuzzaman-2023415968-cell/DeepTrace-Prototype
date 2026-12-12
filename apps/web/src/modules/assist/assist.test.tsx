@@ -61,6 +61,20 @@ describe('T-ASSIST: the knowledge base', () => {
   });
 });
 
+describe('T-ASSIST-SEM (merging the meaning-based ranking)', () => {
+  it('an entry found only by meaning is answered; the LLM order stands; an empty LLM choice is the fallback', () => {
+    const q = 'someone got into my messenger';
+    expect(answer(q, 'en', undefined, { llm: false, entries: [{ id: 'accounts', score: 0.07 }] })).toMatchObject({ kind: 'answers', entries: [{ id: 'accounts' }] });
+    const llm = answer(q, 'en', undefined, { llm: true, entries: [{ id: 'talk', score: 0.01 }, { id: 'nope', score: 0.2 }] });
+    expect(llm.kind === 'answers' && llm.entries.map((e) => e.id)).toEqual(['talk']);
+    expect(answer(q, 'en', undefined, { llm: true, entries: [] }).kind).toBe('fallback');
+  });
+
+  it('emergency still wins over any ranking', () => {
+    expect(answer('I am in danger', 'en', undefined, { llm: true, entries: [{ id: 'talk', score: 1 }] }).kind).toBe('emergency');
+  });
+});
+
 describe('T-EMERGENCY-KW', () => {
   it('every phrase of the list, in both languages and inside a sentence, is an emergency before any answer', () => {
     for (const k of [...EMERGENCY.en, ...EMERGENCY.bn]) {
@@ -95,11 +109,20 @@ describe('T-EMERGENCY-KW', () => {
     expect(screen.queryByTestId('assist-answer')).toBeNull();
   });
 
-  it('on the screen, an unknown question shows the helplines with tel: links', () => {
+  it('on the screen, an emergency message is never sent to the API', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    render(<MemoryRouter><AssistPage /></MemoryRouter>);
+    fireEvent.change(screen.getByTestId('assist-input'), { target: { value: 'আমি বিপদে আছি' } });
+    fireEvent.click(screen.getByTestId('assist-ask'));
+    await new Promise((r) => setTimeout(r, 0));
+    expect(fetchSpy.mock.calls.some(([url]) => String(url).includes('/assist/rank'))).toBe(false);
+  });
+
+  it('on the screen, an unknown question shows the helplines with tel: links', async () => {
     render(<MemoryRouter><AssistPage /></MemoryRouter>);
     fireEvent.change(screen.getByTestId('assist-input'), { target: { value: 'what is the score of the cricket match' } });
     fireEvent.click(screen.getByTestId('assist-ask'));
-    const fb = screen.getByTestId('assist-fallback');
+    const fb = await screen.findByTestId('assist-fallback');
     expect(fb.querySelector('a[href="tel:999"]')).not.toBeNull();
     expect(fb.querySelector('a[href="tel:01320000888"]')).not.toBeNull();
   });

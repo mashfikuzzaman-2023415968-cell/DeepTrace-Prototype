@@ -50,7 +50,15 @@
     "identity_exposure"
    ],
    "platforms": [],
-   "route": "/app/seal"
+   "route": "/app/seal",
+   "asks": [
+    "what should I save as evidence",
+    "do I need to keep the messages",
+    "should I delete the chat",
+    "প্রমাণ হিসেবে কী রাখব",
+    "মেসেজগুলো কি মুছে দেব",
+    "স্ক্রিনশট রাখা কি দরকার"
+   ]
   },
   {
    "id": "report-facebook",
@@ -94,7 +102,15 @@
    "platforms": [
     "facebook"
    ],
-   "route": "/app/reports"
+   "route": "/app/reports",
+   "asks": [
+    "how to report a post on facebook",
+    "remove my picture from facebook",
+    "fake facebook profile with my photo",
+    "ফেসবুকে কীভাবে রিপোর্ট করব",
+    "ফেসবুক থেকে ছবি সরাতে চাই",
+    "আমার ছবি দিয়ে ফেক আইডি"
+   ]
   },
   {
    "id": "report-instagram",
@@ -134,7 +150,15 @@
    "platforms": [
     "instagram"
    ],
-   "route": "/app/reports"
+   "route": "/app/reports",
+   "asks": [
+    "report an instagram account",
+    "my photo is on instagram",
+    "someone made an insta account with my pictures",
+    "ইনস্টাগ্রামে রিপোর্ট করব কীভাবে",
+    "ইনস্টাগ্রামে আমার ছবি দিয়েছে",
+    "ইনস্টা আইডি বন্ধ করতে চাই"
+   ]
   },
   {
    "id": "report-telegram",
@@ -176,7 +200,15 @@
    "platforms": [
     "telegram"
    ],
-   "route": "/app/reports"
+   "route": "/app/reports",
+   "asks": [
+    "report a telegram channel",
+    "my picture is in a telegram group",
+    "telegram bot is sharing photos",
+    "টেলিগ্রামে রিপোর্ট করব কীভাবে",
+    "টেলিগ্রাম গ্রুপে আমার ছবি",
+    "টেলিগ্রাম চ্যানেল বন্ধ করতে চাই"
+   ]
   },
   {
    "id": "report-other",
@@ -226,7 +258,15 @@
     "imo",
     "website"
    ],
-   "route": "/app/reports"
+   "route": "/app/reports",
+   "asks": [
+    "report on whatsapp",
+    "the video is on tiktok",
+    "a website has my photos",
+    "হোয়াটসঅ্যাপে ছবি পাঠাচ্ছে",
+    "ইমোতে ছড়াচ্ছে",
+    "একটা ওয়েবসাইটে আমার ছবি"
+   ]
   },
   {
    "id": "stopncii",
@@ -272,7 +312,15 @@
     "fake_image"
    ],
    "platforms": [],
-   "route": "/app/prevent"
+   "route": "/app/prevent",
+   "asks": [
+    "stop my photos being uploaded again",
+    "prevent the picture from spreading to other sites",
+    "block the image before it is posted",
+    "ছবি যেন আর আপলোড না হয়",
+    "ছবি ছড়ানো আটকাতে চাই",
+    "আগে থেকেই ব্লক করা যায়?"
+   ]
   },
   {
    "id": "take-it-down",
@@ -312,7 +360,15 @@
    "situations": [],
    "platforms": [],
    "route": "/app/prevent",
-   "tel": "1098"
+   "tel": "1098",
+   "asks": [
+    "I was a minor in the photo",
+    "the picture is from when I was 16",
+    "I am a student under eighteen",
+    "ছবিটা তোলার সময় আমার বয়স ১৮-র কম ছিল",
+    "আমি নাবালক",
+    "আমি কিশোরী, ছবি ছড়িয়েছে"
+   ]
   },
   {
    "id": "pcsw",
@@ -360,7 +416,15 @@
    ],
    "platforms": [],
    "route": "/app/pack",
-   "tel": "01320000888"
+   "tel": "01320000888",
+   "asks": [
+    "how to file a police complaint",
+    "report to the cyber police",
+    "can women complain online to police",
+    "পুলিশে কীভাবে অভিযোগ করব",
+    "সাইবার পুলিশে রিপোর্ট",
+    "মামলা করতে চাই"
+   ]
   },
   {
    "id": "police-refused",
@@ -407,7 +471,15 @@
    ],
    "platforms": [],
    "route": "/app/law/csa-40",
-   "tel": "16699"
+   "tel": "16699",
+   "asks": [
+    "the police would not take my complaint",
+    "the station sent me away",
+    "they refused to record a case",
+    "থানা মামলা নিচ্ছে না",
+    "পুলিশ ফিরিয়ে দিয়েছে",
+    "অভিযোগ নিতে রাজি হয়নি"
+   ]
   },
   {
    "id": "legal-aid",
@@ -448,7 +520,15 @@
    "situations": [],
    "platforms": [],
    "route": "/app/services",
-   "tel": "16699"
+   "tel": "16699",
+   "asks": [
+    "I need a lawyer but have no money",
+    "free legal help",
+    "who can help me in court",
+    "বিনা খরচে আইনি সহায়তা",
+    "উকিল লাগবে কিন্তু টাকা নেই",
+    "আদালতে কে সাহায্য করবে"
+   ]
   },
   {
    "id": "no-mediation",
@@ -492,7 +572,15 @@
     "money_demand"
    ],
    "platforms": [],
-   "route": "/app/law/no-mediation"
+   "route": "/app/law/no-mediation",
+   "asks": [
+    "they want me to compromise with him",
+    "do I have to meet the person",
+    "pressure to settle the matter",
+    "আপোষ করতে চাপ দিচ্ছে",
+    "তার সাথে দেখা করতে হবে?",
+    "মীমাংসা করতে বলছে"
+   ]
   },
   {
    "id": "sextortion",
@@ -539,7 +627,15 @@
    ],
    "platforms": [],
    "route": "/app/threat",
-   "tel": "16236"
+   "tel": "16236",
+   "asks": [
+    "he wants money or he will post",
+    "asking for more pictures or he shares",
+    "blackmail for bkash payment",
+    "টাকা চাইছে নাহলে ছবি দেবে",
+    "আরও ছবি চাইছে",
+    "ব্ল্যাকমেইল করছে"
+   ]
   },
   {
    "id": "threat-to-share",
@@ -582,7 +678,15 @@
     "threat_to_share"
    ],
    "platforms": [],
-   "route": "/app/threat"
+   "route": "/app/threat",
+   "asks": [
+    "threatening to leak my photos",
+    "says he will make it viral",
+    "ex will post my pictures",
+    "ছবি ফাঁস করার হুমকি",
+    "ভাইরাল করে দেবে বলছে",
+    "প্রাক্তন ছবি ছাড়বে বলছে"
+   ]
   },
   {
    "id": "identity-exposure",
@@ -629,7 +733,15 @@
     "identity_exposure"
    ],
    "platforms": [],
-   "route": "/app/threat"
+   "route": "/app/threat",
+   "asks": [
+    "threat to out me",
+    "they will reveal I am trans",
+    "telling people about my sexuality",
+    "আমার পরিচয় ফাঁস করার হুমকি",
+    "সবাইকে বলে দেবে আমি কে",
+    "লিঙ্গ পরিচয় প্রকাশের হুমকি"
+   ]
   },
   {
    "id": "talk",
@@ -672,7 +784,15 @@
    "situations": [],
    "platforms": [],
    "route": "/app/services",
-   "tel": "109"
+   "tel": "109",
+   "asks": [
+    "I need someone to talk to",
+    "I am scared and upset",
+    "is there counselling",
+    "কারো সাথে কথা বলতে চাই",
+    "খুব মন খারাপ",
+    "কাউন্সেলিং পাব কোথায়"
+   ]
   },
   {
    "id": "university",
@@ -711,7 +831,15 @@
    ],
    "situations": [],
    "platforms": [],
-   "route": "/app/services"
+   "route": "/app/services",
+   "asks": [
+    "it was a classmate at my university",
+    "a teacher did this",
+    "complain to the university committee",
+    "বিশ্ববিদ্যালয়ের সহপাঠী করেছে",
+    "শিক্ষক করেছেন",
+    "হলে এই ঘটনা ঘটেছে"
+   ]
   },
   {
    "id": "accounts",
@@ -752,7 +880,15 @@
    ],
    "situations": [],
    "platforms": [],
-   "route": "/app/threat/accounts"
+   "route": "/app/threat/accounts",
+   "asks": [
+    "my account was hacked",
+    "change my password",
+    "someone logged into my facebook",
+    "অ্যাকাউন্ট হ্যাক হয়েছে",
+    "পাসওয়ার্ড বদলাব কীভাবে",
+    "কেউ আমার আইডিতে ঢুকেছে"
+   ]
   },
   {
    "id": "ai-made-law",
@@ -794,7 +930,15 @@
     "fake_image"
    ],
    "platforms": [],
-   "route": "/app/law/csa-2"
+   "route": "/app/law/csa-2",
+   "asks": [
+    "is a deepfake illegal",
+    "the image was morphed",
+    "they edited my face onto another body",
+    "ডিপফেক কি অপরাধ",
+    "ছবি এডিট করে বানিয়েছে",
+    "মুখ বসিয়ে ছবি বানিয়েছে"
+   ]
   },
   {
    "id": "family",
@@ -834,7 +978,15 @@
     "image_online"
    ],
    "platforms": [],
-   "route": "/app/family-card"
+   "route": "/app/family-card",
+   "asks": [
+    "how to tell my parents",
+    "my husband found out",
+    "should I tell my family",
+    "পরিবারকে কীভাবে জানাব",
+    "মা বাবাকে বলব?",
+    "স্বামী জেনে গেছে"
+   ]
   },
   {
    "id": "delete",
@@ -873,7 +1025,15 @@
    ],
    "situations": [],
    "platforms": [],
-   "route": "/app/privacy"
+   "route": "/app/privacy",
+   "asks": [
+    "erase everything from this app",
+    "someone else uses my phone",
+    "leave quickly and hide",
+    "সব মুছে দিতে চাই",
+    "অন্য কেউ আমার ফোন দেখে",
+    "অ্যাপটা লুকাতে চাই"
+   ]
   },
   {
    "id": "ai-check",
@@ -913,7 +1073,15 @@
    "situations": [
     "fake_image"
    ],
-   "platforms": []
+   "platforms": [],
+   "asks": [
+    "what does the ai result mean",
+    "can the detector prove it",
+    "is the check a verdict",
+    "এআই চেকের ফলাফল মানে কী",
+    "এটা কি প্রমাণ করে",
+    "যাচাই কি রায়"
+   ]
   },
   {
    "id": "find-copies",
@@ -957,7 +1125,15 @@
     "fake_image"
    ],
    "platforms": [],
-   "route": "/app/discover"
+   "route": "/app/discover",
+   "asks": [
+    "where is my picture posted",
+    "find other copies of the photo",
+    "how far has it spread",
+    "ছবিটা কোথায় কোথায় আছে",
+    "অন্য কপি খুঁজে দেখুন",
+    "কতদূর ছড়িয়েছে"
+   ]
   }
  ]
 }

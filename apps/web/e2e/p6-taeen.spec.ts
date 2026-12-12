@@ -28,6 +28,9 @@ const shotId = (page: Page) => page.evaluate(async () => {
 });
 
 test('T-EMERGENCY: the Emergency button is on five screens, opens the window, and Continue returns', async ({ page }) => {
+  await page.goto('/app'); // not on the "Notes" cover a shared phone may show
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByTestId('emergency-button')).toHaveCount(0);
   await s1(page);
   for (const path of ['/app/home', '/app/plan', '/app/discover', '/app/assist', '/app/pack']) {
     await goInApp(page, path);
