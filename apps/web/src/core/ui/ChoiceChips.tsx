@@ -30,7 +30,8 @@ export interface MultiProps<T extends string> extends Common<T> {
   onChange: (v: T[]) => void;
 }
 
-const CHIP = 'inline-flex min-h-11 items-center gap-2 rounded-input border px-4 py-2 text-left font-ui text-base leading-snug';
+// max-w-full plus overflow-wrap:anywhere: a long unbroken label (a post address) wraps instead of widening the page at 320 px.
+const CHIP = 'inline-flex min-h-11 max-w-full items-center gap-2 rounded-input border px-4 py-2 text-left font-ui text-base leading-snug [overflow-wrap:anywhere]';
 
 /** Single or multiple choice chips. The selected state shows a tick as well as colour (never colour alone). */
 export function ChoiceChips<T extends string>(props: SingleProps<T> | MultiProps<T>) {

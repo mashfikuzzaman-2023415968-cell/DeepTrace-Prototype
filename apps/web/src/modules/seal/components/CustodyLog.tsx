@@ -1,10 +1,10 @@
-// CustodyLog: the hash-chained record of one piece of evidence as a timeline (FR-3.6), with "Chain intact" when
+// CustodyLog: the hash-chained record of one piece of evidence on the shared Timeline (FR-3.6), with "Chain intact" when
 // `caseStore.verifyCustody()` still holds. The action is translated; the entry's own detail is data for the pack.
-import { ShieldAlert, ShieldCheck } from 'lucide-react';
+import { Check, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { CustodyEntry } from '@/core/contracts';
 import { useUi } from '@/core/state/ui';
-import { StatusBadge } from '@/core/ui';
+import { StatusBadge, Timeline } from '@/core/ui';
 import { when } from '../lib/when';
 
 interface CustodyLogProps {
@@ -28,20 +28,16 @@ export function CustodyLog({ entries, ok }: CustodyLogProps) {
       >
         {ok ? t('detail.chainOk') : t('detail.chainBroken')}
       </StatusBadge>
-      <ol aria-label={t('detail.history')} className="flex flex-col">
-        {entries.map((e, i) => (
-          <li key={e.id} className="relative flex gap-3 pb-5 last:pb-0">
-            {i < entries.length - 1 && ( // the line that joins the dots
-              <span aria-hidden="true" className="absolute left-[5px] top-4 h-full w-0.5 bg-line" />
-            )}
-            <span aria-hidden="true" className="mt-2 h-3 w-3 shrink-0 rounded-full bg-primary" />
-            <div className="flex flex-col">
-              <span className="font-ui text-base font-medium text-ink">{t(`action.${e.action}`)}</span>
-              <span className="font-ui text-sm text-muted">{when(e.at, lang)}</span>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <Timeline
+        label={t('detail.history')}
+        items={entries.map((e) => ({
+          id: e.id,
+          title: t(`action.${e.action}`),
+          time: when(e.at, lang),
+          state: 'done' as const,
+          icon: <Check aria-hidden size={16} />,
+        }))}
+      />
     </div>
   );
 }

@@ -1,5 +1,7 @@
 // `/app/signals/:id` S6: manipulation signals for one sealed picture (FR-4.1 to 4.4, 4.6; proposal 15.3).
 // Weak hints, never a verdict: three states, the reasons in plain words, a band but never a number.
+// Quiet Dawn "Layers of Clarity": the headline sits on an Observatory panel whose planes scan only while the real
+// check runs and align once its result is in; the art never shows a finding of its own.
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -7,7 +9,8 @@ import type { EvidenceItem, SignalResult } from '@/core/contracts';
 import { sha256Hex } from '@/core/crypto';
 import { caseStore } from '@/core/store';
 import { useUi } from '@/core/state/ui';
-import { Button, Card, EmptyState, num, PageHeader, Sheet, SimulatedBadge, Skeleton, StatusBadge, Toggle } from '@/core/ui';
+import { AnalysisPlanes, TraceLoader } from '@/core/graphics';
+import { Button, Card, EmptyState, num, PageHeader, Sheet, SimulatedBadge, StatusBadge, Toggle } from '@/core/ui';
 import { analyse } from '../lib/analyse';
 
 type View = { kind: 'loading' } | { kind: 'missing' } | { kind: 'no_file' } | { kind: 'pick'; mismatch?: boolean }
@@ -88,7 +91,14 @@ export default function SignalsIdPage() {
   const header = <PageHeader title={t('title')} subtitle={t('subtitle')} onBack={back} />;
   const shell = (body: React.ReactNode) => <main className="mx-auto flex max-w-app flex-col gap-5 px-4 pb-12 pt-2">{header}{body}</main>;
 
-  if (view.kind === 'loading') return shell(<Skeleton className="h-40 w-full" />);
+  if (view.kind === 'loading') {
+    return shell(
+      <Card tone="observatory" className="flex flex-col items-center gap-3 p-5 sm:flex-row">
+        <AnalysisPlanes state="scanning" className="h-36 w-full max-w-[240px] shrink-0" />
+        <TraceLoader tone="night" label={t('checking')} />
+      </Card>,
+    );
+  }
   if (view.kind === 'missing' || view.kind === 'no_file') {
     return shell(
       <EmptyState
@@ -114,18 +124,22 @@ export default function SignalsIdPage() {
   const { result } = view;
   return shell(
     <>
-      <Card className="flex flex-col gap-3 p-5" data-testid="signal-headline" data-state={result.state}>
-        <p className="font-display text-xl leading-snug text-ink">{t(`state.${result.state}`)}</p>
-        {result.band && <StatusBadge tone="warn" className="self-start">{t(`band.${result.band}`)}</StatusBadge>}
-        {result.state === 'indicators_found' && <p className="text-muted">{t('forwardedNote')}</p>}
+      <Card tone="observatory" className="flex flex-col gap-4 overflow-hidden p-5 sm:flex-row sm:items-center md:p-6" data-testid="signal-headline" data-state={result.state}>
+        <AnalysisPlanes state="done" className="h-32 w-full max-w-[220px] shrink-0 self-center" />
+        <div className="flex flex-col gap-3">
+          <p className="font-display text-xl leading-snug text-surface">{t(`state.${result.state}`)}</p>
+          {result.band && <StatusBadge tone="warn" className="self-start">{t(`band.${result.band}`)}</StatusBadge>}
+          {result.state === 'indicators_found' && <p className="text-night-muted">{t('forwardedNote')}</p>}
+        </div>
       </Card>
 
       <section className="flex flex-col gap-2">
         <h2 className="font-display text-lg text-ink">{t('reasonsTitle')}</h2>
         <ul className="flex flex-col gap-2">
           {result.reasons.map((r) => (
-            <li key={r.key} className="rounded-card border border-edge bg-surface p-3 text-ink">
-              {t(`reason.${r.key}`, { q: r.detail ? num(Number(r.detail), lang) : '' })}
+            <li key={r.key} className="flex gap-3 rounded-card border border-porcelain bg-clarity p-3 text-ink">
+              <span aria-hidden="true" className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-[3px] bg-iris" />
+              <span>{t(`reason.${r.key}`, { q: r.detail ? num(Number(r.detail), lang) : '' })}</span>
             </li>
           ))}
         </ul>

@@ -1,7 +1,9 @@
 import type { Config } from 'tailwindcss';
 
 // Colours are CSS variables defined in src/core/theme/tokens.css (spec 6.1). Never use raw hex in modules.
-const v = (name: string) => `var(--${name})`;
+// Colours are CSS variables (core/theme/tokens.css). `<alpha-value>` lets opacity modifiers such as `bg-surface/80`
+// work on them: Tailwind fills it with 1, or with the modifier, and color-mix applies it.
+const v = (name: string) => `color-mix(in srgb, var(--${name}) calc(<alpha-value> * 100%), transparent)`;
 
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
@@ -18,21 +20,45 @@ export default {
         primary: { DEFAULT: v('primary'), hover: v('primary-hover'), soft: v('primary-soft') },
         night: { DEFAULT: v('night'), muted: v('night-muted') },
         accent: { DEFAULT: v('accent'), ink: v('accent-ink') },
-        danger: v('danger'),
+        danger: { DEFAULT: v('danger'), bg: v('danger-bg') },
         peach: v('peach'),
         sun: v('sun'),
-        coral: v('coral'),
+        coral: { DEFAULT: v('coral'), ink: v('accent-ink'), light: v('coral-light') },
         mint: v('mint'),
+        // The Quiet Dawn palette (core/theme/tokens.css)
+        harbor: v('harbor'),
+        indigo: v('indigo'),
+        iris: { DEFAULT: v('iris'), ink: v('iris-ink') },
+        lilac: v('lilac'),
+        porcelain: v('porcelain'),
+        silver: v('silver'),
+        plum: v('plum'),
+        periwinkle: v('periwinkle'),
+        success: { DEFAULT: v('success'), bg: v('success-bg') },
+        warning: { DEFAULT: v('warning'), bg: v('warn-bg') },
+        info: { DEFAULT: v('info'), bg: v('info-bg') },
       },
-      borderRadius: { input: '10px', card: '16px', hero: '28px' },
+      // Gradients are images, not colours: no <alpha-value> wrapper (color-mix around a gradient is invalid CSS).
+      backgroundImage: {
+        'first-light': 'var(--gradient-first-light)',
+        midnight: 'var(--gradient-midnight)',
+        embrace: 'var(--gradient-embrace)',
+        clarity: 'var(--gradient-clarity)',
+        'coral-thread': 'var(--gradient-coral-thread)',
+        'blue-hour': 'var(--gradient-blue-hour)',
+      },
+      borderRadius: { input: '12px', card: '20px', panel: '24px', hero: '28px' },
       fontFamily: {
-        display: ['var(--font-display)', 'serif'],
+        display: ['var(--font-display)', 'sans-serif'],
         ui: ['var(--font-ui)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'monospace'],
       },
       boxShadow: {
-        soft: '0 1px 2px rgb(14 77 58 / .05), 0 8px 24px -12px rgb(14 77 58 / .16)',
-        lift: '0 2px 4px rgb(14 77 58 / .06), 0 22px 40px -18px rgb(14 77 58 / .32)',
+        soft: '0 1px 2px rgb(15 53 102 / .05), 0 10px 28px -14px rgb(15 53 102 / .18)',
+        lift: '0 2px 4px rgb(15 53 102 / .06), 0 24px 44px -20px rgb(15 53 102 / .34)',
+        glow: '0 0 0 1px rgb(212 107 115 / .18), 0 18px 40px -18px rgb(212 107 115 / .45)',
       },
+      transitionTimingFunction: { dawn: 'cubic-bezier(0.22, 1, 0.36, 1)' },
       animation: { drift: 'dt-drift 14s ease-in-out infinite', 'drift-slow': 'dt-drift 20s ease-in-out infinite', marquee: 'dt-marquee 40s linear infinite' },
       maxWidth: { app: '720px', site: '1200px' },
     },

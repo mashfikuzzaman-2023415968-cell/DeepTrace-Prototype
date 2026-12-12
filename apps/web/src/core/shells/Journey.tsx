@@ -5,6 +5,7 @@ import { ArrowRight, Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import type { Lang } from '../contracts';
+import { CoralThread } from '../graphics/motifs';
 import { useMotion } from '../theme/motion';
 import { cx, num } from '../ui';
 import { ICONS, NAV_NS, navItem, STAGES, type StageId } from './nav';
@@ -26,7 +27,7 @@ export function JourneyBar({ stage }: { stage: StageId }) {
               aria-current={i === at ? 'step' : undefined}
               className={cx(
                 'flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-full px-3 text-sm font-semibold transition',
-                i === at ? 'bg-primary text-surface shadow-soft' : i < at ? 'bg-mint text-primary' : 'bg-surface text-muted hover:bg-primary-soft',
+                i === at ? 'bg-primary text-surface shadow-soft' : i < at ? 'bg-porcelain text-primary' : 'border border-line bg-surface text-muted hover:bg-primary-soft',
               )}
             >
               <span className={cx('grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs', i === at ? 'bg-surface text-primary' : 'bg-paper')}>
@@ -34,7 +35,7 @@ export function JourneyBar({ stage }: { stage: StageId }) {
               </span>
               <span className="truncate">{t(`nav.stage.${s.id}`)}</span>
             </Link>
-            {i < STAGES.length - 1 && <span aria-hidden className={cx('hidden h-0.5 w-4 sm:block', i < at ? 'bg-primary' : 'bg-line')} />}
+            {i < STAGES.length - 1 && <span aria-hidden className={cx('hidden h-0.5 w-4 rounded-full sm:block', i < at ? 'bg-coral' : 'bg-line')} />}
           </div>
         ))}
       </div>
@@ -55,17 +56,18 @@ export function NextStep({ path }: { path: string }) {
     <motion.div variants={m.reveal} initial={m.reduced ? false : 'hidden'} whileInView="show" viewport={{ once: true }} className="mx-auto mt-6 max-w-app px-4">
       <Link
         to={item.route}
-        className="group flex items-center gap-4 rounded-card bg-gradient-to-br from-primary to-primary-hover p-5 text-surface shadow-lift transition hover:-translate-y-0.5"
+        className="group relative flex items-center gap-4 overflow-hidden rounded-card bg-primary bg-blue-hour p-5 text-surface shadow-lift transition duration-200 ease-dawn hover:-translate-y-0.5"
       >
-        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-surface text-primary">
+        <CoralThread thin className="pointer-events-none absolute -right-10 bottom-0 h-16 w-64 opacity-70" />
+        <span className="relative grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-surface text-primary">
           {Icon && <Icon aria-hidden className="h-6 w-6" />}
         </span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-sm opacity-90">{t('core:journey.next')}</span>
+        <span className="relative min-w-0 flex-1">
+          <span className="block text-sm text-surface/80">{t('core:journey.next')}</span>
           <span className="block font-display text-xl font-semibold">{t(item.label)}</span>
-          {item.body && <span className="mt-1 block text-sm opacity-90">{t(item.body)}</span>}
+          {item.body && <span className="mt-1 block text-sm text-surface/90">{t(item.body)}</span>}
         </span>
-        <ArrowRight aria-hidden className="h-6 w-6 shrink-0 transition-transform group-hover:translate-x-1" />
+        <ArrowRight aria-hidden className="relative h-6 w-6 shrink-0 transition-transform group-hover:translate-x-1" />
       </Link>
     </motion.div>
   );

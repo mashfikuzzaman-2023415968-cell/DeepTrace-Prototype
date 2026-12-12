@@ -5,6 +5,8 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { session } from '../store';
+import { MeshBackdrop } from '../graphics/atmosphere';
+import { JamdaniLattice } from '../graphics/motifs';
 import { useMotion } from '../theme/motion';
 import { cx, EyebrowContext, LanguageToggle, num, PrototypeRibbon, Toaster } from '../ui';
 import { STAGES, stageOf } from './nav';
@@ -64,11 +66,11 @@ export function AppShell() {
   const main = !!stage && pathname.replace(/\/$/, '').split('/').length === 3; // /app/<screen>, not a detail page
   return (
     <div className="relative flex min-h-dvh bg-paper text-ink">
-      {/* Unlocked only: a soft mint and peach wash drifts behind the screens. The disguise before the PIN stays plain. */}
+      {/* Unlocked only: the First Light mesh drifts very slowly behind the screens (paused offscreen, in hidden tabs and
+          with reduced motion). Text never sits on it directly. The disguise before the PIN stays plain paper. */}
       {nav && (
-        <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-0 overflow-hidden">
-          <div className="absolute -right-32 -top-40 h-[28rem] w-[28rem] animate-drift rounded-full bg-mint blur-3xl" />
-          <div className="absolute -bottom-48 left-1/4 h-[30rem] w-[30rem] animate-drift-slow rounded-full bg-peach blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-0 opacity-70">
+          <MeshBackdrop tone="first-light" />
         </div>
       )}
       {nav && <AppNav />}
@@ -119,8 +121,10 @@ export function PartnerShell() {
   useHead('DeepTrace · Partner', '/icons/deeptrace.png');
   const { i18n } = useTranslation();
   return (
-    <div className="min-h-dvh bg-night text-paper">
-      <div role="note" className="bg-accent px-4 py-1 text-center text-sm text-ink">
+    <div className="relative min-h-dvh bg-night text-paper">
+      {/* Midnight Sanctuary: a faded Jamdani lattice at the top; text always sits on the opaque navy. */}
+      <JamdaniLattice tone="periwinkle" className="pointer-events-none absolute inset-x-0 top-0 h-56 w-full opacity-20 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+      <div role="note" className="relative bg-lilac px-4 py-1 text-center text-sm font-medium text-ink">
         {i18n.language === 'bn' ? 'পার্টনার ভিউ · সিমুলেটেড' : 'Partner view · simulated'}
       </div>
       <Outlet />

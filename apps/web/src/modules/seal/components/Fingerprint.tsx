@@ -30,7 +30,7 @@ export function Fingerprint({ label, value, copyLabel }: FingerprintProps) {
     <div className="flex flex-col gap-1">
       <span className="font-ui text-sm font-medium text-muted">{label}</span>
       <div className="flex items-stretch gap-2">
-        <code className="min-w-0 flex-1 break-all rounded-input border border-line bg-paper px-3 py-3 font-mono text-sm leading-relaxed text-ink">
+        <code className="min-w-0 flex-1 break-all rounded-input border border-porcelain bg-surface px-3 py-3 font-mono text-sm leading-relaxed text-ink">
           {value}
         </code>
         <button

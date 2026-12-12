@@ -7,10 +7,10 @@ export type BadgeTone = 'neutral' | 'success' | 'warn' | 'danger' | 'info';
 
 const TONES: Record<BadgeTone, string> = {
   neutral: 'border border-edge bg-surface text-muted',
-  success: 'bg-primary-soft text-primary',
-  warn: 'bg-[var(--warn-bg)] text-accent-ink',
-  danger: 'bg-[var(--danger-bg)] text-danger',
-  info: 'border border-primary bg-surface text-primary',
+  success: 'bg-success-bg text-success',
+  warn: 'bg-warning-bg text-warning',
+  danger: 'bg-danger-bg text-danger',
+  info: 'bg-info-bg text-info',
 };
 
 /** Props: tone, optional leading icon, the (translated) text. */

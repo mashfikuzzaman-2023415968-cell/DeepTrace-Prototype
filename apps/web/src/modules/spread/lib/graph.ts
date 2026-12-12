@@ -114,11 +114,14 @@ export function earliest(nodes: DistNode[]): DistNode | undefined {
   return [...nodes].sort(byObserved)[0];
 }
 
-/** Line style and colour of each edge label, shared by the map and its legend (never colour alone: words too). */
+/**
+ * Line style and colour of each edge label, shared by the map and its legend (never colour alone: words too). The
+ * colours are for the map's Observatory navy (Quiet Dawn "Constellation"): each is at least 3:1 on it.
+ */
 export const EDGE_STYLE: Record<EdgeLabel, { stroke: string; dash?: string }> = {
-  observed_forward: { stroke: 'var(--primary)' }, // solid: the platform itself shows the forward
-  matching_copy: { stroke: 'var(--accent-ink)', dash: '7 5' }, // dashed: fingerprints are close
-  survivor_reported: { stroke: 'var(--ink-muted)', dash: '2 5' }, // dotted: added by the person
+  observed_forward: { stroke: 'var(--periwinkle)' }, // solid: the platform itself shows the forward
+  matching_copy: { stroke: 'var(--coral)', dash: '7 5' }, // dashed: fingerprints are close
+  survivor_reported: { stroke: 'var(--silver)', dash: '2 5' }, // dotted: added by the person
 };
 
 /** One edge. The id is derived from its ends and label, so writing it twice never makes two edges. */

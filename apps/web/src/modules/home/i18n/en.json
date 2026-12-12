@@ -7,14 +7,16 @@
     "institutions": "Institutions",
     "faq": "FAQ",
     "menu": "Menu",
-    "start": "Start privately",
+    "start": "Enter your private space",
+    "startShort": "Start privately",
     "home": "DeepTrace home",
     "main": "Main menu",
     "close": "Close menu"
   },
   "hero": {
     "overline": "For survivors of image-based abuse in Bangladesh",
-    "title": "Seal it. Prove it. Get help.",
+    "motto": "Seal it. Prove it. Get help.",
+    "title": "Your story. Your evidence. Your choice.",
     "decision": "The decision is yours.",
     "sub": "The picture stays on your phone. Seal the proof, understand what the law offers you, and reach the right office, with your consent.",
     "see": "See how it works",

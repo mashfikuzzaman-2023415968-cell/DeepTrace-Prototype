@@ -1,29 +1,72 @@
-/* Design tokens (spec 6.1, 6.2, 6.3). tailwind.config.ts maps its colour, font and radius names to these variables. */
+/* Design tokens: "The Quiet Dawn" (redesign brief 3, 4, 6). tailwind.config.ts maps its colour, font and radius names
+   to these variables, so every module recolours from here. Contrast measured with the WCAG formula; text pairs are
+   AA (4.5) on every light surface: ink 10.8+, muted 4.9+, primary 9.4+, coral-ink 5.1+, iris-ink 5.3+. */
 :root {
-  --paper: #f6f3ec;
-  --surface: #ffffff;
-  --ink: #101512;
-  --ink-muted: #4b5a52;
-  --line: #ddd8cc; /* decorative dividers only, never a control border */
-  --edge: #6f7f75; /* input and control borders */
-  --primary: #0e4d3a;
-  --primary-hover: #0a3a2b;
-  --primary-soft: #e2efe8;
-  --night: #0b100d;
-  --night-muted: #a8b8ae;
-  --accent: #e8a33d; /* never text on light */
-  --accent-ink: #8a5a00;
-  --danger: #b3261e;
-  --warn-bg: #fbefd5;
-  --danger-bg: #fbe9e7;
-  /* Warm accents (CP-12): soft fills and decoration only, never text on light. */
-  --peach: #fcede5;
-  --sun: #f7e5ae;
-  --coral: #e07a5f;
-  --mint: #dcece5;
+  /* Brand palette (brief 3). Coral is precious: decoration and graphics, never a fill under text. */
+  --harbor: #0f3566; /* Midnight Harbor: primary brand, primary actions */
+  --indigo: #293e70; /* Twilight Indigo: navigation and depth */
+  --iris: #777fae; /* Quiet Iris: decorative only (3.0 to 3.9 on light) */
+  --coral: #d46b73; /* Dawn Coral: signature graphic accent (never text on light) */
+  --lilac: #e9dff0; /* Soft Lilac: support surfaces */
+  --peach: #f9dcd7; /* Peach Veil: human-centred graphics */
+  --porcelain: #e0e9f7; /* Porcelain Blue: technical surfaces */
+  --silver: #f1f4fa; /* Silver Mist: secondary background */
+  /* Graphic helpers for the motifs (gradient stops only). */
+  --coral-light: #f0b1ac;
+  --plum: #a66d9b;
+  --night-2: #505b91;
+  --periwinkle: #a9b4e0; /* text on night 8.5 */
 
-  --font-display: 'Source Serif 4 Variable', 'Noto Serif Bengali', Georgia, serif; /* Bangla words in English mode (the language switch) still get a Bangla face */
+  /* Semantic names the modules use (unchanged names, new values). */
+  --paper: #fff8f3; /* Morning Light: warm main background */
+  --surface: #ffffff; /* Pure Cloud: cards and forms */
+  --ink: #202c45; /* Deep Ink: text; QuickExit background */
+  --ink-muted: #526079; /* Muted Slate: supporting text */
+  --line: #e4e6ef; /* decorative dividers only, never a control border */
+  --edge: #6e7a96; /* input and control borders: 4.3 on surface */
+  --primary: #0f3566;
+  --primary-hover: #0a274d;
+  --primary-soft: #e0e9f7;
+  --night: #0c1935; /* the Observatory: technical canvases, partner shell */
+  --night-muted: #a9b4e0;
+  --accent: #d46b73; /* coral: on night (5.1) or as decoration; never text on light */
+  --accent-ink: #9e3b47; /* coral text on light */
+  --iris-ink: #4f5788; /* iris text on light */
+  /* CP-12's warm names, re-pointed to the new palette (soft fills and decoration only). */
+  --sun: #e9dff0;
+  --mint: #e0e9f7;
+
+  /* Status: each a text colour and a background, AA together, always with words and an icon (never colour alone).
+     Green appears only here, as success. */
+  --success: #1d6a45;
+  --success-bg: #e3f1e9;
+  --warning: #80530a;
+  --warn-bg: #fbefd5;
+  --danger: #b3261e;
+  --danger-bg: #fbe9e7;
+  --info: #293e70;
+  --info-bg: #e0e9f7;
+
+  /* The six gradients of the brief, exactly. Text never sits directly on them; it sits on opaque surfaces. */
+  --gradient-first-light: linear-gradient(135deg, #dfe9fa 0%, #e9dff0 40%, #f9dcd7 75%, #fff8f3 100%);
+  --gradient-midnight: linear-gradient(135deg, #0c1935 0%, #0f3566 55%, #505b91 100%);
+  --gradient-embrace: linear-gradient(135deg, #fff8f3 0%, #f6dfde 50%, #e9dff0 100%);
+  --gradient-clarity: linear-gradient(135deg, #f8faff 0%, #dfe9fa 55%, #d9d9ee 100%);
+  --gradient-coral-thread: linear-gradient(135deg, #f0b1ac 0%, #d46b73 50%, #a66d9b 100%);
+  --gradient-blue-hour: linear-gradient(135deg, #0f3566 0%, #293e70 55%, #495b91 100%);
+
+  /* Motion (brief 18): one easing, four durations. */
+  --ease-dawn: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 180ms;
+  --dur-page: 280ms;
+  --dur-context: 900ms;
+  --dur-sequence: 1800ms;
+
+  /* Type (brief 6): Manrope display and Inter body in English; Noto Serif Bengali display and Hind Siliguri UI in
+     Bangla; IBM Plex Mono for technical data (hashes, codes). Bangla glyphs always have a Bangla fallback. */
+  --font-display: 'Manrope', 'Noto Serif Bengali', system-ui, sans-serif;
   --font-ui: 'Inter', 'Hind Siliguri', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
   --leading-body: 1.55;
 
   color-scheme: light;
@@ -31,7 +74,7 @@
 
 /* Bangla: its own families, about 10 percent more line-height, never letter-spacing, italics or caps (6.2). */
 html[lang='bn'] {
-  --font-display: 'Noto Serif Bengali', 'Source Serif 4 Variable', serif;
+  --font-display: 'Noto Serif Bengali', 'Manrope', serif;
   --font-ui: 'Hind Siliguri', 'Inter', system-ui, sans-serif;
   --leading-body: 1.7;
 }
@@ -39,6 +82,10 @@ html[lang='bn'] * {
   letter-spacing: normal !important;
   font-style: normal !important;
   text-transform: none !important;
+}
+/* Bangla conjuncts and vowel signs need room above and below: tight Latin display leading would clip them. */
+html[lang='bn'] :is(h1, h2, h3) {
+  line-height: max(1.3, 1em) !important;
 }
 
 html {
@@ -61,6 +108,12 @@ input,
 textarea,
 select {
   font-size: 16px;
+}
+
+/* Selection in the brand's softest blue. */
+::selection {
+  background: var(--porcelain);
+  color: var(--ink);
 }
 
 /* Focus ring: 3 px primary, offset 2 (6.3 rule 8). */
@@ -104,6 +157,33 @@ select {
   50% {
     transform: translate3d(0, -24px, 0) scale(1.06);
   }
+}
+
+/* Mesh backdrops (core/graphics MeshBackdrop): two slow drifts, 24 and 30 s, transform only. The component pauses them
+   offscreen and in hidden tabs; the reduced-motion rule below stops them. */
+@keyframes dt-mesh-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 6%, 0) scale(1.08);
+  }
+}
+@keyframes dt-mesh-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-5%, -3%, 0) scale(0.96);
+  }
+}
+.dt-mesh-a {
+  animation: dt-mesh-a 24s var(--ease-dawn) infinite;
+}
+.dt-mesh-b {
+  animation: dt-mesh-b 30s var(--ease-dawn) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

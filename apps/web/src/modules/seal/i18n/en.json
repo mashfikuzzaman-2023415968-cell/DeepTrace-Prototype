@@ -32,7 +32,17 @@
     "sealAnother": "Seal another",
     "viewEvidence": "View evidence",
     "couldNotRead": "We could not read this file. Try a screenshot instead.",
-    "failed": "We could not seal this. Try again."
+    "failed": "We could not seal this. Try again.",
+    "layers": {
+      "title": "Layers of protection",
+      "read": "Read on this phone",
+      "fingerprint": "Fingerprint made on this phone",
+      "stored": "Locked and stored on this phone",
+      "receipt": "Time receipt from the server",
+      "done": "Done",
+      "waiting": "Not yet",
+      "working": "Working on it"
+    }
   },
   "ctx": {
     "link": "Link",

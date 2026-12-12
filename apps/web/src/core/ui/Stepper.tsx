@@ -33,7 +33,7 @@ export function Stepper({ steps, current, className }: StepperProps) {
               className={cx(
                 'flex h-8 w-8 items-center justify-center rounded-full border font-ui text-sm font-semibold',
                 done && 'border-primary bg-primary text-surface',
-                now && 'border-primary bg-primary-soft text-primary',
+                now && 'border-primary bg-primary-soft text-primary ring-2 ring-coral/60 ring-offset-2 ring-offset-paper',
                 !done && !now && 'border-edge bg-surface text-muted',
               )}
             >

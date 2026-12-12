@@ -12,6 +12,7 @@ import { BottomActionBar, Button, Card, PageHeader } from '@/core/ui';
 import { ContextFields } from '../components/ContextFields';
 import { Loading } from '../components/Loading';
 import { Picture } from '../components/Picture';
+import { SealFormation } from '../components/SealFormation';
 import { SealMoment } from '../components/SealMoment';
 import { loadModel } from '../lib/model';
 import {
@@ -126,6 +127,13 @@ export default function SealPage() {
   const canSeal = !busy && !linkIsBad && (stage.name === 'ready' || (stage.name === 'link' && isLink(context.url)));
   const choose = () => fileInput.current?.click();
 
+  // Sanctuary Formation from real stages only: the check finished (read, fingerprint), stored encrypted, receipt.
+  const formation =
+    stage.name === 'checking' ? { formed: 0, working: true }
+    : stage.name === 'ready' ? { formed: 2, working: false }
+    : stage.name === 'sealed' && stage.item.sha256 ? { formed: stage.item.receipt ? 4 : 3, working: receipt === 'sending' }
+    : null;
+
   let body;
   if (stage.name === 'pick') {
     body = (
@@ -226,6 +234,7 @@ export default function SealPage() {
         }}
       />
       {body}
+      {formation && <SealFormation formed={formation.formed} working={formation.working} />}
       {/* The keys keep each action its own button when the stage changes. Without them React would turn the
           "Not now" button into the "Seal" button in place, and a finger or a focus resting on "Not now" would
           suddenly be on "Seal". */}

@@ -15,7 +15,8 @@ export function Wordmark({ onNight }: { onNight?: boolean }) {
     <a href="/#hero" aria-label={t('nav.home')} className={cx('inline-flex min-h-11 items-center gap-2 font-display text-xl font-bold', onNight ? 'text-surface' : 'text-ink')}>
       {/* The team's logo mark (shield and profile); on the dark footer it sits on a light disc so the navy stays visible. */}
       <img src="/icons/logo-mark.png" alt="" width={32} height={32} className={cx('h-8 w-8', onNight && 'rounded-full bg-surface p-0.5')} />
-      {t('brand')}
+      {/* Under 360 px the mark alone: the name, Exit and the menu do not fit one row (Bangla Exit is wider). */}
+      <span className="max-xs:sr-only">{t('brand')}</span>
     </a>
   );
 }
@@ -49,20 +50,22 @@ export function SiteNav() {
       </div>
       <nav aria-label={t('nav.main')} className="mx-auto flex max-w-site items-center gap-2 px-4 py-1 md:px-6 lg:px-8">
         <Wordmark />
-        <ul className="ml-6 hidden flex-1 items-center gap-1 lg:flex">
+        <ul className="ml-6 hidden flex-1 items-center gap-0.5 xl:flex">
           {NAV_IDS.map((id) => (
             <li key={id}>
-              <a href={`#${id}`} className="inline-flex min-h-11 items-center rounded-input px-3 text-base text-ink hover:bg-primary-soft">
+              <a href={`#${id}`} className="inline-flex min-h-11 items-center whitespace-nowrap rounded-input px-2.5 text-base text-ink hover:bg-primary-soft">
                 {t(`nav.${id}`)}
               </a>
             </li>
           ))}
         </ul>
-        <div className="ml-auto flex items-center gap-2">
-          <LanguageToggle className="hidden sm:inline-flex" />
-          <ButtonLink to="/app" className="hidden lg:inline-flex">{t('nav.start')}</ButtonLink>
-          <Button variant="ink" onClick={quickExit} className="px-3 text-sm">{t('exit', { ns: 'core' })}</Button>
-          <Button variant="secondary" aria-label={t('nav.menu')} onClick={() => setOpen(true)} className="px-0 lg:hidden">
+        <div className="ml-auto flex shrink-0 items-center gap-2">
+          <LanguageToggle className="hidden md:inline-flex" />
+          {/* The short label here: the full "Enter your private space" stays in the hero and the menu (the Bangla row did not fit). */}
+          <ButtonLink to="/app" className="hidden whitespace-nowrap lg:inline-flex">{t('nav.startShort')}</ButtonLink>
+          {/* Exit never wraps or shrinks: it is the safety button (it was squeezed to three lines in Bangla at 1440 px). */}
+          <Button variant="ink" onClick={quickExit} className="shrink-0 whitespace-nowrap px-3 text-sm">{t('exit', { ns: 'core' })}</Button>
+          <Button variant="secondary" aria-label={t('nav.menu')} onClick={() => setOpen(true)} className="px-0 xl:hidden">
             <Menu aria-hidden size={22} />
           </Button>
         </div>
@@ -77,7 +80,7 @@ export function SiteNav() {
             </li>
           ))}
         </ul>
-        <LanguageToggle className="self-start sm:hidden" />
+        <LanguageToggle className="self-start md:hidden" />
         <ButtonLink to="/app" block onClick={() => setOpen(false)}>{t('nav.start')}</ButtonLink>
       </Sheet>
     </header>

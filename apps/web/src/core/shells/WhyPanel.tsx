@@ -27,10 +27,10 @@ export function WhyPanel({ path }: { path: string }) {
       className="mx-auto mb-8 mt-6 max-w-app px-4 xl:mb-0"
     >
       <div className="overflow-hidden rounded-card border border-line bg-surface shadow-soft">
-        <div className="flex items-center gap-3 bg-mint px-5 py-3">
-          <Lightbulb aria-hidden className="h-5 w-5 text-primary" />
+        <div className="flex items-center gap-3 bg-embrace px-5 py-3">
+          <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-surface text-coral-ink shadow-soft"><Lightbulb className="h-5 w-5" /></span>
           <div>
-            <p className="text-xs font-medium text-primary">{t('why.heading')}</p>
+            <p className="text-xs font-semibold text-coral-ink">{t('why.heading')}</p>
             <h2 id={id} className="font-display text-lg font-semibold text-ink">{t(`why.${key}.title`)}</h2>
           </div>
         </div>
@@ -42,7 +42,7 @@ export function WhyPanel({ path }: { path: string }) {
             </p>
           ))}
         </div>
-        <div className="mt-4 border-t border-line bg-paper px-5 py-4">
+        <div className="mt-4 border-t border-line bg-silver px-5 py-4">
           <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink">
             <Scale aria-hidden className="h-4 w-4 text-primary" />
             {t('why.lawHeading')}

@@ -16,8 +16,8 @@ export function MapLegend() {
       <ul className="flex flex-col gap-3">
         {LABELS.map((l) => (
           <li key={l} className="flex items-start gap-3">
-            <svg aria-hidden="true" width="44" height="12" className="mt-1.5 shrink-0">
-              <line x1="2" y1="6" x2="42" y2="6" stroke={EDGE_STYLE[l].stroke} strokeWidth="3" strokeDasharray={EDGE_STYLE[l].dash} strokeLinecap="round" />
+            <svg aria-hidden="true" width="52" height="20" className="mt-0.5 shrink-0 rounded-md bg-night">
+              <line x1="6" y1="10" x2="46" y2="10" stroke={EDGE_STYLE[l].stroke} strokeWidth="3" strokeDasharray={EDGE_STYLE[l].dash} strokeLinecap="round" />
             </svg>
             <span className="flex flex-col">
               <span className="font-ui text-base font-medium text-ink">{t(`map.edge.${l}`)}</span>
@@ -26,8 +26,8 @@ export function MapLegend() {
           </li>
         ))}
         <li className="flex items-center gap-3">
-          <span className="inline-flex w-11 shrink-0 justify-center">
-            <span className="inline-flex rounded-full bg-accent px-2 py-1 text-ink">
+          <span className="inline-flex w-[52px] shrink-0 justify-center">
+            <span className="inline-flex rounded-full border border-coral bg-surface px-2 py-1 text-accent-ink">
               <Star aria-hidden size={12} />
             </span>
           </span>

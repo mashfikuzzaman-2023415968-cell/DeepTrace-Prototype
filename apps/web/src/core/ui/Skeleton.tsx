@@ -9,7 +9,7 @@ export function Skeleton({ className, label }: { className?: string; label?: str
     <span
       role="status"
       aria-label={label ?? t('loading')}
-      className={cx('inline-block animate-pulse rounded-input bg-line motion-reduce:animate-none', className)}
+      className={cx('inline-block animate-pulse rounded-input bg-porcelain motion-reduce:animate-none', className)}
     />
   );
 }
