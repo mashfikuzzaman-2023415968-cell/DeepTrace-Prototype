@@ -87,6 +87,24 @@ export async function setLang(lang: Lang): Promise<void> {
   await i18n.changeLanguage(lang);
 }
 
+/** Every module namespace that has strings (the folder names under modules/ with an i18n file). */
+function moduleNamespaces(files: Record<string, Loader> = moduleFiles): string[] {
+  return [...new Set(Object.keys(files).map((k) => k.split('/')[3]))];
+}
+
+/**
+ * Loads every module's strings for the current language once the browser is idle after start-up. Pages render
+ * without waiting for their namespace (useSuspense is off), so without this a first visit paints raw keys ("title")
+ * until its JSON arrives, visible on slow phones. The files are local and precached; navigation never waits on them.
+ */
+export function preloadModuleStrings(): void {
+  if (typeof window === 'undefined' || import.meta.env.MODE === 'test') return;
+  const run = () => void i18n.loadNamespaces(moduleNamespaces()).catch(() => undefined);
+  if ('requestIdleCallback' in window) window.requestIdleCallback(run, { timeout: 2000 });
+  else setTimeout(run, 300);
+}
+preloadModuleStrings();
+
 /** Loads a module namespace ahead of time (for example before a print page renders). */
 export function loadNamespace(ns: string): Promise<void> {
   return i18n.loadNamespaces(ns);

@@ -166,11 +166,11 @@ function RouteArt({ p }: { p: Pal }) {
         <path d="M285 40 L289 44 L296 36" fill="none" stroke={p.paper} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
       </motion.g>
       {/* the mediation route, closed for image abuse */}
-      <motion.path variants={draw(2)} d="M108 130 C150 130 160 180 200 180" fill="none" stroke={p.soft} strokeOpacity="0.5" strokeWidth="2" strokeDasharray="5 6" strokeLinecap="round" />
+      <motion.path variants={draw(2)} d="M108 130 C150 130 160 180 198 180" fill="none" stroke={p.soft} strokeOpacity="0.5" strokeWidth="2" strokeDasharray="5 6" strokeLinecap="round" />
       <motion.g variants={step(4)}>
-        <circle cx="226" cy="180" r="22" fill={p.fill} stroke={p.soft} strokeOpacity="0.6" strokeWidth="1.5" />
-        <path d="M214 186 L222 178 L230 186 M222 178 L226 174 L238 174" fill="none" stroke={p.soft} strokeOpacity="0.6" strokeWidth="2" strokeLinecap="round" />
-        <path d="M200 166 L252 194" stroke="var(--accent-ink)" strokeWidth="3" strokeLinecap="round" />
+        {/* a no-entry sign: image abuse is never sent to pre-case mediation */}
+        <circle cx="224" cy="180" r="20" fill="var(--accent-ink)" />
+        <rect x="211" y="176" width="26" height="8" rx="3" fill={p.paper} />
       </motion.g>
     </Frame>
   );
