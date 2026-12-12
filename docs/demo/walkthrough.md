@@ -240,13 +240,19 @@ This is the concept the jury selected. **Step 1 loads S1 fresh; steps 2 to 8 kee
 one step shows in the next.
 
 ### 9.1 Pseudonymous case (`/app/seal`)
-A case code and a PIN; no name, ID or gender anywhere. To make step 9.2 find something, **seal
-`ai-made-face-1.jpg` here**.
+A case code and a PIN; no name, ID or gender anywhere. To show the deepfake check finding something, **seal
+`ai-made-face-1.jpg` here** (Pick a picture → Seal).
 
-### 9.2 AI check (`/app/signals/…`)
-**Tick the consent box**, then **Run**. You see a state, a band, the reasons, the model and its licence. With the
-AI-made face it reports indicators found. A screenshot gets "cannot assess", which is honest: it is not a face.
-Say: **"An indicator, not a verdict. The picture is checked in memory and not kept."**
+### 9.2 AI check: the deepfake check
+**Important:** the "AI check" button on /demo always opens the seeded **S1 screenshot**, which gets "cannot assess"
+(honest: it is a screenshot, not a face). To check the face you sealed:
+1. After sealing, press **View evidence** (or open `/app/evidence`) and tap the face you just sealed.
+2. Press **"Check for AI editing and file signals"** at the bottom.
+3. In the **AI check** box, tick **"Check this picture with AI on this computer…"** (off until you turn it on).
+4. Press **Run the AI check**. You see a state ("indicators found"), a band, the reasons, the model and its licence.
+
+Say: **"This face was made by AI; nobody real. The check finds the signs, and still says it is an indicator, not
+a verdict. The picture is checked in memory on this computer and not kept."**
 
 ### 9.3 Find copies (`/app/discover`)
 Search from the sealed picture: the original and the edited copies, with one marked **"Earliest observed"**.
