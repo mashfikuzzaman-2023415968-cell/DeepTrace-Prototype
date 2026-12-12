@@ -1,0 +1,253 @@
+{
+  "note": "Structure of Know the law (proposal 9.1 to 9.5): read by the homepage (law.ts) and by Law-Mate on the API (assist/lawmate.py). Words are in home i18n under law.",
+  "acts": [
+    {
+      "id": "csa",
+      "ref": 3,
+      "status": "act",
+      "topics": [
+        "cyber",
+        "image",
+        "evidence"
+      ],
+      "url": "http://bdlaws.minlaw.gov.bd/act-1710.html",
+      "sections": [
+        "csa-2",
+        "csa-25",
+        "csa-40",
+        "csa-46",
+        "csa-30",
+        "csa-32",
+        "csa-43",
+        "csa-8"
+      ]
+    },
+    {
+      "id": "pca",
+      "ref": 4,
+      "status": "act",
+      "topics": [
+        "image",
+        "evidence"
+      ],
+      "url": "http://bdlaws.minlaw.gov.bd/act-1091.html",
+      "sections": [
+        "pca-4",
+        "pca-8-1",
+        "pca-8-2",
+        "pca-8-3",
+        "pca-8-6",
+        "pca-10",
+        "pca-5"
+      ]
+    },
+    {
+      "id": "ev",
+      "ref": 5,
+      "status": "act",
+      "topics": [
+        "evidence"
+      ],
+      "url": "http://bdlaws.minlaw.gov.bd/act-details-1416.html",
+      "sections": [
+        "ev-65b",
+        "ev-65b4",
+        "ev-85b",
+        "ev-88a",
+        "ev-45a",
+        "ev-146"
+      ]
+    },
+    {
+      "id": "aid",
+      "ref": 7,
+      "status": "verify",
+      "topics": [
+        "aid"
+      ],
+      "sections": [
+        "aid-med"
+      ]
+    },
+    {
+      "id": "pdpo",
+      "ref": 8,
+      "status": "ordinance",
+      "topics": [
+        "data"
+      ],
+      "sections": [
+        "pdpo-consent",
+        "pdpo-sensitive",
+        "pdpo-pen"
+      ]
+    },
+    {
+      "id": "child",
+      "ref": 9,
+      "status": "act",
+      "topics": [
+        "women"
+      ],
+      "sections": [
+        "child-privacy"
+      ]
+    },
+    {
+      "id": "wcrp",
+      "ref": 6,
+      "status": "act",
+      "topics": [
+        "women"
+      ],
+      "sections": [
+        "wcrp-10",
+        "wcrp-9b"
+      ]
+    },
+    {
+      "id": "penal",
+      "ref": 6,
+      "status": "act",
+      "topics": [
+        "women"
+      ],
+      "sections": [
+        "penal-354",
+        "penal-509"
+      ]
+    },
+    {
+      "id": "hc",
+      "ref": 10,
+      "status": "guideline",
+      "topics": [
+        "work"
+      ],
+      "sections": [
+        "hc-committee"
+      ]
+    },
+    {
+      "id": "labour",
+      "ref": 11,
+      "status": "ordinance",
+      "topics": [
+        "work"
+      ],
+      "sections": [
+        "labour-c190",
+        "labour-committee"
+      ]
+    }
+  ],
+  "support": [
+    {
+      "id": "occ",
+      "ref": 49
+    },
+    {
+      "id": "vsc",
+      "ref": 50,
+      "url": "https://dmp.gov.bd/victim-support/"
+    },
+    {
+      "id": "shelter",
+      "ref": 51
+    }
+  ],
+  "faq": [
+    {
+      "id": "ai",
+      "refs": [
+        3
+      ],
+      "section": "csa-2"
+    },
+    {
+      "id": "threat",
+      "refs": [
+        3
+      ],
+      "section": "csa-25"
+    },
+    {
+      "id": "police",
+      "refs": [
+        3
+      ],
+      "section": "csa-40"
+    },
+    {
+      "id": "helper",
+      "refs": [
+        3
+      ],
+      "section": "csa-40"
+    },
+    {
+      "id": "aid",
+      "refs": [
+        12
+      ]
+    },
+    {
+      "id": "mediation",
+      "refs": [
+        7,
+        3
+      ],
+      "section": "aid-med"
+    },
+    {
+      "id": "time",
+      "refs": [
+        3,
+        14
+      ],
+      "section": "csa-32"
+    },
+    {
+      "id": "compensation",
+      "refs": [
+        3
+      ],
+      "section": "csa-30"
+    },
+    {
+      "id": "evidence",
+      "refs": [
+        5
+      ],
+      "section": "ev-65b4"
+    },
+    {
+      "id": "picture",
+      "refs": [
+        4
+      ],
+      "section": "pca-4"
+    },
+    {
+      "id": "child",
+      "refs": [
+        4,
+        12
+      ],
+      "section": "pca-8-6"
+    },
+    {
+      "id": "apps",
+      "refs": []
+    },
+    {
+      "id": "safe",
+      "refs": [
+        49,
+        50,
+        51
+      ],
+      "tab": "who"
+    }
+  ]
+}

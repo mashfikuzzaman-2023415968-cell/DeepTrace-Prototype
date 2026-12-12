@@ -2,8 +2,9 @@
 // either script, and "Read it in the laws" opens the right section.
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { i18n, setLang } from '@/core/i18n';
+import { FingerprintDemo } from './components/FingerprintDemo';
 import { LawHub } from './components/LawHub';
 import bn from './i18n/bn.json';
 import en from './i18n/en.json';
@@ -13,6 +14,7 @@ beforeAll(async () => {
   window.matchMedia ??= ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false })) as typeof window.matchMedia;
   globalThis.IntersectionObserver ??= class { observe() {} unobserve() {} disconnect() {} takeRecords() { return []; } } as unknown as typeof IntersectionObserver;
   Element.prototype.scrollIntoView ??= () => {};
+  globalThis.ResizeObserver ??= class { observe() {} unobserve() {} disconnect() {} } as unknown as typeof ResizeObserver;
   i18n.addResourceBundle('en', 'home', en);
   i18n.addResourceBundle('bn', 'home', bn);
   await setLang('en');
@@ -104,5 +106,86 @@ describe('know the law: screen', () => {
     expect(answer.closest('[data-faq-answer]')?.querySelector('[data-source="3"]')).not.toBeNull();
     await act(async () => fireEvent.click(screen.getAllByRole('button', { name: en.law.faq.toLaw }).at(-1) as HTMLElement));
     expect(document.querySelector('[data-law-section="csa-40"]')).not.toBeNull();
+  });
+});
+
+describe('know the law: Law-Mate, complaint draft and fingerprint', () => {
+  const view = () => render(<MemoryRouter><LawHub /></MemoryRouter>);
+  const open = (name: string) => act(() => {
+    fireEvent.mouseDown(screen.getByRole('tab', { name }));
+    fireEvent.click(screen.getByRole('tab', { name }));
+  });
+  const json = (data: unknown) => Promise.resolve(new Response(JSON.stringify(data), { status: 200 }));
+  afterEach(() => vi.restoreAllMocks());
+
+  it('Law-Mate sends no AI request until the person switches it on, then labels the AI answer and shows its sections', async () => {
+    const bodies: { llm: boolean }[] = [];
+    vi.spyOn(globalThis, 'fetch').mockImplementation((url, init) => {
+      if (String(url).includes('/assist/info')) return json({ llm: true });
+      bodies.push(JSON.parse(String(init?.body)));
+      const llm = bodies[bodies.length - 1].llm;
+      return json({ available: true, mode: llm ? 'llm' : 'search', ids: ['csa-25', 'faq-threat'], answer: llm ? 'A short cited answer.' : null, answerable: true });
+    });
+    view();
+    await open(en.law.tabs.mate);
+    const sw = await screen.findByRole('switch');
+    expect(sw.getAttribute('aria-checked')).toBe('false');
+    fireEvent.change(screen.getByTestId('mate-input'), { target: { value: 'someone threatens to share my picture' } });
+    fireEvent.click(screen.getByTestId('mate-ask'));
+    expect(await screen.findByText(en.law.mate.found)).toBeTruthy();
+    expect(bodies[0].llm).toBe(false);
+    expect(document.querySelector('[data-mate="ai"]')).toBeNull();
+    expect(document.querySelector('[data-mate-passage="csa-25"]')).not.toBeNull();
+
+    fireEvent.click(sw);
+    fireEvent.click(screen.getByTestId('mate-ask'));
+    expect(await screen.findByText('A short cited answer.')).toBeTruthy();
+    expect(bodies[1].llm).toBe(true);
+    expect(screen.getByText(en.law.mate.aiLabel)).toBeTruthy();
+    expect(document.querySelector('[data-mate-passage="faq-threat"]')).not.toBeNull();
+  });
+
+  it('Law-Mate falls back to a word search on the phone when the server is unreachable, and says when nothing fits', async () => {
+    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new TypeError('offline'));
+    view();
+    await open(en.law.tabs.mate);
+    fireEvent.change(screen.getByTestId('mate-input'), { target: { value: 'threatening to share sexual picture' } });
+    fireEvent.click(screen.getByTestId('mate-ask'));
+    expect(await screen.findByText(en.law.mate.local)).toBeTruthy();
+    expect(document.querySelectorAll('[data-mate-passage]').length).toBeGreaterThan(0);
+    fireEvent.change(screen.getByTestId('mate-input'), { target: { value: 'cricket score' } });
+    fireEvent.click(screen.getByTestId('mate-ask'));
+    expect(await screen.findByText(/could not find a section/)).toBeTruthy();
+  });
+
+  it('the complaint draft names the matching sections, offers 999 first in danger, and saves nothing', async () => {
+    const set = vi.spyOn(Storage.prototype, 'setItem');
+    view();
+    await open(en.law.tabs.ready);
+    const draft = () => screen.getByTestId('draft-text').textContent ?? '';
+    expect(draft()).toContain(en.law.draft.kindAny);
+    fireEvent.click(screen.getByRole('button', { name: en.law.draft.kind.threat }));
+    expect(draft()).toContain(en.law.sec['csa-25'].name);
+    expect(draft()).toContain(en.law.sec['pca-8-2'].name);
+    fireEvent.click(screen.getByRole('button', { name: en.law.draft.yes }));
+    expect(screen.getByTestId('draft-danger').getAttribute('href')).toBe('tel:999');
+    fireEvent.click(screen.getByRole('button', { name: en.law.draft.clear }));
+    expect(draft()).not.toContain(en.law.sec['csa-25'].name);
+    expect(set).not.toHaveBeenCalled();
+  });
+});
+
+describe('how it works: fingerprint demo', () => {
+  it('computes SHA-256 on the page, and one flipped bit changes most of it', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    render(<FingerprintDemo />);
+    fireEvent.change(screen.getByTestId('fp-text'), { target: { value: 'abc' } });
+    const hash = await screen.findByTestId('fp-hash');
+    expect(hash.textContent?.replace(/\s/g, '')).toBe('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+    fireEvent.click(screen.getByTestId('fp-nudge'));
+    const other = await screen.findByTestId('fp-other');
+    expect(other.textContent?.replace(/\s/g, '')).not.toBe(hash.textContent?.replace(/\s/g, ''));
+    expect(fetchSpy).not.toHaveBeenCalled();
+    fetchSpy.mockRestore();
   });
 });

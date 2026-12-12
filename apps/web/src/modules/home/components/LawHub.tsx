@@ -4,7 +4,7 @@
 import { AnimatePresence, motion, type Variants } from 'framer-motion';
 import {
   ArrowRight, BookOpenCheck, CircleAlert, ClipboardCheck, Compass, ExternalLink, Gavel, HandHeart, Info, Landmark,
-  Library, ListChecks, MapPin, MessagesSquare, Phone, Quote, RefreshCw, ShieldPlus, UserCheck, Users,
+  Bot, Library, ListChecks, MapPin, MessagesSquare, Phone, Quote, RefreshCw, ShieldPlus, UserCheck, Users,
 } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -15,7 +15,9 @@ import { digits } from '../digits';
 import { actOf, EVIDENCE, LIMITS, SITUATIONS, STEPS, SUPPORT, WHO, WITH_PENALTY } from '../law';
 import { ButtonLink } from './ButtonLink';
 import { FactMeta, LawActs, Pill } from './LawActs';
+import { LawDraft } from './LawDraft';
 import { LawFaq } from './LawFaq';
+import { LawMate } from './LawMate';
 import { LawReady } from './LawReady';
 import { Section } from './Section';
 import { Source } from './Source';
@@ -293,8 +295,9 @@ export function LawHub() {
         tabs={[
           { value: 'situation', label: label(<Compass aria-hidden size={18} />, t('law.tabs.situation')), content: panel(<Situations onRead={read} />) },
           { value: 'acts', label: label(<Library aria-hidden size={18} />, t('law.tabs.acts')), content: panel(<LawActs focus={focus} />) },
-          { value: 'ready', label: label(<ListChecks aria-hidden size={18} />, t('law.tabs.ready')), content: panel(<LawReady />) },
+          { value: 'ready', label: label(<ListChecks aria-hidden size={18} />, t('law.tabs.ready')), content: panel(<div className="flex flex-col gap-10"><LawReady /><LawDraft /></div>) },
           { value: 'faq', label: label(<MessagesSquare aria-hidden size={18} />, t('law.tabs.faq')), content: panel(<LawFaq onRead={read} onTab={setTab} />) },
+          { value: 'mate', label: label(<Bot aria-hidden size={18} />, t('law.tabs.mate')), content: panel(<LawMate onRead={read} />) },
           { value: 'court', label: label(<Gavel aria-hidden size={18} />, t('law.tabs.court')), content: panel(<Court />) },
           { value: 'who', label: label(<Users aria-hidden size={18} />, t('law.tabs.who')), content: panel(<Who />) },
         ]}

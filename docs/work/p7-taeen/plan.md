@@ -31,3 +31,18 @@ detailed than theirs, without copying it.
 - Motion: sliding selection pill (layoutId), staggered cards, height-animated expand, timeline line draw; all through
   `useMotion`, reduced motion fades only.
 - Tests: data integrity (every id has en and bn text, every situation points at real sections), situation switch, search.
+
+## P7.6 Law-Mate, complaint draft, fingerprint demo, business points (12 Dec 2026, asked for by Taeen: "all of them")
+1. Proposal 17: social-intermediary framing, value unit, partner filter and rules, new sponsor groups (banks, insurers,
+   telcos, government programmes, development partners), white-label/API as a later tier, the two cautions (C190 is a
+   reason not a duty; no partner signed). Law-Mate cost and the five cost controls.
+2. Complaint draft (home, Get ready tab): every field optional; the draft is built on screen, copied only on tap,
+   never sent or saved; "draft, not an official complaint"; safety question shows 999 first.
+3. Fingerprint demo (home, How it works): pick a picture or type a word; SHA-256 computed in the browser
+   (crypto.subtle); one change, a different fingerprint; nothing leaves the page.
+4. Law-Mate (home Know the law tab + assist API `POST /api/assist/law`): search over the 33 sections, 13 answers and
+   support places in bn and en (e5 on this computer, keyword fallback in the browser). Optional, consented Claude
+   Haiku writes a short answer only from that text, citing section ids; the server drops any answer whose citations
+   are not in the corpus or that uses a banned word, and falls back to the sections. Cost: corpus as a cached system
+   prompt, answer cache keyed by a hash of the question (the question itself is never kept), a per-minute cap,
+   max_tokens 600. The act structure moves to `home/data/law.json` so the API and the page read one source.
