@@ -5,7 +5,7 @@
   },
   "title": "Find copies",
   "subtitle": "Start from a sealed picture or a link you saw. Nothing joins your case until you add it.",
-  "honesty": "Find copies searches a small authorised collection of fictional posts. \"Trace it on the internet\" below opens the public links you choose on the real internet. Neither searches faces or private groups.",
+  "honesty": "Find copies searches a small authorised collection of fictional posts. \"Trace it on the internet\" below opens the public links you choose on the live internet. Neither searches faces or private groups.",
   "pick": {
     "title": "Choose a sealed picture",
     "none": "You have not sealed a picture yet. Seal one first, or paste a link below.",
@@ -22,7 +22,7 @@
   "url": {
     "title": "Or paste a link you saw",
     "label": "Link (starts with https://)",
-    "hint": "First DeepTrace checks whether the link is in the authorised collection. To open it on the real internet, use \"Trace it on the internet\" below.",
+    "hint": "First DeepTrace checks whether the link is in the authorised collection. To open it on the live internet, use \"Trace it on the internet\" below.",
     "button": "Look it up",
     "shape": "Paste a full link that starts with https://",
     "notFound": "This link is not in the authorised collection. You can still trace it on the internet below.",
@@ -60,7 +60,7 @@
   "trace": {
     "title": "Trace it on the internet",
     "body": "Paste the links where you saw the picture, or where you think it may be: Facebook, Telegram, X, Instagram, TikTok or any website. DeepTrace opens each public link once and checks whether the same picture is there and when it was posted. On Telegram it follows the \"forwarded from\" trail back and checks the recent public posts of each channel for reposts.",
-    "honesty": "Live, on the real internet. Only the picture's fingerprint is compared; your picture is not sent. DeepTrace cannot see private groups, chats or anything behind a login, and it never searches for faces. Nothing is saved until you add it.",
+    "honesty": "Live, on the open internet. Only the picture's fingerprint is compared; your picture is not sent. DeepTrace cannot see private groups, chats or anything behind a login, and it never searches for faces. Nothing is saved until you add it.",
     "needPicture": "Choose a sealed picture above, or look up a link, first.",
     "label": "Links to check, one per line",
     "hint": "Up to {{n}} links, each starting with https://. Links already on your source graph are filled in.",

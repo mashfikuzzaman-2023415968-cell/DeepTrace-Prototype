@@ -12,7 +12,13 @@ detection. Licence: **Apache-2.0**. Run with PyTorch (CPU) and OpenCV in
 | `preprocessor_config.json` | `445c77049d082004aa07593344d5e1f521f1198228bf586196f70ce7ae021414` |
 | `model.safetensors` | `88ac0939285009e3700cfc9b9a0912b14b092d200ef0df86efe4f2cf190ea4de` |
 
-**How its answer becomes our words.** The model's own labels are never shown. `p` = softmax probability of its
+**Recalibration (P7).** `p` now comes from a small logistic-regression head (`analysis/probe.npz`) trained on the
+frozen network's features with public research data only: HiDF [44] (CC BY-NC 4.0, non-commercial) and 140k Real and
+Fake Faces [45]. Held-out AUC 0.785 (HiDF) and 0.921 (140k); real photographs flagged fell from 37% to 7%
+(`docs/work/p7-taeen/progress.md`). Pictures far from that data answer *cannot assess*. Without the head file the
+network's own softmax is used.
+
+**How its answer becomes our words.** The model's own labels are never shown. `p` = the head's probability of the
 manipulation class. Shorter side under 64 px → *cannot assess* (`too_small`). `p ≥ 0.85` → *indicators found*, band
 high; `0.65 ≤ p < 0.85` → *indicators found*, medium; `0.35 < p < 0.65` → *cannot assess* (`model_uncertain`, we do
 not guess); `0.15 < p ≤ 0.35` → *no indicators*, medium; `p ≤ 0.15` → *no indicators*, high. The band says how

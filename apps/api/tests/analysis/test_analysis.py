@@ -190,3 +190,11 @@ def test_nothing_is_stored(client, app, monkeypatch):
         assert row is not None and set(cols) <= {"id", "at", "method", "path_template", "status"}
     finally:
         conn.close()
+
+
+def test_recalibrated_head_ships_and_is_complete():
+    """T-HEAD: the head trained on public datasets is in the repository, with its out-of-scope cut-off."""
+    from app.modules.analysis import model
+    h = model._head()
+    assert h is not None and {"layers", "mu", "sd", "w", "b", "ood"} <= set(h)
+    assert h["w"].shape == h["mu"].shape == (768 * (len(h["layers"]) + 1),) and float(h["ood"]) > 0

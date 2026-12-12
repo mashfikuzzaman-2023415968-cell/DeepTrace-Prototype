@@ -460,6 +460,8 @@ slices:
       - apps/api/tests/trace/**
       - apps/api/tests/discover/**
       - apps/api/tools/**
+      - apps/api/requirements-ai.txt
+      - docs/work/p6-taeen/model-card.md
       - apps/web/e2e/**
       - docs/proposal/**
       - docs/demo/**

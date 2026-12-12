@@ -112,16 +112,98 @@ def train(data: Path, out: Path, blocks: int, epochs: int = 3, lr: float = 3e-5,
     print("saved", out)
 
 
+# ---- Linear probe (what ships): the pretrained network stays frozen, so the Find-copies embedding is unchanged; a
+# small logistic-regression head is trained on its features. Few hundred images and a CPU are enough for this.
+LAYERS = (4, 8, 12)
+
+
+def features(rgb: np.ndarray, m) -> np.ndarray:
+    """CLS token of layers 4, 8 and 12 plus the mean patch token of layer 12: 3,072 numbers per picture."""
+    with torch.inference_mode():
+        hs = m(pixel_values=tensor(rgb)[None], output_hidden_states=True).hidden_states
+    parts = [hs[i][0, 0] for i in LAYERS] + [hs[12][0, 1:].mean(0)]
+    return torch.cat(parts).numpy()
+
+
+def featurise(files, m, cache: Path):
+    if cache.exists():
+        z = np.load(cache)
+        return z["x"], z["y"]
+    xs, ys = [], []
+    for k, (f, y) in enumerate(files):
+        xs.append(features(normalise(f), m)); ys.append(y)
+        if k % 50 == 0:
+            print(cache.name, k, len(files), flush=True)
+    x, y = np.stack(xs).astype(np.float32), np.array(ys)
+    np.savez(cache, x=x, y=y)
+    return x, y
+
+
+def fit(x, y, wd: float):
+    mu, sd = x.mean(0), x.std(0) + 1e-6
+    X, Y = torch.tensor((x - mu) / sd), torch.tensor(y, dtype=torch.float32)
+    w = torch.zeros(X.shape[1], requires_grad=True); b = torch.zeros(1, requires_grad=True)
+    opt = torch.optim.LBFGS([w, b], max_iter=300, line_search_fn="strong_wolfe")
+
+    def closure():
+        opt.zero_grad()
+        loss = torch.nn.functional.binary_cross_entropy_with_logits(X @ w + b, Y) + wd * (w @ w)
+        loss.backward()
+        return loss
+    opt.step(closure)
+    return {"mu": mu, "sd": sd, "w": w.detach().numpy(), "b": float(b)}
+
+
+def score(head, x):
+    return 1 / (1 + np.exp(-(((x - head["mu"]) / head["sd"]) @ head["w"] + head["b"])))
+
+
+def probe(train_dirs: list[Path], test_dirs: list[Path], out: Path):
+    from transformers import ViTForImageClassification
+    m = ViTForImageClassification.from_pretrained(str(app_model.MODEL_DIR), local_files_only=True).eval()
+    cache = Path(train_dirs[0]).parent / ".features"; cache.mkdir(exist_ok=True)
+    tr = [featurise(split(d)[0], m, cache / f"{d.name}-train.npz") for d in train_dirs]
+    x, y = np.concatenate([a for a, _ in tr]), np.concatenate([b for _, b in tr])
+    # choose the regularisation on a seeded 20% of the training images, then refit on all of them
+    idx = np.random.RandomState(0).permutation(len(y)); cut = int(len(y) * 0.8)
+    best = max((auc(y[idx[cut:]].tolist(), score(fit(x[idx[:cut]], y[idx[:cut]], wd), x[idx[cut:]]).tolist()), wd)
+               for wd in (1e-4, 1e-3, 1e-2, 1e-1, 1.0))
+    print(f"chosen weight decay {best[1]} (validation AUC {best[0]:.3f})")
+    head = fit(x, y, best[1])
+    for d in test_dirs:
+        trd, ted = split(d)
+        files = ted if d in train_dirs else trd + ted  # a dataset used in training is tested only on its held-out part
+        xt, yt = featurise(files, m, cache / f"{d.name}-test.npz")
+        p = score(head, xt)
+        states = {}
+        for pi, yi in zip(p, yt):
+            s = app_model.state_for(float(pi))[0]
+            states.setdefault(("real", "fake")[yi], {}).setdefault(s, 0)
+            states[("real", "fake")[yi]][s] += 1
+        print(f"{d.name}: n={len(yt)} AUC={auc(yt.tolist(), p.tolist()):.3f} acc@0.5={((p >= 0.5) == yt).mean():.3f} {states}")
+    # "Unlike anything it was trained on" (screenshots, street photos): the mean |z| of a picture's features. The 99th
+    # percentile over the training pictures is the cut-off; above it the app answers "cannot assess".
+    ood = float(np.percentile(np.abs((x - head["mu"]) / head["sd"]).mean(1), 99))
+    print(f"out-of-scope cut-off (mean |z|): {ood:.3f}")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    np.savez(out, layers=np.array(LAYERS), ood=ood, **head)
+    print("saved", out)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["eval", "train"])
+    ap.add_argument("cmd", choices=["eval", "train", "probe"])
     ap.add_argument("data", type=Path)
     ap.add_argument("out", type=Path, nargs="?")
     ap.add_argument("--blocks", type=int, default=2)
     ap.add_argument("--epochs", type=int, default=3)
     ap.add_argument("--all", action="store_true")
+    ap.add_argument("--test", default="")
     a = ap.parse_args()
-    if a.cmd == "eval":
+    if a.cmd == "probe":  # data = train dirs (comma-separated); --test = test dirs; out = the head file
+        probe([Path(d) for d in str(a.data).split(",")], [Path(d) for d in a.test.split(",")], a.out)
+    elif a.cmd == "eval":
         evaluate(a.data, a.out, a.all)
     else:
         train(a.data, a.out, a.blocks, a.epochs)
+

@@ -77,6 +77,7 @@ const APP_MAIN = ['/app/home', '/app/seal', '/app/evidence', '/app/plan', '/app/
 
 /** Serious and critical axe violations on the current screen, as short lines. */
 async function axe(page: Page) {
+  await page.waitForTimeout(500); // the reduced-motion fade is 0.2 s; let sections already in view settle first
   const { violations } = await new AxeBuilder({ page }).analyze();
   return violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')
     .map((v) => `${page.url()} ${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(', ')}`);
