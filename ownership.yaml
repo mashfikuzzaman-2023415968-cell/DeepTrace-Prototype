@@ -437,3 +437,30 @@ slices:
       - apps/web/e2e/**
       - docs/demo/**
       - docs/work/p6-taeen/**
+  p7-taeen:
+    phase: 7
+    person: taeen
+    title: Real AI and live tracing (fine-tuned detector, meaning-based assistant, optional LLM, tracing on the internet)
+    web_modules: []  # extends p6-taeen's discover and assist
+    api_modules: [assist, trace]
+    frs: []
+    routes: []
+    paths:
+      - apps/web/src/modules/discover/**
+      - apps/web/src/modules/assist/**
+      - apps/web/src/modules/spread/**
+      - apps/web/src/modules/home/**
+      - apps/web/src/modules/demo/**
+      - apps/api/app/modules/analysis/**
+      - apps/api/app/modules/assist/**
+      - apps/api/app/modules/trace/**
+      - apps/api/app/modules/discover/**
+      - apps/api/tests/analysis/**
+      - apps/api/tests/assist/**
+      - apps/api/tests/trace/**
+      - apps/api/tests/discover/**
+      - apps/api/tools/**
+      - apps/web/e2e/**
+      - docs/proposal/**
+      - docs/demo/**
+      - docs/work/p7-taeen/**
