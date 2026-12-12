@@ -11,12 +11,6 @@ import type { Credit } from './SiteFooter';
 const SIZE: Record<string, [number, number]> = {
   'dhaka-lake-dusk.webp': [1448, 1086],
   'dhaka-skyline-night.webp': [1600, 1200],
-  'rickshaw-art.webp': [853, 1280],
-  'nakshi-kantha.webp': [930, 1280],
-  'tea-garden.webp': [1280, 723],
-  'hand-phone.webp': [1280, 853],
-  'rain-window.webp': [1600, 1223],
-  'campus-corridor.webp': [1600, 1200],
 };
 
 /** Props: the file in public/home, classes for the img, eager for the hero, kenBurns for the slow drift. */

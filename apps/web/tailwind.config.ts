@@ -38,13 +38,14 @@ export default {
         warning: { DEFAULT: v('warning'), bg: v('warn-bg') },
         info: { DEFAULT: v('info'), bg: v('info-bg') },
       },
+      // Gradients are images, not colours: no <alpha-value> wrapper (color-mix around a gradient is invalid CSS).
       backgroundImage: {
-        'first-light': v('gradient-first-light'),
-        midnight: v('gradient-midnight'),
-        embrace: v('gradient-embrace'),
-        clarity: v('gradient-clarity'),
-        'coral-thread': v('gradient-coral-thread'),
-        'blue-hour': v('gradient-blue-hour'),
+        'first-light': 'var(--gradient-first-light)',
+        midnight: 'var(--gradient-midnight)',
+        embrace: 'var(--gradient-embrace)',
+        clarity: 'var(--gradient-clarity)',
+        'coral-thread': 'var(--gradient-coral-thread)',
+        'blue-hour': 'var(--gradient-blue-hour)',
       },
       borderRadius: { input: '12px', card: '20px', panel: '24px', hero: '28px' },
       fontFamily: {

@@ -1,30 +1,60 @@
-// Section 3, highlights (spec 7): 7 tall photo cards in a CSS scroll-snap row (the last one is the seal art). Swipe or drag; with a keyboard, Left and Right
-// move focus card to card. The dots follow the scroll position. No arrow buttons today (cut line, plan.md).
+// Section 3, highlights (spec 7): 7 tall cards in a CSS scroll-snap row, each with an original illustration of what it
+// says (HighlightArt; the last keeps HeroArt), on the brand tones alternating dark and light (Quiet Dawn D23). Swipe or
+// drag; with a keyboard, Left and Right move focus card to card. The dots follow the scroll position.
 import { motion } from 'framer-motion';
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { cx, num } from '@/core/ui';
+import { CARD_TONES, cx, num } from '@/core/ui';
 import { useUi } from '@/core/state/ui';
 import { useMotion } from '@/core/theme/motion';
 import { HIGHLIGHTS } from '../content';
 import { HeroArt } from './HeroArt';
-import { Photo, PhotoCredit } from './Photo';
+import { HighlightArt } from './HighlightArt';
 import { Section } from './Section';
 import { Source } from './Source';
 
-/** Photo per card (spec 7.1 slots); a card without one shows the seal art instead. */
-const PHOTO: Record<string, string> = {
-  seal: 'hand-phone.webp', signals: 'rain-window.webp', spread: 'rickshaw-art.webp', route: 'campus-corridor.webp',
-  before: 'nakshi-kantha.webp', followup: 'tea-garden.webp',
+/** Each card's surface, alternating dark and light. Dark ones keep a solid base under the gradient (axe measures it). */
+const TONE: Record<string, { bg: string; dark: boolean }> = {
+  seal: { bg: 'bg-primary bg-midnight', dark: true },
+  signals: { bg: cx('border bg-clarity', CARD_TONES.clarity), dark: false },
+  spread: { bg: 'bg-night', dark: true },
+  route: { bg: cx('border bg-embrace', CARD_TONES.embrace), dark: false },
+  before: { bg: 'bg-primary bg-blue-hour', dark: true },
+  followup: { bg: cx('border', CARD_TONES.sanctuary), dark: false },
+  control: { bg: 'bg-night', dark: true },
 };
-// night at 75% then clear: white text stays readable on any photo (token colour, no raw values)
-const SHADE = 'linear-gradient(to bottom, color-mix(in srgb, var(--night) 72%, transparent) 0%, transparent 38%, transparent 50%, color-mix(in srgb, var(--night) 85%, transparent) 100%)';
+
+/** One card: number and title, the illustration, the text and the link. */
+function HighlightCard({ h, i }: { h: (typeof HIGHLIGHTS)[number]; i: number }) {
+  const { t } = useTranslation('home');
+  const lang = useUi((s) => s.lang);
+  const { bg, dark } = TONE[h.id] ?? TONE.control;
+  return (
+    <a
+      href={`#${h.to}`}
+      data-card={h.id}
+      className={cx('flex h-[460px] flex-col overflow-hidden rounded-hero p-6 shadow-soft md:h-[520px]', bg, dark ? 'text-surface' : 'text-ink')}
+    >
+      <div className="flex flex-col gap-2">
+        <span aria-hidden="true" className={cx('text-sm font-semibold', dark ? 'text-periwinkle' : 'text-iris-ink')}>{num(i + 1, lang, { minimumIntegerDigits: 2 })}</span>
+        <h3 className="font-display text-[24px] font-semibold leading-tight md:text-[28px]">{t(`hl.${h.id}.title`)}</h3>
+      </div>
+      <div aria-hidden="true" className="flex min-h-0 flex-1 items-center justify-center py-3 transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+        {h.id === 'control' ? <HeroArt className="h-full max-h-[240px] w-auto" /> : <HighlightArt id={h.id} dark={dark} />}
+      </div>
+      <div className="flex flex-col gap-2">
+        <p className="text-base">{t(`hl.${h.id}.body`)}</p>
+        {h.ref && <Source n={h.ref} onNight={dark} className={dark ? 'text-surface/80' : undefined} />}
+        <span className={cx('pt-1 font-semibold underline-offset-4 group-hover:underline', !dark && 'text-primary')}>{t('hl.more')}</span>
+      </div>
+    </a>
+  );
+}
 
 /** The highlights row. Each card links to the section that explains it. */
 export function HighlightsCarousel() {
   const { t } = useTranslation('home');
   const m = useMotion();
-  const lang = useUi((s) => s.lang);
   const row = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState(0);
 
@@ -57,30 +87,7 @@ export function HighlightsCarousel() {
       >
         {HIGHLIGHTS.map((h, i) => (
           <motion.li key={h.id} {...m.lift} className="group w-[85%] shrink-0 snap-start sm:w-[60%] md:w-[40%] lg:w-[29%]">
-            <a
-              href={`#${h.to}`}
-              data-card={h.id}
-              className="relative flex h-[460px] flex-col justify-between overflow-hidden rounded-hero bg-primary-hover p-6 text-surface shadow-soft md:h-[520px]"
-            >
-              {PHOTO[h.id] ? (
-                <div aria-hidden="true" className="absolute inset-0">
-                  <Photo file={PHOTO[h.id]} className="transition-transform duration-700 ease-out group-hover:scale-105" />
-                  <div className="absolute inset-0" style={{ background: SHADE }} />
-                </div>
-              ) : (
-                <HeroArt className="absolute left-1/2 top-[14%] w-[82%] -translate-x-1/2" />
-              )}
-              <div className="relative flex flex-col gap-2">
-                <span aria-hidden="true" className="text-sm font-semibold text-primary-soft">{num(i + 1, lang, { minimumIntegerDigits: 2 })}</span>
-                <h3 className="font-display text-[24px] font-semibold leading-tight md:text-[28px]">{t(`hl.${h.id}.title`)}</h3>
-              </div>
-              <div className="relative flex flex-col gap-2">
-                <p className="text-base">{t(`hl.${h.id}.body`)}</p>
-                {h.ref && <Source n={h.ref} onNight className="text-primary-soft" />}
-                <span className="pt-1 font-semibold underline-offset-4 group-hover:underline">{t('hl.more')}</span>
-                {PHOTO[h.id] && <PhotoCredit file={PHOTO[h.id]} className="text-primary-soft" />}
-              </div>
-            </a>
+            <HighlightCard h={h} i={i} />
           </motion.li>
         ))}
       </ul>
