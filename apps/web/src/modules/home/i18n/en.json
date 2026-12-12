@@ -274,6 +274,32 @@
         "first": "Report the post on the platform as private information, and complain to PCSW if threats come with it. If you are in danger now, call 999.",
         "also": "Free legal aid 16699.",
         "keep": "Seal the post and any threats with links and dates."
+      },
+      "stalking": {
+        "label": "I am being watched, tracked or followed online",
+        "lead": "No law names cyberstalking as such. Getting into your phone or accounts, or planting spying software, is an offence; threats are criminal intimidation; and intruding on a woman's privacy is covered by Penal Code s.509.",
+        "first": "Check your phone and accounts for unknown logins and apps, change passwords, then complain to PCSW. If you are in danger now, call 999.",
+        "also": "Free legal aid 16699, BLAST 01715-220220, and the national helpline 109.",
+        "keep": "Seal the messages, login alerts and anything that shows you were tracked, with dates."
+      },
+      "unwanted": {
+        "label": "Someone sends me sexual messages, pictures or links I did not want",
+        "lead": "Sending unsolicited sexual images, or repeatedly demanding nude images, is sexual harassment in cyberspace under the Cyber Suraksha Act.",
+        "first": "Do not reply. Report and block the account on the platform, and complain to PCSW.",
+        "also": "Free legal aid 16699, and the national helpline 109.",
+        "keep": "Seal the messages and pictures with the account link before you block, so the proof stays."
+      },
+      "coercion": {
+        "label": "I was tricked or pressured into something online",
+        "lead": "Deceiving you online to get money or another benefit is cyber fraud; forcing you with threats is extortion; and sex obtained by a false promise of marriage is an offence under the 2026 amendment.",
+        "first": "Stop sending money or pictures, and complain to PCSW or the police. If you are in danger now, call 999.",
+        "also": "Free legal aid 16699, BLAST 01715-220220.",
+        "keep": "Seal the chats, payment records and the account links, with dates."
+      },
+      "minor": {
+        "label": "The person harmed is under 18",
+        "hint": "Shows what changes for a child. This answer is not saved anywhere.",
+        "note": "For a child, CSA s.25 carries up to 5 years or Tk 20 lakh, sexual material involving a child carries up to 10 years plus Tk 5 lakh (PCA s.8(6)), and nothing on the child path is stored. Call 1098 (child helpline), 109 or 999 first."
       }
     },
     "acts": {
@@ -660,6 +686,10 @@
       "btrc": {
         "name": "BTRC and NCSA",
         "role": "Can block content under CSA s.8. Information only; not a route for you."
+      },
+      "blast": {
+        "name": "BLAST free legal advice",
+        "role": "Bangladesh Legal Aid and Services Trust: free legal advice by phone, 9 am to 5 pm, and legal aid with cases."
       }
     },
     "cta": {
@@ -988,7 +1018,8 @@
     "50": "Dhaka Metropolitan Police, Women Support and Investigation Division",
     "51": "The Daily Star; MoWCA, government shelters",
     "53": "Penal Code 1860, official text (bdlaws)",
-    "54": "Constitution of Bangladesh, art. 43 (bdlaws)"
+    "54": "Constitution of Bangladesh, art. 43 (bdlaws)",
+    "55": "BLAST, blast.org.bd (helpline 01715-220220)"
   },
   "sourceRef": "[{{n}}] {{title}}",
   "brand": "DeepTrace",

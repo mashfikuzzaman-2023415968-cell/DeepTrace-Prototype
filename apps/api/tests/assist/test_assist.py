@@ -31,14 +31,14 @@ def test_off_topic_mostly_gets_no_answer(client):
 
 @needs_model
 def test_llm_can_only_choose_candidates(client, monkeypatch):
-    monkeypatch.setattr(assist_router, "_llm_choose", lambda q, c: [i for i in ["made-up", c[1]] if i in c])
+    monkeypatch.setattr(assist_router, "_llm_choose", lambda q, c, client="": [i for i in ["made-up", c[1]] if i in c])
     body = client.post("/api/assist/rank", json={"text": "how do I tell my parents", "llm": True}).json()
     assert body["llm"] is True and [e["id"] for e in body["entries"]] != ["made-up"]
     assert all(e["id"] in {x["id"] for x in embed.entries()} for e in body["entries"])
 
 
 def test_llm_without_consent_is_never_called(client, monkeypatch):
-    monkeypatch.setattr(assist_router, "_llm_choose", lambda q, c: pytest.fail("LLM called without consent"))
+    monkeypatch.setattr(assist_router, "_llm_choose", lambda *a: pytest.fail("LLM called without consent"))
     client.post("/api/assist/rank", json={"text": "hello"})
 
 

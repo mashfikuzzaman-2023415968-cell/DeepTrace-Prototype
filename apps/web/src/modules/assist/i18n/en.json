@@ -4,8 +4,8 @@
     "body": "Verified steps for reporting, proof, prevention and support, with their sources."
   },
   "title": "Ask what to do next",
-  "subtitle": "Answers come only from a checked list of reporting procedures and support services.",
-  "honesty": "Verified answers only. This is information, not legal advice. Takedown is never guaranteed. To understand your question, DeepTrace matches it by meaning on its own server, in memory; it is never saved.",
+  "subtitle": "Answers come from checked guidance and the laws, each with its source.",
+  "honesty": "Checked guidance and the laws only, each with its source. If you switch on the AI, it writes a short answer only from them; check the sources. This is information, not legal advice. Takedown is never guaranteed. Your question is matched by meaning on DeepTrace's own server, in memory; it is never saved.",
   "start": "Common questions",
   "label": "Your question",
   "hint": "No names, phone numbers or addresses needed. In danger now? Say so, and the emergency numbers open.",
@@ -22,14 +22,18 @@
   },
   "services": "See all help services",
   "llm": {
-    "label": "Also ask the AI model",
-    "body": "Sends only this question to an outside AI service, which can only pick from the checked answers."
+    "label": "Let AI write a short answer",
+    "body": "Sends only this question (no picture) to an outside AI service, Claude. It may answer only from the checked guidance and the laws, and must cite them. Off unless you switch it on, for one question at a time."
   },
-  "greeting": "Welcome. Ask me what to do next: reporting a post, keeping proof, stopping a picture spreading, or getting help. I answer only from checked guidance, and I always show the source.",
+  "greeting": "Welcome. Ask me what to do next or what the law says: a threat, a picture shared or made with AI, a hacked account, reporting a post, keeping proof or getting help. I answer only from checked guidance and the laws, and I always show the source. You can ask follow-up questions.",
   "placeholder": "Type your question…",
   "found_one": "Here is what the checked guidance says:",
   "thinking": "Finding the checked answer",
   "you": "You",
   "assistant": "DeepTrace",
-  "related": "Also related:"
+  "related": "Also related:",
+  "aiLabel": "Written by AI from the sources below. Check them before you rely on it.",
+  "review": "Lawyer review pending",
+  "law": "What the law says",
+  "notCovered": "The checked guidance and laws here do not cover that yet. Free legal aid 16699 can advise you."
 }

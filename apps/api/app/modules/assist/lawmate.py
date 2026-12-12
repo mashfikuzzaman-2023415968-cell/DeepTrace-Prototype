@@ -12,6 +12,7 @@ kept); at most `PER_MINUTE` AI calls a minute; answers are capped at `MAX_TOKENS
 import hashlib
 import json
 import logging
+import os
 import re
 import threading
 import time
@@ -81,7 +82,62 @@ def corpus() -> list[dict]:
     for f in data["faq"]:
         add(f"faq-{f['id']}", f["refs"], lambda lang, f=f: f"{t[lang]['faq'][f['id']]['q']} {t[lang]['faq'][f['id']]['a']}",
             [t[lang]["faq"][f["id"]]["q"] for lang in LANGS])
+    # the in-app assistant's verified practical answers (platform reporting, StopNCII, evidence, support), so one
+    # question gets both the steps and the law; each keeps its own source and checked date instead of an [n]
+    for e in embed.entries():
+        add(f"kb-{e['id']}", [], lambda lang, e=e: f"{e['title'][lang]}: " + " ".join(e["steps"][lang]) + f" ({e['source']})",
+            [e["title"][lang] for lang in LANGS])
     return out
+
+
+@lru_cache(maxsize=1)
+def _texts() -> tuple[dict, dict, dict]:
+    data = json.loads((HOME / "data/law.json").read_text(encoding="utf-8"))
+    i18n = {lang: json.loads((HOME / f"i18n/{lang}.json").read_text(encoding="utf-8")) for lang in LANGS}
+    return data, i18n, {e["id"]: e for e in embed.entries()}
+
+
+def card(pid: str, lang: str) -> dict | None:
+    """What a screen shows for one passage, in one language: title, body, sources and where it leads. Both the
+    homepage and the in-app assistant render these, so the two never disagree."""
+    data, i18n, kb = _texts()
+    L, ref = i18n[lang]["law"], i18n[lang]["ref"]
+    refs = lambda ns: [{"n": n, "label": ref.get(str(n), "")} for n in ns]  # noqa: E731
+    act_of = {s: a for a in data["acts"] for s in a["sections"]}
+    if pid.startswith("kb-") and pid[3:] in kb:
+        e = kb[pid[3:]]
+        return {"id": pid, "title": e["title"][lang], "steps": e["steps"][lang], "source": e["source"],
+                "checked": e["lastVerified"], "route": e.get("route"), "tel": e.get("tel")}
+    if pid in act_of:
+        a, x = act_of[pid], L["sec"][pid]
+        return {"id": pid, "title": f"{L['acts'][a['id']]['name']}, {x['name']}", "body": x["means"], "pen": x.get("pen"),
+                "refs": refs([a["ref"]]), "section": pid}
+    kind, _, key = pid.partition("-")
+    if kind == "sit":
+        s = next((x for x in data["situations"] if x["id"] == key), None)
+        return s and {"id": pid, "title": L["sit"][key]["label"], "body": f"{L['sit'][key]['lead']} {L['sit'][key]['first']}",
+                      "refs": refs(sorted({act_of[x]["ref"] for x in s["sections"]})), "section": s["sections"][0]}
+    if kind == "who":
+        w = next((x for x in data["who"] if x["id"] == key), None)
+        return w and {"id": pid, "title": L["who"][key]["name"], "body": L["who"][key]["role"], "refs": refs([w["ref"]]), "tel": w.get("tel")}
+    if kind == "support":
+        w = next((x for x in data["support"] if x["id"] == key), None)
+        return w and {"id": pid, "title": L["support"][key]["name"], "body": L["support"][key]["role"], "refs": refs([w["ref"]])}
+    if kind == "faq":
+        f = next((x for x in data["faq"] if x["id"] == key), None)
+        return f and {"id": pid, "title": L["faq"][key]["q"], "body": L["faq"][key]["a"], "refs": refs(f["refs"]), "section": f.get("section")}
+    c = L["court"]
+    fixed = {"court-evidence": (c["evTitle"], " ".join(c[e] for e in data["evidence"]), [5]),
+             "court-limits": (c["limitsTitle"], " ".join(c[x] for x in data["limits"]), [3, 7]),
+             "court-tribunals": (c["title"], c["tribunals"], [14]), "court-pca": (c["title"], c["pca"], [4]),
+             "ready": (L["ready"]["title"], " ".join(L["ready"][x["id"]] for x in data["checklist"]), sorted({x["ref"] for x in data["checklist"]})),
+             "law-updated": (L["title"], L["updated"], [3])}
+    if pid in fixed:
+        title, body, ns = fixed[pid]
+        return {"id": pid, "title": title, "body": body, "refs": refs(ns)}
+    if kind == "court" and key in data["steps"]:
+        return {"id": pid, "title": c[key]["t"], "body": c[key]["b"], "refs": refs([3])}
+    return None
 
 
 def ids() -> list[str]:
@@ -168,6 +224,8 @@ Rules:
 - List in cites the ids of every passage you used, most important first.
 - Never use the words victim, perpetrator, dangerous, fake, real, authentic or abusive; say "the person harmed",
   "an account pretending to be you", "AI-made or edited".
+- Never use he, she, him, her or his for anyone, even when the question does; say "the person", "they" or "the account"
+  (write "to force you into marriage", not "to make you marry him").
 - Never say anything is the person's fault. Never promise an outcome. Never tell the person what they must do.
 - When the person may be in danger now, say first: call 999.
 
@@ -207,15 +265,62 @@ def _remember(question: str, lang: str, result: dict, history: tuple = ()) -> No
             _answers.popitem(last=False)
 
 
-def _may_call() -> bool:
-    """The per-minute cap on AI calls (cost and abuse control)."""
+# Cost controls. The key stays on the server; the AI runs only with the person's consent; on top of that:
+PER_CLIENT = 8  # AI answers per visitor per 10 minutes (a visitor is a salted hash of the address, memory only)
+CLIENT_WINDOW = 600
+DAILY_USD = float(os.environ.get("DEEPTRACE_LLM_DAILY_USD", "2"))  # hard stop for the day; search keeps working
+# Claude Haiku 5.5, USD per million tokens (Anthropic price list, Dec 2026): input, 1-hour cache write, cache read, output
+PRICE = {"input": 0.10, "cache_write": 0.20, "cache_read": 0.01, "output": 0.50}
+_SALT = os.urandom(16)
+_clients: dict[str, deque[float]] = {}
+_spend = {"day": "", "usd": 0.0}
+
+
+def _today() -> str:
+    return time.strftime("%Y-%m-%d", time.gmtime(time.time() + 6 * 3600))  # Dhaka date
+
+
+def spent_today() -> float:
+    with _lock:
+        return _spend["usd"] if _spend["day"] == _today() else 0.0
+
+
+def budget_left() -> bool:
+    """False once today's AI spend reaches DEEPTRACE_LLM_DAILY_USD; the screen then hides the AI switch."""
+    return spent_today() < DAILY_USD
+
+
+def _charge(usage) -> None:
+    """Adds one call's real cost, from the token counts the API returned."""
+    usd = (getattr(usage, "input_tokens", 0) * PRICE["input"] + (getattr(usage, "cache_creation_input_tokens", 0) or 0) * PRICE["cache_write"]
+           + (getattr(usage, "cache_read_input_tokens", 0) or 0) * PRICE["cache_read"] + getattr(usage, "output_tokens", 0) * PRICE["output"]) / 1e6
+    with _lock:
+        if _spend["day"] != _today():
+            _spend.update(day=_today(), usd=0.0)
+        _spend["usd"] += usd
+
+
+def client_key(address: str) -> str:
+    """A salted hash of the visitor's address: enough to rate-limit, useless to identify anyone, never stored."""
+    return hashlib.sha256(_SALT + address.encode()).hexdigest()[:16]
+
+
+def _may_call(client: str = "") -> bool:
+    """The caps on AI calls: per minute overall, per visitor per 10 minutes, and the daily budget."""
     now = time.monotonic()
     with _lock:
         while _calls and now - _calls[0] > 60:
             _calls.popleft()
-        if len(_calls) >= PER_MINUTE:
+        mine = _clients.setdefault(client, deque())
+        while mine and now - mine[0] > CLIENT_WINDOW:
+            mine.popleft()
+        if len(_calls) >= PER_MINUTE or len(mine) >= PER_CLIENT or (_spend["day"] == _today() and _spend["usd"] >= DAILY_USD):
             return False
+        if len(_clients) > 10_000:  # forget idle visitors so memory stays small
+            for k in [k for k, v in _clients.items() if not v and k != client]:
+                del _clients[k]
         _calls.append(now)
+        mine.append(now)
         return True
 
 
@@ -244,10 +349,13 @@ def warm(model: str) -> None:
         _warmed = time.monotonic()
     try:
         import anthropic
-        anthropic.Anthropic(timeout=30, max_retries=1).messages.create(
+        if not budget_left():
+            return
+        r = anthropic.Anthropic(timeout=30, max_retries=1).messages.create(
             model=model, max_tokens=64, system=_system(),
             thinking={"type": "disabled"}, output_config={"effort": "low", "format": {"type": "json_schema", "schema": _schema()}},
             messages=[{"role": "user", "content": "Answer in English.\n\nQuestion: (cache warm-up, reply not answerable)"}])
+        _charge(r.usage)
     except Exception:  # no package, no network or no key: the first question is just slower
         logging.getLogger(__name__).warning("law-mate warm-up failed", exc_info=True)
         _warmed = 0.0
@@ -257,18 +365,18 @@ def _earlier(history: tuple) -> str:
     """Earlier turns as plain text after the cached prefix (so the cache still hits)."""
     if not history:
         return ""
-    lines = "\n".join(f"Q: {q}\nA: {a or '(sections shown, no written answer)'}" for q, a in history)
+    lines = "\n".join(f"Q: {q}\nA: {(a or '(sections shown, no written answer)')[:800]}" for q, a in history)
     return f"Earlier in this conversation (context only):\n{lines}\n\n"
 
 
-def ask_llm(question: str, lang: str, model: str, history: tuple = ()) -> dict | None:
+def ask_llm(question: str, lang: str, model: str, history: tuple = (), client: str = "") -> dict | None:
     """Claude's answer from the law text, or None (no package, cap reached, error, or the answer failed `guard`).
     `history` is up to three earlier (question, answer) pairs, for follow-ups. A guarded answer is cached, including
     "not answerable"."""
     hit = cached(question, lang, history)
     if hit is not None:
         return hit
-    if not _may_call():
+    if not _may_call(client):
         return None
     try:
         import anthropic
@@ -282,6 +390,7 @@ def ask_llm(question: str, lang: str, model: str, history: tuple = ()) -> dict |
             system=_system(),
             thinking={"type": "disabled"}, output_config={"effort": "low", "format": {"type": "json_schema", "schema": _schema()}},
             messages=[{"role": "user", "content": f"Answer in {language}.\n\n{_earlier(history)}Question: {question}"}])
+        _charge(r.usage)
         if r.stop_reason != "end_turn":
             return None
         got = json.loads(next(b.text for b in r.content if b.type == "text"))

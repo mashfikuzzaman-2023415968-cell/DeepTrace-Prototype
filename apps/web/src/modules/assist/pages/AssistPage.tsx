@@ -1,22 +1,22 @@
 // `/app/assist` the response assistant (CP-14, spec 8.6 step 6; proposal 6.0 step 5; FR-16.1 to 16.5).
 // Verified answers only, each with its source and date; emergency words open the emergency window before any answer;
 // questions stay in this screen's memory (never stored, never sent) and vanish when it closes.
-import { BookCheck, Phone, Send } from 'lucide-react';
+import { BookCheck, Gavel, Phone, Send, Sparkles } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import type { Platform } from '@/core/contracts';
 import { useUi } from '@/core/state/ui';
 import { caseStore } from '@/core/store';
-import { BottomActionBar, Button, Card, date, IconButton, PageHeader, TextArea, Toggle } from '@/core/ui';
-import { answer, digits, isEmergency, llmOffered, semantic, suggestions, type Answer, type CaseContext, type KbEntry } from '../lib/assist';
+import { BottomActionBar, Button, Card, date, IconButton, PageHeader, StatusBadge, TextArea, Toggle } from '@/core/ui';
+import { answer, digits, isEmergency, lawMate, llmOffered, semantic, suggestions, type Answer, type CaseContext, type KbEntry, type LawCard, type LawReply } from '../lib/assist';
 
 /** Helplines shown when there is no verified answer (numbers from the legal directory, proposal [12][13]). */
 const HELP = [
   { key: 'h999', tel: '999' }, { key: 'h109', tel: '109' }, { key: 'pcsw', tel: '01320000888' }, { key: 'h16699', tel: '16699' },
 ] as const;
 
-type Turn = { id: number; q: string; a: Answer };
+type Turn = { id: number; q: string; a: Answer; law?: LawReply };
 
 /** The assistant. */
 export default function AssistPage() {
@@ -60,8 +60,16 @@ export default function AssistPage() {
     setBusy(true);
     setPending(q); // shown as sent at once, like any chat
     setText('');
-    const sem = await semantic(q, offerLlm && useLlm).catch(() => undefined); // unavailable: keywords alone
-    setTurns((all) => [...all, { id: all.length, q, a: answer(q, lang, ctx, sem) }]);
+    // Earlier turns go with the question, so a follow-up ("and the penalty?") makes sense; nothing is stored.
+    const history = turns.slice(-3).map((x) => ({ q: x.q, a: x.law?.ai ?? null }));
+    const [sem, law] = await Promise.all([
+      semantic(q, false).catch(() => undefined), // the checked entries by meaning; unavailable: keywords alone
+      lawMate(q, lang, offerLlm && useLlm, history).catch(() => undefined), // the law, and the AI only with consent
+    ]);
+    let a = answer(q, lang, ctx, sem);
+    // Entries the AI cited come first; then the case-ranked ones (at most three in all).
+    if (law?.entries.length) a = { kind: 'answers', entries: [...new Set([...law.entries, ...(a.kind === 'answers' ? a.entries : [])])].slice(0, 3) };
+    setTurns((all) => [...all, { id: all.length, q, a, law }]);
     setPending(null);
     setBusy(false);
     setUseLlm(false);
@@ -89,13 +97,24 @@ export default function AssistPage() {
           {turns.map((turn, i) => (
             <li key={turn.id} ref={!busy && i === turns.length - 1 ? lastRef : undefined} className="flex scroll-mt-28 flex-col gap-3">
               <Mine q={turn.q} />
+              {turn.law?.ai && (
+                <Bot>
+                  <span className="flex flex-col gap-2" data-testid="assist-ai">
+                    <span className="flex items-center gap-2 text-sm font-semibold text-primary"><Sparkles aria-hidden size={16} />{t('aiLabel')}</span>
+                    <span className="whitespace-pre-line text-ink">{turn.law.ai}</span>
+                    <StatusBadge tone="warn">{t('review')}</StatusBadge>
+                  </span>
+                </Bot>
+              )}
+              {turn.law?.notCovered && !turn.law.ai && <Bot><p className="text-ink">{t('notCovered')}</p></Bot>}
               {turn.a.kind === 'answers' ? (
                 <>
-                  <Bot><p className="text-ink">{t('found_one')}</p></Bot>
+                  {!turn.law?.ai && <Bot><p className="text-ink">{t('found_one')}</p></Bot>}
                   <AnswerCard e={turn.a.entries[0]} />
                   {turn.a.entries.length > 1 && <QuickReplies label={t('related')} entries={turn.a.entries.slice(1)} />}
                 </>
-              ) : <Fallback />}
+              ) : !turn.law?.law.length && !turn.law?.ai && <Fallback />}
+              {!!turn.law?.law.length && <LawCards cards={turn.law.law.slice(0, 3)} />}
             </li>
           ))}
           {busy && (
@@ -183,6 +202,28 @@ export default function AssistPage() {
           )}
         </div>
       </Card>
+    );
+  }
+
+  /** "What the law says": the law passages Law-Mate found or the AI cited, each with its [n] source. */
+  function LawCards({ cards }: { cards: LawCard[] }) {
+    return (
+      <div className="ml-11 flex flex-col gap-2" data-testid="assist-law">
+        <p className="flex items-center gap-2 text-sm font-semibold text-muted"><Gavel aria-hidden size={16} />{t('law')}</p>
+        {cards.map((c) => (
+          <Card key={c.id} className="flex flex-col gap-1.5 p-3" data-law={c.id}>
+            <h3 className="font-ui text-base font-semibold text-ink">{c.title}</h3>
+            {c.body && <p className="text-sm text-ink">{c.body}</p>}
+            {c.pen && <p className="rounded-input bg-sun px-2 py-1 text-sm text-ink">{c.pen}</p>}
+            {c.refs?.map((r) => { const ref = `[${digits(String(r.n), lang)}] ${r.label}`; return <p key={r.n} className="text-xs text-muted">{ref}</p>; })}
+            {c.tel && (
+              <a href={`tel:${c.tel}`} className="inline-flex min-h-11 items-center gap-2 self-start font-ui font-semibold text-primary">
+                <Phone aria-hidden size={16} />{t('call', { number: digits(c.tel, lang) })}
+              </a>
+            )}
+          </Card>
+        ))}
+      </div>
     );
   }
 

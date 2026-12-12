@@ -357,6 +357,32 @@
         "const-43",
         "penal-506"
       ]
+    },
+    {
+      "id": "stalking",
+      "sections": [
+        "csa-18",
+        "csa-19",
+        "penal-506",
+        "penal-509"
+      ]
+    },
+    {
+      "id": "unwanted",
+      "sections": [
+        "csa-2",
+        "csa-25",
+        "penal-509"
+      ]
+    },
+    {
+      "id": "coercion",
+      "sections": [
+        "csa-22",
+        "penal-384",
+        "wcrp-9b",
+        "csa-25"
+      ]
     }
   ],
   "steps": [
@@ -388,6 +414,11 @@
       "id": "nlaso",
       "ref": 12,
       "tel": "16699"
+    },
+    {
+      "id": "blast",
+      "ref": 55,
+      "tel": "01715220220"
     },
     {
       "id": "police",

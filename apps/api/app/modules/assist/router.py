@@ -13,7 +13,7 @@ import json
 import os
 import threading
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Request
 from fastapi.concurrency import run_in_threadpool
 from typing import Literal
 
@@ -77,7 +77,7 @@ SYSTEM = ("You route a survivor's question to verified help pages. Choose, best 
           "directly answer the question; choose none if no candidate does. Questions may be in Bangla or English.")
 
 
-def _llm_choose(question: str, candidates: list[str]) -> list[str] | None:
+def _llm_choose(question: str, candidates: list[str], client: str = "") -> list[str] | None:
     """Claude's choice among the candidate ids (structured output: an enum of the candidates, so it cannot write
     anything else); None on any error, and the local ranking stands."""
     model = _llm_config()
@@ -87,6 +87,8 @@ def _llm_choose(question: str, candidates: list[str]) -> list[str] | None:
         import anthropic
     except ImportError:
         return None
+    if not lawmate._may_call(client):  # the same per-visitor, per-minute and daily-budget caps as Law-Mate
+        return None
     titles = {e["id"]: e["title"]["en"] for e in embed.entries()}
     listing = "\n".join(f"{i}: {titles[i]}" for i in candidates)
     schema = {"type": "object", "additionalProperties": False, "required": ["ids"],
@@ -95,6 +97,7 @@ def _llm_choose(question: str, candidates: list[str]) -> list[str] | None:
         r = anthropic.Anthropic(timeout=20, max_retries=1).messages.create(
             model=model, max_tokens=1024, system=SYSTEM, output_config={"effort": "low", "format": {"type": "json_schema", "schema": schema}},
             messages=[{"role": "user", "content": f"Candidates:\n{listing}\n\nQuestion: {question}"}])
+        lawmate._charge(r.usage)
         if r.stop_reason != "end_turn":
             return None
         text = next(b.text for b in r.content if b.type == "text")
@@ -111,17 +114,19 @@ def info() -> AssistInfo:
     """
     if embed.available():
         threading.Thread(target=_warm, daemon=True).start()
-    return AssistInfo(available=embed.available(), llm=_llm_config() is not None, model=embed.MODEL_ID)
+    # the AI is offered only while today's budget lasts; search keeps working for free either way
+    return AssistInfo(available=embed.available(), llm=_llm_config() is not None and lawmate.budget_left(), model=embed.MODEL_ID)
 
 
 @router.post("/rank", response_model=RankResult)
-async def rank(body: RankRequest) -> RankResult:
+async def rank(body: RankRequest, request: Request) -> RankResult:
     """The verified entries that answer the question, best first, each with its lead over the average entry."""
     ranked = await run_in_threadpool(embed.rank, body.text, CANDIDATES)
     if ranked is None:
         return RankResult(available=False)
     if body.llm:
-        chosen = await run_in_threadpool(_llm_choose, body.text, [i for i, _ in ranked])
+        client = lawmate.client_key(request.client.host if request.client else "")
+        chosen = await run_in_threadpool(_llm_choose, body.text, [i for i, _ in ranked], client)
         if chosen is not None:
             score = dict(ranked)
             return RankResult(available=True, llm=True, entries=[Ranked(id=i, score=score[i]) for i in chosen])
@@ -140,16 +145,32 @@ class LawRequest(Strict):
     llm: bool = False  # the person's consent to send this one question to the AI
 
 
+class LawCard(Strict):
+    """One passage as a screen shows it (built on the server so the homepage and the app never disagree)."""
+    id: str
+    title: str
+    body: str | None = None
+    pen: str | None = None
+    steps: list[str] | None = None
+    refs: list[dict] = []
+    source: str | None = None
+    checked: str | None = None
+    route: str | None = None
+    tel: str | None = None
+    section: str | None = None
+
+
 class LawResult(Strict):
     available: bool  # False: neither search nor the AI could run; the page searches by keyword instead
     mode: Literal["search", "llm", "none"] = "none"
     ids: list[str] = []  # passages of the law text, best first
     answer: str | None = None  # the AI's guarded answer, only in mode "llm"
     answerable: bool | None = None  # the AI found no answer in the law text
+    cards: list[LawCard] = []  # the passages in `ids`, ready to show in the asked language
 
 
 @router.post("/law", response_model=LawResult)
-async def law(body: LawRequest) -> LawResult:
+async def law(body: LawRequest, request: Request) -> LawResult:
     """Law-Mate: the law passages that answer the question, and, with consent, a short answer written only from them."""
     found = await run_in_threadpool(lawmate.search, body.text)
     if found == [] and body.history:  # a short follow-up ("and the penalty?") is searched with the question before it
@@ -157,10 +178,16 @@ async def law(body: LawRequest) -> LawResult:
     model = _llm_config()
     if body.llm and model:
         history = tuple((t.q, t.a) for t in body.history)
-        got = await run_in_threadpool(lawmate.ask_llm, body.text, body.lang, model, history)
+        client = lawmate.client_key(request.client.host if request.client else "")
+        got = await run_in_threadpool(lawmate.ask_llm, body.text, body.lang, model, history, client)
         if got is not None:
             ids = got["ids"] or (found or [])
-            return LawResult(available=True, mode="llm", ids=ids, answer=got["answer"], answerable=got["answerable"])
+            return LawResult(available=True, mode="llm", ids=ids, answer=got["answer"], answerable=got["answerable"],
+                             cards=_cards(ids, body.lang))
     if found is None:
         return LawResult(available=False)
-    return LawResult(available=True, mode="search", ids=found)
+    return LawResult(available=True, mode="search", ids=found, cards=_cards(found, body.lang))
+
+
+def _cards(ids: list[str], lang: str) -> list[LawCard]:
+    return [LawCard(**c) for c in (lawmate.card(i, lang) for i in ids) if c]

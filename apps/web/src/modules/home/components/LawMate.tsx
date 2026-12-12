@@ -25,8 +25,10 @@ const KEEP = 4;
 const STARTERS = ['threat', 'police', 'ai'];
 
 /** What the server returns for POST /assist/law. */
-interface LawResult { available: boolean; mode: 'search' | 'llm' | 'none'; ids: string[]; answer: string | null; answerable: boolean | null }
-type Reply = { kind: 'answer'; ids: string[]; ai: string | null; local: boolean } | { kind: 'none' };
+/** The server's own card, used for passages this page has no text for (the app's help steps, kb-*). */
+interface Card { id: string; title: string; body?: string; steps?: string[]; source?: string; tel?: string | null }
+interface LawResult { available: boolean; mode: 'search' | 'llm' | 'none'; ids: string[]; answer: string | null; answerable: boolean | null; cards?: Card[] }
+type Reply = { kind: 'answer'; ids: string[]; ai: string | null; local: boolean; cards?: Card[] } | { kind: 'none' };
 interface Turn { id: number; q: string; reply: Reply | null }
 
 /** One passage as a card: title, body, sources, and where it leads (a law section or a phone number). */
@@ -86,17 +88,17 @@ function localSearch(t: TFunction<'home'>, question: string): string[] {
 }
 
 /** One source card. */
-function Passage({ id, onRead }: { id: string; onRead: (section: string) => void }) {
+function Passage({ id, card, onRead }: { id: string; card?: Card; onRead: (section: string) => void }) {
   const { t } = useTranslation('home');
   const lang = useUi((s) => s.lang);
-  const v = view(id, t);
+  const v = view(id, t) ?? (card && { title: card.title, body: card.body ?? card.steps?.join(' ') ?? '', refs: [], tel: card.tel ?? undefined });
   if (!v) return null;
   return (
     <li data-mate-passage={id} className="flex flex-col gap-1.5 rounded-input border border-line bg-surface p-3">
       <span className="font-display text-base font-semibold text-ink">{v.title}</span>
       <span className="line-clamp-4 text-sm text-ink">{v.body}</span>
       <span className="flex flex-wrap items-center justify-between gap-2">
-        <span className="flex flex-wrap gap-x-3">{v.refs.map((n) => <Source key={n} n={n} />)}</span>
+        <span className="flex flex-wrap gap-x-3">{v.refs.map((n) => <Source key={n} n={n} />)}{!v.refs.length && card?.source && <span className="text-xs text-muted">{card.source}</span>}</span>
         {v.tel ? (
           <a href={`tel:${v.tel}`} className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary underline-offset-4 hover:underline">
             <Phone aria-hidden size={16} />
@@ -132,7 +134,7 @@ function Answer({ reply, onRead }: { reply: Reply; onRead: (section: string) => 
         </div>
       )}
       <p className="text-sm font-semibold text-muted">{t(reply.ai ? 'law.mate.cited' : reply.local ? 'law.mate.local' : 'law.mate.found')}</p>
-      <ul className="grid gap-2 md:grid-cols-2">{shown.map((id) => <Passage key={id} id={id} onRead={onRead} />)}</ul>
+      <ul className="grid gap-2 md:grid-cols-2">{shown.map((id) => <Passage key={id} id={id} card={reply.cards?.find((c) => c.id === id)} onRead={onRead} />)}</ul>
       {reply.ids.length > SHOW && !all && (
         <button type="button" onClick={() => setAll(true)} className="inline-flex min-h-11 items-center gap-1 self-start font-semibold text-primary underline-offset-4 hover:underline">
           <ChevronDown aria-hidden size={16} />
@@ -179,7 +181,7 @@ export function LawMate({ onRead }: { onRead: (section: string) => void }) {
     let reply: Reply;
     if (r.ok && r.data.available && r.data.mode !== 'none') {
       const d = r.data;
-      reply = d.mode === 'llm' && !d.answerable ? { kind: 'none' } : { kind: 'answer', ids: d.ids, ai: d.mode === 'llm' ? d.answer : null, local: false };
+      reply = d.mode === 'llm' && !d.answerable ? { kind: 'none' } : { kind: 'answer', ids: d.ids, ai: d.mode === 'llm' ? d.answer : null, local: false, cards: d.cards };
     } else if (r.ok && !r.data.available) {
       reply = { kind: 'none' }; // the server ran and found nothing close enough
     } else {

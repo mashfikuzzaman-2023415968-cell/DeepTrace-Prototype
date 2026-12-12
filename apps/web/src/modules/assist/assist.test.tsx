@@ -127,3 +127,32 @@ describe('T-EMERGENCY-KW', () => {
     expect(fb.querySelector('a[href="tel:01320000888"]')).not.toBeNull();
   });
 });
+
+describe('T-ASSIST-LAW (Law-Mate inside the app)', () => {
+  it('shows the law cards with their source; AI is off unless asked; a follow-up carries the earlier turn', async () => {
+    const bodies: Record<string, unknown>[] = [];
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (url, init) => {
+      if (!String(url).includes('/assist/law')) return new Response('{}', { status: 503 });
+      bodies.push(JSON.parse(String(init?.body)));
+      const llm = bodies.at(-1)?.llm === true;
+      return new Response(JSON.stringify({
+        available: true, mode: llm ? 'llm' : 'search', answer: llm ? 'Section 25 covers this [3].' : null, answerable: llm ? true : null,
+        cards: [{ id: 'csa-25', title: 'Cyber Security Act s.25', body: 'Sharing without consent.', pen: 'Up to 2 years', refs: [{ n: 3, label: 'CSA 2025' }] }],
+      }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    });
+    render(<MemoryRouter><AssistPage /></MemoryRouter>);
+    fireEvent.change(screen.getByTestId('assist-input'), { target: { value: 'someone shared my photo, is it a crime' } });
+    fireEvent.click(screen.getByTestId('assist-ask'));
+    const law = await screen.findByTestId('assist-law');
+    expect(law.textContent).toContain('Cyber Security Act s.25');
+    expect(law.textContent).toContain('[3] CSA 2025');
+    expect(bodies[0].llm).toBe(false); // no pre-ticked consent
+    expect(screen.queryByTestId('assist-ai')).toBeNull();
+    fireEvent.change(screen.getByTestId('assist-input'), { target: { value: 'and the penalty' } });
+    fireEvent.click(screen.getByTestId('assist-ask'));
+    await screen.findAllByTestId('assist-law');
+    await new Promise((r) => setTimeout(r, 0));
+    expect(bodies[1].history).toEqual([{ q: 'someone shared my photo, is it a crime', a: null }]);
+    vi.restoreAllMocks();
+  });
+});
