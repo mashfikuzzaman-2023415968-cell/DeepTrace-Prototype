@@ -26,7 +26,8 @@ test('S1 screenshot: signals say no indicators, never "real", and the pack toggl
   await expect(headline).toHaveAttribute('data-state', 'no_indicators');
   await expect(headline).toContainText(/এর মানে এই নয় যে ছবিটি আসল|does not mean the picture is real/);
   await expect(page.getByText(/%/)).toHaveCount(0); // never a percentage
-  await expect(page.getByRole('switch')).not.toBeChecked();
+  await expect(page.getByRole('switch', { name: /এটি আমার প্যাকে রাখুন|Include this in my pack/ })).not.toBeChecked();
+  await expect(page.getByRole('switch', { name: /AI|এআই/ })).not.toBeChecked(); // the AI check's consent (CP-14) too
   await expect(page.getByRole('link', { name: /আইন কী বলে|what the law says/ })).toHaveAttribute('href', '/app/law/csa-25');
   const saved = await store<{ state: string; includeInPack: boolean }>(page, `return (await caseStore.listEvidence()).find((e) => e.id === '${id}').signals`);
   expect(saved).toMatchObject({ state: 'no_indicators', includeInPack: false });

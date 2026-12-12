@@ -41,7 +41,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(BodyGuard)
     app.add_middleware(AuditLog, db_path=settings.db_path)
     app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allow_methods=["*"],
-                       allow_headers=["content-type"])
+                       allow_headers=["content-type", "x-deeptrace-consent"])
 
     @app.get("/api/health", response_model=Health)
     def health() -> Health:

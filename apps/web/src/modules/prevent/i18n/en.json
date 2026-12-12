@@ -1,0 +1,53 @@
+{
+  "hub": {
+    "title": "Stop it being uploaded",
+    "body": "StopNCII for adults, Take It Down for pictures taken under 18. The picture never leaves your phone."
+  },
+  "title": "Stop it being uploaded",
+  "subtitle": "Services that let platforms block a picture before it is shared, without the picture leaving your phone.",
+  "taken": {
+    "q": "When was the picture taken?",
+    "adult": "When I was 18 or older",
+    "under18": "When I was under 18",
+    "hint": "This answer is not saved. It only chooses the right service."
+  },
+  "does": "What it does",
+  "doesNot": "What it does not do",
+  "stopncii": {
+    "name": "StopNCII",
+    "for": "For adults who still have the original picture or video.",
+    "does": [
+      "Makes a fingerprint (a hash) of the picture on your own device.",
+      "Shares only that fingerprint with partner platforms, so they can block matching uploads.",
+      "Keeps working for new uploads on those platforms."
+    ],
+    "doesNot": [
+      "It does not take your picture: the picture stays on your device.",
+      "It does not remove copies that are already online.",
+      "It covers partner platforms only, not every site or app (for example not Telegram)."
+    ],
+    "open": "Open StopNCII (outside Notes)"
+  },
+  "takeitdown": {
+    "name": "Take It Down (NCMEC)",
+    "for": "For pictures or videos taken when the person was under 18.",
+    "does": [
+      "Works like StopNCII: a fingerprint is made on the device, not the picture.",
+      "Partner platforms use the fingerprint to find and block matching pictures."
+    ],
+    "doesNot": [
+      "It does not take the picture from your device.",
+      "It covers partner platforms only, not every site or app."
+    ],
+    "open": "Open Take It Down (outside Notes)"
+  },
+  "leave": "The link opens the service's own site in a new tab. DeepTrace sends it nothing.",
+  "call1098": "Call the child helpline 1098",
+  "platform": {
+    "title": "How platform-side blocking works",
+    "body": "The platform compares new uploads with the fingerprint and blocks a match. Neither the service nor DeepTrace needs the picture itself, and DeepTrace never receives the fingerprint either."
+  },
+  "source": "Source: StopNCII.org and NCMEC Take It Down [19]. Checked 12 Dec 2026.",
+  "seal": "Seal it first",
+  "reports": "Prepare platform reports"
+}

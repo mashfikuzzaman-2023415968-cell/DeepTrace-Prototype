@@ -15,8 +15,8 @@ describe('T-STALE', () => {
 });
 
 describe('legal data', () => {
-  it('rules.yaml has R1 to R16 in order, a version and the pending sign-off', () => {
-    expect(RULES.rules.map((r) => r.id)).toEqual(Array.from({ length: 16 }, (_, i) => `R${i + 1}`));
+  it('rules.yaml has R1 to R17 in order, a version and the pending sign-off', () => {
+    expect(RULES.rules.map((r) => r.id)).toEqual(Array.from({ length: 17 }, (_, i) => `R${i + 1}`));
     expect(RULES.version).toBeTruthy();
     expect(RULES.signed_off_by).toBe('pending counsel review');
     for (const r of RULES.rules) expect(r.if && r.then.bn && r.then.en && r.why.bn && r.why.en && r.ref).toBeTruthy();

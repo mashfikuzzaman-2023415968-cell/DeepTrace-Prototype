@@ -1,0 +1,24 @@
+{
+  "hub": {
+    "title": "Ask what to do next",
+    "body": "Verified steps for reporting, proof, prevention and support, with their sources."
+  },
+  "title": "Ask what to do next",
+  "subtitle": "Answers come only from a checked list of reporting procedures and support services.",
+  "honesty": "Verified answers only. This is information, not legal advice. Takedown is never guaranteed. Your questions stay on this phone and are not saved.",
+  "start": "Common questions",
+  "label": "Your question",
+  "hint": "No names, phone numbers or addresses needed. In danger now? Say so, and the emergency numbers open.",
+  "ask": "Ask",
+  "source": "Source: {{source}} · checked {{date}}",
+  "open": "Open this in Notes",
+  "call": "Call {{number}}",
+  "fallback": "I don't have a verified answer for that. These services can help now:",
+  "help": {
+    "h999": "National emergency 999",
+    "h109": "Helpline for women and children 109",
+    "pcsw": "Police Cyber Support for Women 01320000888",
+    "h16699": "Free legal aid 16699"
+  },
+  "services": "See all help services"
+}

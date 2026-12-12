@@ -1,0 +1,963 @@
+{
+ "version": "2026-12-12.1",
+ "note": "Each answer comes only from the proposal's verified sources or the app's dated, checked data. Bangla is draft for native-speaker review (Raisa).",
+ "reviewedBy": "pending Raisa review (Bangla) and counsel (legal entries)",
+ "entries": [
+  {
+   "id": "preserve-evidence",
+   "topic": "evidence",
+   "title": {
+    "en": "Keep proof before you report",
+    "bn": "রিপোর্টের আগে প্রমাণ রেখে দিন"
+   },
+   "steps": {
+    "en": [
+     "Do not delete the chat, the post or the messages: they are proof.",
+     "Seal each picture or screenshot in Notes: it keeps a fingerprint and the time, and the picture stays on your phone.",
+     "Save the link of every post and the account name, with the date you saw it.",
+     "Then report. Platforms often remove the post, so keep proof first."
+    ],
+    "bn": [
+     "চ্যাট, পোস্ট বা মেসেজ মুছবেন না: এগুলোই প্রমাণ।",
+     "প্রতিটি ছবি বা স্ক্রিনশট নোটসে সিল করুন: এটি ফিঙ্গারপ্রিন্ট ও সময় রাখে, আর ছবিটি আপনার ফোনেই থাকে।",
+     "প্রতিটি পোস্টের লিংক ও অ্যাকাউন্টের নাম, কবে দেখেছেন সেই তারিখসহ রেখে দিন।",
+     "তারপর রিপোর্ট করুন। প্ল্যাটফর্ম প্রায়ই পোস্ট সরিয়ে দেয়, তাই আগে প্রমাণ রাখুন।"
+    ]
+   },
+   "source": "Proposal 9.5; Evidence Act ss.65B, 85B [5]",
+   "lastVerified": "2026-12-12",
+   "tags": [
+    "proof",
+    "evidence",
+    "keep",
+    "save",
+    "screenshot",
+    "delete",
+    "seal",
+    "record",
+    "প্রমাণ",
+    "স্ক্রিনশট",
+    "রাখ",
+    "সিল",
+    "মুছ",
+    "সংরক্ষণ"
+   ],
+   "situations": [
+    "image_online",
+    "fake_image",
+    "threat_to_share",
+    "money_demand",
+    "identity_exposure"
+   ],
+   "platforms": [],
+   "route": "/app/seal"
+  },
+  {
+   "id": "report-facebook",
+   "topic": "platform",
+   "title": {
+    "en": "Report a post on Facebook",
+    "bn": "ফেসবুকে একটি পোস্ট রিপোর্ট করুন"
+   },
+   "steps": {
+    "en": [
+     "Keep proof first (seal it in Notes).",
+     "On each post or page, open the \"…\" menu and choose \"Report\".",
+     "Pick the reason that says the content is sexual or was shared without your consent.",
+     "Copy the ready text from \"Prepare reports\" if a box asks for details. Mark it as submitted in Notes."
+    ],
+    "bn": [
+     "আগে প্রমাণ রাখুন (নোটসে সিল করুন)।",
+     "প্রতিটি পোস্ট বা পেজে \"…\" মেনু খুলে \"Report\" বেছে নিন।",
+     "যে কারণটি বলে কনটেন্টটি যৌন বা আপনার সম্মতি ছাড়া শেয়ার করা, সেটি বেছে নিন।",
+     "বিস্তারিত জানতে চাইলে \"রিপোর্ট প্রস্তুত করুন\" থেকে তৈরি লেখাটি কপি করুন। নোটসে জমা দেওয়া হয়েছে চিহ্নিত করুন।"
+    ]
+   },
+   "source": "Platform help pages (checked 10 Dec 2026); proposal 6.7 [28]",
+   "lastVerified": "2026-12-12",
+   "tags": [
+    "facebook",
+    "fb",
+    "meta",
+    "page",
+    "post",
+    "report",
+    "ফেসবুক",
+    "পেজ",
+    "পোস্ট",
+    "রিপোর্ট"
+   ],
+   "situations": [
+    "image_online",
+    "fake_image"
+   ],
+   "platforms": [
+    "facebook"
+   ],
+   "route": "/app/reports"
+  },
+  {
+   "id": "report-instagram",
+   "topic": "platform",
+   "title": {
+    "en": "Report a post or account on Instagram",
+    "bn": "ইনস্টাগ্রামে পোস্ট বা অ্যাকাউন্ট রিপোর্ট করুন"
+   },
+   "steps": {
+    "en": [
+     "Keep proof first (seal it in Notes).",
+     "On each post or account, open the \"…\" menu and choose \"Report\".",
+     "Pick the reason that says the content is sexual or was shared without your consent.",
+     "Use the ready text from \"Prepare reports\" if asked for details."
+    ],
+    "bn": [
+     "আগে প্রমাণ রাখুন (নোটসে সিল করুন)।",
+     "প্রতিটি পোস্ট বা অ্যাকাউন্টে \"…\" মেনু খুলে \"Report\" বেছে নিন।",
+     "যে কারণটি বলে কনটেন্টটি যৌন বা আপনার সম্মতি ছাড়া শেয়ার করা, সেটি বেছে নিন।",
+     "বিস্তারিত চাইলে \"রিপোর্ট প্রস্তুত করুন\"-এর তৈরি লেখা ব্যবহার করুন।"
+    ]
+   },
+   "source": "Platform help pages (checked 10 Dec 2026)",
+   "lastVerified": "2026-12-12",
+   "tags": [
+    "instagram",
+    "insta",
+    "ig",
+    "reel",
+    "ইনস্টাগ্রাম",
+    "ইনস্টা"
+   ],
+   "situations": [
+    "image_online",
+    "fake_image"
+   ],
+   "platforms": [
+    "instagram"
+   ],
+   "route": "/app/reports"
+  },
+  {
+   "id": "report-telegram",
+   "topic": "platform",
+   "title": {
+    "en": "Report on Telegram",
+    "bn": "টেলিগ্রামে রিপোর্ট করুন"
+   },
+   "steps": {
+    "en": [
+     "Keep proof first: seal the post link in Notes (Map of the spread).",
+     "Use Telegram's in-app report on each message, channel or bot. Since 2024 private chats can be reported too.",
+     "Telegram's terms forbid sharing intimate images without consent.",
+     "Telegram gives you no record of your report, so mark it in Notes to track it."
+    ],
+    "bn": [
+     "আগে প্রমাণ রাখুন: পোস্টের লিংক নোটসে সিল করুন (ছড়ানোর ম্যাপ)।",
+     "প্রতিটি মেসেজ, চ্যানেল বা বটে টেলিগ্রামের অ্যাপের ভেতরের রিপোর্ট ব্যবহার করুন। ২০২৪ থেকে প্রাইভেট চ্যাটও রিপোর্ট করা যায়।",
+     "টেলিগ্রামের শর্তে সম্মতি ছাড়া অন্তরঙ্গ ছবি শেয়ার নিষিদ্ধ।",
+     "টেলিগ্রাম রিপোর্টের কোনো রেকর্ড দেয় না, তাই নোটসে চিহ্নিত করে রাখুন।"
+    ]
+   },
+   "source": "Telegram terms and moderation pages [40]",
+   "lastVerified": "2026-12-12",
+   "tags": [
+    "telegram",
+    "channel",
+    "bot",
+    "group",
+    "টেলিগ্রাম",
+    "চ্যানেল",
+    "গ্রুপ",
+    "বট"
+   ],
+   "situations": [
+    "image_online",
+    "fake_image"
+   ],
+   "platforms": [
+    "telegram"
+   ],
+   "route": "/app/reports"
+  },
+  {
+   "id": "report-other",
+   "topic": "platform",
+   "title": {
+    "en": "Report on WhatsApp, TikTok, X, imo or a website",
+    "bn": "হোয়াটসঅ্যাপ, টিকটক, এক্স, ইমো বা ওয়েবসাইটে রিপোর্ট"
+   },
+   "steps": {
+    "en": [
+     "Keep proof first (seal it in Notes).",
+     "Use the platform's or site's own report or contact form.",
+     "Paste the ready text from \"Prepare reports\" and the links.",
+     "A takedown is never guaranteed; keep track of what you sent."
+    ],
+    "bn": [
+     "আগে প্রমাণ রাখুন (নোটসে সিল করুন)।",
+     "প্ল্যাটফর্ম বা সাইটের নিজস্ব রিপোর্ট বা যোগাযোগ ফর্ম ব্যবহার করুন।",
+     "\"রিপোর্ট প্রস্তুত করুন\"-এর তৈরি লেখা ও লিংকগুলো দিন।",
+     "সরিয়ে নেওয়ার নিশ্চয়তা কখনো নেই; কী পাঠালেন তা লিখে রাখুন।"
+    ]
+   },
+   "source": "Proposal 6.7 (Prepare reports)",
+   "lastVerified": "2026-12-12",
+   "tags": [
+    "whatsapp",
+    "tiktok",
+    "twitter",
+    "x.com",
+    "imo",
+    "website",
+    "site",
+    "হোয়াটসঅ্যাপ",
+    "টিকটক",
+    "ইমো",
+    "ওয়েবসাইট",
+    "সাইট"
+   ],
+   "situations": [
+    "image_online",
+    "fake_image"
+   ],
+   "platforms": [
+    "whatsapp",
+    "tiktok",
+    "x",
+    "imo",
+    "website"
+   ],
+   "route": "/app/reports"
+  },
+  {
+   "id": "stopncii",
+   "topic": "prevent",
+   "title": {
+    "en": "Stop it being uploaded: StopNCII (adults)",
+    "bn": "আপলোড আটকান: StopNCII (প্রাপ্তবয়স্ক)"
+   },
+   "steps": {
+    "en": [
+     "For adults who still have the original picture.",
+     "StopNCII makes a fingerprint (a hash) on your own device; the picture is not uploaded.",
+     "Partner platforms use the hash to block matching uploads.",
+     "It does not remove copies already online, and it covers partner platforms only (not Telegram)."
+    ],
+    "bn": [
+     "যাঁদের কাছে মূল ছবিটি আছে, এমন প্রাপ্তবয়স্কদের জন্য।",
+     "StopNCII আপনার নিজের ডিভাইসেই একটি ফিঙ্গারপ্রিন্ট (হ্যাশ) বানায়; ছবি আপলোড হয় না।",
+     "সহযোগী প্ল্যাটফর্মগুলো হ্যাশ দিয়ে মিলে যাওয়া আপলোড আটকায়।",
+     "এটি অনলাইনে থাকা কপি সরায় না, এবং শুধু সহযোগী প্ল্যাটফর্মে কাজ করে (টেলিগ্রামে নয়)।"
+    ]
+   },
+   "source": "StopNCII.org [19]",
+   "lastVerified": "2026-12-12",
+   "tags": [
+    "stopncii",
+    "prevent",
+    "block",
+    "stop",
+    "upload",
+    "hash",
+    "spread",
+    "before",
+    "আটকা",
+    "আপলোড",
+    "ছড়া",
+    "হ্যাশ",
+    "প্রতিরোধ"
+   ],
+   "situations": [
+    "threat_to_share",
+    "image_online",
+    "fake_image"
+   ],
+   "platforms": [],
+   "route": "/app/prevent"
+  },
+  {
+   "id": "take-it-down",
+   "topic": "prevent",
+   "title": {
+    "en": "Pictures taken under 18: Take It Down",
+    "bn": "১৮ বছরের কম বয়সে তোলা ছবি: Take It Down"
+   },
+   "steps": {
+    "en": [
+     "For pictures taken when the person was under 18.",
+     "It works like StopNCII: a fingerprint is made on the device and partner platforms block matches.",
+     "Call 1098 (child helpline), 109 or 999.",
+     "Tell an adult you trust."
+    ],
+    "bn": [
+     "যে ছবি ১৮ বছরের কম বয়সে তোলা, তার জন্য।",
+     "এটি StopNCII-এর মতো কাজ করে: ডিভাইসেই ফিঙ্গারপ্রিন্ট বানানো হয় আর সহযোগী প্ল্যাটফর্ম মিল আটকায়।",
+     "১০৯৮ (শিশু হেল্পলাইন), ১০৯ বা ৯৯৯-এ ফোন করুন।",
+     "বিশ্বাস করেন এমন একজন প্রাপ্তবয়স্ককে জানান।"
+    ]
+   },
+   "source": "NCMEC Take It Down [19]; helplines [12]",
+   "lastVerified": "2026-12-12",
+   "tags": [
+    "under 18",
+    "child",
+    "minor",
+    "school",
+    "take it down",
+    "teen",
+    "শিশু",
+    "১৮",
+    "স্কুল",
+    "কিশোর"
+   ],
+   "situations": [],
+   "platforms": [],
+   "route": "/app/prevent",
+   "tel": "1098"
+  },
+  {
+   "id": "pcsw",
+   "topic": "police",
+   "title": {
+    "en": "Complain to Police Cyber Support for Women (PCSW)",
+    "bn": "পুলিশ সাইবার সাপোর্ট ফর উইমেন (পিসিএসডব্লিউ)-তে অভিযোগ"
+   },
+   "steps": {
+    "en": [
+     "PCSW is a police service with women officers: complaints, legal and technical help, counselling.",
+     "Prepare your pack in Notes: fingerprints, times and the custody log, never pictures.",
+     "Call PCSW: 01320000888, or email cybersupport.women@police.gov.bd.",
+     "Bring the original phone if they ask to see the original."
+    ],
+    "bn": [
+     "পিসিএসডব্লিউ নারী কর্মকর্তাদের একটি পুলিশ সেবা: অভিযোগ, আইনি ও প্রযুক্তিগত সাহায্য, কাউন্সেলিং।",
+     "নোটসে আপনার প্যাক তৈরি করুন: ফিঙ্গারপ্রিন্ট, সময় ও কাস্টডি লগ, কখনো ছবি নয়।",
+     "পিসিএসডব্লিউ-তে ফোন করুন: ০১৩২০০০০৮৮৮, বা ইমেইল: cybersupport.women@police.gov.bd।",
+     "মূল ছবি দেখতে চাইলে মূল ফোনটি সাথে নিন।"
+    ]
+   },
+   "source": "Bangladesh Police PCSW [12][13]",
+   "lastVerified": "2026-12-12",
+   "tags": [
+    "police",
+    "pcsw",
+    "complaint",
+    "case",
+    "file",
+    "thana",
+    "gd",
+    "পুলিশ",
+    "অভিযোগ",
+    "মামলা",
+    "থানা",
+    "জিডি",
+    "পিসিএসডব্লিউ"
+   ],
+   "situations": [
+    "image_online",
+    "fake_image",
+    "threat_to_share",
+    "money_demand"
+   ],
+   "platforms": [],
+   "route": "/app/pack",
+   "tel": "01320000888"
+  },
+  {
+   "id": "police-refused",
+   "topic": "legal",
+   "title": {
+    "en": "If the police station will not take your complaint",
+    "bn": "থানা যদি অভিযোগ না নেয়"
+   },
+   "steps": {
+    "en": [
+     "Write down the date, the station and the reason you were given.",
+     "Under Cyber Suraksha Act s.40, a complaint with an affidavit can go directly to the Cyber Tribunal.",
+     "Only you, someone you authorise in writing, or law enforcement may file.",
+     "Free legal aid can help: 16699."
+    ],
+    "bn": [
+     "তারিখ, থানা ও আপনাকে বলা কারণটি লিখে রাখুন।",
+     "সাইবার সুরক্ষা আইনের ধারা ৪০ অনুযায়ী হলফনামাসহ অভিযোগ সরাসরি সাইবার ট্রাইব্যুনালে করা যায়।",
+     "শুধু আপনি, আপনার লিখিত অনুমতিপ্রাপ্ত কেউ, বা আইনশৃঙ্খলা বাহিনী অভিযোগ করতে পারে।",
+     "বিনামূল্যে আইনি সহায়তা: ১৬৬৯৯।"
+    ]
+   },
+   "source": "Cyber Suraksha Act 2026 s.40 [3]",
+   "lastVerified": "2026-12-12",
+   "tags": [
+    "refuse",
+    "refused",
+    "will not",
+    "won't",
+    "station",
+    "tribunal",
+    "affidavit",
+    "s.40",
+    "নেয়নি",
+    "নিচ্ছে না",
+    "ট্রাইব্যুনাল",
+    "হলফনামা",
+    "ফিরিয়ে"
+   ],
+   "situations": [
+    "image_online",
+    "fake_image",
+    "threat_to_share"
+   ],
+   "platforms": [],
+   "route": "/app/law/csa-40",
+   "tel": "16699"
+  },
+  {
+   "id": "legal-aid",
+   "topic": "legal",
+   "title": {
+    "en": "Free legal aid",
+    "bn": "বিনামূল্যে আইনি সহায়তা"
+   },
+   "steps": {
+    "en": [
+     "The national legal aid helpline is 16699 (it replaced 16430 in November 2025).",
+     "A lawyer can help with a tribunal complaint and with compensation.",
+     "DeepTrace gives legal information, not legal advice."
+    ],
+    "bn": [
+     "জাতীয় আইনগত সহায়তা হেল্পলাইন ১৬৬৯৯ (নভেম্বর ২০২৫-এ ১৬৪৩০-এর বদলে)।",
+     "একজন আইনজীবী ট্রাইব্যুনালে অভিযোগ ও ক্ষতিপূরণে সাহায্য করতে পারেন।",
+     "DeepTrace আইনি তথ্য দেয়, আইনি পরামর্শ নয়।"
+    ]
+   },
+   "source": "NLASO helpline [12]",
+   "lastVerified": "2026-12-12",
+   "tags": [
+    "lawyer",
+    "legal",
+    "aid",
+    "free",
+    "court",
+    "compensation",
+    "advocate",
+    "আইনজীবী",
+    "উকিল",
+    "আইনি",
+    "আদালত",
+    "ক্ষতিপূরণ",
+    "বিনামূল্যে"
+   ],
+   "situations": [],
+   "platforms": [],
+   "route": "/app/services",
+   "tel": "16699"
+  },
+  {
+   "id": "no-mediation",
+   "topic": "legal",
+   "title": {
+    "en": "Nobody can make you settle or meet them",
+    "bn": "কেউ আপনাকে মীমাংসা বা দেখা করতে বাধ্য করতে পারে না"
+   },
+   "steps": {
+    "en": [
+     "Mandatory pre-case mediation at the Legal Aid Office covers nine laws; it does not cover cyber or pornography offences (2026 status still being verified).",
+     "You never have to meet or negotiate with the person who did this.",
+     "If anyone sends you to mediation, show them the law card."
+    ],
+    "bn": [
+     "লিগ্যাল এইড অফিসে মামলার আগে বাধ্যতামূলক মধ্যস্থতা নয়টি আইনে প্রযোজ্য; সাইবার বা পর্নোগ্রাফির অপরাধে নয় (২০২৬-এর অবস্থা যাচাই চলছে)।",
+     "যিনি এটা করেছেন, তাঁর সাথে আপনাকে কখনো দেখা বা দর-কষাকষি করতে হবে না।",
+     "কেউ মধ্যস্থতায় পাঠালে তাঁকে আইনি কার্ডটি দেখান।"
+    ]
+   },
+   "source": "Legal Aid Services (Amendment) Ordinance 2025 [7]",
+   "lastVerified": "2026-12-12",
+   "tags": [
+    "mediation",
+    "settle",
+    "compromise",
+    "meet",
+    "negotiate",
+    "family",
+    "shalish",
+    "মধ্যস্থতা",
+    "মীমাংসা",
+    "আপস",
+    "সালিশ",
+    "দেখা"
+   ],
+   "situations": [
+    "image_online",
+    "fake_image",
+    "threat_to_share",
+    "money_demand"
+   ],
+   "platforms": [],
+   "route": "/app/law/no-mediation"
+  },
+  {
+   "id": "sextortion",
+   "topic": "threat",
+   "title": {
+    "en": "Someone wants money or more pictures",
+    "bn": "কেউ টাকা বা আরও ছবি চাইছে"
+   },
+   "steps": {
+    "en": [
+     "Do not pay and do not send more. Whatever they ask, you do not have to give it.",
+     "Keep the chat, stop replying, and seal the threats in Notes.",
+     "Block and report the account inside the platform when it is safe.",
+     "If money already moved through mobile banking, call the Bangladesh Bank hotline 16236."
+    ],
+    "bn": [
+     "টাকা দেবেন না, আর কিছু পাঠাবেন না। তারা যা-ই চাক, আপনাকে তা দিতে হবে না।",
+     "চ্যাট রেখে দিন, উত্তর দেওয়া বন্ধ করুন, আর হুমকিগুলো নোটসে সিল করুন।",
+     "নিরাপদ হলে প্ল্যাটফর্মের ভেতরে অ্যাকাউন্টটি ব্লক ও রিপোর্ট করুন।",
+     "মোবাইল ব্যাংকিংয়ে টাকা চলে গিয়ে থাকলে বাংলাদেশ ব্যাংক হটলাইন ১৬২৩৬-এ ফোন করুন।"
+    ]
+   },
+   "source": "Threat path (proposal 6.5); NCMEC and Thorn [33]; Bangladesh Bank [12]",
+   "lastVerified": "2026-12-12",
+   "tags": [
+    "money",
+    "pay",
+    "paid",
+    "bkash",
+    "nagad",
+    "blackmail",
+    "more pictures",
+    "sextortion",
+    "টাকা",
+    "বিকাশ",
+    "নগদ",
+    "ব্ল্যাকমেইল",
+    "আরও ছবি",
+    "দিয়েছি",
+    "share"
+   ],
+   "situations": [
+    "money_demand"
+   ],
+   "platforms": [],
+   "route": "/app/threat",
+   "tel": "16236"
+  },
+  {
+   "id": "threat-to-share",
+   "topic": "threat",
+   "title": {
+    "en": "Someone threatens to share a picture",
+    "bn": "কেউ ছবি ছড়িয়ে দেওয়ার হুমকি দিচ্ছে"
+   },
+   "steps": {
+    "en": [
+     "Threatening to publish is itself an offence under Cyber Suraksha Act s.25.",
+     "Seal the threatening messages in Notes.",
+     "Lock down your accounts with the account checklist.",
+     "If you are an adult and have the original, StopNCII can block uploads on partner platforms before anything is shared."
+    ],
+    "bn": [
+     "প্রকাশের হুমকি দেওয়াও সাইবার সুরক্ষা আইনের ধারা ২৫-এ অপরাধ।",
+     "হুমকির মেসেজগুলো নোটসে সিল করুন।",
+     "অ্যাকাউন্ট তালিকা দিয়ে আপনার অ্যাকাউন্টগুলো সুরক্ষিত করুন।",
+     "আপনি প্রাপ্তবয়স্ক হলে আর মূল ছবি থাকলে, কিছু শেয়ার হওয়ার আগেই StopNCII সহযোগী প্ল্যাটফর্মে আপলোড আটকাতে পারে।"
+    ]
+   },
+   "source": "Cyber Suraksha Act 2026 s.25 [3]; StopNCII [19]",
+   "lastVerified": "2026-12-12",
+   "tags": [
+    "threat",
+    "threaten",
+    "share",
+    "publish",
+    "leak",
+    "viral",
+    "হুমকি",
+    "ছড়িয়ে",
+    "ছড়াবে",
+    "ফাঁস",
+    "ভাইরাল",
+    "প্রকাশ"
+   ],
+   "situations": [
+    "threat_to_share"
+   ],
+   "platforms": [],
+   "route": "/app/threat"
+  },
+  {
+   "id": "identity-exposure",
+   "topic": "threat",
+   "title": {
+    "en": "Someone threatens to reveal your gender identity or sexuality",
+    "bn": "কেউ আপনার লিঙ্গ পরিচয় বা যৌনতা প্রকাশের হুমকি দিচ্ছে"
+   },
+   "steps": {
+    "en": [
+     "Support first, without police, is always open to you. You decide who is told.",
+     "Seal the threats in Notes; the redaction review removes identity details before any export.",
+     "PCSW and NGO legal partners are options when you are ready.",
+     "DeepTrace never asks or infers your gender."
+    ],
+    "bn": [
+     "প্রথমে সহায়তা, পুলিশ ছাড়া, এই পথ সবসময় খোলা। কাকে জানানো হবে, তা আপনিই ঠিক করেন।",
+     "হুমকিগুলো নোটসে সিল করুন; রপ্তানির আগে পর্যালোচনায় পরিচয়ের তথ্য সরানো হয়।",
+     "আপনি প্রস্তুত হলে পিসিএসডব্লিউ ও এনজিওর আইনি সহায়তা বিকল্প হিসেবে আছে।",
+     "DeepTrace কখনো আপনার লিঙ্গ জানতে চায় না বা অনুমান করে না।"
+    ]
+   },
+   "source": "Rule R17 (proposal 10.3) [35]",
+   "lastVerified": "2026-12-12",
+   "tags": [
+    "gender",
+    "identity",
+    "sexuality",
+    "out",
+    "outing",
+    "trans",
+    "hijra",
+    "gay",
+    "lesbian",
+    "queer",
+    "লিঙ্গ",
+    "পরিচয়",
+    "যৌনতা",
+    "হিজড়া",
+    "ট্রান্স",
+    "সমকামী"
+   ],
+   "situations": [
+    "identity_exposure"
+   ],
+   "platforms": [],
+   "route": "/app/threat"
+  },
+  {
+   "id": "talk",
+   "topic": "support",
+   "title": {
+    "en": "Talk to someone",
+    "bn": "কারও সাথে কথা বলুন"
+   },
+   "steps": {
+    "en": [
+     "The helpline for women and children is 109 (free, 24 hours).",
+     "A partner psychosocial service can listen; you choose when.",
+     "It is not your fault."
+    ],
+    "bn": [
+     "নারী ও শিশুদের জন্য হেল্পলাইন ১০৯ (বিনামূল্যে, ২৪ ঘণ্টা)।",
+     "সহযোগী সংস্থার মানসিক সহায়তা সেবা কথা শুনতে পারে; কখন, তা আপনি ঠিক করেন।",
+     "এটি আপনার দোষ নয়।"
+    ]
+   },
+   "source": "Helplines [12]",
+   "lastVerified": "2026-12-12",
+   "tags": [
+    "talk",
+    "counsel",
+    "counselling",
+    "sad",
+    "scared",
+    "afraid",
+    "alone",
+    "support",
+    "anxious",
+    "কথা",
+    "ভয়",
+    "একা",
+    "মন খারাপ",
+    "কাউন্সেলিং",
+    "সহায়তা"
+   ],
+   "situations": [],
+   "platforms": [],
+   "route": "/app/services",
+   "tel": "109"
+  },
+  {
+   "id": "university",
+   "topic": "support",
+   "title": {
+    "en": "If it happened around a university",
+    "bn": "বিশ্ববিদ্যালয়ে বা এর আশেপাশে ঘটলে"
+   },
+   "steps": {
+    "en": [
+     "Universities must have a sexual harassment complaint committee under the 2009 High Court guideline.",
+     "The committee is in addition to the police and the platform, not instead.",
+     "Go only if you want to; you choose what to share."
+    ],
+    "bn": [
+     "২০০৯ সালের হাইকোর্টের নির্দেশনা অনুযায়ী বিশ্ববিদ্যালয়ে যৌন হয়রানি অভিযোগ কমিটি থাকতে হয়।",
+     "কমিটি পুলিশ ও প্ল্যাটফর্মের পাশাপাশি, বদলে নয়।",
+     "আপনি চাইলেই যাবেন; কী জানাবেন তা আপনিই বেছে নেবেন।"
+    ]
+   },
+   "source": "High Court guideline 2009 [10]",
+   "lastVerified": "2026-12-12",
+   "tags": [
+    "university",
+    "campus",
+    "student",
+    "teacher",
+    "hall",
+    "committee",
+    "বিশ্ববিদ্যালয়",
+    "ক্যাম্পাস",
+    "ছাত্রী",
+    "শিক্ষক",
+    "হল",
+    "কমিটি"
+   ],
+   "situations": [],
+   "platforms": [],
+   "route": "/app/services"
+  },
+  {
+   "id": "accounts",
+   "topic": "threat",
+   "title": {
+    "en": "Secure your accounts",
+    "bn": "আপনার অ্যাকাউন্ট সুরক্ষিত করুন"
+   },
+   "steps": {
+    "en": [
+     "Change your password and turn on two-step verification.",
+     "Log out of devices you do not recognise.",
+     "Check your recovery email and phone, and who can see your friends list.",
+     "If the person uses your phone, wait until it is safe."
+    ],
+    "bn": [
+     "পাসওয়ার্ড বদলান আর টু-স্টেপ ভেরিফিকেশন চালু করুন।",
+     "যে ডিভাইস চেনেন না, সেগুলো থেকে লগ আউট করুন।",
+     "রিকভারি ইমেইল ও ফোন, আর কে আপনার ফ্রেন্ড লিস্ট দেখতে পায়, তা দেখুন।",
+     "সেই ব্যক্তি আপনার ফোন ব্যবহার করলে, নিরাপদ হওয়া পর্যন্ত অপেক্ষা করুন।"
+    ]
+   },
+   "source": "Account checklist (platform help pages, checked 10 Dec 2026)",
+   "lastVerified": "2026-12-12",
+   "tags": [
+    "password",
+    "hacked",
+    "account",
+    "login",
+    "two-step",
+    "2fa",
+    "security",
+    "পাসওয়ার্ড",
+    "হ্যাক",
+    "অ্যাকাউন্ট",
+    "লগইন",
+    "সুরক্ষা"
+   ],
+   "situations": [],
+   "platforms": [],
+   "route": "/app/threat/accounts"
+  },
+  {
+   "id": "ai-made-law",
+   "topic": "legal",
+   "title": {
+    "en": "An AI-made sexual image of you is still an offence",
+    "bn": "এআই দিয়ে বানানো আপনার যৌন ছবিও অপরাধ"
+   },
+   "steps": {
+    "en": [
+     "The Cyber Suraksha Act 2026 counts turning a person's image into sexual material with technology, without permission, as sexual harassment (s.2).",
+     "Sharing or threatening to share it is an offence whether the image is AI-made or not (s.25).",
+     "You do not have to prove the picture is not of you."
+    ],
+    "bn": [
+     "সাইবার সুরক্ষা আইন ২০২৬ অনুমতি ছাড়া প্রযুক্তি দিয়ে কারও ছবিকে যৌন উপাদানে পরিণত করাকে যৌন হয়রানি গণ্য করে (ধারা ২)।",
+     "ছবিটি এআই দিয়ে বানানো হোক বা না হোক, শেয়ার করা বা শেয়ারের হুমকি দেওয়া অপরাধ (ধারা ২৫)।",
+     "ছবিটি যে আপনার নয়, তা আপনাকে প্রমাণ করতে হবে না।"
+    ]
+   },
+   "source": "Cyber Suraksha Act 2026 ss.2, 25 [3]",
+   "lastVerified": "2026-12-12",
+   "tags": [
+    "ai",
+    "deepfake",
+    "edited",
+    "morphed",
+    "fake",
+    "law",
+    "illegal",
+    "এআই",
+    "ডিপফেক",
+    "এডিট",
+    "বানানো",
+    "আইন",
+    "অপরাধ"
+   ],
+   "situations": [
+    "fake_image"
+   ],
+   "platforms": [],
+   "route": "/app/law/csa-2"
+  },
+  {
+   "id": "family",
+   "topic": "support",
+   "title": {
+    "en": "Telling your family",
+    "bn": "পরিবারকে জানানো"
+   },
+   "steps": {
+    "en": [
+     "The family card explains, in plain words, that this is not your fault and what the law says.",
+     "Show it only if and when you want to."
+    ],
+    "bn": [
+     "পারিবারিক কার্ডটি সহজ ভাষায় বলে যে এটি আপনার দোষ নয় এবং আইন কী বলে।",
+     "শুধু আপনি চাইলে এবং যখন চাইবেন, তখন দেখান।"
+    ]
+   },
+   "source": "Family card (proposal 9.3)",
+   "lastVerified": "2026-12-12",
+   "tags": [
+    "family",
+    "parents",
+    "mother",
+    "father",
+    "husband",
+    "tell",
+    "পরিবার",
+    "মা",
+    "বাবা",
+    "স্বামী",
+    "জানাব",
+    "বলব"
+   ],
+   "situations": [
+    "fake_image",
+    "image_online"
+   ],
+   "platforms": [],
+   "route": "/app/family-card"
+  },
+  {
+   "id": "delete",
+   "topic": "privacy",
+   "title": {
+    "en": "Delete your data or leave fast",
+    "bn": "আপনার তথ্য মুছুন বা দ্রুত বের হন"
+   },
+   "steps": {
+    "en": [
+     "Exit (top right) leaves at once; Esc twice does too. The app locks after 2 minutes.",
+     "In Privacy you can delete everything on this phone, or set the case to delete itself after 30 or 90 days unopened.",
+     "A web page cannot erase browser history; a private window is safest."
+    ],
+    "bn": [
+     "উপরে ডানে \"দ্রুত বের হন\" সাথে সাথে বের করে দেয়; দুবার Esc চাপলেও। ২ মিনিট পর অ্যাপ নিজে লক হয়।",
+     "গোপনীয়তা পাতায় এই ফোনের সব মুছতে পারেন, বা ৩০ বা ৯০ দিন না খুললে কেসটি নিজে মুছে যাওয়ার নিয়ম দিতে পারেন।",
+     "কোনো ওয়েব পেজ ব্রাউজারের ইতিহাস মুছতে পারে না; প্রাইভেট উইন্ডো সবচেয়ে নিরাপদ।"
+    ]
+   },
+   "source": "Proposal 15.6; FR-1.2, FR-12.1",
+   "lastVerified": "2026-12-12",
+   "tags": [
+    "delete",
+    "erase",
+    "remove data",
+    "privacy",
+    "history",
+    "shared phone",
+    "exit",
+    "মুছ",
+    "গোপনীয়তা",
+    "ইতিহাস",
+    "শেয়ার করা ফোন",
+    "বের"
+   ],
+   "situations": [],
+   "platforms": [],
+   "route": "/app/privacy"
+  },
+  {
+   "id": "ai-check",
+   "topic": "evidence",
+   "title": {
+    "en": "What the AI check means",
+    "bn": "এআই যাচাইয়ের অর্থ"
+   },
+   "steps": {
+    "en": [
+     "It is an indicator, not a verdict: three states and a band, never a percentage.",
+     "It cannot tell who made a picture, whether you consented, or what a court will decide.",
+     "For a court, an expert's opinion counts, not an app's."
+    ],
+    "bn": [
+     "এটি একটি ইঙ্গিত, রায় নয়: তিনটি অবস্থা ও একটি মাত্রা, কখনো শতাংশ নয়।",
+     "কে ছবিটি বানিয়েছে, আপনি সম্মতি দিয়েছিলেন কি না, বা আদালত কী সিদ্ধান্ত দেবে, তা এটি বলতে পারে না।",
+     "আদালতে অ্যাপের নয়, বিশেষজ্ঞের মতামত গণ্য হয়।"
+    ]
+   },
+   "source": "Proposal 6.0, 15.6 [22][23]; Evidence Act s.45A [5]",
+   "lastVerified": "2026-12-12",
+   "tags": [
+    "ai check",
+    "detect",
+    "detector",
+    "real",
+    "manipulated",
+    "verdict",
+    "signal",
+    "যাচাই",
+    "শনাক্ত",
+    "আসল",
+    "বদলানো",
+    "ইঙ্গিত"
+   ],
+   "situations": [
+    "fake_image"
+   ],
+   "platforms": []
+  },
+  {
+   "id": "find-copies",
+   "topic": "evidence",
+   "title": {
+    "en": "Find copies and the source graph",
+    "bn": "কপি খোঁজা ও সোর্স গ্রাফ"
+   },
+   "steps": {
+    "en": [
+     "Find copies looks for a sealed picture or a link in a small authorised collection, never the whole internet.",
+     "Copies you add appear on your source graph, labelled Observed.",
+     "\"Earliest observed\" is not necessarily the first post or the creator."
+    ],
+    "bn": [
+     "কপি খুঁজুন একটি ছোট অনুমোদিত সংগ্রহে সিল করা ছবি বা লিংক খোঁজে, কখনো পুরো ইন্টারনেট নয়।",
+     "আপনার যোগ করা কপি সোর্স গ্রাফে \"দেখা গেছে\" লেবেলসহ আসে।",
+     "\"সবচেয়ে আগে দেখা\" মানেই প্রথম পোস্ট বা যিনি বানিয়েছেন, তা নয়।"
+    ]
+   },
+   "source": "Proposal 6.0 steps 3-4, 6.8",
+   "lastVerified": "2026-12-12",
+   "tags": [
+    "copies",
+    "copy",
+    "where",
+    "spread",
+    "find",
+    "map",
+    "graph",
+    "who posted",
+    "কপি",
+    "কোথায়",
+    "ছড়িয়েছে",
+    "খুঁজ",
+    "ম্যাপ",
+    "গ্রাফ"
+   ],
+   "situations": [
+    "image_online",
+    "fake_image"
+   ],
+   "platforms": [],
+   "route": "/app/discover"
+  }
+ ]
+}

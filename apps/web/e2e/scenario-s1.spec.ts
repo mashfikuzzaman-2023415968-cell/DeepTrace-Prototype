@@ -87,11 +87,11 @@ test('minutes 5 to 9 on the seeded S1 case: map, plan, family card, pack, hand-o
   await expect(page.getByText(/origin|উৎস/i)).toHaveCount(0);
   await assertNoHorizontalScroll(page);
 
-  // 6 `/app/plan`: four steps from R3, R4, R6, R10, and never mediation.
+  // 6 `/app/plan`: four steps from R3, R4, R6, R10 (R13 fires for every adult case, D-13), and never mediation.
   await goInApp(page, '/app/plan');
   await expect(page.getByText(/মধ্যস্থতা \(আপস\) ব্যবহার করা হয় না|Mediation is not used for image abuse cases/)).toBeVisible();
   const { plan } = await store(page);
-  expect([...plan.firedRules].sort()).toEqual(['R10', 'R3', 'R4', 'R6']);
+  expect([...plan.firedRules].sort()).toEqual(['R10', 'R13', 'R3', 'R4', 'R6']);
   expect(plan.steps.map((s: { id: string }) => s.id)).toEqual(['platform_report', 'seal_evidence', 'pcsw_pack', 'family_card']);
   await page.getByRole('button', { name: /কেন এটি দেখছি|Why am I seeing this/ }).click();
   for (const r of ['R3', 'R4', 'R6', 'R10']) await expect(page.getByRole('dialog').getByText(new RegExp(`^${r} · `))).toBeVisible();

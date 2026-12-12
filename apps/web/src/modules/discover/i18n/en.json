@@ -1,0 +1,60 @@
+{
+  "hub": {
+    "title": "Find copies",
+    "body": "Look for copies and edited copies of a sealed picture, or a link, in an authorised collection."
+  },
+  "title": "Find copies",
+  "subtitle": "Start from a sealed picture or a link you saw. Nothing joins your case until you add it.",
+  "honesty": "Searches only a small authorised collection of fictional posts. It does not search the internet, faces or private groups.",
+  "pick": {
+    "title": "Choose a sealed picture",
+    "none": "You have not sealed a picture yet. Seal one first, or paste a link below.",
+    "seal": "Seal a picture"
+  },
+  "edited": {
+    "toggle": "Also look for edited copies (cropped, mirrored or recoloured)",
+    "hint": "This runs the AI check on this picture on this computer. It is checked in memory and not kept. Off unless you turn it on.",
+    "ready": "Edited copies are included: this picture already has an AI fingerprint from the AI check."
+  },
+  "mismatch": "This is a different file from the one you sealed. Choose the same file.",
+  "search": "Find copies",
+  "searching": "Searching…",
+  "url": {
+    "title": "Or paste a link you saw",
+    "label": "Link (starts with https://)",
+    "hint": "DeepTrace never opens the link. It only checks whether the link is in the authorised collection.",
+    "button": "Look it up",
+    "shape": "Paste a full link that starts with https://",
+    "notFound": "This link is not in the authorised collection. DeepTrace does not open links or search the internet, so nothing more can be found from it here.",
+    "offline": "Could not reach the service. Try again.",
+    "found": "Found in the authorised collection",
+    "save": "Save this link to my case",
+    "saved": "Saved to your case"
+  },
+  "offline": "Could not reach the service. Try again; nothing was saved.",
+  "results": {
+    "title": "What was found",
+    "count": "{{n}} found in a collection of {{size}} fictional posts",
+    "none": "No copies were found in the authorised collection. That does not mean there are none elsewhere."
+  },
+  "similarity": {
+    "likely_same": "Likely the same image",
+    "possibly_edited": "Possibly an edited copy"
+  },
+  "how": {
+    "exact": "the file fingerprint is identical",
+    "near": "the picture fingerprint is close (resized or re-saved)",
+    "edited": "the AI fingerprint is close (cropped, mirrored or recoloured)"
+  },
+  "earliest": "Earliest observed (not necessarily the first or the creator)",
+  "posted": "Posted {{date}}, {{time}}",
+  "add": "Add to my case",
+  "added": "Added to your case",
+  "addHint": "\"Add to my case\" puts the post on your source graph and in your registry, labelled Observed. Nothing is reported, sent or shown to anyone.",
+  "map": "Open the source graph",
+  "childStop": {
+    "title": "Find copies is turned off",
+    "body": "When someone under 18 is involved, the app stops processing and shows only the child helpline path.",
+    "go": "See the right help"
+  }
+}

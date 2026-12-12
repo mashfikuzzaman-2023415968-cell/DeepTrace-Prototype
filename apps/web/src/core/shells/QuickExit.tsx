@@ -38,7 +38,7 @@ export function QuickExit() {
   const { t } = useTranslation('core');
   useEscTwice();
   return (
-    <Button variant="ink" onClick={quickExit} className="px-4">
+    <Button variant="ink" onClick={quickExit} className="px-3 min-[400px]:px-4">
       {t('exit')}
     </Button>
   );

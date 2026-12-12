@@ -52,5 +52,14 @@
     "type": "To confirm, type DELETE or মুছুন",
     "button": "Delete everything",
     "failed": "Deleting did not finish. Try again."
+  },
+  "policy": {
+    "title": "Delete automatically",
+    "body": "Choose whether this phone deletes everything when these notes have not been opened for a while.",
+    "never": "Never",
+    "30": "After 30 days unopened",
+    "90": "After 90 days unopened",
+    "how": "Each time you open the notes with your PIN, the count starts again. When the time has passed, everything is deleted the next time the app is opened, before anyone types a PIN. Deleted notes cannot be brought back.",
+    "saved": "Saved"
   }
 }

@@ -109,7 +109,7 @@ export function byObserved(a: DistNode, b: DistNode): number {
   return observedAt(a).localeCompare(observedAt(b)) || a.id.localeCompare(b.id);
 }
 
-/** The earliest **observed** node (the "Earliest seen" ribbon). Never called the origin: hidden forwards exist. */
+/** The earliest **observed** node (the "Earliest observed" chip). Never called the origin or the creator: hidden posts exist. */
 export function earliest(nodes: DistNode[]): DistNode | undefined {
   return [...nodes].sort(byObserved)[0];
 }
@@ -122,6 +122,7 @@ export const EDGE_STYLE: Record<EdgeLabel, { stroke: string; dash?: string }> = 
   observed_forward: { stroke: 'var(--periwinkle)' }, // solid: the platform itself shows the forward
   matching_copy: { stroke: 'var(--coral)', dash: '7 5' }, // dashed: fingerprints are close
   survivor_reported: { stroke: 'var(--silver)', dash: '2 5' }, // dotted: added by the person
+  edited_copy: { stroke: 'var(--coral-light)', dash: '10 4 2 4' }, // dash-dot: the AI embedding is close (CP-14)
 };
 
 /** One edge. The id is derived from its ends and label, so writing it twice never makes two edges. */

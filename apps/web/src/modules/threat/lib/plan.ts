@@ -35,11 +35,12 @@ const EMPTY: TriageAnswers = {
   wantsCounselling: false, policeRefused: false, sharedPhone: false, hasOriginal: 'unknown',
 };
 
-/** The B1 taps, said in the triage's words, so the same rules fire (R15 threat, R5 money or more pictures). */
+/** The B1 taps, said in the triage's words, so the same rules fire (R15 threat, R5 money or more pictures, R17 identity). */
 function withThreat(t: TriageAnswers, ext: ThreatExt): TriageAnswers {
   const add: Situation[] = [];
   if (ext.kinds?.includes('share')) add.push('threat_to_share');
   if (wantsMoney(ext)) add.push('money_demand');
+  if (ext.kinds?.includes('identity')) add.push('identity_exposure');
   return { ...t, situations: [...new Set([...t.situations, ...add])] };
 }
 
@@ -70,6 +71,8 @@ export function threatPlan(input: ThreatInput, legal: LegalApi | undefined): Thr
     }
 
     const all: ThreatStep[] = [
+      // R17: a confidential support service that does not involve the police comes first (proposal 10.3).
+      ...(fired.has('R17') ? [step('support_first', false, '/app/services')] : []),
       ...(fired.has('R5') ? [step('dont_pay')] : []),
       ...(fired.has('R5') && input.ext.paid ? tel('bank', 'bangladesh-bank') : []),
       step('keep_chat'),

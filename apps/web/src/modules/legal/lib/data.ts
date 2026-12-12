@@ -21,7 +21,7 @@ export interface Service {
   phone_verified: boolean; ref: string; name: Bi; what: Bi; hours: Bi; cost: Bi;
 }
 
-/** The rule table (R1 to R16). */
+/** The rule table (R1 to R17). */
 export const RULES: RuleTable = parse(rulesSrc);
 /** The ten law cards, in reading order. */
 export const CARDS: LawCard[] = (parse(cardsSrc) as { cards: LawCard[] }).cards;

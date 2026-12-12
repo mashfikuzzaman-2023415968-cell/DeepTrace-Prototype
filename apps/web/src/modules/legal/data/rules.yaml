@@ -1,7 +1,7 @@
-# The routing rules R1 to R16 (spec 5.2, proposal 10.3). A plain table a lawyer can read and sign; not machine-learned.
+# The routing rules R1 to R17 (R17 and the R13 change: phase 6, CP-14) (spec 5.2, proposal 10.3). A plain table a lawyer can read and sign; not machine-learned.
 # `if` restates the condition coded in lib/route.ts; `cards` are the law cards a fired rule brings to the plan.
 # Refs [n] are the proposal's reference list (section 26). Nothing here is legal advice.
-version: "2026-12-08.1"
+version: "2026-12-12.1"
 last_verified: "2026-12-01"
 signed_off_by: "pending counsel review"
 rules:
@@ -126,13 +126,13 @@ rules:
     ref: "[3]"
     cards: [csa-40]
   - id: R13
-    if: "survivorGender is man or other"
+    if: "every adult case (D-13: gender is never asked or inferred; the child path R2 removes it)"
     then:
       en: "Same routes; the lawyer summary lists CSA s.25 (lower tier) and PCA s.8(2)."
       bn: "একই পথ; আইনজীবীর সারাংশে সাইবার সুরক্ষা আইন ধারা ২৫ (নিম্ন স্তর) ও পর্নোগ্রাফি নিয়ন্ত্রণ আইন ধারা ৮(২)।"
     why:
-      en: "The law protects everyone; inclusion."
-      bn: "আইন সবাইকে সুরক্ষা দেয়; সবার অন্তর্ভুক্তি।"
+      en: "The law protects everyone, whatever their gender; the app never asks yours."
+      bn: "আইন সবাইকে সুরক্ষা দেয়, তাঁর লিঙ্গ যা-ই হোক; অ্যাপ কখনো আপনার লিঙ্গ জানতে চায় না।"
     ref: "[3][4]"
     cards: [csa-25, pca-8]
   - id: R14
@@ -165,3 +165,13 @@ rules:
       bn: "নিয়ন্ত্রণ আপনার হাতে।"
     ref: "proposal 10.3"
     cards: []
+  - id: R17
+    if: "situations include identity_exposure (a threat to reveal gender identity or sexuality)"
+    then:
+      en: "Support first, no police, offered first; then the threat path; the redaction review removes identity details from any export; PCSW and NGO legal partners as options."
+      bn: "প্রথমে সহায়তা, পুলিশ ছাড়াই, এই পথটি আগে দেখানো হয়; তারপর হুমকির পথ; রপ্তানির আগে পর্যালোচনায় পরিচয়ের তথ্য সরানো হয়; পিসিএসডব্লিউ ও এনজিওর আইনি সহায়তা বিকল্প হিসেবে থাকে।"
+    why:
+      en: "Contact with police can expose a person further; you choose who is told."
+      bn: "পুলিশের সাথে যোগাযোগে কারও পরিচয় আরও প্রকাশ পেতে পারে; কাকে জানানো হবে, তা আপনিই ঠিক করেন।"
+    ref: "[35]"
+    cards: [csa-25]

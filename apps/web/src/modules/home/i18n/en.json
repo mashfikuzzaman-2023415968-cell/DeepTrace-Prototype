@@ -11,7 +11,8 @@
     "startShort": "Start privately",
     "home": "DeepTrace home",
     "main": "Main menu",
-    "close": "Close menu"
+    "close": "Close menu",
+    "selected": "Six steps"
   },
   "hero": {
     "overline": "For survivors of image-based abuse in Bangladesh",
@@ -121,7 +122,7 @@
       "copy": "Matching copy",
       "reported": "Survivor-reported link"
     },
-    "earliest": "Earliest seen",
+    "earliest": "Earliest observed",
     "mapLabel": "Fictional spread map: one origin post, two forwards, two matching copies and one reported link",
     "legend": "Legend"
   },
@@ -385,5 +386,60 @@
     "e999": "Emergency 999",
     "e109": "Women and children 109",
     "e1098": "Child helpline 1098"
+  },
+  "selected": {
+    "title": "The selected workflow, in six steps",
+    "intro": "The workflow the jury shortlisted, built into the prototype on fictional data.",
+    "s1": {
+      "title": "A pseudonymous case",
+      "body": "A case code and a PIN. Add a link or a file you already have. No legal name, ID, gender or precise location, ever."
+    },
+    "s2": {
+      "title": "An AI check, with your consent",
+      "body": "A pretrained classifier looks for signs of manipulation, in memory, and stores nothing. You get one of three states, a band and the reasons: an indicator, not a verdict."
+    },
+    "s3": {
+      "title": "Find related copies",
+      "body": "Perceptual hashes and image embeddings find copies, even resized, cropped or edited ones, in a small authorised collection of fictional posts."
+    },
+    "s4": {
+      "title": "A source graph",
+      "body": "Where each copy appeared, through which public handles and when. The earliest upload we saw is labelled \"earliest observed\", never the creator."
+    },
+    "s5": {
+      "title": "A response assistant",
+      "body": "Answers come from a curated set of verified procedures, each with its source. It gives no legal advice of its own and never promises a takedown. Words of danger open the emergency window."
+    },
+    "s6": {
+      "title": "An export you control",
+      "body": "Choose the evidence, review suggested redactions, preview, then decide whether to save or share it, and with whom."
+    },
+    "ideas": "The ideas behind it, A to F",
+    "idea": {
+      "a": {
+        "title": "Detect with AI",
+        "body": "An uncertainty-aware indicator plus file signals."
+      },
+      "b": {
+        "title": "Find where it is spreading",
+        "body": "Matching and edited copies, and a source graph."
+      },
+      "c": {
+        "title": "Help report",
+        "body": "Platform report text, legal routing and an evidence pack."
+      },
+      "d": {
+        "title": "Prevent distribution",
+        "body": "StopNCII for adults, Take It Down for pictures taken under 18."
+      },
+      "e": {
+        "title": "Connect to support",
+        "body": "An emergency window, helplines and a warm hand-over."
+      },
+      "f": {
+        "title": "Protect identities",
+        "body": "Pseudonymous cases, no gender question, redaction before export, quick exit."
+      }
+    }
   }
 }

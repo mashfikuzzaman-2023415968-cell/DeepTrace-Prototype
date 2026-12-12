@@ -1,4 +1,4 @@
-// The homepage render test: all 13 sections, a [n] source under every figure (except our "0" design rule),
+// The homepage render test: all 14 sections (the six-step section added in P6), a [n] source under every figure (except our "0" design rule),
 // prices marked hypothesis, Request a pilot as mailto:, the toggle swaps the h1, /help puts 999 first.
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
@@ -26,10 +26,12 @@ afterEach(async () => {
 const page = (el: React.ReactElement) => render(<MemoryRouter>{el}</MemoryRouter>);
 
 describe('home: /', () => {
-  it('renders the 13 sections in order', () => {
+  it('renders the 14 sections in order, the six steps and A-F included', () => {
     const { container } = page(<IndexPage />);
     const found = [...container.querySelectorAll('[data-section]')].map((e) => e.getAttribute('data-section'));
     expect(found).toEqual([...SECTION_IDS]);
+    expect(container.querySelectorAll('[data-testid=selected-steps] > li')).toHaveLength(6);
+    expect(container.querySelectorAll('[data-testid=selected-ideas] > li')).toHaveLength(6);
   });
 
   it('every figure carries a proposal source, except the design rule', () => {

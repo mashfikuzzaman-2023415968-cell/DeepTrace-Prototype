@@ -86,4 +86,17 @@ describe('telLabel', () => {
     expect(telLabel('01320000888', 'bn')).toBe('০১৩২০০০০৮৮৮');
     expect(telLabel('16236', 'bn')).toBe('১৬২৩৬');
   });
+
+  it('identity exposure (R17): "support first, no police" comes first, before the threat path', () => {
+    const p = threatPlan({ triage: { ...s2, situations: [] }, ext: { kinds: ['identity'], closeBy: 'no' } }, legal);
+    expect(p.firedRules).toContain('R17');
+    expect(p.now[0]).toMatchObject({ id: 'support_first', action: { kind: 'route', to: '/app/services' } });
+    expect(ids(p.now)).toContain('keep_chat');
+  });
+
+  it('without the identity answer, R17 does not fire and support_first is absent', () => {
+    const p = threatPlan({ triage: s2, ext: { closeBy: 'no' } }, legal);
+    expect(p.firedRules).not.toContain('R17');
+    expect(ids(p.now)).not.toContain('support_first');
+  });
 });

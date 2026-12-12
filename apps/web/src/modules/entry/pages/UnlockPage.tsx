@@ -6,7 +6,8 @@ import { session } from '@/core/store';
 import { Button, PinPad } from '@/core/ui';
 import { Step } from '../components/Step';
 import { WipeSheet } from '../components/WipeSheet';
-import { afterUnlock } from '../lib/session';
+import { afterUnlock, type DeletionApi } from '../lib/session';
+import { getModuleApi } from '@/core/module';
 
 /** Unlocks and goes to the hub. Without a PIN on this device it goes to the start instead. */
 export default function UnlockPage() {
@@ -16,7 +17,9 @@ export default function UnlockPage() {
   const [forgot, setForgot] = useState(false);
 
   useEffect(() => {
-    session.hasPin().then((has) => { if (!has) navigate('/app', { replace: true }); });
+    // The deletion policy runs first, before any PIN: past its deadline everything is deleted and the start opens.
+    const policy = getModuleApi<DeletionApi>('privacy')?.checkDeletionPolicy() ?? Promise.resolve(false);
+    void policy.catch(() => false).then(() => session.hasPin()).then((has) => { if (!has) navigate('/app', { replace: true }); });
   }, [navigate]);
 
   const submit = async (pin: string) => {

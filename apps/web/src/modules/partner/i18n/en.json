@@ -35,7 +35,9 @@
     "rules_one": "Which {{n}} step of your plan applies",
     "rules_other": "Which {{n}} steps of your plan apply",
     "notes_one": "The caption and note you wrote on {{n}} item",
-    "notes_other": "The captions and notes you wrote on {{n}} items"
+    "notes_other": "The captions and notes you wrote on {{n}} items",
+    "posts_one": "The source graph: {{n}} observed post, with its link and time",
+    "posts_other": "The source graph: {{n}} observed posts and how they relate, with links and times"
   },
   "notReceive": {
     "title": "They will NOT receive",
@@ -141,7 +143,18 @@
     "gone": "This hand-over no longer exists. It may have been withdrawn.",
     "offline": "Could not load this hand-over.",
     "answered": "This hand-over has already been answered.",
-    "signin": "Please sign in again with the partner access key, then reopen this link."
+    "signin": "Please sign in again with the partner access key, then reopen this link.",
+    "graph": "Source graph ({{n}})",
+    "post": "P{{n}}",
+    "earliest": "Earliest observed",
+    "link": "P{{a}} → P{{b}}: {{label}}",
+    "graphNote": "Earliest observed is not necessarily the first post or the creator. Matches are leads, not proof.",
+    "edge": {
+      "observed_forward": "Observed forward",
+      "matching_copy": "Matching copy",
+      "survivor_reported": "Survivor-reported link",
+      "edited_copy": "Possibly an edited copy"
+    }
   },
   "pack": {
     "ack": {
@@ -187,6 +200,7 @@
     "fake_image": "Someone made an altered image",
     "threat_to_share": "A threat to share an image",
     "money_demand": "A demand for money",
+    "identity_exposure": "A threat to reveal gender identity or sexuality",
     "helping_someone": "Helping someone else"
   },
   "platform": {

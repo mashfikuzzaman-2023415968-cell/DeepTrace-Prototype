@@ -54,9 +54,8 @@ describe('scenario data (spec 5.1)', () => {
     expect(SCENARIOS['s3-minor-sextortion'].extras).toEqual({ under18: 'yes' });
   });
 
-  it('keeps the plurality of proposal 8.1: a man, a minor, a gender-diverse person and a shared phone', () => {
-    expect(SCENARIOS['s4-male-sextortion'].triage?.survivorGender).toBe('man');
-    expect(SCENARIOS['s5-police-refuse'].triage?.survivorGender).toBe('other');
+  it('never stores a gender (D-13: the app never asks or infers it), and keeps the shared phone of S2', () => {
+    for (const s of Object.values(SCENARIOS)) expect(s.triage?.survivorGender ?? 'prefer_not').toBe('prefer_not');
     expect(SCENARIOS['s2-threat-shared-phone'].triage?.sharedPhone).toBe(true);
   });
 

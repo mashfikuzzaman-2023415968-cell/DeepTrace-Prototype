@@ -3,7 +3,7 @@ import { matchPath } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { SCENARIOS } from '@/core/demo/scenarios';
 import { ROUTES } from '@/core/routes';
-import { BEATS } from './beats';
+import { BEATS, SELECTED } from './beats';
 
 const resolves = (url: string) => ROUTES.some((r) => matchPath({ path: r.path, end: true }, url));
 
@@ -13,10 +13,15 @@ describe('demo beats', () => {
   });
 
   it('every step resolves to a route in core/routes.ts and loads a known scenario', () => {
-    for (const step of BEATS.flatMap((b) => b.steps)) {
+    for (const step of [...BEATS.flatMap((b) => b.steps), ...SELECTED]) {
       expect(resolves(step.route.replace(':id', '0b1c2d3e-0000-4000-8000-000000000000')), step.route).toBe(true);
       if (step.scenario) expect(SCENARIOS[step.scenario]).toBeDefined();
     }
+  });
+
+  it('the selected workflow has six steps; only the first starts fresh', () => {
+    expect(SELECTED).toHaveLength(6);
+    expect(SELECTED.map((s) => Boolean(s.keep))).toEqual([false, true, true, true, true, true]);
   });
 
   it('every scenario opens at a route in core/routes.ts', () => {

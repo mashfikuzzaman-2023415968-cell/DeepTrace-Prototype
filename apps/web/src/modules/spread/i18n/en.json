@@ -67,19 +67,23 @@
   "map": {
     "title": "Map of the spread",
     "intro": "Where the content was seen, in the order first seen.",
-    "earliest": "Earliest seen",
+    "earliest": "Earliest observed",
+    "earliestHelp": "Earliest observed is not necessarily the first post or the creator.",
     "legend": "What the lines mean",
     "edge": {
       "observed_forward": "Observed forward",
       "matching_copy": "Matching copy",
+      "edited_copy": "Possibly an edited copy",
       "survivor_reported": "Survivor-reported link"
     },
     "edgeHelp": {
       "observed_forward": "The platform itself shows \"forwarded from\".",
       "matching_copy": "The fingerprints are close: likely the same image, never proof.",
+      "edited_copy": "The AI fingerprint is close: possibly an edited copy (cropped, mirrored, recoloured). Never proof.",
       "survivor_reported": "A link you added; not matched yet."
     },
     "likely": "likely the same",
+    "edited": "possibly an edited copy",
     "note": "This map shows where the content was seen. It never claims who created the image.",
     "order": "In the order first seen",
     "empty": "Nothing on the map yet",

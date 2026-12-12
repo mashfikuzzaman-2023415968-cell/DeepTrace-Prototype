@@ -4,8 +4,9 @@ import { getModuleApi } from '@/core/module';
 import { useUi } from '@/core/state/ui';
 import { caseStore } from '@/core/store';
 
-/** What the survivor tapped in B1 (proposal 6.5). "I already paid or sent" is kept as `paid`, as the S4 seed writes it. */
-export type ThreatKind = 'share' | 'money' | 'more';
+/** What the survivor tapped in B1 (proposal 6.5). "I already paid or sent" is kept as `paid`, as the S4 seed writes it.
+ * `identity`: a threat to reveal gender identity or sexuality (FR-2.7, rule R17, CP-14). */
+export type ThreatKind = 'share' | 'money' | 'more' | 'identity';
 
 /** Everything the threat path remembers. Nothing here is pre-filled: an absent field means "not answered". */
 export interface ThreatExt {
@@ -18,7 +19,7 @@ export interface ThreatExt {
 }
 
 /** Money or more pictures were asked for, or already given: sextortion mode (R5). */
-export const wantsMoney = (ext: ThreatExt) => !!ext.paid || !!ext.kinds?.some((k) => k !== 'share');
+export const wantsMoney = (ext: ThreatExt) => !!ext.paid || !!ext.kinds?.some((k) => k === 'money' || k === 'more');
 
 /** B2: the person lives with her or uses her phone. The B2 answer wins; skipped, the intake's shared-phone answer counts. */
 export const isCloseBy = (ext: ThreatExt, triage: TriageAnswers | null) =>

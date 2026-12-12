@@ -6,7 +6,9 @@ import type { Step } from './beats';
 
 /** Loads the step's scenario (if any) and returns the concrete path to open, with `:id` filled in. */
 export async function launch(step: Step): Promise<string> {
-  if (step.scenario) await loadScenario(step.scenario);
+  // `keep`: an open case stays (locked or empty means load); getActiveCase throws while locked
+  const open = step.keep ? await caseStore.getActiveCase().catch(() => null) : null;
+  if (step.scenario && !open) await loadScenario(step.scenario);
   if (step.optIn) {
     const monitor = getModuleApi<{ startWatch(c: object): Promise<boolean> }>('monitor');
     // The S1 seed keeps monitoring off (nothing on by default); the beat shows it three months after she opted in.

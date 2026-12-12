@@ -63,7 +63,8 @@
       "phash": "pHash",
       "sealed": "Sealed (device time)",
       "receipt": "Receipt (server time)",
-      "context": "Where"
+      "context": "Where",
+      "note": "Note"
     },
     "noReceipt": "none",
     "noneChosen": "No items were chosen.",
@@ -87,19 +88,22 @@
       "excluded_from_pack": "Left out of a pack",
       "exported": "Pack saved",
       "match_approved": "Copy added on approval",
-      "deleted": "Deleted"
+      "deleted": "Deleted",
+      "ai_run": "AI check run",
+      "redaction_applied": "Details hidden"
     },
     "s5": "Accounts (each with its one label)",
     "noRegistry": "No accounts were included.",
     "seen": "seen {{date}}",
     "s6": "Where it spread",
     "posts": "Posts and pages on the map: {{n}}",
-    "earliest": "Earliest seen: {{label}} ({{date}}). This is the earliest one recorded, not proof of who made or first posted it.",
+    "earliest": "Earliest observed: {{label}} ({{date}}). This is the earliest one recorded, not proof of who made or first posted it.",
     "noMap": "No map was made for this case.",
     "edge": {
       "observed_forward": "Observed forward",
       "matching_copy": "Matching copy",
-      "survivor_reported": "Survivor-reported link"
+      "survivor_reported": "Survivor-reported link",
+      "edited_copy": "Edited copy"
     },
     "s7": "Signals (not a verdict)",
     "s8": "Legal summary",
@@ -120,6 +124,38 @@
       "date": "Date",
       "sign": "Signature and seal"
     },
-    "row": "{{n}}. {{kind}}"
+    "row": "{{n}}. {{kind}}",
+    "shareTitle": "Share or save",
+    "shareBody": "Check the pack below. It is only saved or shared when you press Save. Nothing is sent automatically.",
+    "redactions": "Hidden at your request",
+    "graphPosts": "Observed posts, in the order they were seen",
+    "post": "P{{n}}",
+    "earliestMark": "Earliest observed",
+    "graphLinks": "How the posts relate",
+    "link": "P{{a}} → P{{b}}: {{label}}",
+    "hamming": "fingerprint difference {{d}} of 64",
+    "graphNote": "Earliest observed is not necessarily the first post or the creator. Matches are leads to check, not proof of who posted."
+  },
+  "redact": {
+    "title": "Review before sharing",
+    "hint": "These details could identify you. Tick what to hide; unticked details stay in. Nothing is hidden unless you tick it.",
+    "imageAlways": "Packs never contain pictures, only fingerprints. This cannot be turned on.",
+    "none": "Nothing that looks like a phone number, email, address or profile link was found in what you chose.",
+    "kind": {
+      "phone": "Phone number",
+      "email": "Email address",
+      "address": "Address detail",
+      "own_profile": "Profile link",
+      "image_preview": "Picture previews",
+      "other": "Other detail"
+    }
+  },
+  "graph": {
+    "label": "Include the source graph",
+    "hint": "Every observed post on your map, with its link, time and how the posts relate. The earliest observed is not necessarily the creator."
+  },
+  "notes": {
+    "label": "Include my notes",
+    "hint": "The notes you wrote on the chosen items. Check them in the review below before sharing."
   }
 }

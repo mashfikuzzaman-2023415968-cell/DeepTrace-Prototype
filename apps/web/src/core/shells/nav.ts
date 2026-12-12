@@ -1,15 +1,15 @@
 // The app's three stages ("Seal it. Prove it. Get help.") and the screens in each, for the sidebar, the hub and
 // the "How this works" guide. Labels come from each module's hub tile, so a module renaming its tile renames it here.
 import {
-  BookOpen, FileText, Fingerprint, FolderLock, House, LifeBuoy, ListChecks, Radar, Route, Send, Share2,
-  ShieldAlert, ShieldCheck, Users, type LucideIcon,
+  BookOpen, FileText, Fingerprint, FolderLock, House, LifeBuoy, ListChecks, MessagesSquare, Radar, Route, Search, Send, Share2,
+  ShieldAlert, ShieldCheck, ShieldPlus, Users, type LucideIcon,
 } from 'lucide-react';
 import { manifests } from '../module';
 
 /** Lucide icons by the name a hub tile declares (plus the shell's own), imported one by one to keep the bundle small. */
 export const ICONS: Record<string, LucideIcon> = {
-  BookOpen, FileText, Fingerprint, FolderLock, House, LifeBuoy, ListChecks, Radar, Route, Send, Share2,
-  ShieldAlert, ShieldCheck, Users,
+  BookOpen, FileText, Fingerprint, FolderLock, House, LifeBuoy, ListChecks, MessagesSquare, Radar, Route, Search, Send, Share2,
+  ShieldAlert, ShieldCheck, ShieldPlus, Users,
 };
 
 /** One stage id. */
@@ -18,8 +18,8 @@ export type StageId = 'seal' | 'prove' | 'help';
 /** The three stages and their screens, in the order a survivor usually meets them. */
 export const STAGES: { id: StageId; routes: string[] }[] = [
   { id: 'seal', routes: ['/app/seal', '/app/evidence', '/app/registry'] },
-  { id: 'prove', routes: ['/app/spread', '/app/monitor', '/app/pack'] },
-  { id: 'help', routes: ['/app/plan', '/app/handover', '/app/threat', '/app/ladder'] },
+  { id: 'prove', routes: ['/app/discover', '/app/spread', '/app/monitor', '/app/pack'] },   // discover: CP-14
+  { id: 'help', routes: ['/app/plan', '/app/assist', '/app/handover', '/app/threat', '/app/prevent', '/app/ladder'] },   // assist, prevent: CP-14
 ];
 
 /** A screen in the navigation: where it goes, its icon, and the i18n key of its label (`ns:key`). */

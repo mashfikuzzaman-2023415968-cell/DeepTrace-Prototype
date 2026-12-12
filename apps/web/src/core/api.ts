@@ -73,3 +73,33 @@ export const api = {
   /** DELETE /api{path}, no body. */
   del: <T = undefined>(path: string) => request<T>('DELETE', path),
 };
+
+/** The consent header value the server requires for the one image endpoint (CP-14). */
+export const AI_CONSENT = 'analyse-in-memory';
+/** The image endpoint's own limits (CP-14): 5,000,000 bytes, and a slower answer allowed (the model runs on a CPU). */
+export const AI_MAX_BYTES = 5_000_000;
+const AI_TIMEOUT_MS = 30_000;
+const AI_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+
+/**
+ * CP-14: the ONLY call that sends picture bytes, and only to `POST /api/analysis/image`, which analyses them in memory
+ * and keeps nothing. The caller must have the person's explicit, unticked-by-default consent for this one picture.
+ * Never used anywhere else; the JSON client above still refuses every binary body.
+ */
+export async function analyseImage<T>(file: Blob): Promise<ApiResult<T>> {
+  if (!AI_TYPES.includes(file.type) || file.size > AI_MAX_BYTES) return { ok: false, status: file.size > AI_MAX_BYTES ? 413 : 415, error: 'http' };
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), AI_TIMEOUT_MS);
+  try {
+    const res = await fetch('/api/analysis/image', {
+      method: 'POST', body: file, signal: abort.signal,
+      headers: { 'content-type': file.type, 'x-deeptrace-consent': AI_CONSENT },
+    });
+    const data = await res.json().catch(() => undefined);
+    return res.ok ? { ok: true, status: res.status, data: data as T } : { ok: false, status: res.status, error: 'http', data };
+  } catch {
+    return { ok: false, error: abort.signal.aborted ? 'timeout' : 'network' };
+  } finally {
+    clearTimeout(timer);
+  }
+}

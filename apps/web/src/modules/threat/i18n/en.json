@@ -13,6 +13,7 @@
     "share": "They threaten to share pictures",
     "money": "They want money",
     "more": "They want more pictures",
+    "identity": "They threaten to reveal my gender identity or sexuality",
     "paid": "I already paid or sent something"
   },
   "paid": {
@@ -76,6 +77,7 @@
     "go": "Go"
   },
   "step": {
+    "support_first": { "title": "Talk to a support service first", "body": "A confidential service that does not involve the police. You decide who is told." },
     "dont_pay": { "title": "Do not pay and do not send more", "body": "Whatever they ask, you do not have to give it." },
     "bank": { "title": "Tell the Bangladesh Bank hotline", "body": "If money already moved through mobile banking. [12]" },
     "keep_chat": { "title": "Keep the chat, stop replying", "body": "The chat is proof. Do not delete it." },

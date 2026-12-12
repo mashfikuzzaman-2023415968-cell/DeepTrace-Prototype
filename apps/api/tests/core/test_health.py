@@ -11,8 +11,8 @@ def test_health(client):
     assert r.json()["ok"] is True and r.json()["version"]
 
 
-def test_all_five_api_modules_are_discovered():
-    assert api_modules() == ["monitoring", "receipts", "referral", "stats", "telegram"]
+def test_all_api_modules_are_discovered():
+    assert api_modules() == ["analysis", "discover", "monitoring", "receipts", "referral", "stats", "telegram"]
 
 
 def test_spa_fallback(tmp_path, monkeypatch):

@@ -17,11 +17,12 @@ export interface ToggleProps {
 /** A label with a switch on the right. The switch box is 44 px square, so the target is never a thin 24 px track. */
 export function Toggle({ checked, onCheckedChange, label, description, disabled, className }: ToggleProps) {
   const id = useId();
+  const labelId = `${id}-label`; // the switch is named by its label (it pointed at itself before, so it had no name)
   const descId = description ? `${id}-desc` : undefined;
   return (
     <div className={cx('flex items-center justify-between gap-4', className)}>
       <div className="flex min-w-0 flex-col gap-0.5">
-        <label htmlFor={id} className="font-ui text-base font-medium text-ink">
+        <label id={labelId} htmlFor={id} className="font-ui text-base font-medium text-ink">
           {label}
         </label>
         {description && (
@@ -35,7 +36,7 @@ export function Toggle({ checked, onCheckedChange, label, description, disabled,
         checked={checked}
         onCheckedChange={onCheckedChange}
         disabled={disabled}
-        aria-labelledby={id}
+        aria-labelledby={labelId}
         aria-describedby={descId}
         className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full disabled:cursor-not-allowed disabled:opacity-50"
       >

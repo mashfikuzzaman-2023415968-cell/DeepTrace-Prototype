@@ -10,9 +10,10 @@
   "scripts": {
     "dev": "concurrently -k -n web,api \"npm:dev:web\" \"npm:dev:api\"",
     "dev:web": "npm -w apps/web run dev",
-    "dev:api": "node scripts/py.mjs -m uvicorn app.main:app --app-dir apps/api --reload --port 8000",
+    "dev:api": "node scripts/py.mjs -m uvicorn app.main:app --app-dir apps/api --reload --port 8000 --no-access-log",
     "lint:spec": "node scripts/py.mjs scripts/ownership_check.py --lint",
     "own": "node scripts/py.mjs scripts/ownership_check.py",
+    "setup:ai": "node scripts/py.mjs scripts/setup_ai.py",
     "setup:check": "node scripts/py.mjs scripts/setup_check.py",
     "check": "node scripts/py.mjs scripts/check.py",
     "check:all": "node scripts/py.mjs scripts/check.py --all",
