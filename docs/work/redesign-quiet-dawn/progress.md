@@ -63,6 +63,6 @@ Plan: [plan.md](plan.md). Deviations: [decisions.md](decisions.md).
 `img/`: before (main 2384d87) and after, at 390 and 1440 px, in en and bn, for `/`, the hub, seal, evidence detail, map, hand-over and plan (the first screen of each, as JPEG).
 
 ## Not done
-- The "How it works" screenshots (D21), a bottom nav (D22). The team logo is done (D20).
+- A bottom nav (D22). The team logo (D20) and the "How it works" screenshots (D21) are done.
 - The `npm run demo` offline walk (network off after one visit) and screenshots at 320, 768, 1024 and 1920 px were not run on this branch.
 - No real phone was used.
