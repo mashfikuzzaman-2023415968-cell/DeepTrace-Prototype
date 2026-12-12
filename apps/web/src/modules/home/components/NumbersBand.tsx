@@ -9,6 +9,7 @@ import { num } from '@/core/ui';
 import { useUi } from '@/core/state/ui';
 import { FIGURES } from '../content';
 import { Section } from './Section';
+import { Item, Stagger } from './Stagger';
 import { Source } from './Source';
 
 const pct = (v: number, lang: Lang) => num(v, lang, { style: 'percent', maximumFractionDigits: 1 });
@@ -48,15 +49,15 @@ export function NumbersBand() {
           <p className="max-w-md text-xl text-surface">{t('num.report')}</p>
           <Source n={FIGURES.report.ref} onNight />
         </div>
-        <ul className="flex flex-col gap-6">
+        <Stagger className="flex flex-col gap-6">
           {small.map((f) => (
-            <li key={f.id} data-figure={f.id} className="flex flex-col gap-1 border-t border-night-muted pt-4">
+            <Item key={f.id} lift={false} data-figure={f.id} className="flex flex-col gap-1 border-t border-night-muted pt-4">
               <p className="font-display text-4xl font-semibold text-accent">{f.value}</p>
               <p className="text-surface">{f.text}</p>
               {f.ref ? <Source n={f.ref} onNight /> : <span className="text-sm text-night-muted">{t('num.designRule')}</span>}
-            </li>
+            </Item>
           ))}
-        </ul>
+        </Stagger>
       </div>
     </Section>
   );

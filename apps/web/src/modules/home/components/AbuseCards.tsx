@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cx } from '@/core/ui';
 import { Section } from './Section';
+import { Item, Stagger } from './Stagger';
 import { Source } from './Source';
 
 const CARDS: { id: string; icon: LucideIcon; tint: string; ref: number }[] = [
@@ -22,11 +23,11 @@ export function AbuseCards() {
   const [flipped, setFlipped] = useState<string | null>(null);
   return (
     <Section id="abuse" title={t('abuse.title')} intro={t('abuse.intro')}>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {CARDS.map(({ id, icon: Icon, tint, ref }) => {
           const on = flipped === id;
           return (
-            <li key={id} className="group h-64 [perspective:1200px]">
+            <Item key={id} lift={false} className="group h-64 [perspective:1200px]">
               <button
                 type="button"
                 aria-pressed={on}
@@ -52,10 +53,10 @@ export function AbuseCards() {
                   <Source n={ref} className="mt-auto" />
                 </span>
               </button>
-            </li>
+            </Item>
           );
         })}
-      </ul>
+      </Stagger>
     </Section>
   );
 }

@@ -18,10 +18,13 @@ import { FactMeta, LawActs, Pill } from './LawActs';
 import { LawDraft } from './LawDraft';
 import { LawFaq } from './LawFaq';
 import { LawMate } from './LawMate';
+import { Item, Stagger } from './Stagger';
 import { LawReady } from './LawReady';
 import { Section } from './Section';
 import { Source } from './Source';
 
+/** Timeline steps: fade up 12 px (the same as Stagger's items). */
+const item: Variants = { hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE_DAWN } } };
 const AID = '16699';
 const TRUST = [
   { id: 'primary', icon: BookOpenCheck, tint: 'bg-mint' },
@@ -29,27 +32,6 @@ const TRUST = [
   { id: 'review', icon: UserCheck, tint: 'bg-peach' },
   { id: 'info', icon: Info, tint: 'bg-sun' },
 ] as const;
-
-/** Children of a `stagger` parent: fade up 12 px. */
-const item: Variants = { hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE_DAWN } } };
-
-/** A list whose items arrive one after another when it scrolls into view (a plain fade with reduced motion). */
-function Stagger({ as = 'ul', className, children }: { as?: 'ul' | 'ol' | 'div'; className?: string; children: ReactNode }) {
-  const m = useMotion();
-  const Tag = motion[as];
-  return (
-    <Tag className={className} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }} variants={m.reduced ? m.stagger : { hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}>
-      {children}
-    </Tag>
-  );
-}
-
-/** One staggered child. */
-function Item({ as = 'li', className, children, ...rest }: { as?: 'li' | 'div'; className?: string; children: ReactNode } & Record<`data-${string}`, string>) {
-  const m = useMotion();
-  const Tag = motion[as];
-  return <Tag className={className} variants={m.reduced ? undefined : item} {...m.lift} {...rest}>{children}</Tag>;
-}
 
 /** Tab 1: pick the closest situation; the laws that apply, where to go first, what also helps, what to keep. */
 function Situations({ onRead }: { onRead: (section: string) => void }) {
