@@ -99,7 +99,7 @@
     "receipt": "Time receipt",
     "serverTime": "Server time",
     "signature": "Signature",
-    "signals": "Run signal check",
+    "signals": "Check for AI editing and file signals",
     "missing": "This evidence is no longer on this phone."
   },
   "action": {

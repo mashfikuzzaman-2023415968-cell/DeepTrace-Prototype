@@ -124,3 +124,20 @@ def test_login_wall_is_said_plainly(client, monkeypatch):
     _fake_web(monkeypatch, {"https://www.facebook.com/somepage/posts/1": ("text/html", b"<title>Log in or sign up to view</title>")})
     r = client.post("/api/trace/check", json={"url": "https://www.facebook.com/somepage/posts/1", "phash": phash(_jpeg())}).json()
     assert r["status"] == "login_required" and r["platform"] == "facebook"
+
+
+def test_taken_down_page_and_deleted_telegram_post_are_gone(client, monkeypatch):
+    """T-REMOVED: only a 404/410 or Telegram's "Post not found" counts as gone; an outage stays unreachable."""
+    import httpx
+
+    def get(url, limit):
+        if url == "https://t.me/chan_x/5?embed=1&mode=tme":
+            return url, "text/html", b'<div class="tgme_widget_message_error" dir="auto">Post not found</div>'
+        code = {"https://news.example.org/removed": 404, "https://news.example.org/down": 503}[url]
+        raise httpx.HTTPStatusError("x", request=httpx.Request("GET", url), response=httpx.Response(code))
+    monkeypatch.setattr(fetch, "get", get)
+    target = phash(_jpeg())
+    st = lambda u: client.post("/api/trace/check", json={"url": u, "phash": target}).json()["status"]  # noqa: E731
+    assert st("https://news.example.org/removed") == "gone"
+    assert st("https://t.me/chan_x/5") == "gone"
+    assert st("https://news.example.org/down") == "unreachable"

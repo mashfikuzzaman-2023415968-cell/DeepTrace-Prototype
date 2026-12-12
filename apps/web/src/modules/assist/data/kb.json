@@ -269,6 +269,63 @@
    ]
   },
   {
+   "id": "search-removal",
+   "topic": "platform",
+   "title": {
+    "en": "Remove it from Google search, or from a website",
+    "bn": "গুগল সার্চ থেকে, বা কোনো ওয়েবসাইট থেকে সরান"
+   },
+   "steps": {
+    "en": [
+     "Keep proof first: seal the page link in Notes.",
+     "Google lets you, or someone acting for you, ask it to remove sexual pictures of you from its search results, including AI-made or fake ones, when they were shared without your consent. Search Google Help for \"Remove personal sexual content from Google Search\" and start the removal request.",
+     "This only hides the page from Google search. The picture stays on the website until the website or its host removes it: use the site's report or contact link, or ask PCSW or a lawyer to help.",
+     "Mark each request in Notes, then use \"Was it taken down?\" in Accounts involved to check the page later."
+    ],
+    "bn": [
+     "আগে প্রমাণ রাখুন: পেজের লিংক নোটসে সিল করুন।",
+     "আপনার সম্মতি ছাড়া শেয়ার হওয়া আপনার যৌন ছবি, এআই দিয়ে বানানো বা নকল হলেও, গুগলের সার্চ ফলাফল থেকে সরাতে আপনি বা আপনার পক্ষে কেউ গুগলকে অনুরোধ করতে পারেন। গুগল হেল্পে \"Remove personal sexual content from Google Search\" খুঁজে অপসারণের অনুরোধ শুরু করুন।",
+     "এতে পেজটি শুধু গুগল সার্চ থেকে লুকায়। ওয়েবসাইট বা তার হোস্ট না সরানো পর্যন্ত ছবিটি সাইটে থেকে যায়: সাইটের রিপোর্ট বা যোগাযোগের লিংক ব্যবহার করুন, অথবা পিসিএসডব্লিউ বা আইনজীবীর সাহায্য নিন।",
+     "প্রতিটি অনুরোধ নোটসে চিহ্নিত করুন, তারপর \"জড়িত অ্যাকাউন্ট\"-এ \"এটি কি সরানো হয়েছে?\" দিয়ে পরে পেজটি দেখে নিন।"
+    ]
+   },
+   "source": "Google Search Help [48]",
+   "lastVerified": "2026-12-12",
+   "tags": [
+    "google",
+    "search",
+    "website",
+    "site",
+    "host",
+    "remove",
+    "removal",
+    "delete",
+    "deindex",
+    "results",
+    "সার্চ",
+    "গুগল",
+    "ওয়েবসাইট",
+    "সরানো",
+    "মুছে"
+   ],
+   "situations": [
+    "image_online",
+    "fake_image"
+   ],
+   "platforms": [
+    "website"
+   ],
+   "route": "/app/registry",
+   "asks": [
+    "my photo shows up when someone googles my name",
+    "how do I get a website to take the picture down",
+    "can google remove the fake picture from search",
+    "গুগলে আমার নাম লিখলে ছবিটা আসে",
+    "ওয়েবসাইট থেকে ছবি কীভাবে সরাব",
+    "গুগল কি সার্চ থেকে ছবিটা সরাতে পারে"
+   ]
+  },
+  {
    "id": "stopncii",
    "topic": "prevent",
    "title": {
@@ -1081,7 +1138,8 @@
     "এআই চেকের ফলাফল মানে কী",
     "এটা কি প্রমাণ করে",
     "যাচাই কি রায়"
-   ]
+   ],
+   "route": "/app/evidence"
   },
   {
    "id": "find-copies",

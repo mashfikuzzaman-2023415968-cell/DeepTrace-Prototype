@@ -835,6 +835,10 @@ Step 4  s.40 complaint with affidavit to Cyber Tribunal (via lawyer / NLASO 1669
 
 **Why these time checks.** They are our design choices, not legal deadlines. They are informed by benchmarks elsewhere (US TAKE IT DOWN Act 48-hour removal, eSafety 24-hour removal) [21] and are configurable by partner. They are **not** Bangladeshi legal obligations, and the app never says they are.
 
+**Checking that a removal happened [P].** "Removed?" at step 1 is not left to memory. On the accounts screen, "Was it taken down?" re-opens every reported post link through the live tracing service and looks for the case's fingerprint. A page that is gone (HTTP 404 or 410, or Telegram's "Post not found") is marked *Removed* with that day's date, which becomes the removal date in the outcome record (10.5). A page that is still up without the picture waits for the survivor to confirm; a login wall or an outage is reported as "could not check", never guessed.
+
+**Search results and websites [P information].** For pages outside the platforms' report buttons, the assistant explains two separate routes. Google accepts requests from the person shown, or someone acting for them, to remove sexual images of them from Google Search, including AI-made or fake ones shared without consent [48]. This hides the page from search only: the picture stays on the site until the website or its host removes it, so the survivor also reports to the site, or asks PCSW or a lawyer for help. Both are then checked with "Was it taken down?".
+
 ### 10.5 Closing the loop: outcome tracking
 
 For each case the app records (with consent, in the survivor's local record and, if the survivor opts in, as anonymised counts):
@@ -1918,6 +1922,7 @@ Numbers match in-text citations. Items marked (primary) were read as primary tex
 45. *140k Real and Fake Faces* (StyleGAN-generated faces and FFHQ photographs), Kaggle dataset by xhlulu, mirrored at huggingface.co/datasets/TheKernel01/140k-Real-and-Fake-Faces.
 46. Wang, L. et al. (2024). *Multilingual E5 Text Embeddings: A Technical Report.* arXiv:2402.05672; model intfloat/multilingual-e5-small (MIT licence).
 47. Google Cloud. *Detect web entities and pages* (Cloud Vision API, WEB_DETECTION), cloud.google.com/vision/docs/detecting-web.
+48. Google Search Help. *Remove personal sexual content from Google Search*, support.google.com/websearch/answer/6302812 (accessed 12 December 2026).
 
 ---
 

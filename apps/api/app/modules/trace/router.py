@@ -46,7 +46,8 @@ class CheckRequest(Strict):
 class CheckResult(Strict):
     url: str
     finalUrl: str | None = None
-    status: Literal["likely_same", "possibly_edited", "no_match", "no_picture", "login_required", "unreachable", "refused"]
+    status: Literal["likely_same", "possibly_edited", "no_match", "no_picture", "login_required", "gone", "unreachable",
+                    "refused"]
     platform: str
     title: str | None = None
     postedAt: str | None = None
@@ -90,12 +91,16 @@ def check_one(body: CheckRequest) -> CheckResult:
         final, ctype, raw = fetch.get(target, fetch.PAGE_MAX)
     except fetch.Refused:
         return CheckResult(**base, status="refused")
-    except Exception:  # offline, 404, login wall, too large, too many redirects
-        return CheckResult(**base, status="unreachable")
+    except Exception as e:  # offline, login wall, too large, too many redirects
+        # 404 and 410 mean the page itself was taken down: the one answer that lets a report be marked removed.
+        code = getattr(getattr(e, "response", None), "status_code", None)
+        return CheckResult(**base, status="gone" if code in (404, 410) else "unreachable")
     if ctype.startswith("image/"):
         meta, images = {"images": [final], "postedAt": None, "title": None, "forwardedFrom": None}, [raw]
     else:
         text = raw.decode("utf-8", "replace")
+        if "tgme_widget_message_error" in text:  # Telegram's preview of a deleted post ("Post not found")
+            return CheckResult(**base, status="gone")
         if page.login_wall(final, text):  # say so plainly: DeepTrace never signs in
             return CheckResult(**base, status="login_required")
         meta = page.parse(final, text)
