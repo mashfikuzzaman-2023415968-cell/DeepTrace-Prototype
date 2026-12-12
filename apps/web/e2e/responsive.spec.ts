@@ -43,6 +43,7 @@ async function sweep(page: Page, label: string) {
   await expect(page.getByRole('heading', { level: 1 }).first(), label).toBeVisible({ timeout: 20_000 });
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); // layout after the resize
     // Soft, so one sweep lists every overflowing screen (assertNoHorizontalScroll stops at the first).
     const [scroll, client] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     expect.soft(scroll, `${label} @${width}: horizontal scroll`).toBeLessThanOrEqual(client);
