@@ -46,7 +46,7 @@ class CheckRequest(Strict):
 class CheckResult(Strict):
     url: str
     finalUrl: str | None = None
-    status: Literal["likely_same", "possibly_edited", "no_match", "no_picture", "unreachable", "refused"]
+    status: Literal["likely_same", "possibly_edited", "no_match", "no_picture", "login_required", "unreachable", "refused"]
     platform: str
     title: str | None = None
     postedAt: str | None = None
@@ -95,7 +95,10 @@ def check_one(body: CheckRequest) -> CheckResult:
     if ctype.startswith("image/"):
         meta, images = {"images": [final], "postedAt": None, "title": None, "forwardedFrom": None}, [raw]
     else:
-        meta = page.parse(final, raw.decode("utf-8", "replace"))
+        text = raw.decode("utf-8", "replace")
+        if page.login_wall(final, text):  # say so plainly: DeepTrace never signs in
+            return CheckResult(**base, status="login_required")
+        meta = page.parse(final, text)
         images = []
         for u in meta["images"]:
             try:
@@ -162,3 +165,67 @@ async def web(request: Request) -> WebResult:
                    match="full" if p.get("fullMatchingImages") else "partial")
             for p in wd.get("pagesWithMatchingImages", []) if str(p.get("url", "")).startswith("https://")]
     return WebResult(available=True, hits=hits[:30])
+
+
+class ChannelRequest(Strict):
+    url: str = Field(pattern=r"^https://", max_length=2048)
+    phash: str = PHash()
+    pages: int = Field(default=2, ge=1, le=5)
+
+
+class ChannelHit(Strict):
+    url: str
+    status: Literal["likely_same"]
+    postedAt: str | None = None
+    forwardedFrom: str | None = None
+    phashDistance: int
+    simulated: Literal[False] = False
+
+
+class ChannelResult(Strict):
+    channel: str | None
+    scanned: int
+    hits: list[ChannelHit] = []
+    status: Literal["ok", "unreachable", "refused", "not_telegram"]
+
+
+def scan_channel(body: ChannelRequest) -> ChannelResult:
+    """The latest public posts of the channel a Telegram link belongs to (20 per page, newest first), each photo
+    fingerprinted in memory: fingerprint arithmetic only, never ML (Telegram's API terms [42]). Nothing is kept."""
+    ch = page.telegram_channel(body.url)
+    if not ch:
+        return ChannelResult(channel=None, scanned=0, status="not_telegram")
+    hits, scanned, before = [], 0, None
+    for _ in range(body.pages):
+        try:
+            _, _, raw = fetch.get(f"https://t.me/s/{ch}" + (f"?before={before}" if before else ""), fetch.PAGE_MAX)
+        except fetch.Refused:
+            return ChannelResult(channel=ch, scanned=0, status="refused")
+        except Exception:
+            if scanned:
+                break
+            return ChannelResult(channel=ch, scanned=0, status="unreachable")
+        posts = page.channel_posts(raw.decode("utf-8", "replace"))
+        if not posts:
+            break
+        for p in posts:
+            scanned += 1
+            for u in p["photos"]:
+                try:
+                    _, t, b = fetch.get(u, fetch.IMAGE_MAX)
+                    d = hamming(phash_of(b), body.phash) if t.startswith("image/") else 64
+                except Exception:
+                    continue
+                if d <= HAMMING_LIKELY:
+                    hits.append(ChannelHit(url=p["url"], status="likely_same", postedAt=p["postedAt"],
+                                           forwardedFrom=p["forwardedFrom"], phashDistance=d))
+                    break
+        before = min(p["id"] for p in posts)
+    hits.sort(key=lambda h: h.postedAt or "")
+    return ChannelResult(channel=ch, scanned=scanned, hits=hits, status="ok")
+
+
+@router.post("/channel", response_model=ChannelResult, response_model_exclude_none=True)
+async def channel(body: ChannelRequest) -> ChannelResult:
+    """A Telegram link → every recent public post in its channel that shows the case's picture (oldest first)."""
+    return await run_in_threadpool(scan_channel, body)

@@ -7,9 +7,15 @@ import { api } from '@/core/api';
 /** One link's answer from `POST /api/trace/check`. */
 export interface TraceResult {
   url: string; finalUrl?: string; platform: string; title?: string; postedAt?: string; forwardedFrom?: string; phashDistance?: number;
-  status: 'likely_same' | 'possibly_edited' | 'no_match' | 'no_picture' | 'unreachable' | 'refused'; pictures: number; simulated: false;
+  status: 'likely_same' | 'possibly_edited' | 'no_match' | 'no_picture' | 'login_required' | 'unreachable' | 'refused'; pictures: number; simulated: false;
   hop: number; // 0 = a link the person gave or chose; n = n forwards back from it
+  channel?: string; // set when found by scanning a Telegram channel's recent public posts
 }
+/** `POST /api/trace/channel`: recent public posts of a Telegram channel that show the picture. */
+interface ChannelResult { channel?: string; scanned: number; status: string; hits: { url: string; postedAt?: string; forwardedFrom?: string; phashDistance: number }[] }
+/** The channel of a public t.me link (post, s/ preview or channel page). */
+export const tgChannelOf = (url: string) => /^https:\/\/(?:t|telegram)\.me\/(?:s\/)?([A-Za-z0-9_]{4,32})(?:\/\d+)?\/?$/.exec(url)?.[1]?.toLowerCase();
+export const MAX_CHANNELS = 4;
 /** The fingerprint being traced. */
 export interface Fingerprint { phash: string; sha256?: string; embedding?: number[] }
 
@@ -62,6 +68,27 @@ export async function trace(seeds: string[], fp: Fingerprint, onResult: (r: Trac
     if (src && isMatch(res) && hop < MAX_HOPS && !seen.has(src)) {
       seen.add(src);
       queue.unshift({ url: src, hop: hop + 1 }); // follow the trail before the next pasted link
+    }
+  }
+  // Telegram: scan the recent public posts of every channel touched so far (and the channels they came from),
+  // fingerprints only, to find reposts nobody linked. At most MAX_CHANNELS channels a run.
+  const channels = [...new Set([...seeds, ...out.filter(isMatch).flatMap((r) => [r.url, r.forwardedFrom ?? ''])].map(tgChannelOf).filter(Boolean) as string[])];
+  const scanned = new Set<string>();
+  while (channels.length && scanned.size < MAX_CHANNELS) {
+    const ch = channels.shift()!;
+    if (scanned.has(ch)) continue;
+    scanned.add(ch);
+    const r = await api.post<ChannelResult>('/trace/channel', { url: `https://t.me/${ch}`, phash: fp.phash, pages: 2 });
+    if (!r.ok) continue;
+    for (const h of r.data.hits) {
+      if (seen.has(h.url)) continue;
+      seen.add(h.url);
+      const res: TraceResult = { url: h.url, platform: 'telegram', status: 'likely_same', postedAt: h.postedAt, forwardedFrom: h.forwardedFrom,
+        phashDistance: h.phashDistance, pictures: 1, simulated: false, hop: 0, channel: ch };
+      out.push(res);
+      onResult(res);
+      const from = h.forwardedFrom && tgChannelOf(h.forwardedFrom);
+      if (from && !scanned.has(from)) channels.push(from); // where it was forwarded from: scan that channel too
     }
   }
   return out;

@@ -4,15 +4,14 @@ Only the question comes in (at most 500 characters); only entry ids and scores g
 beyond the audit line every request gets (method, path, status, time). Answers are always the verified entries
 themselves: neither the model nor the LLM writes any text the person sees.
 
-The LLM step is off unless the server has DEEPTRACE_LLM_API_KEY, DEEPTRACE_LLM_MODEL (and optionally
-DEEPTRACE_LLM_BASE_URL, any OpenAI-compatible chat endpoint) AND the person ticked the consent for this question,
+The LLM step (Claude Haiku 5.5 by default, DEEPTRACE_LLM_MODEL to change) is off unless the server has
+ANTHROPIC_API_KEY in apps/api/.env (git-ignored) AND the person ticked the consent for this question,
 because the question then leaves this computer. The LLM may only choose among the candidate ids; anything else is
 dropped, and any error falls back to the local ranking.
 """
 import json
 import os
 
-import httpx
 from fastapi import APIRouter
 from fastapi.concurrency import run_in_threadpool
 from pydantic import Field
@@ -49,35 +48,38 @@ class AssistInfo(Strict):
     model: str
 
 
-def _llm_config() -> tuple[str, str, str] | None:
-    key, model = os.environ.get("DEEPTRACE_LLM_API_KEY"), os.environ.get("DEEPTRACE_LLM_MODEL")
-    base = os.environ.get("DEEPTRACE_LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/")
-    return (key, model, base) if key and model else None
+def _llm_config() -> str | None:
+    """The Claude model for the optional re-check, when the server has an Anthropic key (apps/api/.env, git-ignored)."""
+    return os.environ.get("DEEPTRACE_LLM_MODEL", "claude-haiku-5-5") if os.environ.get("ANTHROPIC_API_KEY") else None
 
 
-PROMPT = ("You route a survivor's question to verified help pages. Reply with JSON only: {\"ids\": [...]} listing, "
-          "best first, at most 3 ids from the candidates that directly answer the question, or {\"ids\": []} if none "
-          "does. Never write anything else.")
+SYSTEM = ("You route a survivor's question to verified help pages. Choose, best first, at most 3 candidate ids that "
+          "directly answer the question; choose none if no candidate does. Questions may be in Bangla or English.")
 
 
 def _llm_choose(question: str, candidates: list[str]) -> list[str] | None:
-    """The LLM's choice among the candidate ids; None on any error or a reply that is not that."""
-    cfg = _llm_config()
-    if not cfg:
+    """Claude's choice among the candidate ids (structured output: an enum of the candidates, so it cannot write
+    anything else); None on any error, and the local ranking stands."""
+    model = _llm_config()
+    if not model:
         return None
-    key, model, base = cfg
+    try:
+        import anthropic
+    except ImportError:
+        return None
     titles = {e["id"]: e["title"]["en"] for e in embed.entries()}
     listing = "\n".join(f"{i}: {titles[i]}" for i in candidates)
+    schema = {"type": "object", "additionalProperties": False, "required": ["ids"],
+              "properties": {"ids": {"type": "array", "items": {"type": "string", "enum": candidates}}}}
     try:
-        r = httpx.post(f"{base}/chat/completions", timeout=15, headers={"Authorization": f"Bearer {key}"}, json={
-            "model": model, "temperature": 0, "max_tokens": 60,
-            "messages": [{"role": "system", "content": PROMPT},
-                         {"role": "user", "content": f"Candidates:\n{listing}\n\nQuestion: {question}"}]})
-        r.raise_for_status()
-        text = r.json()["choices"][0]["message"]["content"]
-        ids = json.loads(text[text.index("{"): text.rindex("}") + 1])["ids"]
-        return [i for i in ids if i in candidates][:3]
-    except Exception:  # network, quota, a malformed reply: keep the local ranking
+        r = anthropic.Anthropic(timeout=20, max_retries=1).messages.create(
+            model=model, max_tokens=1024, system=SYSTEM, output_config={"effort": "low", "format": {"type": "json_schema", "schema": schema}},
+            messages=[{"role": "user", "content": f"Candidates:\n{listing}\n\nQuestion: {question}"}])
+        if r.stop_reason != "end_turn":
+            return None
+        text = next(b.text for b in r.content if b.type == "text")
+        return [i for i in json.loads(text)["ids"] if i in candidates][:3]
+    except Exception:  # network, quota, refusal or a malformed reply: keep the local ranking
         return None
 
 

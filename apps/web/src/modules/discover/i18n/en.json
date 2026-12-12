@@ -59,7 +59,7 @@
   },
   "trace": {
     "title": "Trace it on the internet",
-    "body": "Paste the links where you saw the picture, or where you think it may be. DeepTrace opens each public link once and checks whether the same picture is there, when it was posted, and on Telegram, where it was forwarded from. It then follows that trail back.",
+    "body": "Paste the links where you saw the picture, or where you think it may be: Facebook, Telegram, X, Instagram, TikTok or any website. DeepTrace opens each public link once and checks whether the same picture is there and when it was posted. On Telegram it follows the \"forwarded from\" trail back and checks the recent public posts of each channel for reposts.",
     "honesty": "Live, on the real internet. Only the picture's fingerprint is compared; your picture is not sent. DeepTrace cannot see private groups, chats or anything behind a login, and it never searches for faces. Nothing is saved until you add it.",
     "needPicture": "Choose a sealed picture above, or look up a link, first.",
     "label": "Links to check, one per line",
@@ -80,7 +80,9 @@
       "no_match": "Not found on this page",
       "no_picture": "No picture could be read here (it may need a login, or be private)",
       "unreachable": "Could not open (removed, private or offline)",
-      "refused": "Not a public https link, so it was not opened"
-    }
+      "refused": "Not a public https link, so it was not opened",
+      "login_required": "Needs a login: DeepTrace never signs in, so it cannot see this. Report it from your own account."
+    },
+    "inChannel": "Found by checking the recent public posts of the Telegram channel {{channel}}"
   }
 }

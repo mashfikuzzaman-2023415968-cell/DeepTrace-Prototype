@@ -96,3 +96,31 @@ def test_telegram_pictures_never_go_through_the_ai_model(client, monkeypatch):
                             "https://cdn.example.org/p.jpg": ("image/jpeg", _jpeg((10, 120, 200), stripe=False))})
     r = client.post("/api/trace/check", json={"url": "https://t.me/secondchannel/9", "phash": phash(_jpeg()), "embedding": [0.1] * 768})
     assert r.json()["status"] == "no_match"
+
+
+CHANNEL_HTML = """<div class="tgme_widget_message_wrap"><div class="tgme_widget_message" data-post="leakchan/5">
+<a class="tgme_widget_message_photo_wrap" style="background-image:url('https://cdn.example.org/a.jpg')"></a>
+<time datetime="2026-11-01T10:00:00+00:00"></time></div></div>
+<div class="tgme_widget_message_wrap"><div class="tgme_widget_message" data-post="leakchan/6">
+<a class="tgme_widget_message_forwarded_from_name" href="https://t.me/firstchannel/42">First</a>
+<a class="tgme_widget_message_photo_wrap" style="background-image:url('https://cdn.example.org/b.jpg')"></a>
+<time datetime="2026-11-02T10:00:00+00:00"></time></div></div>"""
+
+
+def test_channel_scan_finds_reposts_with_fingerprints_only(client, monkeypatch):
+    from app.modules.analysis import model as ai
+    monkeypatch.setattr(ai, "infer", lambda rgb: pytest.fail("ML used on Telegram"))
+    pic = _jpeg()
+    _fake_web(monkeypatch, {"https://t.me/s/leakchan": ("text/html", CHANNEL_HTML.encode()),
+                            "https://cdn.example.org/a.jpg": ("image/jpeg", _jpeg((10, 120, 200), stripe=False)),
+                            "https://cdn.example.org/b.jpg": ("image/jpeg", pic)})
+    r = client.post("/api/trace/channel", json={"url": "https://t.me/leakchan/1", "phash": phash(pic), "pages": 1}).json()
+    assert r["status"] == "ok" and r["scanned"] == 2 and r["channel"] == "leakchan"
+    assert [(h["url"], h["forwardedFrom"]) for h in r["hits"]] == [("https://t.me/leakchan/6", "https://t.me/firstchannel/42")]
+    assert client.post("/api/trace/channel", json={"url": "https://example.org/x", "phash": phash(pic)}).json()["status"] == "not_telegram"
+
+
+def test_login_wall_is_said_plainly(client, monkeypatch):
+    _fake_web(monkeypatch, {"https://www.facebook.com/somepage/posts/1": ("text/html", b"<title>Log in or sign up to view</title>")})
+    r = client.post("/api/trace/check", json={"url": "https://www.facebook.com/somepage/posts/1", "phash": phash(_jpeg())}).json()
+    assert r["status"] == "login_required" and r["platform"] == "facebook"

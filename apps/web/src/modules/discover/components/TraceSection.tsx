@@ -13,7 +13,7 @@ import { isMatch, MAX_LINKS, parseLinks, searchWeb, trace, webOffered, type Fing
 
 type SpreadApi = { addTraceResult: (h: TraceResult, evidenceId?: string) => Promise<unknown> };
 
-const TONE = { likely_same: 'warn', possibly_edited: 'info', no_match: 'neutral', no_picture: 'neutral', unreachable: 'neutral', refused: 'neutral' } as const;
+const TONE = { likely_same: 'warn', possibly_edited: 'info', no_match: 'neutral', no_picture: 'neutral', login_required: 'neutral', unreachable: 'neutral', refused: 'neutral' } as const;
 
 /** The live tracing card. `fp` is the sealed picture's (or the looked-up post's) fingerprint. */
 export function TraceSection({ fp, evidenceId, picture }: { fp: Fingerprint | null; evidenceId?: string; picture: () => Promise<Blob | null> }) {
@@ -92,6 +92,7 @@ export function TraceSection({ fp, evidenceId, picture }: { fp: Fingerprint | nu
                 <div className="flex flex-col gap-2 rounded-card border border-line bg-surface p-4" data-testid="trace-result" data-status={r.status}>
                   <StatusBadge tone={TONE[r.status]} className="self-start">{t(`trace.status.${r.status}`)}</StatusBadge>
                   {r.hop > 0 && <p className="text-sm text-muted">{t('trace.hop', { n: num(r.hop, lang) })}</p>}
+                  {r.channel && <p className="text-sm text-muted">{t('trace.inChannel', { channel: r.channel })}</p>}
                   {r.title && <p className="font-semibold text-ink">{r.title}</p>}
                   {r.postedAt && <p className="text-sm text-muted">{t('posted', { date: date(r.postedAt, lang), time: time(r.postedAt, lang) })}</p>}
                   <p className="flex items-center gap-1 break-all text-sm text-muted"><ExternalLink aria-hidden size={14} className="shrink-0" />{r.url}</p>
