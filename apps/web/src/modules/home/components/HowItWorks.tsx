@@ -11,6 +11,7 @@ import s5 from '../assets/screens/s5.webp';
 import s6 from '../assets/screens/s6.webp';
 import s7 from '../assets/screens/s7.webp';
 import { HOW_STEPS } from '../content';
+import { FingerprintDemo } from './FingerprintDemo';
 import { PhoneFrame } from './PhoneFrame';
 import { Section } from './Section';
 
@@ -39,6 +40,7 @@ export function HowItWorks() {
           </li>
         ))}
       </ol>
+      <FingerprintDemo />
     </Section>
   );
 }

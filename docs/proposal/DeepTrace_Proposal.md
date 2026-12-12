@@ -1319,6 +1319,27 @@ We state this plainly because the organisers penalise unsubstantiated claims.
 
 The model combines earned revenue with philanthropy, as Thorn's Safer does [31].
 
+**Model type.** DeepTrace is a **social intermediary** (a hybrid social enterprise) with a mostly **B2B2C** shape: the people who benefit (survivors) are not the people who pay (institutions, sponsors and funders), so essential help stays free [52]. Social activities (survivor support, referral partnerships, safeguarding) and commercial activities (software, institutional sales, support) are run and costed separately, which raises costs and is why recurring licences matter.
+
+**Value unit.** One **completed survivor-support interaction**: a sealed record, a legal route, or a consented referral that the survivor confirms helped (the outcome tracking of Section 10.5 counts it). This is what licences, sponsors and grants pay for, and what we report.
+
+**Filter and rules for partners.** Partners join only after a check of competence, credibility, safeguarding practice, confidentiality and capacity (Section 10.6). Rules for everyone: survivor consent, data minimisation, role-based access, informed referrals, and no identifiable data shared without a lawful basis (Section 9.6).
+
+**More sponsor and partner groups (team research note, policy bases to verify)** [52]
+
+| Group | They get | We get | Why they may join |
+|---|---|---|---|
+| **Banks and financial institutions** | Staff digital-safety support; a measurable gender and CSR programme | CSR sponsorship, funded awareness | Bangladesh Bank's sustainable-finance and gender-inclusion priorities; sextortion often ends in a payment (16236) |
+| **Insurers** (for example Green Delta, MetLife, Guardian Life) | Employee safety and digital-risk awareness; referral routes in their women's programmes | Sponsorship, pilot funding | ESG and customer trust; Green Delta's Nibedita already serves women [31] |
+| **Telecom operators** (Grameenphone, Robi, Banglalink) | Online-safety campaigns and user education | Sponsorship, **distribution** (reaching users), campaign funding | Their online-safety and women's digital-inclusion commitments |
+| **Government programmes** (MoWCA, ICT Division, Ministry of Labour, NLASO) | A working referral service and outcome data | Innovation grants, pilots, later procurement | National Action Plan to Prevent Violence Against Women and Children (2018-2030); ICT innovation funds |
+| **Development partners** (UN Women, UNDP, UNFPA, UNICEF, ILO, EU, World Bank, ADB, Global Affairs Canada, SDC) | A local implementation partner with outcome data | Grants, technical help, implementation contracts | SDG 5, ending violence against women, child online protection, decent work |
+| **White-label and API** (later, after the pilot and a privacy review) | Secure intake, referral management or evidence guidance inside their own service | Licence, maintenance and API fees | Faster and cheaper than building; never a sale of data |
+
+Two cautions. **ILO C190 and the 2009 guideline give institutions a reason to act; neither obliges anyone to buy a platform.** And **no partner or sponsor has signed** (Section 17.3 prices are hypotheses).
+
+**Running cost of the optional AI answer (Law-Mate).** With Claude Haiku 5.5 at USD 0.10 per million input tokens and USD 0.50 per million output tokens, a typical answer costs about USD 0.0005 to 0.002; the law text is sent as a cached prefix, so repeat questions pay the cached rate. Cost controls: search answers first and the AI only on the person's consent; a reused-answer cache keyed by a hash of the question (the question is never kept); a per-minute cap; a short answer limit; and lawyer-reviewed answers to the most common questions, which cost nothing to serve. ESTIMATE, to measure in the pilot.
+
 ### 17.2 Marketing strategy: how we "sell" a tool that survivors must trust
 
 **Principle.** We do not market *to* survivors in public channels in a way that could expose them or exploit distress. We build **trust through trusted messengers** and sell *to institutions*.
@@ -1929,6 +1950,7 @@ Numbers match in-text citations. Items marked (primary) were read as primary tex
 49. One-Stop Crisis Centres: The Daily Star, "All public medical colleges to have one-stop crisis centres"; UNB, "One-stop crisis centres to be established at all public medical college hospitals"; Multi-Sectoral Programme on Violence Against Women (MoWCA). Site counts differ between reports (14 to 15 centres); accessed 12 December 2026.
 50. Dhaka Metropolitan Police, *Victim Support* and *Women Support & Investigation Division*, dmp.gov.bd/victim-support/ and dmp.gov.bd/women-support-investigation-division/; UNB, "Women Support Division to support victims from any district". Accessed 12 December 2026.
 51. The Daily Star (node 3191906) on ministry-run shelters (six-month stay, up to two children under 12; BLAST on access); MoWCA presentation (shelter, counselling and rehabilitation services), mowca.portal.gov.bd. Accessed 12 December 2026.
+52. Team business-model brief (12 December 2026), drawing on a typology of social-enterprise business models (*Strategic Entrepreneurship Journal*, doi 10.1002/sej.1502) and the business model canvas for social platforms (*Journal of Business Models* 14(1)); policy bases for each group to be verified before use.
 
 ---
 

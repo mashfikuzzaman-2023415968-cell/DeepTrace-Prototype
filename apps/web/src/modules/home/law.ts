@@ -1,6 +1,8 @@
 // "Know the law" (homepage #law): the structure of proposal section 9. Words live in i18n under `lawhub`; this file
 // holds only ids, the proposal reference [n] of each, which instrument a section belongs to, and the official links.
 // Nothing here is new law: every section and number is in proposal 9.1 to 9.5 and its references [3] to [14], [19].
+// The acts, support places and questions are in data/law.json, which Law-Mate on the API reads too.
+import data from './data/law.json';
 
 /** Topic filters for the laws tab. */
 export const TOPICS = ['cyber', 'image', 'evidence', 'women', 'data', 'work', 'aid'] as const;
@@ -12,30 +14,8 @@ export type ActStatus = 'act' | 'ordinance' | 'guideline' | 'verify';
 /** One law or instrument: its reference [n], status, topics, its sections in reading order, and an official link. */
 export interface Act { id: string; ref: number; status: ActStatus; topics: Topic[]; sections: string[]; url?: string }
 
-const BDLAWS = 'http://bdlaws.minlaw.gov.bd/';
-
-/** The ten instruments of proposal 9.1, most used first. Section ids are `lawhub.sec.<id>` in i18n. */
-export const ACTS: Act[] = [
-  {
-    id: 'csa', ref: 3, status: 'act', topics: ['cyber', 'image', 'evidence'], url: `${BDLAWS}act-1710.html`,
-    sections: ['csa-2', 'csa-25', 'csa-40', 'csa-46', 'csa-30', 'csa-32', 'csa-43', 'csa-8'],
-  },
-  {
-    id: 'pca', ref: 4, status: 'act', topics: ['image', 'evidence'], url: `${BDLAWS}act-1091.html`,
-    sections: ['pca-4', 'pca-8-1', 'pca-8-2', 'pca-8-3', 'pca-8-6', 'pca-10', 'pca-5'],
-  },
-  {
-    id: 'ev', ref: 5, status: 'act', topics: ['evidence'], url: `${BDLAWS}act-details-1416.html`,
-    sections: ['ev-65b', 'ev-65b4', 'ev-85b', 'ev-88a', 'ev-45a', 'ev-146'],
-  },
-  { id: 'aid', ref: 7, status: 'verify', topics: ['aid'], sections: ['aid-med'] },
-  { id: 'pdpo', ref: 8, status: 'ordinance', topics: ['data'], sections: ['pdpo-consent', 'pdpo-sensitive', 'pdpo-pen'] },
-  { id: 'child', ref: 9, status: 'act', topics: ['women'], sections: ['child-privacy'] },
-  { id: 'wcrp', ref: 6, status: 'act', topics: ['women'], sections: ['wcrp-10', 'wcrp-9b'] },
-  { id: 'penal', ref: 6, status: 'act', topics: ['women'], sections: ['penal-354', 'penal-509'] },
-  { id: 'hc', ref: 10, status: 'guideline', topics: ['work'], sections: ['hc-committee'] },
-  { id: 'labour', ref: 11, status: 'ordinance', topics: ['work'], sections: ['labour-c190', 'labour-committee'] },
-];
+/** The ten instruments of proposal 9.1, most used first. Section ids are `law.sec.<id>` in i18n. */
+export const ACTS = data.acts as Act[];
 
 /** Sections whose penalty the proposal states; they show `lawhub.sec.<id>.pen` as a pill. */
 export const WITH_PENALTY = new Set([
@@ -57,6 +37,18 @@ export const SITUATIONS: { id: string; sections: string[] }[] = [
   { id: 'campus', sections: ['hc-committee', 'labour-committee', 'labour-c190'] },
   { id: 'harass', sections: ['csa-2', 'csa-25'] },
 ];
+
+/** Complaint draft: the offence sections a draft names for each kind of harm (a subset of SITUATIONS, offences only). */
+export const DRAFT_KINDS: { id: string; sections: string[] }[] = [
+  { id: 'threat', sections: ['csa-25', 'pca-8-2'] },
+  { id: 'posted', sections: ['csa-25', 'pca-8-2', 'pca-8-3'] },
+  { id: 'ai', sections: ['csa-2', 'csa-25'] },
+  { id: 'harass', sections: ['csa-2'] },
+];
+/** Where a draft can be addressed (proposal 9.4) and what can be listed as kept. */
+export const DRAFT_OFFICES = ['pcsw', 'thana', 'tribunal', 'committee'] as const;
+export const DRAFT_PLATFORMS = ['facebook', 'messenger', 'whatsapp', 'imo', 'tiktok', 'telegram', 'other'] as const;
+export const DRAFT_KEPT = ['screens', 'links', 'dates', 'pack'] as const;
 
 /** Complaint to verdict under the Cyber Suraksha Act (9.1: s.40, s.32, s.45, s.30), in order. */
 export const STEPS = ['file', 'investigate', 'trial', 'compensation'] as const;
@@ -80,11 +72,7 @@ export const WHO: { id: string; ref: number; tel?: string; url?: string }[] = [
 ];
 
 /** Safe place, health and support (proposal 9.4, refs [49] to [51]). No phone number until the team has checked one. */
-export const SUPPORT: { id: string; ref: number; url?: string }[] = [
-  { id: 'occ', ref: 49 },
-  { id: 'vsc', ref: 50, url: 'https://dmp.gov.bd/victim-support/' },
-  { id: 'shelter', ref: 51 },
-];
+export const SUPPORT = data.support as { id: string; ref: number; url?: string }[];
 
 /** "Get ready" checklist before going to the police, PCSW or a lawyer; each item cites where it comes from. */
 export const CHECKLIST: { id: string; ref: number }[] = [
@@ -93,21 +81,7 @@ export const CHECKLIST: { id: string; ref: number }[] = [
 ];
 
 /** Questions people ask, answered from proposal section 9; `section` links to the law, `tab` to another tab. */
-export const FAQ: { id: string; refs: number[]; section?: string; tab?: 'who' }[] = [
-  { id: 'ai', refs: [3], section: 'csa-2' },
-  { id: 'threat', refs: [3], section: 'csa-25' },
-  { id: 'police', refs: [3], section: 'csa-40' },
-  { id: 'helper', refs: [3], section: 'csa-40' },
-  { id: 'aid', refs: [12] },
-  { id: 'mediation', refs: [7, 3], section: 'aid-med' },
-  { id: 'time', refs: [3, 14], section: 'csa-32' },
-  { id: 'compensation', refs: [3], section: 'csa-30' },
-  { id: 'evidence', refs: [5], section: 'ev-65b4' },
-  { id: 'picture', refs: [4], section: 'pca-4' },
-  { id: 'child', refs: [4, 12], section: 'pca-8-6' },
-  { id: 'apps', refs: [] },
-  { id: 'safe', refs: [49, 50, 51], tab: 'who' },
-];
+export const FAQ = data.faq as { id: string; refs: number[]; section?: string; tab?: 'who' }[];
 
 const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
 /** Lower case with Bangla digits as ASCII, so "২৫" and "25" find the same section in either language. */

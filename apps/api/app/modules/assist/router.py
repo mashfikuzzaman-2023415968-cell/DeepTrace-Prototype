@@ -15,18 +15,26 @@ import threading
 
 from fastapi import APIRouter
 from fastapi.concurrency import run_in_threadpool
+from typing import Literal
+
 from pydantic import Field
 
 from app.core.contracts import Strict
 
-from . import embed
+from . import embed, lawmate
 
 router = APIRouter()
 
 # The demo build (`npm run demo`) loads the language model as the server starts, so the first question on stage
 # never waits for it; dev and tests stay lazy.
+def _warm() -> None:
+    """Builds both indexes (the assistant's and Law-Mate's) so the first question never waits for them."""
+    embed._index()
+    lawmate._index()
+
+
 if os.environ.get("DEEPTRACE_SERVE_WEB") and embed.available():
-    threading.Thread(target=embed._index, daemon=True).start()
+    threading.Thread(target=_warm, daemon=True).start()
 
 LEAD = 0.04  # calibrated on tests/assist/questions.json (docs/work/p7-taeen/decisions.md)
 CANDIDATES = 8
@@ -96,7 +104,7 @@ def info() -> AssistInfo:
     The chat asks this when it opens, so the language model loads in the background before the first question.
     """
     if embed.available():
-        threading.Thread(target=embed._index, daemon=True).start()
+        threading.Thread(target=_warm, daemon=True).start()
     return AssistInfo(available=embed.available(), llm=_llm_config() is not None, model=embed.MODEL_ID)
 
 
@@ -112,3 +120,32 @@ async def rank(body: RankRequest) -> RankResult:
             score = dict(ranked)
             return RankResult(available=True, llm=True, entries=[Ranked(id=i, score=score[i]) for i in chosen])
     return RankResult(available=True, entries=[Ranked(id=i, score=s) for i, s in ranked if s >= LEAD][:3])
+
+
+class LawRequest(Strict):
+    text: str = Field(min_length=1, max_length=500)
+    lang: Literal["bn", "en"] = "bn"
+    llm: bool = False  # the person's consent to send this one question to the AI
+
+
+class LawResult(Strict):
+    available: bool  # False: neither search nor the AI could run; the page searches by keyword instead
+    mode: Literal["search", "llm", "none"] = "none"
+    ids: list[str] = []  # passages of the law text, best first
+    answer: str | None = None  # the AI's guarded answer, only in mode "llm"
+    answerable: bool | None = None  # the AI found no answer in the law text
+
+
+@router.post("/law", response_model=LawResult)
+async def law(body: LawRequest) -> LawResult:
+    """Law-Mate: the law passages that answer the question, and, with consent, a short answer written only from them."""
+    found = await run_in_threadpool(lawmate.search, body.text)
+    model = _llm_config()
+    if body.llm and model:
+        got = await run_in_threadpool(lawmate.ask_llm, body.text, body.lang, model)
+        if got is not None:
+            ids = got["ids"] or (found or [])
+            return LawResult(available=True, mode="llm", ids=ids, answer=got["answer"], answerable=got["answerable"])
+    if found is None:
+        return LawResult(available=False)
+    return LawResult(available=True, mode="search", ids=found)

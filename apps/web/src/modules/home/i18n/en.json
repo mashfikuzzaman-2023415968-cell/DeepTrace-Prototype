@@ -109,6 +109,16 @@
       "title": "Follow-up",
       "body": "Check-ins at 24 hours, 72 hours, 7 and 14 days, through the channel you pick, or none.",
       "alt": "App screen: \"What happens next\", four steps with time checks."
+    },
+    "fp": {
+      "title": "Try the fingerprint",
+      "intro": "Pick a picture or type a line. This page makes its fingerprint (SHA-256) with your browser's own tools. The picture is not shown and never leaves this page.",
+      "pick": "Pick a picture",
+      "or": "Or type something",
+      "yours": "Fingerprint of these {{n}} bytes",
+      "nudge": "Change one tiny bit",
+      "differ": "One tiny change, and {{n}} of {{total}} characters of the fingerprint are different. That is why a sealed fingerprint shows the file has not changed since.",
+      "private": "Nothing is uploaded: the fingerprint is computed on this page and forgotten when you leave."
     }
   },
   "spread": {
@@ -185,7 +195,8 @@
       "court": "Complaint to verdict",
       "who": "Who does what",
       "ready": "Get ready",
-      "faq": "Questions"
+      "faq": "Questions",
+      "mate": "Law-Mate"
     },
     "sit": {
       "pick": "What is happening? Pick the closest.",
@@ -675,6 +686,83 @@
         "name": "Government shelters",
         "role": "A temporary safe stay of up to six months, with up to two children under 12; food, medicine and skills training. Access can be hard, so ask a caseworker or legal aid to arrange it."
       }
+    },
+    "mate": {
+      "title": "Law-Mate: ask in your own words",
+      "intro": "Type a question about the law. Law-Mate finds the sections and answers from this page that fit it best, each with its source.",
+      "emergency": "If you are in danger now, call {{number}} first. Law-Mate is not an emergency service and not a lawyer.",
+      "label": "Your question",
+      "hint": "Up to {{max}} characters. Do not write names, phone numbers or addresses.",
+      "ai": "Let AI write a short answer",
+      "aiHint": "Your question (no picture) goes to an AI service, Claude. It may answer only from the sections on this page and must cite them. Off unless you switch it on.",
+      "ask": "Ask Law-Mate",
+      "busy": "Looking…",
+      "none": "Law-Mate could not find a section that fits this question. Try other words, pick a question above, or call {{number}} for free legal aid.",
+      "aiLabel": "Written by AI from the sections below. Check them before you rely on it.",
+      "cited": "The sections this answer is based on",
+      "found": "Closest sections and answers",
+      "local": "Closest matches (word search on your phone; the server is not reachable)",
+      "after": "This is general information, not legal advice. For your own case, call {{number}} for free legal aid."
+    },
+    "draft": {
+      "title": "Build a complaint draft",
+      "intro": "Answer what you like; every question can be skipped. The draft appears beside the questions for you to copy, print or write out by hand.",
+      "badge": "Draft only, not an official complaint",
+      "blank": "________",
+      "to": "To",
+      "subject": "Subject",
+      "kindAny": "Complaint about online harm",
+      "open": "I wish to report the following and ask for action under the law.",
+      "what": "What happened",
+      "where": "Where it happened",
+      "since": "Since",
+      "laws": "Laws that may apply",
+      "kept": "What I have kept",
+      "ask": "I ask that the matter be recorded and investigated, and that my details be kept confidential.",
+      "date": "Date",
+      "sign": "Signature",
+      "qDanger": "Are you in danger right now?",
+      "yes": "Yes",
+      "no": "No",
+      "call": "Call {{number}} first. The draft can wait.",
+      "qKind": "What is happening?",
+      "kind": {
+        "threat": "Threat to share a private picture",
+        "posted": "A private picture has been posted",
+        "ai": "An AI-made or edited sexual picture",
+        "harass": "Sexual harassment or sextortion online"
+      },
+      "qWhat": "In a few lines, what happened?",
+      "whatHint": "Do not write names, phone numbers or addresses here; give them in person if you choose to.",
+      "qWhere": "Where did it happen?",
+      "plat": {
+        "facebook": "Facebook",
+        "messenger": "Messenger",
+        "whatsapp": "WhatsApp",
+        "imo": "imo",
+        "tiktok": "TikTok",
+        "telegram": "Telegram",
+        "other": "Somewhere else"
+      },
+      "qSince": "Since when?",
+      "qOffice": "Where will you take it?",
+      "office": {
+        "pcsw": "Police Cyber Support for Women (PCSW)",
+        "thana": "Officer-in-charge, local thana",
+        "tribunal": "Cyber Tribunal (through a lawyer)",
+        "committee": "Complaint committee (campus or workplace)"
+      },
+      "qKept": "What have you kept?",
+      "keep": {
+        "screens": "Screenshots",
+        "links": "Links",
+        "dates": "Dates and times",
+        "pack": "A sealed DeepTrace evidence pack"
+      },
+      "private": "Nothing is saved or sent. The draft disappears when you clear it or close the page.",
+      "copy": "Copy the draft",
+      "copied": "Copied",
+      "clear": "Clear"
     }
   },
   "promises": {
