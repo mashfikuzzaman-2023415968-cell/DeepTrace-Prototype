@@ -17,3 +17,7 @@ cannot assess / 10 no indicators. The two signals fixtures and app screenshots n
 Wikipedia page: same picture at distance 0; unrelated page: no match; localhost, LAN and cloud-metadata addresses
 refused; t.me/durov/400 dated; channel scan of @telegram found the picture among 40 posts; m.facebook.com → needs a
 login.
+
+## 12 Dec: Know the law (homepage)
+- Four tabs: your situation (6), the laws (10 instruments, 33 sections, search in bn or en, 7 topics, official bdlaws links for [3][4][5]), complaint to verdict (animated CSA timeline, honest evidence steps, what the law does not do), who does what (10 offices).
+- Checked at 360 bn, 390 en and 1440 en: no sideways scroll, no page errors. vitest 365 pass; tsc, eslint clean; home e2e pass (four /app specs failed once under parallel load and pass alone).

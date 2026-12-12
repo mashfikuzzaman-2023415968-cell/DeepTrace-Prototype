@@ -31,11 +31,6 @@ export const HOW_STEPS = ['s1', 's2', 's3', 's4', 's5', 's6', 's7'] as const;
 /** The re-spread loop of spec 1.3, six stages. */
 export const LOOP_STEPS = ['s1', 's2', 's3', 's4', 's5', 's6'] as const;
 
-/** The four law cards (spec 7 row 8) and their sources. */
-export const LAWS: { id: string; ref: number }[] = [
-  { id: 'csa25', ref: 3 }, { id: 'csa40', ref: 3 }, { id: 'pca', ref: 4 }, { id: 'ev65b', ref: 5 },
-];
-
 /** The seven promises of proposal 6.1. */
 export const PROMISES = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7'] as const;
 

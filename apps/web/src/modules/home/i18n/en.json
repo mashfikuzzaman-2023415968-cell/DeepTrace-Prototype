@@ -156,28 +156,417 @@
     "control": "Monitoring is off by default; you decide whether to turn it on."
   },
   "law": {
-    "title": "Built on Bangladesh law",
-    "meaning": "What it means for you",
+    "title": "Know the law, section by section",
+    "intro": "What Bangladesh law says about image-based abuse, what it means for you, and where to take it. Every fact carries its source.",
     "disclaimer": "Legal information, not legal advice",
-    "csa25": {
-      "name": "Cyber Suraksha Act 2026, s.25",
-      "what": "Sending, publishing or threatening to publish created, obtained, or AI-generated or AI-edited material for blackmail, sexual harassment, revenge porn or sextortion is an offence.",
-      "means": "The law applies however the picture was made, and the threat itself is an offence, so you can act before anything is posted."
+    "trust": {
+      "primary": {
+        "t": "Read from the primary texts",
+        "b": "bdlaws.minlaw.gov.bd, December 2026"
+      },
+      "sourced": {
+        "t": "Every fact has a source",
+        "b": "The number in brackets is in our reference list"
+      },
+      "review": {
+        "t": "Lawyer review in progress",
+        "b": "A partner lawyer checks every line"
+      },
+      "info": {
+        "t": "Information, not advice",
+        "b": "Your situation may differ. Free legal aid: 16699"
+      }
     },
-    "csa40": {
-      "name": "Cyber Suraksha Act 2026, s.40",
-      "what": "Only the aggrieved person, someone they authorise in writing, or law enforcement may file. If the thana refuses, a complaint with an affidavit can go directly to the Cyber Tribunal.",
-      "means": "A refusal at the police station is not the end. DeepTrace logs the refusal and prepares a written authorisation for a helper."
+    "updated": "Up to date: the Cyber Suraksha Act 2026 (Act 81 of 2026) repealed the Cyber Security Ordinance 2025 and is deemed in force from 21 May 2025.",
+    "tabsLabel": "Ways to read the law",
+    "tabs": {
+      "situation": "Your situation",
+      "acts": "The laws",
+      "court": "Complaint to verdict",
+      "who": "Who does what"
     },
-    "pca": {
-      "name": "Pornography Control Act 2012, s.4 and s.8(2)",
-      "what": "Section 4 prohibits producing, storing, supplying or displaying pornography. Section 8(2): damaging dignity, extorting money or benefits, or causing mental torture through pornography carries up to 5 years' rigorous imprisonment plus Tk 2 lakh.",
-      "means": "This is why DeepTrace never stores your images, only fingerprints. Extorting money with a picture is an offence in its own right."
+    "sit": {
+      "pick": "What is happening? Pick the closest.",
+      "laws": "The law on your side",
+      "first": "Where to go first",
+      "also": "Also helps",
+      "keep": "Before you go",
+      "toLaw": "Read it in the laws",
+      "threat": {
+        "label": "Someone threatens to share a picture",
+        "lead": "The threat alone is an offence. You can act before anything is posted.",
+        "first": "Police Cyber Support for Women (PCSW) or the police, and report the account on the platform. If money has already moved: Bangladesh Bank hotline 16236.",
+        "also": "Free legal aid 16699, and a counsellor.",
+        "keep": "Do not pay and do not send more. Keep the chat, stop replying, and seal the threats."
+      },
+      "posted": {
+        "label": "A picture of me was posted",
+        "lead": "Sharing an intimate picture without consent is an offence under two laws.",
+        "first": "Report it on the platform, and use StopNCII if you have the original. You can complain to PCSW.",
+        "also": "Free legal aid 16699, and psychosocial support.",
+        "keep": "Seal the post, the link and the account before reporting, in case it is taken down."
+      },
+      "ai": {
+        "label": "It was made or edited with AI",
+        "lead": "Whether the picture shows something that happened is legally secondary. The law names it sexual harassment.",
+        "first": "The same routes as any posted picture: the platform, StopNCII and PCSW.",
+        "also": "The family card in the app explains this to the people close to you.",
+        "keep": "Seal it as it appears. The AI check is optional and only an indicator."
+      },
+      "police": {
+        "label": "The police station will not take my complaint",
+        "lead": "A refusal at the thana is not the end.",
+        "first": "A complaint with an affidavit can go directly to the Cyber Tribunal, through a lawyer.",
+        "also": "Free legal aid 16699 can help with the tribunal complaint.",
+        "keep": "Write down the date, the station and the reason you were given."
+      },
+      "child": {
+        "label": "I am under 18, or it is about a child",
+        "lead": "Children get stronger protection, and this path stores nothing about you.",
+        "first": "Call 1098 (child helpline), 109 or 999, or PCSW. Take It Down can help stop the picture spreading.",
+        "also": "A guardian or a caseworker you trust.",
+        "keep": "Tell an adult you trust. You do not have to do this alone."
+      },
+      "campus": {
+        "label": "It happened through my university or work",
+        "lead": "A committee is an extra route, in addition to the police and the platform, not instead of them.",
+        "first": "The complaint committee (2009 High Court guideline), or the factory anti-harassment committee (Labour Rules r.361Ka).",
+        "also": "A counsellor; for factory workers, the Amader Kotha helpline.",
+        "keep": "Seal first, so you decide later what to share with the committee."
+      }
     },
-    "ev65b": {
-      "name": "Evidence (Amendment) Act 2022, s.65B(4)",
-      "what": "Computer output can be admitted without the original if a person in a responsible official position certifies it.",
-      "means": "Your evidence pack is built to support that certificate and includes a blank certificate page for the official. DeepTrace does not sign it."
+    "acts": {
+      "search": "Search the laws",
+      "ph": "For example: threat, court, police, 25",
+      "all": "All topics",
+      "topics": {
+        "cyber": "Cyber",
+        "image": "Images",
+        "evidence": "Evidence and court",
+        "women": "Women and children",
+        "data": "Your data",
+        "work": "Campus and work",
+        "aid": "Legal aid"
+      },
+      "count": "{{n}} sections",
+      "count_one": "{{n}} section",
+      "found": "{{n}} sections match",
+      "found_one": "{{n}} section matches",
+      "empty": "Nothing matches. Try another word, or clear the search.",
+      "clear": "Clear search",
+      "says": "What it says",
+      "means": "What it means for you",
+      "pen": "Penalty",
+      "official": "Official text",
+      "status": {
+        "act": "Act in force",
+        "ordinance": "Ordinance",
+        "guideline": "Court guideline",
+        "verify": "2026 status being verified"
+      },
+      "csa": {
+        "name": "Cyber Suraksha Act 2026",
+        "meta": "Act 81 of 2026, 10 April 2026. Replaced the Cyber Security Ordinance 2025."
+      },
+      "pca": {
+        "name": "Pornography Control Act 2012",
+        "meta": "The reason DeepTrace never stores a picture."
+      },
+      "ev": {
+        "name": "Evidence (Amendment) Act 2022",
+        "meta": "How digital records count in court."
+      },
+      "aid": {
+        "name": "Legal Aid Services (Amendment) Ordinance 2025",
+        "meta": "July 2025. Mandatory mediation for nine laws, not for image abuse."
+      },
+      "pdpo": {
+        "name": "Personal Data Protection Ordinance 2025",
+        "meta": "Cabinet approval 9 October 2025; amended February 2026."
+      },
+      "child": {
+        "name": "Children Act 2013",
+        "meta": "A child's privacy."
+      },
+      "wcrp": {
+        "name": "Women and Children Repression Prevention Act 2000",
+        "meta": "Amended by the WCRP (Amendment) Act 2026 (Act 85 of 2026)."
+      },
+      "penal": {
+        "name": "Penal Code",
+        "meta": "Reaches online abuse only through broad interpretation."
+      },
+      "hc": {
+        "name": "2009 High Court guideline (BNWLA v. Government)",
+        "meta": "Complaint committees in universities and workplaces."
+      },
+      "labour": {
+        "name": "ILO C190 and labour law",
+        "meta": "C190 ratified 20 November 2025, the first in South Asia."
+      }
+    },
+    "sec": {
+      "csa-2": {
+        "name": "s.2 Sexual harassment and sextortion",
+        "says": "Sexual harassment in cyberspace includes repeatedly demanding nude images, sending unsolicited sexual images, threats after a refused proposal, and turning a person's image into sexual material with technology without permission. Section 2 also defines sextortion.",
+        "means": "A picture made or edited with AI counts. Whether it shows something that happened is not the question."
+      },
+      "csa-25": {
+        "name": "s.25 Sharing, or threatening to share",
+        "says": "Sending, publishing or threatening to publish data that was created, obtained, stored, or generated or edited with AI, for blackmail, sexual harassment, revenge porn, child sexual abuse material or sextortion.",
+        "means": "The threat alone is an offence, however the picture was made, so you can act before anything is posted.",
+        "pen": "Up to 2 years or Tk 10 lakh; up to 5 years or Tk 20 lakh when the person harmed is a woman or a child under 18"
+      },
+      "csa-40": {
+        "name": "s.40 Who can file, and if the thana refuses",
+        "says": "Only the person harmed, someone they authorise in writing, or law enforcement may file. If the thana refuses, a complaint with an affidavit can go directly to the Cyber Tribunal.",
+        "means": "A refusal is not the end. A helper can file with your written authorisation; the app has a template."
+      },
+      "csa-46": {
+        "name": "s.46 Arrest, bail and settlement",
+        "says": "The section 25 offence is cognisable and bailable, and can be compounded only with the court's consent.",
+        "means": "No one may push you to settle. A compromise needs the court's consent."
+      },
+      "csa-30": {
+        "name": "s.30 Compensation",
+        "says": "The Cyber Tribunal can order compensation for the person harmed.",
+        "means": "Ask a lawyer about compensation when your case reaches the tribunal."
+      },
+      "csa-32": {
+        "name": "s.32 and s.45 Time limits",
+        "says": "Investigation within 90 days, extendable by 15 and then 30 days. Trial to be disposed of within 180 working days, extendable by 90.",
+        "means": "Cases take months. Knowing the limits helps you and your lawyer follow up."
+      },
+      "csa-43": {
+        "name": "s.39, s.43 and s.44 Forensic evidence and confidentiality",
+        "says": "Forensic evidence is admissible, expert opinion is allowed, and information from the investigation is confidential.",
+        "means": "An expert can examine a disputed picture, and the investigation keeps what you share confidential."
+      },
+      "csa-8": {
+        "name": "s.8 Blocking by the state",
+        "says": "The NCSA Director General or law enforcement can have content removed or blocked through BTRC. The tribunal must approve within 3 days, or the content is restored. The grounds are cyber security and public order.",
+        "means": "This is not a route for you, and content can come back. Reporting to the platform stays the main route."
+      },
+      "pca-4": {
+        "name": "s.4 What the law prohibits",
+        "says": "Producing, storing, carrying, supplying or displaying pornography.",
+        "means": "This is why DeepTrace keeps only a fingerprint of a picture on any server, never the picture."
+      },
+      "pca-8-1": {
+        "name": "s.8(1) Recording someone",
+        "says": "Producing such material, or recording someone with or without their knowledge.",
+        "means": "It covers a picture or video taken of you, whether you knew or not.",
+        "pen": "Up to 7 years' rigorous imprisonment plus Tk 2 lakh"
+      },
+      "pca-8-2": {
+        "name": "s.8(2) Dignity, extortion and mental torture",
+        "says": "Damaging someone's social or personal dignity, extorting money or benefits, or causing mental torture with such material.",
+        "means": "The core offence for sharing without consent and for sextortion.",
+        "pen": "Up to 5 years' rigorous imprisonment plus Tk 2 lakh"
+      },
+      "pca-8-3": {
+        "name": "s.8(3) Spreading it by internet or phone",
+        "says": "Supplying such material through the internet, a website or a mobile phone.",
+        "means": "It reaches the people who re-post and share, not only the first poster.",
+        "pen": "Up to 5 years plus Tk 2 lakh"
+      },
+      "pca-8-6": {
+        "name": "s.8(6) and s.8(7) Children",
+        "says": "Such material involving a child, and anyone who abets it.",
+        "means": "The highest penalties, and anyone who abets gets the same punishment.",
+        "pen": "Up to 10 years plus Tk 5 lakh"
+      },
+      "pca-10": {
+        "name": "s.10 Non-bailable",
+        "says": "All offences under this Act are cognisable and non-bailable.",
+        "means": "If the accused is released anyway, plan your safety with a caseworker."
+      },
+      "pca-5": {
+        "name": "s.5, s.6(3), s.7 and s.13 Investigation and false cases",
+        "says": "Investigation in 30 working days, plus 15 with the SP's approval and 30 with the court's. BTRC, operator and ISP data are admissible, and so is certified technical expert opinion. Filing a false case is an offence.",
+        "means": "Phone-company and internet records can support your case. We are honest that a false case is an offence too.",
+        "pen": "False case: up to 2 years"
+      },
+      "ev-65b": {
+        "name": "s.65A and s.65B Digital records",
+        "says": "A document includes digital records. Computer output can be admitted without the original when the conditions are met.",
+        "means": "What you seal can be put before the court, when the conditions are met."
+      },
+      "ev-65b4": {
+        "name": "s.65B(4) The certificate",
+        "says": "A certificate by a person in a responsible official position serves as evidence about the computer output.",
+        "means": "Your pack includes a blank certificate page. A PCSW officer, a partner's official or a forensic examiner signs it; DeepTrace and its AI never do."
+      },
+      "ev-85b": {
+        "name": "s.85B Secure records",
+        "says": "A secure digital record is presumed unaltered.",
+        "means": "That is why every seal has a fingerprint, a time record and a log of who did what."
+      },
+      "ev-88a": {
+        "name": "s.88A Messages",
+        "says": "There is a presumption about digital messages, but not about who sent them.",
+        "means": "The pack says this plainly, so no one over-claims who sent a message."
+      },
+      "ev-45a": {
+        "name": "s.45A Expert reports",
+        "says": "Rules on expert reports.",
+        "means": "When authenticity is disputed, the route is an expert's opinion, not an app's score."
+      },
+      "ev-146": {
+        "name": "s.146 proviso Questions about character",
+        "says": "In rape cases, no cross-examination about the character or past sexual behaviour of the person harmed without the court's leave.",
+        "means": "Its scope is rape cases. We show it so you know exactly where this protection applies."
+      },
+      "aid-med": {
+        "name": "Mandatory mediation",
+        "says": "Mandatory pre-case mediation at the Legal Aid Office covers nine laws, for example WCRPA s.11(গ) and dowry cases. It does not cover cyber or pornography offences.",
+        "means": "You never have to meet or negotiate with the person who did this. If anyone sends you to mediation, show them this."
+      },
+      "pdpo-consent": {
+        "name": "Consent",
+        "says": "Consent must be informed, explicit and withdrawable. Children need a guardian's consent and must not be profiled.",
+        "means": "The app asks before every hand-over, and you can withdraw."
+      },
+      "pdpo-sensitive": {
+        "name": "Sensitive data",
+        "says": "Sensitive data includes health, sexual orientation, religion and geo-location. Data leaves the country only with equivalent protection, a breach must be notified promptly, and the regulator is the National Data Governance Authority.",
+        "means": "The app collects no location, and the child path stores nothing."
+      },
+      "pdpo-pen": {
+        "name": "Penalties, and when it applies",
+        "says": "Misuse of personal data is punishable. Some sections apply 18 months after the gazette.",
+        "means": "We follow it as if every section were already in force.",
+        "pen": "Up to 7 years or Tk 20 lakh"
+      },
+      "child-privacy": {
+        "name": "A child's privacy",
+        "says": "The Children Act protects a child's privacy.",
+        "means": "On the child path the app writes nothing, and the helplines 1098 and 109 come first."
+      },
+      "wcrp-10": {
+        "name": "s.10 Sexual oppression",
+        "says": "Sexual oppression, and indecent gestures.",
+        "means": "Its reach online is still a matter of interpretation. A lawyer may use it alongside the cyber law.",
+        "pen": "Sexual oppression 2 to 10 years; indecent gestures 2 to 7 years"
+      },
+      "wcrp-9b": {
+        "name": "s.9B False promise of marriage",
+        "says": "Added by the 2026 amendment: sex on a false promise of marriage.",
+        "means": "Background for your lawyer, not the main route for image abuse.",
+        "pen": "Up to 7 years"
+      },
+      "penal-354": {
+        "name": "s.354 Outraging modesty",
+        "says": "Outraging a person's modesty.",
+        "means": "Applies online only through broad interpretation; a fallback a lawyer may cite.",
+        "pen": "Up to 2 years"
+      },
+      "penal-509": {
+        "name": "s.509 Insulting modesty or intruding on privacy",
+        "says": "Insulting a person's modesty, or intruding on their privacy.",
+        "means": "Applies online only through broad interpretation; a fallback a lawyer may cite.",
+        "pen": "Up to 1 year"
+      },
+      "hc-committee": {
+        "name": "Complaint committees",
+        "says": "Universities and workplaces must have sexual harassment complaint committees. UGC enforces it: 45 of about 55 public and 97 of about 114 private universities have one.",
+        "means": "At university you can go to the committee as well as, not instead of, the police and the platform."
+      },
+      "labour-c190": {
+        "name": "ILO C190 and the employer's duty",
+        "says": "Bangladesh ratified ILO C190 on 20 November 2025. The Labour (Amendment) Ordinance 2025 defines sexual harassment (s.2(52A)), and s.332 sets the employer's duty.",
+        "means": "Employers have a legal duty to act on harassment at work."
+      },
+      "labour-committee": {
+        "name": "r.361Ka Committee, and the s.307A fine",
+        "says": "Labour Rules r.361Ka require an anti-harassment committee chaired by a woman; s.307A sets a fine. A standalone sexual-harassment law is a finalised draft, not yet enacted.",
+        "means": "Factory workers can go to the committee and the Amader Kotha helpline, alongside the police.",
+        "pen": "Fine of Tk 20,000 to 50,000"
+      }
+    },
+    "court": {
+      "title": "From complaint to verdict, under the Cyber Suraksha Act",
+      "file": {
+        "t": "File the complaint",
+        "b": "You, someone you authorise in writing, or the police. Refused at the thana? An affidavit complaint goes to the Cyber Tribunal.",
+        "s": "s.40"
+      },
+      "investigate": {
+        "t": "Investigation",
+        "b": "90 days, extendable by 15 and then 30 days.",
+        "s": "s.32"
+      },
+      "trial": {
+        "t": "Trial",
+        "b": "To be disposed of within 180 working days, extendable by 90.",
+        "s": "s.45"
+      },
+      "compensation": {
+        "t": "Compensation",
+        "b": "The tribunal can order compensation for the person harmed.",
+        "s": "s.30"
+      },
+      "tribunals": "There are 8 cyber tribunals, one per division, with 5,818 cases pending in August 2024. Expect months, not weeks.",
+      "pca": "Under the Pornography Control Act, investigation takes 30 working days, plus 15 with the SP's approval and 30 with the court's (s.5).",
+      "evTitle": "Your evidence in court, the honest version",
+      "e1": "You keep the original on your phone, or hand it directly to the police or PCSW. DeepTrace holds none.",
+      "e2": "The pack holds fingerprints (SHA-256 and pHash), capture times, links, accounts, captions, a chain-of-custody log and the spread map with the earliest observed post. AI signals appear only if you include them, as indicators.",
+      "e3": "A responsible official signs the s.65B(4) certificate: a partner's official, PCSW or a forensic examiner. Never DeepTrace, never an algorithm.",
+      "e4": "If authenticity is disputed, an expert gives an opinion under PCA s.7, CSA s.44 and Evidence Act s.45A.",
+      "e5": "s.85B presumes a secure record is unaltered; s.88A does not presume who sent a message. The pack states both, so nobody over-claims.",
+      "limitsTitle": "What the law does not do",
+      "takedown": "We found no legal duty on platforms to remove content when notified (to be confirmed with counsel). So the platform report and StopNCII come first.",
+      "blocking": "Blocking by the state under CSA s.8 needs tribunal approval within 3 days, or the content is restored. It is not a route for you.",
+      "interpretive": "The Women and Children Repression Prevention Act and the Penal Code reach online abuse only through interpretation. They are background for a lawyer.",
+      "mediation": "Mandatory mediation does not cover cyber or pornography offences. Sexual-image abuse is never sent to mediation (rule R10)."
+    },
+    "who": {
+      "intro": "Who can act on a case, and how. Phone numbers come from our checked directory.",
+      "call": "Call {{number}}",
+      "pcsw": {
+        "name": "Police Cyber Support for Women (PCSW)",
+        "role": "Takes complaints, with women officers; counselling and technical support."
+      },
+      "nlaso": {
+        "name": "Free legal aid (NLASO)",
+        "role": "Free legal advice and a lawyer. 16699 replaced 16430."
+      },
+      "police": {
+        "name": "Police stations and OCC",
+        "role": "Register complaints under the cyber and pornography laws. If they refuse: the s.40 route."
+      },
+      "tribunal": {
+        "name": "Cyber Tribunals (8)",
+        "role": "Try cyber offences and can order compensation. A lawyer files."
+      },
+      "ngo": {
+        "name": "NGOs",
+        "role": "BLAST, Cybercrime Awareness Foundation, Naripokkho and ASK: legal, psychosocial and case support."
+      },
+      "platforms": {
+        "name": "Platforms",
+        "role": "Meta, TikTok, Google and others remove content through their ordinary reporting channels."
+      },
+      "stopncii": {
+        "name": "StopNCII and Take It Down",
+        "role": "Stop re-uploads on partner platforms with a fingerprint made on your own device. Take It Down is for under-18s."
+      },
+      "campus": {
+        "name": "University and workplace committees",
+        "role": "Complaint committees under the 2009 guideline; anti-harassment committees in factories."
+      },
+      "ndga": {
+        "name": "National Data Governance Authority",
+        "role": "The regulator for personal data under the PDPO."
+      },
+      "btrc": {
+        "name": "BTRC and NCSA",
+        "role": "Can block content under CSA s.8. Information only; not a route for you."
+      }
+    },
+    "cta": {
+      "plan": "Get a private plan for your situation",
+      "aid": "Free legal aid: call {{number}}"
     }
   },
   "promises": {
@@ -303,12 +692,16 @@
     "3": "Cyber Suraksha Act 2026",
     "4": "Pornography Control Act 2012",
     "5": "Evidence (Amendment) Act 2022",
+    "6": "Women and Children Repression Prevention Act 2000; Penal Code",
     "7": "Legal Aid Services (Amendment) Ordinance 2025",
+    "8": "Personal Data Protection Ordinance 2025",
+    "9": "Children Act 2013",
     "10": "2009 High Court guideline; UGC enforcement data",
     "11": "ILO C190; Labour (Amendment) Ordinance 2025",
     "12": "Bangladesh Police PCSW; NLASO 16699; national helplines",
     "13": "The Daily Star (24 Nov 2025), PCSW figure to Sep 2024",
     "14": "Dhaka Tribune and The Daily Star, Dhaka Cyber Tribunal outcomes 2014-2022",
+    "19": "StopNCII; NCMEC Take It Down",
     "23": "Chandra et al. (2025), Deepfake-Eval-2024",
     "25": "Amader Kotha helpline (Phulki)"
   },
