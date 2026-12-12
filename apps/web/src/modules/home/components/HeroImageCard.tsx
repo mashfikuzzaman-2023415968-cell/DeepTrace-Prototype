@@ -29,7 +29,7 @@ function HeroComposition() {
         <div className="relative h-[78%] max-h-[440px] w-auto" style={{ aspectRatio: '220 / 240' }}>
           <SanctuaryLayers document={false} className="absolute inset-0 h-full w-full drop-shadow-[0_18px_40px_rgb(15_53_102/0.18)]" />
           <div className="absolute inset-0 grid place-items-center pb-[6%]">
-            <BrandMark size={88} tile reveal={!m.reduced} />
+            <BrandMark size={136} bare reveal={!m.reduced} className="scale-[0.8] sm:scale-100" />
           </div>
         </div>
       </div>

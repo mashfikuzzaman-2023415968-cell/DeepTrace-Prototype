@@ -78,11 +78,13 @@ export function TraceLoader({ label, className, tone = 'light' }: { label: React
 /**
  * The team logo mark (CP-11), always on a light backing: the navy wordmark and shield lack contrast on dark
  * (brief 2). Public, partner and demo surfaces only; never inside /app (spec 6.5, the Notes disguise).
- * `reveal` plays a brief coral-fragment assembly around it once; it never delays anything.
+ * `reveal` plays a brief coral-fragment assembly around it once; it never delays anything. `bare` drops the backing,
+ * for light surfaces only (the PNG is transparent since the team's 512 px cut-out).
  */
-export function BrandMark({ size = 40, className, reveal = false, tile = false }: { size?: number; className?: string; reveal?: boolean; tile?: boolean }) {
+export function BrandMark({ size = 40, className, reveal = false, tile = false, bare = false }: { size?: number; className?: string; reveal?: boolean; tile?: boolean; bare?: boolean }) {
+  const backing = bare ? '' : tile ? 'rounded-[28%] bg-surface shadow-soft' : 'rounded-full bg-surface';
   return (
-    <span className={cx('relative inline-grid shrink-0 place-items-center', tile ? 'rounded-[28%] bg-surface shadow-soft' : 'rounded-full bg-surface', className)} style={{ width: size, height: size }}>
+    <span className={cx('relative inline-grid shrink-0 place-items-center', backing, className)} style={{ width: size, height: size }}>
       {/* A CSS background, not an <img>: partner and pack pages promise no image elements at all (p3-sara). */}
       <span aria-hidden="true" className="h-[86%] w-[86%] bg-contain bg-center bg-no-repeat" style={{ backgroundImage: 'url(/icons/logo-mark.png)' }} />
       {reveal && (
