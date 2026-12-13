@@ -32,7 +32,8 @@ test('exposure: demo case, check with progress, review, map, status', async ({ p
   await page.getByRole('tab', { name: 'Find' }).click();
   await page.getByTestId('scan-start').click();
   await expect(page.getByTestId('scan-progress')).toBeVisible();
-  await expect(page.getByTestId('scan-progress').getByText('Done').first()).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByTestId('scan-progress').getByText('Running', { exact: false }).first()).toBeVisible(); // live, source by source
+  await expect(page.getByTestId('scan-status')).toHaveAttribute('data-status', 'COMPLETED', { timeout: 60_000 });
   await expect(page.getByTestId('scan-progress')).toContainText('the site asks robots not to open these pages');
   await expect(page.getByTestId('candidate').first()).toBeVisible();
   const before = await page.getByTestId('candidate').count();

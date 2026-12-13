@@ -96,6 +96,8 @@ export function Discover({ c, scanId, onChange }: DiscoverProps) {
   };
 
   const n = (x: number) => num(x, lang);
+  const sum = (k: 'items_inspected' | 'exact_matches' | 'phash_candidates' | 'embedding_candidates' | 'items_skipped') =>
+    scan?.sources.reduce((a, s) => a + s[k], 0) ?? 0;
   return (
     <div className="flex flex-col gap-6">
       <Card className="flex flex-col gap-4 p-5">
@@ -114,10 +116,11 @@ export function Discover({ c, scanId, onChange }: DiscoverProps) {
         <Card className="flex flex-col gap-3 p-5" data-testid="scan-progress" aria-live="polite">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="font-display text-lg text-ink">{t('scan.progress')}</h2>
-            <StatusBadge tone={running ? 'info' : scan.status === 'COMPLETED' ? 'success' : 'warn'}>{t(`scanStatus.${scan.status}`, { defaultValue: scan.status })}</StatusBadge>
+            <span data-testid="scan-status" data-status={scan.status}><StatusBadge tone={running ? 'info' : scan.status === 'COMPLETED' ? 'success' : 'warn'}>{t(`scanStatus.${scan.status}`, { defaultValue: scan.status })}</StatusBadge></span>
           </div>
           <p className="text-sm text-ink" data-testid="scan-counts">
-            {t('scan.counts', { items: n(scan.items_examined), exact: n(scan.exact_match_count), phash: n(scan.phash_candidate_count), emb: n(scan.embedding_candidate_count), skipped: n(scan.skipped_count) })}
+            {/* the server totals the scan only when it ends, so the live numbers are the sum of its sources */}
+            {t('scan.counts', { items: n(sum('items_inspected')), exact: n(sum('exact_matches')), phash: n(sum('phash_candidates')), emb: n(sum('embedding_candidates')), skipped: n(sum('items_skipped')) })}
           </p>
           <ul className="flex flex-col gap-2">
             {scan.sources.map((s) => (
