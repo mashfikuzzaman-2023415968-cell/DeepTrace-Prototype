@@ -348,8 +348,8 @@
         "meta": "জুলাই ২০২৫। নয়টি আইনে বাধ্যতামূলক মধ্যস্থতা, ছবি দিয়ে নির্যাতনে নয়।"
       },
       "pdpo": {
-        "name": "ব্যক্তিগত উপাত্ত সুরক্ষা অধ্যাদেশ ২০২৫",
-        "meta": "মন্ত্রিসভার অনুমোদন ৯ অক্টোবর ২০২৫; সংশোধন ফেব্রুয়ারি ২০২৬।"
+        "name": "ব্যক্তিগত উপাত্ত সুরক্ষা আইন ২০২৬",
+        "meta": "এখন আইন (২০২৬)। আগে এটি ছিল ব্যক্তিগত উপাত্ত সুরক্ষা অধ্যাদেশ ২০২৫।"
       },
       "child": {
         "name": "শিশু আইন ২০১৩",
@@ -681,7 +681,7 @@
       },
       "ndga": {
         "name": "জাতীয় উপাত্ত ব্যবস্থাপনা কর্তৃপক্ষ",
-        "role": "ব্যক্তিগত উপাত্ত সুরক্ষা অধ্যাদেশে ব্যক্তিগত তথ্যের নিয়ন্ত্রক।"
+        "role": "ব্যক্তিগত উপাত্ত সুরক্ষা আইন ২০২৬-এ ব্যক্তিগত তথ্যের নিয়ন্ত্রক।"
       },
       "btrc": {
         "name": "বিটিআরসি ও এনসিএসএ",
@@ -1123,7 +1123,7 @@
     "5": "Evidence (Amendment) Act 2022",
     "6": "Women and Children Repression Prevention Act 2000; Penal Code",
     "7": "Legal Aid Services (Amendment) Ordinance 2025",
-    "8": "Personal Data Protection Ordinance 2025",
+    "8": "Personal Data Protection Act 2026",
     "9": "Children Act 2013",
     "10": "2009 High Court guideline; UGC enforcement data",
     "11": "ILO C190; Labour (Amendment) Ordinance 2025",
