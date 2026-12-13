@@ -43,7 +43,7 @@
     },
     "spread": {
       "title": "Trace where it spread",
-      "body": "Paste the links. DeepTrace finds the same picture and follows Telegram forwards to the earliest post."
+      "body": "Paste the links. DeepTrace finds the same picture and follows Telegram forwards to the earliest observed post."
     },
     "route": {
       "title": "The right legal route",
@@ -1220,33 +1220,62 @@
     "e1098": "Child helpline 1098"
   },
   "selected": {
-    "title": "The selected workflow, in six steps",
-    "intro": "The workflow the jury shortlisted, built into the prototype on fictional data.",
+    "titleA": "Six steps. ",
+    "titleEm": "You",
+    "titleB": " stay in charge.",
+    "intro": "Tap a stop to see how it works.",
+    "open": "Open",
+    "openStep": "Step {{n}}: {{title}}. Open the details",
+    "stepOf": "Step {{n}} of {{total}}",
+    "ideasLabel": "The ideas behind it",
+    "ideasHint": "Tap a letter to see which stops it powers.",
+    "ideaShows": "{{desc}} Shows up in step {{steps}}.",
+    "join": " & ",
+    "art": {
+      "case": "CASE",
+      "code": "K7·4Q2",
+      "resized": "resized",
+      "cropped": "cropped",
+      "edited": "edited",
+      "h1": "@ora",
+      "h2": "@kite",
+      "h3": "@moss",
+      "earliest": "earliest observed",
+      "verified": "✓ verified source",
+      "danger": "Danger words → emergency help",
+      "save": "Save",
+      "share": "Share with…"
+    },
     "s1": {
-      "title": "A pseudonymous case",
-      "body": "A case code and a PIN. Add a link or a file you already have. No legal name, ID, gender or precise location, ever."
+      "box": "Start without a name",
+      "lead": "Just a case code and a PIN.",
+      "body": "Add a link or a file you already have. No legal name, ID, gender or precise location, ever."
     },
     "s2": {
-      "title": "An AI check, with your consent",
+      "box": "AI check, if you say yes",
+      "lead": "It looks, then forgets.",
       "body": "A pretrained classifier looks for signs of manipulation, in memory, and stores nothing. You get one of three states, a band and the reasons: an indicator, not a verdict."
     },
     "s3": {
-      "title": "Find related copies",
-      "body": "Perceptual hashes and image embeddings find copies, even resized, cropped or edited ones, in a small authorised collection of fictional posts."
+      "box": "Find the copies",
+      "lead": "Even resized, cropped or edited ones.",
+      "body": "Perceptual hashes and image embeddings search a small authorised collection of fictional posts."
     },
     "s4": {
-      "title": "A source graph",
-      "body": "Where each copy appeared, through which public handles and when. The earliest upload we saw is labelled \"earliest observed\", never the creator."
+      "box": "See where it travelled",
+      "lead": "Which public handles shared it, and when.",
+      "body": "The earliest upload we saw is labelled \"earliest observed\", never the creator."
     },
     "s5": {
-      "title": "A response assistant",
-      "body": "Answers come from a curated set of verified procedures, each with its source. It gives no legal advice of its own and never promises a takedown. Words of danger open the emergency window."
+      "box": "Get calm next steps",
+      "lead": "Answers come from verified guides.",
+      "body": "Each answer cites its source. It gives no legal advice of its own and never promises a takedown. Words of danger open the emergency window."
     },
     "s6": {
-      "title": "An export you control",
+      "box": "Take it your way",
+      "lead": "You pick what leaves, and who gets it.",
       "body": "Choose the evidence, review suggested redactions, preview, then decide whether to save or share it, and with whom."
     },
-    "ideas": "The ideas behind it, A to F",
     "idea": {
       "a": {
         "title": "Detect with AI",

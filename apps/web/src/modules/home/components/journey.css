@@ -1,0 +1,172 @@
+/* Journey map (JourneyMap.tsx): the small looping illustrations, the marching trail, the stop lift and the idea focus.
+   Only transform, opacity, stroke-dashoffset and fill move. `.jm-paused` (offscreen, or behind the popup) freezes the
+   loops; reduced motion removes them, and every element's resting state is the finished picture. */
+
+.jm-art * {
+  transform-box: fill-box;
+}
+.jm-trail {
+  animation: jm-march 1.2s linear infinite;
+}
+@keyframes jm-march {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+.jm-pop {
+  animation: jm-pop 4.5s infinite backwards;
+  transform-origin: center;
+}
+@keyframes jm-pop {
+  0%, 6% { transform: scale(0); }
+  14% { transform: scale(1.25); }
+  20%, 86% { transform: scale(1); }
+  94%, 100% { transform: scale(0); }
+}
+.jm-d1 { animation-delay: 0.3s; }
+.jm-d2 { animation-delay: 0.6s; }
+.jm-d3 { animation-delay: 0.9s; }
+.jm-d4 { animation-delay: 1.2s; }
+.jm-scan {
+  animation: jm-scan 2.2s ease-in-out infinite alternate;
+}
+@keyframes jm-scan {
+  to { transform: translateY(84px); }
+}
+.jm-blink {
+  animation: jm-blink 2.2s infinite;
+}
+@keyframes jm-blink {
+  0%, 100% { fill: var(--line); }
+  50% { fill: var(--coral-light); }
+}
+.jm-slide {
+  animation: jm-slide 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+}
+@keyframes jm-slide {
+  0%, 15% { transform: translateX(0); }
+  85%, 100% { transform: translateX(78px); }
+}
+.jm-draw {
+  stroke-dasharray: 100;
+  animation: jm-draw 4.5s infinite;
+}
+@keyframes jm-draw {
+  0% { stroke-dashoffset: 100; }
+  30%, 85% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 100; }
+}
+.jm-halo {
+  animation: jm-ring 2s infinite;
+  transform-origin: center;
+  opacity: 0;
+}
+@keyframes jm-ring {
+  0% { opacity: 0.6; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.6); }
+}
+.jm-grow {
+  transform-origin: left center;
+  animation: jm-grow 4s infinite;
+}
+.jm-redact {
+  transform-origin: left center;
+  animation: jm-grow 4.5s 1.2s infinite;
+}
+@keyframes jm-grow {
+  0% { transform: scaleX(0); }
+  25%, 85% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+.jm-alarm {
+  animation: jm-alarm 1.8s infinite;
+}
+@keyframes jm-alarm {
+  0%, 100% { fill: var(--danger-bg); }
+  50% { fill: var(--peach); }
+}
+.jm-tick {
+  stroke-dasharray: 20;
+  animation: jm-tick 4.5s infinite;
+}
+@keyframes jm-tick {
+  0% { stroke-dashoffset: 20; }
+  12%, 85% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 20; }
+}
+
+.jm-paused *,
+.jm-paused {
+  animation-play-state: paused !important;
+}
+
+/* A stop: springy lift with a small tilt on hover or keyboard focus (desktop map only). */
+.jm-stop {
+  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.3s, opacity 0.35s, filter 0.35s;
+}
+@media (min-width: 1024px) {
+  .jm-stop:hover,
+  .jm-stop:focus-visible {
+    transform: translateY(-6px) rotate(-1.5deg);
+  }
+}
+.jm-stop:hover,
+.jm-stop:focus-visible {
+  box-shadow: 0 20px 36px -16px color-mix(in srgb, var(--coral) 45%, transparent);
+}
+
+/* An idea chip is on: stops that use it lift and glow, the others step back. No scaling on phones. */
+/* The contents fade, not the white card, so the trail never shows through a dimmed stop. */
+.jm[data-focus] .jm-stop:not([data-hit]) > * {
+  opacity: 0.28;
+  filter: grayscale(0.7);
+  transition: opacity 0.35s, filter 0.35s;
+}
+.jm[data-focus] .jm-stop[data-hit] {
+  box-shadow: 0 20px 36px -14px color-mix(in srgb, var(--coral) 55%, transparent);
+}
+@media (min-width: 1024px) {
+  .jm[data-focus] .jm-stop:not([data-hit]) {
+    transform: scale(0.95);
+  }
+  .jm[data-focus] .jm-stop[data-hit] {
+    transform: translateY(-6px) scale(1.04);
+  }
+}
+
+/* The popup: rises on desktop, slides up as a sheet on phones; reduced motion only fades. */
+.jm-dialog {
+  animation: jm-sheet 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 768px) {
+  .jm-dialog {
+    animation-name: jm-rise;
+    animation-timing-function: cubic-bezier(0.3, 1.3, 0.5, 1);
+  }
+}
+.jm-veil {
+  animation: jm-fade 0.3s ease-out;
+}
+@keyframes jm-sheet {
+  from { transform: translateY(100%); }
+}
+@keyframes jm-rise {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+}
+@keyframes jm-fade {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jm-art *,
+  .jm-trail {
+    animation: none !important;
+  }
+  .jm-stop {
+    transform: none !important;
+  }
+  .jm-dialog,
+  .jm-veil {
+    animation: jm-fade 0.2s ease-out !important;
+  }
+}

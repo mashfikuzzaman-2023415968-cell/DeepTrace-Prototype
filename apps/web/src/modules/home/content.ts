@@ -62,7 +62,29 @@ export const HELPLINES: { key: string; tel: string }[] = [
 /** Bangladesh Bank hotline for money moved through mobile banking (proposal 6.5 B6) [12]. */
 export const BANGLADESH_BANK = '16236';
 
-/** The selected workflow (proposal 6.0, shortlisted [43]): its six steps, and the A-F idea list behind it. */
-export const SELECTED_STEPS = ['s1', 's2', 's3', 's4', 's5', 's6'] as const;
-/** The A-F idea list: what DeepTrace does for each. */
+/** The A-F idea list behind the selected workflow (proposal 6.0, shortlisted [43]). */
 export const IDEAS = ['a', 'b', 'c', 'd', 'e', 'f'] as const;
+/** The six steps of the selected workflow: i18n key, place on the 1000x400 journey map, and the ideas each one uses. */
+export const JOURNEY: { key: string; x: number; y: number; ideas: (typeof IDEAS)[number][] }[] = [
+  { key: 's1', x: 90, y: 290, ideas: ['f'] },
+  { key: 's2', x: 260, y: 110, ideas: ['a'] },
+  { key: 's3', x: 430, y: 290, ideas: ['b'] },
+  { key: 's4', x: 590, y: 110, ideas: ['b'] },
+  { key: 's5', x: 760, y: 290, ideas: ['c', 'd', 'e'] },
+  { key: 's6', x: 920, y: 110, ideas: ['c', 'f'] },
+];
+/** The winding trail between the stops on the desktop map: it loops out and back in to each stop. */
+export const TRAIL: [number, number][] = [
+  [90, 290], [60, 150], [130, 70], [200, 230], [260, 330], [260, 110], [340, 240], [400, 80], [470, 60],
+  [520, 230], [590, 330], [590, 110], [670, 240], [730, 80], [800, 60], [850, 230], [920, 330], [920, 110],
+];
+/** A smooth SVG path through every point (Catmull-Rom turned into cubic Béziers). */
+export function smoothPath(p: [number, number][]): string {
+  const r = (n: number) => Math.round(n * 10) / 10;
+  let d = p.length ? `M${p[0][0]} ${p[0][1]}` : '';
+  for (let k = 0; k < p.length - 1; k++) {
+    const [p0, p1, p2, p3] = [p[k - 1] ?? p[k], p[k], p[k + 1], p[k + 2] ?? p[k + 1]];
+    d += ` C${r(p1[0] + (p2[0] - p0[0]) / 6)} ${r(p1[1] + (p2[1] - p0[1]) / 6)} ${r(p2[0] - (p3[0] - p1[0]) / 6)} ${r(p2[1] - (p3[1] - p1[1]) / 6)} ${p2[0]} ${p2[1]}`;
+  }
+  return d;
+}
