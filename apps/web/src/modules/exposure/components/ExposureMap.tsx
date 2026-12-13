@@ -8,7 +8,7 @@ import {
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { Maximize2, Minimize2, Star } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useUi } from '@/core/state/ui';
@@ -103,6 +103,16 @@ export function ExposureMap({ c, version }: { c: Client; version: number }) {
   const [g, setG] = useState<Graph | null>(null);
   const [full, setFull] = useState(false);
   const [open, setOpen] = useState<GraphNode | null>(null);
+  // React Flow fits the view once, on mount; mount it only after the frame has a size (else it fits into 0 px).
+  const frame = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(0);
+  useLayoutEffect(() => {
+    const el = frame.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setWidth(el.clientWidth));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [g]);
 
   useEffect(() => {
     const q = `?include_pending=${pending}${methods.length ? `&method=${methods.join(',')}` : ''}`;
@@ -131,12 +141,12 @@ export function ExposureMap({ c, version }: { c: Client; version: number }) {
               {full ? <Minimize2 aria-hidden size={18} /> : <Maximize2 aria-hidden size={18} />}{full ? t('map.exitFull') : t('map.full')}
             </Button>
           </div>
-          <div role="region" aria-label={t('map.region')} data-testid="exposure-map"
+          <div ref={frame} role="region" aria-label={t('map.region')} data-testid="exposure-map"
             className={cx('relative w-full overflow-hidden rounded-card border border-night bg-night bg-midnight', full ? 'flex-1' : 'h-[32rem]')}>
-            <ReactFlow key={`${nodes.length}-${full}-${lang}`} nodes={nodes} edges={edges} nodeTypes={NODE_TYPES} edgeTypes={EDGE_TYPES}
+            {width > 0 && <ReactFlow key={`${nodes.length}-${full}-${lang}-${width}`} nodes={nodes} edges={edges} nodeTypes={NODE_TYPES} edgeTypes={EDGE_TYPES}
               fitView fitViewOptions={{ padding: 0.08, maxZoom: 1 }} minZoom={0.25} maxZoom={2.5}
               nodesDraggable={false} nodesConnectable={false} elementsSelectable={false} zoomOnScroll={false} preventScrolling={false}
-              onNodeClick={(_, n) => setOpen(n.data.n)} />
+              onNodeClick={(_, n) => setOpen(n.data.n)} />}
           </div>
         </div>
       )}
