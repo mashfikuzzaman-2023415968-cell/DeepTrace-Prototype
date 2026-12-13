@@ -6,7 +6,7 @@ export type Lang = 'bn' | 'en';
 export type ISODate = string;                 // new Date().toISOString()
 export type Hex = string;                     // lowercase hex
 export type ModuleId = 'entry'|'seal'|'signals'|'legal'|'home'|'pack'|'partner'|'ladder'|'spread'
-  |'threat'|'registry'|'monitor'|'privacy'|'dashboard'|'demo'
+  |'threat'|'registry'|'monitor'|'privacy'|'dashboard'|'demo'|'exposure'
   |'discover'|'assist'|'prevent';                                              // CP-14
 export type ScenarioId = 's1-fake-page'|'s2-threat-shared-phone'|'s3-minor-sextortion'
   |'s4-male-sextortion'|'s5-police-refuse'|'s6-university';

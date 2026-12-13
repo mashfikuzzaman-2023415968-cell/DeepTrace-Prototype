@@ -54,6 +54,7 @@ required_routes: [
   "/app/handover", "/partner", "/partner/h/:token", "/app/ladder",
   "/app/privacy", "/demo", "/dashboard",
   "/app/discover", "/app/assist", "/app/prevent",
+  "/app/exposure", "/app/exposure/occurrence/:id",
 ]
 
 # Files that are frozen once phase 0 is tagged. A builder who touches one gets a "frozen" message.
@@ -468,3 +469,18 @@ slices:
       - docs/proposal/**
       - docs/demo/**
       - docs/work/p7-taeen/**
+  p8-taeen:
+    phase: 8
+    person: taeen
+    title: Unified Tracing and Exposure Intelligence (source policy, adapters, scans, review, exposure map, timeline, monitoring)
+    web_modules: [exposure]
+    api_modules: [exposure]
+    frs: []
+    routes: ["/app/exposure", "/app/exposure/occurrence/:id"]
+    paths:
+      - apps/web/src/modules/exposure/**
+      - apps/api/app/modules/exposure/**
+      - apps/api/tests/exposure/**
+      - apps/web/e2e/**
+      - docs/unified-tracing-exposure-intelligence.md
+      - docs/work/p8-taeen/**

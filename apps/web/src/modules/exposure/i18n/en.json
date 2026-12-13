@@ -1,0 +1,329 @@
+{
+  "hub": {
+    "title": "Where it was seen",
+    "body": "Check approved sources for copies of a sealed picture, see them on a map, and follow whether they are still up."
+  },
+  "title": "Where it was seen",
+  "subtitle": "Copies found in approved sources, whether they are still up, and what to do next. Nothing joins your case until you accept it.",
+  "honesty": "DeepTrace checks only the sources listed under Sources: approved demo sources, fictional fixtures and links you add. It never searches the whole internet, private chats or faces. Only fingerprints of your picture are sent, never the picture.",
+  "ofCount": "{{n}} of {{d}}",
+  "overview": {
+    "accepted": "places you confirmed",
+    "pending": "waiting for your review",
+    "stillUp": "confirmed places still up",
+    "reported": "confirmed places reported",
+    "sources": "sources with a confirmed place",
+    "recurrence": "times it came back",
+    "lastScan": "Last completed check: {{when}}",
+    "noScan": "No check has completed yet.",
+    "bounded": "These numbers count only what DeepTrace checked in the approved sources. They are not a measure of the whole internet.",
+    "next": "What needs attention",
+    "nothing": "Nothing needs attention right now."
+  },
+  "flag": {
+    "candidate_awaiting_review": "A possible copy is waiting for your review",
+    "reappeared": "It came back after being unavailable. You can report it again.",
+    "still_accessible": "Still up when last checked. You can report it.",
+    "report_prepared_not_sent": "Report prepared but not sent yet",
+    "report_sent_pending": "Report sent. Check again later to see if it is down.",
+    "status_unknown": "Could not check it (for example, it needs a login). Check again later.",
+    "source_permission_expired": "The permission for this source has expired"
+  },
+  "match": {
+    "exact": "The same file (identical fingerprint)",
+    "phash": "Likely the same picture (fingerprint distance {{d}} of 64; 10 or less counts as likely)",
+    "embedding": "Possibly an edited copy (visual similarity {{s}}; 0.61 or more counts). An indicator, not proof."
+  },
+  "method": {
+    "sha256": "Same file",
+    "phash": "Likely the same picture",
+    "embedding": "Possibly edited",
+    "forward_only": "Shown as forwarded",
+    "survivor_reported": "Added by you"
+  },
+  "err": {
+    "generic": "That did not work. Try again in a moment.",
+    "SCAN_RUNNING": "A check is already running for this case. Wait for it to finish."
+  },
+  "review": {
+    "added": "Added to your case. It is also on your case map and in your evidence pack.",
+    "title": "Review possible copies",
+    "hint": "Look at each one. Accept only what you recognise as your picture; a match is an indicator, not proof.",
+    "none": "No possible copies are waiting for review.",
+    "accept": "Yes, this is it",
+    "reject": "Not a match",
+    "unsure": "Not sure yet"
+  },
+  "links": {
+    "shape": "Paste full links that start with https://",
+    "added": "{{n}} link(s) added to your case",
+    "title": "Add links you saw yourself",
+    "hint": "One per line. DeepTrace records them as added by you and checks whether they are still up; it does not verify the connection.",
+    "add": "Add links"
+  },
+  "scan": {
+    "title": "Choose sources to check",
+    "hint": "Only approved sources can be chosen. Sources that are off are explained under Sources.",
+    "running": "Checking…",
+    "start": "Start the check",
+    "progress": "Check progress",
+    "counts": "{{items}} items examined · {{exact}} same file · {{phash}} likely same · {{emb}} possibly edited · {{skipped}} skipped",
+    "sourceCounts": "{{seen}} looked at · {{found}} possible copies · {{dup}} already known",
+    "skipped": "Skipped {{n}}: {{why}}",
+    "denied": "Not checked: {{id}} ({{why}})",
+    "cancel": "Stop the check"
+  },
+  "scanStatus": {
+    "QUEUED": "Waiting",
+    "POLICY_CHECK": "Checking permissions",
+    "RUNNING": "Running",
+    "COMPLETED": "Done",
+    "PARTIALLY_COMPLETED": "Partly done",
+    "PARTIAL": "Partly done",
+    "FAILED": "Could not finish",
+    "CANCEL_REQUESTED": "Stopping",
+    "CANCELLED": "Stopped",
+    "PENDING": "Waiting",
+    "POLICY_DENIED": "Not allowed"
+  },
+  "phase": {
+    "scanning": "looking",
+    "matching": "comparing fingerprints",
+    "saving_candidates": "saving",
+    "done": "done"
+  },
+  "skip": {
+    "ROBOTS_DISALLOWED": "the site asks robots not to open these pages",
+    "OUT_OF_SCOPE_DOMAIN": "a link to a site that is not approved",
+    "REDIRECT_ESCAPE_BLOCKED": "a redirect to a site that is not approved",
+    "NOT_LISTED_NOW": "no longer listed by the source",
+    "RATE_LIMITED": "the source asked us to slow down",
+    "TIMEOUT": "the source did not answer in time",
+    "DNS_ERROR": "the address could not be found",
+    "TLS_ERROR": "the secure connection failed",
+    "SOURCE_UNAVAILABLE": "the source was unavailable",
+    "REDIRECT_LIMIT": "too many redirects",
+    "CONTENT_TOO_LARGE": "too large to check",
+    "UNSUPPORTED_CONTENT_TYPE": "not a page or picture",
+    "SSRF_BLOCKED": "a private or local address (blocked for safety)",
+    "POLICY_DENIED": "not allowed by the source policy"
+  },
+  "deny": {
+    "UNKNOWN_SOURCE": "unknown source",
+    "SOURCE_DISABLED": "this source is switched off",
+    "NOT_SUPPORTED": "this platform cannot be checked (private chats, login-only places)",
+    "POLICY_DENIED": "no approved permission to check it",
+    "AUTHORIZATION_EXPIRED": "its permission has expired",
+    "OPERATION_NOT_PERMITTED": "this kind of check is not allowed here",
+    "MINOR_CASE": "stopped: the case involves someone under 18",
+    "SEPARATE_CONSENT_REQUIRED": "needs your separate consent first"
+  },
+  "reviewStatus": {
+    "PENDING_REVIEW": "Waiting for review",
+    "ACCEPTED": "Confirmed by you",
+    "REJECTED": "Not a match",
+    "UNCERTAIN": "Not sure yet"
+  },
+  "platform": {
+    "telegram": "Telegram",
+    "facebook": "Facebook",
+    "website": "Website",
+    "other": "Other",
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "x": "X"
+  },
+  "map": {
+    "earliest": "Earliest observed",
+    "earliestTie": "Earliest observed (tie)",
+    "refKind": "Your case",
+    "ref": "Your picture's fingerprint",
+    "simulated": "Simulated",
+    "showPending": "Show possible copies still waiting for review",
+    "methods": "Show only these match types",
+    "exitFull": "Close full screen",
+    "full": "Full screen",
+    "region": "Exposure map",
+    "earliestRule": "Earliest observed means the first time DeepTrace saw it among the places you confirmed. It never means who posted it first.",
+    "legend": "What the lines mean",
+    "openDetail": "Open details",
+    "between": "From {{a}} to {{b}}"
+  },
+  "avail": {
+    "ACCESSIBLE": "Still up",
+    "NOT_FOUND": "Unavailable (removal not independently confirmed)",
+    "REMOVAL_CONFIRMED": "Removed (confirmed by the platform)",
+    "LOGIN_REQUIRED": "Needs a login to see",
+    "ACCESS_RESTRICTED": "Access restricted",
+    "UNREACHABLE": "Could not be reached",
+    "REAPPEARED": "Came back after being unavailable",
+    "UNKNOWN": "Not checked yet"
+  },
+  "edge": {
+    "exact_match": "Same file",
+    "phash_match": "Likely the same picture",
+    "embedding_candidate": "Possibly an edited copy",
+    "observed_forward": "Forwarded (the platform shows it)",
+    "survivor_reported": "Added by you",
+    "source_membership": "Posted on this source"
+  },
+  "edgeHelp": {
+    "exact_match": "Solid line: identical fingerprint.",
+    "phash_match": "Dashed line: fingerprints are close. An indicator, not proof.",
+    "embedding_candidate": "Dash-dot line: the AI similarity passed its threshold. Review it.",
+    "observed_forward": "Solid line with an arrow: the platform itself says \"forwarded from\".",
+    "survivor_reported": "Dotted line: a link you added; DeepTrace did not verify the connection.",
+    "source_membership": "Thin line: where the item sits. Not a claim that it was forwarded."
+  },
+  "timeline": {
+    "unknown": "Not known",
+    "occurrences": "Places and their times",
+    "events": "Everything recorded, newest first"
+  },
+  "time": {
+    "published": "Published (as the source says)",
+    "observed": "First observed by DeepTrace",
+    "checked": "Last checked"
+  },
+  "event": {
+    "reference_fingerprint_created": "Fingerprint of your picture saved",
+    "scan_requested": "Check requested",
+    "scan_started": "Check started",
+    "scan_completed": "Check finished",
+    "scan_cancel_requested": "Check stopped by you",
+    "source_scan_started": "Started checking a source",
+    "source_scan_completed": "Finished checking a source",
+    "candidate_detected": "Possible copy found",
+    "candidate_accepted": "You confirmed a place",
+    "candidate_rejected": "You marked it as not a match",
+    "candidate_uncertain": "You marked it as not sure",
+    "occurrence_added": "Added to your case",
+    "relationship_created": "Connection recorded",
+    "availability_rechecked": "Checked whether it is still up",
+    "occurrence_unavailable": "Found unavailable",
+    "removal_confirmed": "Removal confirmed by the platform",
+    "occurrence_reappeared": "Came back after being unavailable",
+    "recurrence_detected": "It came back (recurrence)",
+    "report_prepared": "Report prepared",
+    "report_marked_sent": "Report marked as sent",
+    "report_response_recorded": "Platform response recorded",
+    "family_split": "Separated into its own group",
+    "monitoring_enabled": "Monitoring turned on",
+    "monitoring_paused": "Monitoring paused",
+    "monitoring_resumed": "Monitoring resumed",
+    "monitoring_stopped": "Monitoring stopped"
+  },
+  "monitor": {
+    "honest": "This prototype does not check in the background. Monitoring keeps your choice of sources and an end date, and tells you when a check is due; the check itself runs only when you press \"Run the check now\". No notifications are sent.",
+    "title": "Monitoring",
+    "state": {
+      "off": "Off",
+      "active": "On",
+      "paused": "Paused",
+      "expired": "Ended"
+    },
+    "sources": "Sources to keep checking",
+    "days": "For how long",
+    "forDays": "{{n}} days",
+    "consent": "I agree that DeepTrace keeps checking these sources for this case",
+    "consentHint": "You can pause or stop at any time. Stopping keeps what was already found.",
+    "enable": "Turn on monitoring",
+    "until": "Ends:",
+    "lastRun": "Last check:",
+    "due": "Next check due:",
+    "dueNow": "now",
+    "runNow": "Run the check now",
+    "pause": "Pause",
+    "resume": "Resume",
+    "stop": "Stop monitoring",
+    "stopHint": "Stopping withdraws your consent. Places already found stay in your case."
+  },
+  "sources": {
+    "note": "This is the full list of sources DeepTrace may check for this case. Anything not listed here is not checked.",
+    "limit": "What it cannot see: {{text}}",
+    "methods": "Compares by: {{list}}",
+    "lastScan": "Last completed check: {{when}}"
+  },
+  "label": {
+    "live_approved": "Live, approved",
+    "live_user_links": "Live, links you add",
+    "live_provider_consent": "Live, needs your consent",
+    "demo_simulated": "Demo, simulated",
+    "disabled_permission": "Off: no permission",
+    "disabled_platform": "Off: not possible on this platform",
+    "disabled_expired": "Off: permission expired",
+    "error_unavailable": "Off: not available now"
+  },
+  "childStop": {
+    "title": "This stops here for someone under 18",
+    "body": "DeepTrace does not process pictures of anyone under 18. Specialist help is ready for you.",
+    "go": "See where to get help"
+  },
+  "connect": {
+    "lost": "That case is no longer on the server (deleted or reset). Start again.",
+    "mine": "Start for one of your sealed pictures",
+    "mineHint": "Only the picture's fingerprints are sent. The server gives this phone a private key for the case; nobody else can open it.",
+    "noItems": "You have not sealed a picture yet.",
+    "start": "Start",
+    "demo": "Or open the demo case",
+    "demoHint": "A fictional case (DEMO-UTEI-001) with simulated sources, built for showing how this works.",
+    "openDemo": "Open the demo case",
+    "code": "Case {{code}}"
+  },
+  "kind": {
+    "image": "Picture",
+    "screenshot": "Screenshot",
+    "link": "Link",
+    "message": "Message"
+  },
+  "tabs": {
+    "label": "Parts of this case",
+    "overview": "Overview",
+    "discover": "Find",
+    "map": "Map",
+    "timeline": "Timeline",
+    "monitoring": "Monitoring",
+    "sources": "Sources"
+  },
+  "case": {
+    "title": "About this case",
+    "storage": "The server keeps this case's fingerprints and found links, never a picture. Only this phone holds the key.",
+    "forget": "Forget this case on this phone"
+  },
+  "demo": {
+    "published": "A new simulated repost was published on a demo site. Run a check to find it.",
+    "publish": "Demo: publish a simulated repost",
+    "reset": "Demo: reset the demo case",
+    "resetTitle": "Reset the demo case?",
+    "resetBody": "This deletes the demo case and all its demo records. It cannot be undone. Your own cases are not touched.",
+    "resetConfirm": "Yes, reset the demo"
+  },
+  "occ": {
+    "title": "A place it was seen",
+    "noCase": "No exposure case is open on this phone.",
+    "toCase": "Open exposure intelligence",
+    "where": "Where",
+    "source": "Source: {{name}} ({{label}})",
+    "forwarded": "The platform says it was forwarded from {{url}}",
+    "how": "How it matched",
+    "indicator": "A match is an indicator, never proof of who posted it.",
+    "times": "Times",
+    "status": "Is it still up?",
+    "http": "server answer {{code}}",
+    "checked": "Checked just now.",
+    "recheck": "Check again now",
+    "report": "Reporting",
+    "prepare": "Prepare a report"
+  },
+  "report": {
+    "none": "Not reported yet",
+    "prepared": "Report prepared, not sent",
+    "sent": "Report sent, waiting for the platform",
+    "response_received": "The platform answered"
+  },
+  "reportNext": {
+    "prepared": "Mark as prepared",
+    "sent": "Mark as sent",
+    "response_received": "Mark that the platform answered"
+  }
+}

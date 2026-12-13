@@ -12,7 +12,7 @@ def test_health(client):
 
 
 def test_all_api_modules_are_discovered():
-    assert api_modules() == ["analysis", "assist", "discover", "monitoring", "receipts", "referral", "stats", "telegram", "trace"]
+    assert api_modules() == ["analysis", "assist", "discover", "exposure", "monitoring", "receipts", "referral", "stats", "telegram", "trace"]
 
 
 def test_spa_fallback(tmp_path, monkeypatch):

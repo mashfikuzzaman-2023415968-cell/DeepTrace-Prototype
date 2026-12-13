@@ -21,7 +21,7 @@ CHROME = next((c for c in ("google-chrome", "chromium", "chromium-browser") if s
 
 CSS = """
 @page { size: A4; margin: 2cm 2cm 2.2cm 2cm;
-  @bottom-left { content: "DeepTrace | Project Proposal v3.1"; font: 8.5pt "Noto Sans", sans-serif; color: #4B5563; }
+  @bottom-left { content: "DeepTrace | Project Proposal v3.2"; font: 8.5pt "Noto Sans", sans-serif; color: #4B5563; }
   @bottom-right { content: "Page " counter(page); font: 8.5pt "Noto Sans", sans-serif; color: #4B5563; } }
 @page :first { @bottom-left { content: none; } @bottom-right { content: none; } }
 * { box-sizing: border-box; }

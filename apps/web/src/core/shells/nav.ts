@@ -18,7 +18,7 @@ export type StageId = 'seal' | 'prove' | 'help';
 /** The three stages and their screens, in the order a survivor usually meets them. */
 export const STAGES: { id: StageId; routes: string[] }[] = [
   { id: 'seal', routes: ['/app/seal', '/app/evidence', '/app/registry'] },
-  { id: 'prove', routes: ['/app/discover', '/app/spread', '/app/monitor', '/app/pack'] },   // discover: CP-14
+  { id: 'prove', routes: ['/app/discover', '/app/exposure', '/app/spread', '/app/monitor', '/app/pack'] },   // discover: CP-14
   { id: 'help', routes: ['/app/plan', '/app/assist', '/app/handover', '/app/threat', '/app/prevent', '/app/ladder'] },   // assist, prevent: CP-14
 ];
 
