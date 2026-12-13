@@ -8,6 +8,8 @@ import { ButtonLink } from '../components/ButtonLink';
 import { SiteFooter } from '../components/SiteFooter';
 import { SiteNav } from '../components/SiteNav';
 import { HelplineList } from '../components/HelplineList';
+import { LawMateDock } from '../components/LawMateDock';
+import { LawMateProvider } from '../components/LawMateContext';
 import { BANGLADESH_BANK } from '../content';
 import { digits } from '../digits';
 
@@ -19,6 +21,7 @@ export default function HelpPage() {
   const lang = useUi((s) => s.lang);
   if (!ready) return null;
   return (
+    <LawMateProvider>
     <div className="min-h-svh overflow-x-clip bg-paper">
       <SiteNav />
       <main className="mx-auto flex max-w-app flex-col gap-6 px-4 py-8 md:px-6">
@@ -60,5 +63,7 @@ export default function HelpPage() {
       </main>
       <SiteFooter />
     </div>
+    <LawMateDock />
+    </LawMateProvider>
   );
 }

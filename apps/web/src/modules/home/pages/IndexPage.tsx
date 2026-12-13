@@ -10,6 +10,8 @@ import { HighlightsCarousel } from '../components/HighlightsCarousel';
 import { HowItWorks } from '../components/HowItWorks';
 import { InstitutionOffer } from '../components/InstitutionOffer';
 import { LawHub } from '../components/LawHub';
+import { LawMateDock } from '../components/LawMateDock';
+import { LawMateProvider } from '../components/LawMateContext';
 import { LoopSteps } from '../components/LoopSteps';
 import { NumbersBand } from '../components/NumbersBand';
 import { Promises } from '../components/Promises';
@@ -23,6 +25,8 @@ export default function IndexPage() {
   const { ready } = useTranslation('home');
   if (!ready) return null;
   return (
+    // One Law-Mate for the whole page: the floating Guardian Orb and Know the law share its chat (in memory only).
+    <LawMateProvider>
     <div className="min-h-svh overflow-x-clip bg-paper">
       <SiteNav />
       <main>
@@ -43,6 +47,8 @@ export default function IndexPage() {
         <CtaBand />
       </main>
       <SiteFooter />
+      <LawMateDock />
     </div>
+    </LawMateProvider>
   );
 }

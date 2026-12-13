@@ -6,6 +6,8 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { i18n, setLang } from '@/core/i18n';
 import { FingerprintDemo } from './components/FingerprintDemo';
 import { LawHub } from './components/LawHub';
+import { LawMateDock } from './components/LawMateDock';
+import { LawMateProvider } from './components/LawMateContext';
 import bn from './i18n/bn.json';
 import en from './i18n/en.json';
 import { ACTS, actOf, CHECKLIST, FAQ, matches, SITUATIONS, STEPS, SUPPORT, WHO, WITH_PENALTY } from './law';
@@ -19,7 +21,7 @@ beforeAll(async () => {
   i18n.addResourceBundle('bn', 'home', bn);
   await setLang('en');
 });
-afterEach(cleanup);
+afterEach(() => { cleanup(); history.replaceState(null, '', '/'); });
 
 type Tree = { [k: string]: string | Tree };
 const get = (tree: Tree, path: string) => path.split('.').reduce<string | Tree | undefined>((n, k) => (typeof n === 'object' ? n[k] : undefined), tree);
@@ -56,14 +58,27 @@ describe('know the law: data', () => {
   });
 });
 
+/** Opens a destination (and a view inside it) the way a person does: Radix tabs react to mousedown, then click. */
+const go = async (dest: RegExp, sub?: string) => {
+  await act(async () => {
+    fireEvent.mouseDown(screen.getByRole('tab', { name: dest }));
+    fireEvent.click(screen.getByRole('tab', { name: dest }));
+  });
+  if (sub) await act(async () => {
+    fireEvent.mouseDown(screen.getByRole('tab', { name: sub }));
+    fireEvent.click(screen.getByRole('tab', { name: sub }));
+  });
+};
+
 describe('know the law: screen', () => {
   const view = () => render(<MemoryRouter><LawHub /></MemoryRouter>);
 
   it('a situation shows its own sections, and "Read it in the laws" opens that section in the laws tab', async () => {
     view();
-    fireEvent.click(screen.getByRole('button', { name: en.law.sit.police.label }));
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(en.law.gc.cat.reporting.t) })); // one situation: shown at once
     const shown = await screen.findAllByText(en.law.sec['csa-40'].name);
     expect(shown.length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('button', { name: en.law.gc.res.expandAll }));
     await act(async () => fireEvent.click(screen.getAllByRole('button', { name: en.law.sit.toLaw })[0]));
     expect(screen.getByRole('tab', { name: en.law.tabs.acts }).getAttribute('aria-selected')).toBe('true');
     expect(document.querySelector('[data-law-section="csa-40"]')).not.toBeNull();
@@ -72,7 +87,8 @@ describe('know the law: screen', () => {
   it('the under-18 switch adds the child sections and note, and stores nothing', async () => {
     const setItem = vi.spyOn(Storage.prototype, 'setItem');
     view();
-    fireEvent.click(screen.getByRole('button', { name: en.law.sit.stalking.label }));
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(en.law.gc.cat.harassment.t) }));
+    fireEvent.click(await screen.findByRole('button', { name: en.law.sit.stalking.label }));
     expect(screen.queryByTestId('law-minor')).toBeNull();
     await act(async () => fireEvent.click(screen.getByRole('switch', { name: en.law.sit.minor.label })));
     expect((await screen.findByTestId('law-minor')).textContent).toContain('1098');
@@ -83,10 +99,7 @@ describe('know the law: screen', () => {
 
   it('search narrows the laws to the matching sections, and says when nothing matches', async () => {
     view();
-    await act(async () => {
-      fireEvent.mouseDown(screen.getByRole('tab', { name: en.law.tabs.acts }));
-      fireEvent.click(screen.getByRole('tab', { name: en.law.tabs.acts }));
-    });
+    await go(new RegExp(en.law.gc.dest.explore.t));
     fireEvent.change(await screen.findByTestId('law-search'), { target: { value: 'affidavit' } });
     const found = [...document.querySelectorAll('[data-law-section]')].map((e) => (e as HTMLElement).dataset.lawSection);
     expect(found).toEqual(['csa-40']);
@@ -96,10 +109,7 @@ describe('know the law: screen', () => {
 
   it('ticking the checklist fills the progress, and nothing is written to storage', async () => {
     view();
-    await act(async () => {
-      fireEvent.mouseDown(screen.getByRole('tab', { name: en.law.tabs.ready }));
-      fireEvent.click(screen.getByRole('tab', { name: en.law.tabs.ready }));
-    });
+    await go(new RegExp(en.law.gc.dest.act.t));
     const before = localStorage.length;
     fireEvent.click(document.querySelector('[data-ready=seal]') as HTMLElement);
     fireEvent.click(document.querySelector('[data-ready=aid]') as HTMLElement);
@@ -109,10 +119,7 @@ describe('know the law: screen', () => {
 
   it('a question gets its answer in the chat, with sources and a link to the law', async () => {
     view();
-    await act(async () => {
-      fireEvent.mouseDown(screen.getByRole('tab', { name: en.law.tabs.faq }));
-      fireEvent.click(screen.getByRole('tab', { name: en.law.tabs.faq }));
-    });
+    await go(new RegExp(en.law.gc.dest.explore.t), en.law.tabs.faq);
     fireEvent.click(screen.getByRole('button', { name: en.law.faq.police.q }));
     const answer = await screen.findByText(en.law.faq.police.a, {}, { timeout: 2000 });
     expect(answer.closest('[data-faq-answer]')?.querySelector('[data-source="3"]')).not.toBeNull();
@@ -122,11 +129,9 @@ describe('know the law: screen', () => {
 });
 
 describe('know the law: Law-Mate, complaint draft and fingerprint', () => {
-  const view = () => render(<MemoryRouter><LawHub /></MemoryRouter>);
-  const open = (name: string) => act(() => {
-    fireEvent.mouseDown(screen.getByRole('tab', { name }));
-    fireEvent.click(screen.getByRole('tab', { name }));
-  });
+  const view = () => render(<MemoryRouter><LawMateProvider><LawHub /><LawMateDock /></LawMateProvider></MemoryRouter>);
+  /** Opens the floating Law-Mate from the hub's "Ask Law-Mate" button (the orb's launcher does the same). */
+  const openMate = () => act(async () => { fireEvent.click(screen.getByTestId('law-ask-mate')); });
   const json = (data: unknown) => Promise.resolve(new Response(JSON.stringify(data), { status: 200 }));
   afterEach(() => vi.restoreAllMocks());
 
@@ -139,7 +144,7 @@ describe('know the law: Law-Mate, complaint draft and fingerprint', () => {
       return json({ available: true, mode: llm ? 'llm' : 'search', ids: ['csa-25', 'faq-threat', 'who-pcsw', 'sit-hacked', 'court-limits'], answer: llm ? 'A short cited answer.' : null, answerable: true });
     });
     view();
-    await open(en.law.tabs.mate);
+    await openMate();
     const sw = await screen.findByRole('switch');
     expect(sw.getAttribute('aria-checked')).toBe('false');
     fireEvent.change(screen.getByTestId('mate-input'), { target: { value: 'someone threatens to share my picture' } });
@@ -165,7 +170,7 @@ describe('know the law: Law-Mate, complaint draft and fingerprint', () => {
   it('Law-Mate falls back to a word search on the phone when the server is unreachable, and says when nothing fits', async () => {
     vi.spyOn(globalThis, 'fetch').mockRejectedValue(new TypeError('offline'));
     view();
-    await open(en.law.tabs.mate);
+    await openMate();
     fireEvent.change(screen.getByTestId('mate-input'), { target: { value: 'threatening to share sexual picture' } });
     fireEvent.click(screen.getByTestId('mate-ask'));
     expect(await screen.findByText(en.law.mate.local)).toBeTruthy();
@@ -178,7 +183,7 @@ describe('know the law: Law-Mate, complaint draft and fingerprint', () => {
   it('the complaint draft names the matching sections, offers 999 first in danger, and saves nothing', async () => {
     const set = vi.spyOn(Storage.prototype, 'setItem');
     view();
-    await open(en.law.tabs.ready);
+    await go(new RegExp(en.law.gc.dest.act.t));
     const draft = () => screen.getByTestId('draft-text').textContent ?? '';
     expect(draft()).toContain(en.law.draft.kindAny);
     fireEvent.click(screen.getByRole('button', { name: en.law.draft.kind.threat }));

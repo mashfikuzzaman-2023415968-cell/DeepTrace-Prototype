@@ -75,3 +75,50 @@ export function matches(text: string, query: string): boolean {
   return fold(query).split(/\s+/).filter(Boolean)
     .every((w) => (/^\d+$/.test(w) ? new RegExp(`(^|\\D)${w}(\\D|$)`).test(hay) : hay.includes(w)));
 }
+
+/** Guided Clarity: the 13 situations grouped into six categories for the selector. Grouping only: every situation keeps
+ *  its id and its sections (SITUATIONS above), so the routing result is the same whichever way it is reached. */
+export const CATEGORIES = [
+  { id: 'threats', situations: ['threat', 'coercion'] },
+  { id: 'images', situations: ['posted', 'ai', 'private'] },
+  { id: 'harassment', situations: ['harass', 'stalking', 'unwanted'] },
+  { id: 'identity', situations: ['hacked', 'impersonation'] },
+  { id: 'reporting', situations: ['police'] },
+  { id: 'special', situations: ['child', 'campus'] },
+] as const;
+export type CategoryId = (typeof CATEGORIES)[number]['id'];
+
+/** The category a situation belongs to. */
+export function categoryOf(situation: string): CategoryId | undefined {
+  return CATEGORIES.find((c) => (c.situations as readonly string[]).includes(situation))?.id;
+}
+
+/** The sections a situation shows: its own, plus the child sections when the under-18 switch is on (unchanged rule). */
+export function sectionsFor(situation: string, minor: boolean): string[] {
+  const own = SITUATIONS.find((s) => s.id === situation)?.sections ?? [];
+  return minor ? [...new Set([...own, 'pca-8-6', 'child-privacy'])] : own;
+}
+
+/** Support directory groups (proposal 9.4). Every WHO and SUPPORT entry appears in exactly one group. */
+export const DIRECTORY = [
+  { id: 'call', who: ['pcsw', 'nlaso', 'blast'], support: [] },
+  { id: 'care', who: [], support: ['occ', 'vsc', 'shelter'] },
+  { id: 'justice', who: ['police', 'tribunal'], support: [] },
+  { id: 'online', who: ['platforms', 'stopncii'], support: [] },
+  { id: 'orgs', who: ['ngo', 'campus'], support: [] },
+  { id: 'info', who: ['ndga', 'btrc'], support: [] },
+] as const;
+
+/** Section ids for the destinations of Know the law. The seven original views keep their ids (and deep links). */
+export const VIEWS = ['situation', 'acts', 'faq', 'ready', 'court', 'who', 'mate'] as const;
+export type View = (typeof VIEWS)[number];
+export const DESTINATIONS = [
+  { id: 'guide', views: ['situation'] },
+  { id: 'explore', views: ['acts', 'faq'] },
+  { id: 'act', views: ['ready', 'court'] },
+  { id: 'support', views: ['who'] },
+] as const;
+export type DestinationId = (typeof DESTINATIONS)[number]['id'];
+export function destinationOf(view: View): DestinationId {
+  return DESTINATIONS.find((d) => (d.views as readonly string[]).includes(view))?.id ?? 'guide';
+}

@@ -1,113 +1,50 @@
-// "Law-Mate" tab of Know the law: a chat about the law in your own words, with follow-up questions. The server finds
-// the closest passages of this whole section (laws, situations, steps, offices, answers) by meaning (e5, no AI
-// writing). Only if the person switches the AI on does Claude write a short answer, and only from those same texts; the
-// server rejects any answer that cites nothing, uses a banned word or a number that is not in the texts. Without the
-// server, a plain word search over the same texts runs here on the phone. Nothing is saved: the chat lives in memory.
+// Law-Mate's chat, shown in the Guardian Orb's panel (Guided Clarity spec 13 to 15). The server finds the closest
+// passages of Know the law by meaning (no AI writing). Only if the person switches the AI on does Claude write a short
+// answer, from those same texts; the server rejects an answer that cites nothing. Without the server, a plain word
+// search over the same texts runs on the phone. Suggested questions are local text: tapping one only fills the box.
 import { AnimatePresence, motion } from 'framer-motion';
-import type { TFunction } from 'i18next';
-import { ArrowRight, Bot, ChevronDown, Phone, RotateCcw, Send, Sparkles } from 'lucide-react';
+import { ArrowRight, ChevronDown, Phone, RefreshCw, Send, Sparkles, WifiOff } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { api } from '@/core/api';
-import { Field, TextArea, Toggle } from '@/core/ui';
+import { Toggle } from '@/core/ui';
 import { EASE_DAWN, useMotion } from '@/core/theme/motion';
 import { useUi } from '@/core/state/ui';
 import { digits } from '../digits';
-import { ACTS, actOf, CHECKLIST, FAQ, fold, SITUATIONS, SUPPORT, WHO } from '../law';
+import { MAX, SHOW, view, type Card, type Reply } from '../lawmate';
 import { FactMeta } from './LawActs';
+import { useLawMate } from './LawMateContext';
 import { Source } from './Source';
 
-const MAX = 500;
 const AID = '16699';
 const EMERGENCY = '999';
-const SHOW = 4;
-const KEEP = 4;
-const STARTERS = ['threat', 'police', 'ai'];
+/** Suggested questions: four of the fixed Questions (local, predefined text). */
+const STARTERS = ['threat', 'police', 'ai', 'evidence'];
 
-/** What the server returns for POST /assist/law. */
-/** The server's own card, used for passages this page has no text for (the app's help steps, kb-*). */
-interface Card { id: string; title: string; body?: string; steps?: string[]; source?: string; tel?: string | null }
-interface LawResult { available: boolean; mode: 'search' | 'llm' | 'none'; ids: string[]; answer: string | null; answerable: boolean | null; cards?: Card[] }
-type Reply = { kind: 'answer'; ids: string[]; ai: string | null; local: boolean; cards?: Card[] } | { kind: 'none' };
-interface Turn { id: number; q: string; reply: Reply | null }
-
-/** One passage as a card: title, body, sources, and where it leads (a law section or a phone number). */
-interface View { title: string; body: string; refs: number[]; section?: string; tel?: string }
-
-/** The card for any passage id the server can return (the same ids as apps/api/app/modules/assist/lawmate.py). */
-function view(id: string, t: TFunction<'home'>, lng?: string): View | null {
-  const tx = (k: string) => (lng ? t(k, { lng }) : t(k));
-  if (id.startsWith('faq-')) {
-    const f = FAQ.find((x) => `faq-${x.id}` === id);
-    return f ? { title: tx(`law.faq.${f.id}.q`), body: tx(`law.faq.${f.id}.a`), refs: f.refs, section: f.section } : null;
-  }
-  if (id.startsWith('support-')) {
-    const w = SUPPORT.find((x) => `support-${x.id}` === id);
-    return w ? { title: tx(`law.support.${w.id}.name`), body: tx(`law.support.${w.id}.role`), refs: [w.ref] } : null;
-  }
-  if (id.startsWith('who-')) {
-    const w = WHO.find((x) => `who-${x.id}` === id);
-    return w ? { title: tx(`law.who.${w.id}.name`), body: tx(`law.who.${w.id}.role`), refs: [w.ref], tel: w.tel } : null;
-  }
-  if (id.startsWith('sit-')) {
-    const s = SITUATIONS.find((x) => `sit-${x.id}` === id);
-    return s ? { title: tx(`law.sit.${s.id}.label`), body: `${tx(`law.sit.${s.id}.lead`)} ${tx(`law.sit.${s.id}.first`)}`, refs: [...new Set(s.sections.map((x) => actOf(x)?.ref ?? 3))], section: s.sections[0] } : null;
-  }
-  if (id === 'court-evidence') return { title: tx('law.court.evTitle'), body: ['e1', 'e2', 'e3'].map((e) => tx(`law.court.${e}`)).join(' '), refs: [5] };
-  if (id === 'court-limits') return { title: tx('law.court.limitsTitle'), body: ['takedown', 'blocking'].map((e) => tx(`law.court.${e}`)).join(' '), refs: [3, 7] };
-  if (id === 'court-tribunals') return { title: tx('law.court.title'), body: tx('law.court.tribunals'), refs: [14] };
-  if (id === 'court-pca') return { title: tx('law.court.title'), body: tx('law.court.pca'), refs: [4] };
-  if (id.startsWith('court-')) {
-    const s = id.slice(6);
-    return { title: tx(`law.court.${s}.t`), body: tx(`law.court.${s}.b`), refs: [3] };
-  }
-  if (id === 'ready') return { title: tx('law.ready.title'), body: tx('law.ready.intro'), refs: [...new Set(CHECKLIST.map((c) => c.ref))] };
-  if (id === 'law-updated') return { title: tx('law.title'), body: tx('law.updated'), refs: [3] };
-  const act = actOf(id);
-  return act ? { title: `${tx(`law.acts.${act.id}.name`)}, ${tx(`law.sec.${id}.name`)}`, body: tx(`law.sec.${id}.means`), refs: [act.ref], section: id } : null;
-}
-
-/** Every passage id, for the offline word search. */
-const ALL_IDS = [
-  ...ACTS.flatMap((a) => a.sections), ...SITUATIONS.map((s) => `sit-${s.id}`), ...WHO.map((w) => `who-${w.id}`),
-  ...SUPPORT.map((w) => `support-${w.id}`), ...FAQ.map((f) => `faq-${f.id}`), 'court-evidence', 'court-limits', 'ready',
-];
-
-/** Offline fallback: passages ranked by how many of the question's words (3+ letters) they contain, in either language. */
-function localSearch(t: TFunction<'home'>, question: string): string[] {
-  const words = [...new Set(fold(question).split(/[\s,.?!।]+/).filter((w) => w.length >= 3))];
-  return ALL_IDS
-    .map((id) => {
-      const hay = fold(['en', 'bn'].map((l) => { const v = view(id, t, l); return v ? `${v.title} ${v.body}` : ''; }).join(' '));
-      return { id, n: words.filter((w) => hay.includes(w)).length };
-    })
-    .filter((x) => x.n >= Math.min(2, words.length))
-    .sort((a, b) => b.n - a.n)
-    .slice(0, SHOW)
-    .map((x) => x.id);
-}
-
-/** One source card. */
-function Passage({ id, card, onRead }: { id: string; card?: Card; onRead: (section: string) => void }) {
+/** One source card: title, body, sources, and where it leads (a law section or a phone number). */
+function Passage({ id, card }: { id: string; card?: Card }) {
   const { t } = useTranslation('home');
   const lang = useUi((s) => s.lang);
+  const mate = useLawMate();
   const v = view(id, t) ?? (card && { title: card.title, body: card.body ?? card.steps?.join(' ') ?? '', refs: [], tel: card.tel ?? undefined });
+  const [full, setFull] = useState(false);
   if (!v) return null;
   return (
     <li data-mate-passage={id} className="flex flex-col gap-1.5 rounded-input border border-line bg-surface p-3">
-      <span className="font-display text-base font-semibold text-ink">{v.title}</span>
-      <span className="line-clamp-4 text-sm text-ink">{v.body}</span>
-      <span className="flex flex-wrap items-center justify-between gap-2">
-        <span className="flex flex-wrap gap-x-3">{v.refs.map((n) => <Source key={n} n={n} />)}{!v.refs.length && card?.source && <span className="text-xs text-muted">{card.source}</span>}</span>
+      <span className="font-display text-[15px] font-semibold leading-snug text-ink">{v.title}</span>
+      <button type="button" onClick={() => setFull((f) => !f)} aria-expanded={full} className="text-left text-sm text-ink">
+        <span className={full ? '' : 'line-clamp-3'}>{v.body}</span>
+      </button>
+      <span className="flex flex-wrap items-center justify-between gap-x-2">
+        <span className="flex flex-wrap gap-x-3">{v.refs.map((n) => <Source key={n} n={n} className="text-xs" />)}{!v.refs.length && card?.source && <span className="text-xs text-muted">{card.source}</span>}</span>
         {v.tel ? (
-          <a href={`tel:${v.tel}`} className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary underline-offset-4 hover:underline">
-            <Phone aria-hidden size={16} />
+          <a href={`tel:${v.tel}`} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary underline-offset-4 hover:underline">
+            <Phone aria-hidden size={15} />
             {digits(v.tel, lang)}
           </a>
-        ) : v.section ? (
-          <button type="button" onClick={() => onRead(v.section as string)} className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary underline-offset-4 hover:underline">
+        ) : v.section && mate.canRead ? (
+          <button type="button" onClick={() => mate.read(v.section as string)} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary underline-offset-4 hover:underline">
             {t('law.sit.toLaw')}
-            <ArrowRight aria-hidden size={16} />
+            <ArrowRight aria-hidden size={15} />
           </button>
         ) : null}
       </span>
@@ -115,169 +52,146 @@ function Passage({ id, card, onRead }: { id: string; card?: Card; onRead: (secti
   );
 }
 
-/** Law-Mate's reply to one question: the AI answer (if any) and its sources, a few at a time. */
-function Answer({ reply, onRead }: { reply: Reply; onRead: (section: string) => void }) {
+/** Law-Mate's reply: the AI answer (if any), its sources a few at a time, and honest notes on how it was found. */
+function Answer({ reply, onRetry }: { reply: Reply; onRetry: () => void }) {
   const { t } = useTranslation('home');
   const lang = useUi((s) => s.lang);
+  const mate = useLawMate();
   const [all, setAll] = useState(false);
+  const retry = reply.why && (
+    <button type="button" onClick={onRetry} className="inline-flex min-h-11 items-center gap-1.5 self-start rounded-full border border-edge px-3 text-sm font-semibold text-primary hover:bg-primary-soft">
+      <RefreshCw aria-hidden size={14} />
+      {t('law.gc.mate.retry')}
+    </button>
+  );
   if (reply.kind === 'none') {
-    return <p className="max-w-[92%] rounded-card rounded-bl-md bg-surface p-4 text-base text-ink shadow-soft" data-mate="none">{t('law.mate.none', { number: digits(AID, lang) })}</p>;
+    return (
+      <div className="flex max-w-[94%] flex-col gap-2 rounded-card rounded-bl-md border border-line bg-surface p-3.5" data-mate="none">
+        {reply.why === 'offline' && <p className="flex items-start gap-2 text-sm text-muted"><WifiOff aria-hidden size={15} className="mt-0.5 shrink-0" />{t(mate.inApp ? 'law.gc.app.offline' : 'law.gc.mate.offline')}</p>}
+        <p className="text-[15px] text-ink">{t('law.mate.none', { number: digits(AID, lang) })}</p>
+        {retry}
+      </div>
+    );
   }
   const shown = all ? reply.ids : reply.ids.slice(0, SHOW);
   return (
-    <div className="flex max-w-[96%] flex-col gap-3 rounded-card rounded-bl-md bg-surface p-4 shadow-soft">
+    <div className="flex max-w-[96%] flex-col gap-2.5 rounded-card rounded-bl-md bg-porcelain/70 p-3.5">
       {reply.ai && (
-        <div className="flex flex-col gap-2" data-mate="ai">
-          <span className="flex items-center gap-2 text-sm font-semibold text-primary"><Sparkles aria-hidden size={16} />{t('law.mate.aiLabel')}</span>
-          <p className="whitespace-pre-line text-base text-ink">{reply.ai}</p>
+        <div className="flex flex-col gap-2 rounded-input bg-surface p-3" data-mate="ai">
+          <span className="flex items-center gap-1.5 text-xs font-semibold text-iris-ink"><Sparkles aria-hidden size={14} />{t('law.mate.aiLabel')}</span>
+          <p className="whitespace-pre-line text-[15px] text-ink">{reply.ai}</p>
           <FactMeta />
         </div>
       )}
+      {reply.why === 'offline' && <p className="flex items-start gap-2 text-sm text-muted"><WifiOff aria-hidden size={15} className="mt-0.5 shrink-0" />{t(mate.inApp ? 'law.gc.app.offline' : 'law.gc.mate.offline')}</p>}
       <p className="text-sm font-semibold text-muted">{t(reply.ai ? 'law.mate.cited' : reply.local ? 'law.mate.local' : 'law.mate.found')}</p>
-      <ul className="grid gap-2 md:grid-cols-2">{shown.map((id) => <Passage key={id} id={id} card={reply.cards?.find((c) => c.id === id)} onRead={onRead} />)}</ul>
+      <ul className="flex flex-col gap-2">{shown.map((id) => <Passage key={id} id={id} card={reply.cards?.find((c) => c.id === id)} />)}</ul>
       {reply.ids.length > SHOW && !all && (
-        <button type="button" onClick={() => setAll(true)} className="inline-flex min-h-11 items-center gap-1 self-start font-semibold text-primary underline-offset-4 hover:underline">
-          <ChevronDown aria-hidden size={16} />
+        <button type="button" onClick={() => setAll(true)} className="inline-flex min-h-11 items-center gap-1 self-start text-sm font-semibold text-primary underline-offset-4 hover:underline">
+          <ChevronDown aria-hidden size={15} />
           {t('law.mate.more', { n: digits(String(reply.ids.length - SHOW), lang) })}
         </button>
       )}
+      {retry}
     </div>
   );
 }
 
-/** The chat: thread, AI switch and ask box. Earlier turns go with a follow-up so "and the penalty?" makes sense. */
-export function LawMate({ onRead }: { onRead: (section: string) => void }) {
+/** The chat body: welcome and suggestions, thread, consent, composer. The header (avatar, name, close) is the panel's. */
+export function LawMateChat({ autoFocus }: { autoFocus?: boolean }) {
   const { t } = useTranslation('home');
   const lang = useUi((s) => s.lang);
   const m = useMotion();
-  const [text, setText] = useState('');
-  const [offered, setOffered] = useState(false);
-  const [ai, setAi] = useState(false); // never on by itself (no pre-ticked consent)
-  const [turns, setTurns] = useState<Turn[]>([]);
+  const mate = useLawMate();
+  const { turns, busy, text, setText } = mate;
   const box = useRef<HTMLDivElement>(null);
-  const next = useRef(0);
-  const busy = turns.some((x) => x.reply === null);
+  const input = useRef<HTMLTextAreaElement>(null);
 
-  useEffect(() => {
-    let live = true;
-    void api.get<{ llm: boolean }>('/assist/info').then((r) => { if (live) setOffered(r.ok && r.data.llm); });
-    return () => { live = false; };
-  }, []);
-  // Keep the newest message in view inside the chat box, without moving the page.
+  // Keep the newest message in view inside the thread, without moving the page.
   useEffect(() => {
     const el = box.current;
-    el?.scrollTo?.({ top: el.scrollHeight, behavior: m.reduced ? 'auto' : 'smooth' });
+    if (turns.length) el?.scrollTo?.({ top: el.scrollHeight, behavior: m.reduced ? 'auto' : 'smooth' }); // empty: keep the welcome in view
   }, [turns, m.reduced]);
+  useEffect(() => { if (autoFocus) input.current?.focus({ preventScroll: true }); }, [autoFocus]);
+  // One short announcement per answer for screen readers; the thread itself is not a live region (no noise).
+  const answered = turns.filter((x) => x.reply).length;
+  // The text alternates a trailing no-break space so the same words are announced again for each new answer.
+  const said = answered ? `${t('law.gc.mate.answered')}${answered % 2 ? '' : '\u00a0'}` : '';
 
-  const ask = async (q: string) => {
-    const question = q.trim().slice(0, MAX);
-    if (!question || busy) return;
-    const history = turns.filter((x) => x.reply).slice(-3)
-      .map((x) => ({ q: x.q, a: x.reply?.kind === 'answer' ? x.reply.ai?.slice(0, 2000) ?? null : null }));
-    const id = next.current++;
-    setTurns((th) => [...th, { id, q: question, reply: null }].slice(-KEEP));
-    setText('');
-    const r = await api.post<LawResult>('/assist/law', { text: question, lang, llm: offered && ai, history });
-    let reply: Reply;
-    if (r.ok && r.data.available && r.data.mode !== 'none') {
-      const d = r.data;
-      reply = d.mode === 'llm' && !d.answerable ? { kind: 'none' } : { kind: 'answer', ids: d.ids, ai: d.mode === 'llm' ? d.answer : null, local: false, cards: d.cards };
-    } else if (r.ok && !r.data.available) {
-      reply = { kind: 'none' }; // the server ran and found nothing close enough
-    } else {
-      const ids = localSearch(t, question); // no server: plain word search on the phone
-      reply = ids.length ? { kind: 'answer', ids, ai: null, local: true } : { kind: 'none' };
-    }
-    if (reply.kind === 'answer' && reply.ids.length === 0 && !reply.ai) reply = { kind: 'none' };
-    setTurns((th) => th.map((x) => (x.id === id ? { ...x, reply } : x)));
-  };
-  const submit = (e: FormEvent) => { e.preventDefault(); void ask(text); };
+  const submit = (e: FormEvent) => { e.preventDefault(); void mate.ask(text); };
+  const suggest = (q: string) => { setText(q); input.current?.focus(); };
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex items-start gap-3">
-        <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-full bg-primary text-surface"><Bot size={24} /></span>
-        <span className="flex flex-col gap-1">
-          <h3 className="font-display text-xl font-semibold text-ink md:text-2xl">{t('law.mate.title')}</h3>
-          <span className="text-base text-muted">{t('law.mate.intro')}</span>
-        </span>
-      </div>
-      <p className="flex items-start gap-2 rounded-input bg-warning-bg p-3 text-sm text-ink">
-        <Phone aria-hidden size={16} className="mt-0.5 shrink-0" />
-        <span>{t('law.mate.emergency', { number: digits(EMERGENCY, lang) })}</span>
-      </p>
-
-      <div className="flex flex-col overflow-hidden rounded-panel border border-line bg-primary-soft shadow-soft">
-        <div className="flex items-center justify-between gap-3 border-b border-line bg-surface px-4 py-3">
-          <span className="flex items-center gap-3">
-            <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-surface"><Bot size={20} /></span>
-            <span className="flex flex-col">
-              <span className="font-semibold text-ink">{t('law.mate.bot')}</span>
-              <span className="text-sm text-muted">{t('law.mate.botSub')}</span>
-            </span>
-          </span>
-          {turns.length > 0 && (
-            <button type="button" onClick={() => setTurns([])} disabled={busy} className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full border border-edge px-3 text-sm font-semibold text-primary hover:bg-primary-soft disabled:opacity-60">
-              <RotateCcw aria-hidden size={14} />
-              {t('law.mate.newChat')}
-            </button>
-          )}
-        </div>
-
-        <div ref={box} aria-live="polite" className="flex max-h-[40rem] min-h-72 flex-col gap-4 overflow-y-auto p-4" data-testid="mate-reply">
-          {turns.length === 0 && (
-            <div className="flex flex-col gap-2">
-              <p className="text-sm font-semibold text-muted">{t('law.mate.try')}</p>
-              <div className="flex flex-wrap gap-2">
-                {STARTERS.map((id) => (
-                  <button key={id} type="button" onClick={() => void ask(t(`law.faq.${id}.q`))} className="min-h-11 rounded-full border border-line bg-surface px-3 py-1 text-left text-sm font-semibold text-ink hover:bg-paper">
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div ref={box} className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4 py-4" data-testid="mate-reply">
+        <p className="flex items-start gap-2 rounded-input bg-warning-bg px-3 py-2 text-sm text-ink">
+          <Phone aria-hidden size={15} className="mt-0.5 shrink-0" />
+          <span>{t('law.mate.emergency', { number: digits(EMERGENCY, lang) })}</span>
+        </p>
+        {turns.length === 0 && (
+          <div className="flex flex-col gap-3">
+            <p className="text-[15px] text-ink">{t(mate.inApp ? 'law.gc.app.welcome' : 'law.gc.mate.welcome')}</p>
+            <p className="text-sm text-muted">{t('law.gc.mate.suggest')}</p>
+            <ul className="flex flex-col gap-2" data-testid="mate-suggestions">
+              {STARTERS.map((id) => (
+                <li key={id}>
+                  <button type="button" onClick={() => suggest(t(`law.faq.${id}.q`))} className="flex min-h-11 w-full items-center justify-between gap-2 rounded-input border border-line bg-surface px-3 py-2 text-left text-sm font-semibold text-ink transition-colors hover:border-primary/40 hover:bg-primary-soft">
                     {t(`law.faq.${id}.q`)}
+                    <ArrowRight aria-hidden size={15} className="shrink-0 text-primary" />
                   </button>
-                ))}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <AnimatePresence initial={false}>
+          {turns.map((x) => (
+            <motion.div key={x.id} initial={{ opacity: 0, y: m.reduced ? 0 : 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.28, ease: EASE_DAWN }} className="flex flex-col gap-2">
+              <div className="flex flex-col items-end gap-1">
+                <span className="text-xs font-semibold text-muted">{t('law.faq.you')}</span>
+                <p className="max-w-[86%] rounded-card rounded-br-md bg-primary px-3.5 py-2 text-[15px] text-surface">{x.q}</p>
               </div>
-            </div>
-          )}
-          <AnimatePresence initial={false}>
-            {turns.map((x) => (
-              <motion.div key={x.id} layout={m.reduced ? false : 'position'} initial={{ opacity: 0, y: m.reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3, ease: EASE_DAWN }} className="flex flex-col gap-2">
-                <div className="flex flex-col items-end gap-1">
-                  <span className="text-xs font-semibold text-muted">{t('law.faq.you')}</span>
-                  <p className="max-w-[85%] rounded-card rounded-br-md bg-primary px-4 py-2 text-base text-surface">{x.q}</p>
-                </div>
-                {x.reply ? <Answer reply={x.reply} onRead={onRead} /> : (
-                  <span aria-label={t('law.mate.busy')} className="flex w-16 justify-center gap-1 rounded-card rounded-bl-md bg-surface px-3 py-3">
-                    {[0, 1, 2].map((d) => <span key={d} className="size-2 rounded-full bg-muted motion-safe:animate-pulse" style={{ animationDelay: `${d * 150}ms` }} />)}
-                  </span>
-                )}
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </div>
-
-        <form onSubmit={submit} className="flex flex-col gap-3 border-t border-line bg-surface p-4">
-          {offered && <Toggle checked={ai} onCheckedChange={setAi} label={t('law.mate.ai')} description={t('law.mate.aiHint')} />}
-          <Field label={t(turns.length ? 'law.mate.followUp' : 'law.mate.label')} hint={t('law.mate.hint', { max: digits(String(MAX), lang) })}>
-            {(c) => (
-              <TextArea
-                {...c}
-                value={text}
-                maxLength={MAX}
-                autoComplete="off"
-                rows={2}
-                className="min-h-16"
-                onChange={(e) => setText(e.target.value)}
-                onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void ask(text); } }}
-                data-testid="mate-input"
-              />
-            )}
-          </Field>
-          <button type="submit" disabled={busy || !text.trim()} className="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-input bg-primary px-5 font-semibold text-surface hover:bg-primary-hover disabled:opacity-60" data-testid="mate-ask">
-            <Send aria-hidden size={18} />
-            {t(busy ? 'law.mate.busy' : 'law.mate.ask')}
-          </button>
-        </form>
+              {x.reply ? <Answer reply={x.reply} onRetry={() => mate.retry(x.id)} /> : (
+                <span role="status" aria-label={t('law.mate.busy')} className="flex w-16 justify-center gap-1 rounded-card rounded-bl-md bg-porcelain/70 px-3 py-3">
+                  {[0, 1, 2].map((d) => <span key={d} className="size-2 rounded-full bg-iris motion-safe:animate-pulse" style={{ animationDelay: `${d * 150}ms` }} />)}
+                </span>
+              )}
+            </motion.div>
+          ))}
+        </AnimatePresence>
+        {turns.length > 0 && <p className="text-xs text-muted">{t('law.mate.after', { number: digits(AID, lang) })}</p>}
       </div>
-      <p className="text-sm text-muted">{t('law.mate.after', { number: digits(AID, lang) })}</p>
+      <p aria-live="polite" className="sr-only">{said}</p>
+
+      <form onSubmit={submit} className="flex flex-col gap-2.5 border-t border-line bg-surface px-4 pb-[max(env(safe-area-inset-bottom),12px)] pt-3">
+        {mate.offered && (
+          <Toggle checked={mate.ai} onCheckedChange={mate.setAi} label={t('law.mate.ai')} description={t(mate.inApp ? 'law.gc.app.aiHint' : 'law.mate.aiHint')} className="rounded-input bg-lilac/60 p-2.5" />
+        )}
+        <label htmlFor="mate-input" className="text-sm font-semibold text-ink">{t(turns.length ? 'law.mate.followUp' : 'law.mate.label')}</label>
+        <textarea
+          id="mate-input"
+          ref={input}
+          value={text}
+          maxLength={MAX}
+          autoComplete="off"
+          rows={2}
+          aria-describedby="mate-hint"
+          className="min-h-14 w-full resize-none rounded-input border border-edge bg-surface px-3 py-2 font-ui text-base text-ink"
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void mate.ask(text); } }}
+          data-testid="mate-input"
+        />
+        <div className="flex items-start justify-between gap-3">
+          <p id="mate-hint" className="text-xs text-muted">
+            {t('law.mate.hint', { max: digits(String(MAX), lang) })} {t(mate.inApp ? 'law.gc.app.sent' : 'law.gc.mate.sent')}
+          </p>
+          <span className="shrink-0 text-xs tabular-nums text-muted">{t('law.gc.mate.chars', { n: digits(String(text.length), lang), max: digits(String(MAX), lang) })}</span>
+        </div>
+        <button type="submit" disabled={busy || !text.trim()} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-input bg-primary px-5 font-semibold text-surface transition-colors hover:bg-primary-hover disabled:opacity-60" data-testid="mate-ask">
+          <Send aria-hidden size={17} />
+          {t(busy ? 'law.mate.busy' : 'law.mate.ask')}
+        </button>
+      </form>
     </div>
   );
 }

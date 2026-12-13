@@ -877,6 +877,123 @@
       "copy": "Copy the draft",
       "copied": "Copied",
       "clear": "Clear"
+    },
+    "gc": {
+      "eyebrow": "Your legal compass",
+      "title": "Understand your rights. Find your next step.",
+      "askMate": "Ask Law-Mate",
+      "strip": {
+        "label": "How this section is checked",
+        "more": "Sources and updates",
+        "less": "Hide sources and updates"
+      },
+      "destLabel": "Parts of Know the law",
+      "dest": {
+        "guide": {
+          "t": "Find guidance",
+          "b": "Start from what is happening"
+        },
+        "explore": {
+          "t": "Explore laws",
+          "b": "The laws and common questions"
+        },
+        "act": {
+          "t": "Take action",
+          "b": "Get ready, and complaint to verdict"
+        },
+        "support": {
+          "t": "Support network",
+          "b": "Who can help, and how to reach them"
+        }
+      },
+      "cat": {
+        "label": "Kinds of situation",
+        "threats": {
+          "t": "Threats and blackmail",
+          "b": "Someone threatens you or pressures you for money or more"
+        },
+        "images": {
+          "t": "Image-based abuse",
+          "b": "A picture shared, made with AI, or private details posted"
+        },
+        "harassment": {
+          "t": "Online harassment",
+          "b": "Abuse, unwanted messages, or being watched online"
+        },
+        "identity": {
+          "t": "Digital identity",
+          "b": "A hacked account, or someone pretending to be you"
+        },
+        "reporting": {
+          "t": "Reporting difficulties",
+          "b": "The police station will not take your complaint"
+        },
+        "special": {
+          "t": "Special circumstances",
+          "b": "A child is involved, or it happened at university or work"
+        }
+      },
+      "sit": {
+        "choose": "Which is closest?",
+        "back": "All kinds of situation",
+        "change": "Change situation",
+        "notSure": "Not sure? See every situation",
+        "allHint": "Pick any that sounds close. You can change it at any time, or ask Law-Mate in your own words.",
+        "selected": "Your situation"
+      },
+      "res": {
+        "means": "What this means for you",
+        "now": "What you can do now",
+        "legal": "The law in detail",
+        "legalHint": "Open a section to read what it says, what it means for you, the penalty and its source.",
+        "expandAll": "Open all",
+        "collapseAll": "Close all",
+        "danger": "In danger now? Call {{number}}",
+        "penalty": "Penalty stated"
+      },
+      "faq": {
+        "search": "Search the questions",
+        "ph": "For example: threat, police, evidence",
+        "empty": "No question matches these words. Try other words, or ask Law-Mate.",
+        "count": "{{n}} of {{total}} questions",
+        "clear": "Clear the search"
+      },
+      "court": {
+        "lead": "These are the steps and time limits the law sets. Your case may not go through every step, and it can take longer.",
+        "more": "Good to know"
+      },
+      "who": {
+        "call": "Call for advice now",
+        "justice": "Police and courts",
+        "online": "Report online",
+        "orgs": "Organisations and committees",
+        "info": "Regulators",
+        "more": "Read more",
+        "less": "Show less"
+      },
+      "mate": {
+        "open": "Open Law-Mate, AI legal information",
+        "tag": "AI legal information. Not a lawyer, not a caseworker.",
+        "minimise": "Minimise Law-Mate",
+        "close": "Close Law-Mate",
+        "full": "Full screen",
+        "small": "Smaller",
+        "welcome": "Ask about Bangladesh law in your own words. Answers come from the sections on this page, each with its source.",
+        "suggest": "Suggested questions. Tapping one puts it in the box; nothing is sent until you press Ask.",
+        "sent": "Your question goes to the DeepTrace server only to find matching sections, and is not saved. Nothing else from this page is sent.",
+        "offline": "You are offline. These are word matches from this page, not the full search.",
+        "retry": "Try again",
+        "chars": "{{n}} of {{max}}",
+        "still": "Keep Law-Mate still",
+        "answered": "Law-Mate answered.",
+        "clear": "Clear the chat"
+      },
+      "app": {
+        "welcome": "Ask about Bangladesh law in your own words. Answers come from checked law sections, each with its source.",
+        "sent": "Your question goes to the DeepTrace server only to find matching sections, and is not saved. Nothing from your case or your evidence is sent.",
+        "offline": "You are offline. These are word matches from the checked sections, not the full search.",
+        "aiHint": "Your question (no picture) goes to an AI service, Claude. It may answer only from the checked law sections and must cite them. Nothing from your case is sent. Off unless you switch it on."
+      }
     }
   },
   "promises": {
