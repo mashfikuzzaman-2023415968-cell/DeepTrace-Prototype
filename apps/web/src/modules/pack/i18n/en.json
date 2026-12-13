@@ -134,7 +134,40 @@
     "graphLinks": "How the posts relate",
     "link": "P{{a}} → P{{b}}: {{label}}",
     "hamming": "fingerprint difference {{d}} of 64",
-    "graphNote": "Earliest observed is not necessarily the first post or the creator. Matches are leads to check, not proof of who posted."
+    "graphNote": "Earliest observed is not necessarily the first post or the creator. Matches are leads to check, not proof of who posted.",
+    "brand": "DeepTrace",
+    "docType": "Complaint and evidence record, prepared by the survivor",
+    "contents": "In this pack",
+    "facts": {
+      "items": "Items sealed",
+      "chain": "Custody log",
+      "chainOk": "Intact",
+      "chainBroken": "Has a break",
+      "accounts": "Accounts listed",
+      "posts": "Posts on the map"
+    },
+    "letter": {
+      "title": "Complaint",
+      "to": "To",
+      "subject": "Subject",
+      "subjectText": "Complaint and evidence record: {{what}}",
+      "subjectAny": "online abuse using pictures or messages",
+      "p1": "I am making a complaint about what is described in section 2. This pack lists {{n}} items that I sealed on my own phone between {{from}} and {{to}}. Each item has a fingerprint (SHA-256), so any copy you find can be checked against the originals, which I keep and can show you.",
+      "p1None": "I am making a complaint about what is described in section 2. I keep the originals on my own phone and can show them to you.",
+      "askIntro": "I ask you to:",
+      "ask1": "record this complaint and give me a reference number;",
+      "ask2": "look at the accounts and posts listed in sections 5 and 6;",
+      "ask3": "help to have the posts removed, and to keep a record of them as evidence;",
+      "ask4": "tell me the next step, and who I can contact about it.",
+      "from": "Complainant",
+      "fromNote": "Write these by hand only if you choose to. DeepTrace never sees or keeps them.",
+      "field": {
+        "name": "Name you want to be called",
+        "contact": "Phone or another way to reach you",
+        "sign": "Signature",
+        "date": "Date"
+      }
+    }
   },
   "redact": {
     "title": "Review before sharing",

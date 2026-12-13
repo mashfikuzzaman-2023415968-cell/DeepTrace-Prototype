@@ -134,7 +134,7 @@ test('T-REDACT: the pack has a redaction review, picture previews are locked off
   await expect(page).toHaveURL(/\/app\/pack\/print$/);
   const printed = page.getByTestId('pack-graph');
   await expect(printed).toBeVisible();
-  await expect(printed.getByText('· Earliest observed', { exact: true })).toHaveCount(1);
+  await expect(printed.getByText('Earliest observed', { exact: true })).toHaveCount(1);
   await expect(page.getByRole('button', { name: /Save/ })).toBeVisible(); // saving is its own step
 });
 
