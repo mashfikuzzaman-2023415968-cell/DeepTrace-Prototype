@@ -348,8 +348,8 @@
         "meta": "July 2025. Mandatory mediation for nine laws, not for image abuse."
       },
       "pdpo": {
-        "name": "Personal Data Protection Ordinance 2025",
-        "meta": "Cabinet approval 9 October 2025; amended February 2026."
+        "name": "Personal Data Protection Act 2026",
+        "meta": "Now an Act (2026). It was the Personal Data Protection Ordinance 2025."
       },
       "child": {
         "name": "Children Act 2013",
@@ -681,7 +681,7 @@
       },
       "ndga": {
         "name": "National Data Governance Authority",
-        "role": "The regulator for personal data under the PDPO."
+        "role": "The regulator for personal data under the PDPA 2026."
       },
       "btrc": {
         "name": "BTRC and NCSA",
@@ -1123,7 +1123,7 @@
     "5": "Evidence (Amendment) Act 2022",
     "6": "Women and Children Repression Prevention Act 2000; Penal Code",
     "7": "Legal Aid Services (Amendment) Ordinance 2025",
-    "8": "Personal Data Protection Ordinance 2025",
+    "8": "Personal Data Protection Act 2026",
     "9": "Children Act 2013",
     "10": "2009 High Court guideline; UGC enforcement data",
     "11": "ILO C190; Labour (Amendment) Ordinance 2025",

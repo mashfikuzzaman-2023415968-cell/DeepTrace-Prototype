@@ -21,8 +21,8 @@ rules:
       en: "Child path only: 1098, 109, 999, PCSW and Take It Down. Nothing is stored."
       bn: "শুধু শিশুদের পথ: ১০৯৮, ১০৯, ৯৯৯, পিসিএসডব্লিউ ও Take It Down। কিছুই সংরক্ষণ করা হয় না।"
     why:
-      en: "Children get different protection; their data is never stored (PDPO, Children Act, CSA s.25)."
-      bn: "শিশুদের সুরক্ষা আলাদা; তাদের কোনো তথ্য রাখা হয় না (ব্যক্তিগত তথ্য সুরক্ষা অধ্যাদেশ, শিশু আইন, সাইবার সুরক্ষা আইন ধারা ২৫)।"
+      en: "Children get different protection; their data is never stored (PDPA 2026, Children Act, CSA s.25)."
+      bn: "শিশুদের সুরক্ষা আলাদা; তাদের কোনো তথ্য রাখা হয় না (ব্যক্তিগত উপাত্ত সুরক্ষা আইন ২০২৬, শিশু আইন, সাইবার সুরক্ষা আইন ধারা ২৫)।"
     ref: "[3][8][9]"
     cards: [child]
   - id: R3
