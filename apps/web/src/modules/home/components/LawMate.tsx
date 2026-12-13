@@ -6,7 +6,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ChevronDown, Phone, RefreshCw, Send, Sparkles, WifiOff } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Toggle } from '@/core/ui';
 import { EASE_DAWN, useMotion } from '@/core/theme/motion';
 import { useUi } from '@/core/state/ui';
 import { digits } from '../digits';
@@ -164,9 +163,6 @@ export function LawMateChat({ autoFocus }: { autoFocus?: boolean }) {
       <p aria-live="polite" className="sr-only">{said}</p>
 
       <form onSubmit={submit} className="flex flex-col gap-2.5 border-t border-line bg-surface px-4 pb-[max(env(safe-area-inset-bottom),12px)] pt-3">
-        {mate.offered && (
-          <Toggle checked={mate.ai} onCheckedChange={mate.setAi} label={t('law.mate.ai')} description={t(mate.inApp ? 'law.gc.app.aiHint' : 'law.mate.aiHint')} className="rounded-input bg-lilac/60 p-2.5" />
-        )}
         <label htmlFor="mate-input" className="text-sm font-semibold text-ink">{t(turns.length ? 'law.mate.followUp' : 'law.mate.label')}</label>
         <textarea
           id="mate-input"

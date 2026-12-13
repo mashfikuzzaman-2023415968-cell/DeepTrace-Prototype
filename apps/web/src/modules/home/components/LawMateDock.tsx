@@ -10,9 +10,10 @@
 // - Panel: a side panel on tablets and laptops (non-modal: focus is not trapped, Esc closes), a bottom sheet on
 //   phones (modal, can go full screen, follows the on-screen keyboard). Closing returns focus to the launcher.
 import * as Dialog from '@radix-ui/react-dialog';
+import * as Switch from '@radix-ui/react-switch';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Maximize2, Minimize2, Minus, Pause, Play, RotateCcw, X } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Info, Maximize2, Minimize2, Minus, Pause, Play, RotateCcw, X } from 'lucide-react';
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { quickExit } from '@/core/shells/QuickExit';
 import { cx } from '@/core/ui';
@@ -227,7 +228,8 @@ export function LawMateDock({ inApp = false }: { inApp?: boolean }) {
       </div>
       <div className="relative mt-2 flex flex-wrap items-center justify-between gap-2">
         <p id="lawmate-desc" className="text-sm text-periwinkle">{t('law.gc.mate.tag')}</p>
-        <span className="flex flex-wrap gap-2">
+        <span className="flex flex-wrap items-center gap-2">
+        {mate.offered && <AiSwitch />}
         <button type="button" aria-pressed={mate.still} onClick={() => mate.setStill(!mate.still)} className="inline-flex min-h-9 items-center gap-1 rounded-full border border-surface/30 px-3 text-xs font-semibold text-surface hover:bg-surface/10">
           {mate.still ? <Play aria-hidden size={13} /> : <Pause aria-hidden size={13} />}
           {t('law.gc.mate.still')}
@@ -337,6 +339,53 @@ export function LawMateDock({ inApp = false }: { inApp?: boolean }) {
           </Dialog.Portal>
         </Dialog.Root>
       )}
+    </>
+  );
+}
+
+/**
+ * The AI-answer switch in the panel header: off unless the person turns it on (no pre-ticked consent). What it does is
+ * one tap away behind the "i" button, and the switch is always described by that text for screen readers.
+ */
+function AiSwitch() {
+  const { t } = useTranslation('home');
+  const mate = useLawMate();
+  const [info, setInfo] = useState(false);
+  const id = useId();
+  const hint = t(mate.inApp ? 'law.gc.app.aiHint' : 'law.mate.aiHint');
+  return (
+    <>
+    <span className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-surface/30 py-1 pl-3 pr-1 text-xs font-semibold text-surface">
+      <label htmlFor={`${id}-sw`}>{t('law.gc.mate.aiShort')}</label>
+      <Switch.Root
+        id={`${id}-sw`}
+        checked={mate.ai}
+        onCheckedChange={mate.setAi}
+        aria-describedby={`${id}-hint`}
+        className="relative h-6 w-10 shrink-0 rounded-full bg-surface/25 transition-colors data-[state=checked]:bg-coral"
+      >
+        <Switch.Thumb className="block size-5 translate-x-0.5 rounded-full bg-surface shadow-soft transition-transform data-[state=checked]:translate-x-[18px]" />
+      </Switch.Root>
+      <button
+        type="button"
+        aria-expanded={info}
+        aria-controls={`${id}-hint`}
+        aria-label={t('law.gc.mate.aiInfo')}
+        onClick={() => setInfo((v) => !v)}
+        onKeyDown={(e) => { if (e.key === 'Escape' && info) { e.stopPropagation(); setInfo(false); } }}
+        className="grid size-7 place-items-center rounded-full hover:bg-surface/10"
+      >
+        <Info aria-hidden size={15} />
+      </button>
+    </span>
+    {/* Inside the header, not floating: the header clips anything that sticks out of it. */}
+    <span
+        id={`${id}-hint`}
+        role="note"
+        className={cx(info ? 'order-last basis-full rounded-input bg-surface p-3 text-sm leading-snug text-ink' : 'sr-only')}
+      >
+        {hint}
+      </span>
     </>
   );
 }
