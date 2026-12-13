@@ -9,7 +9,7 @@ import type { SectionId } from '../content';
 /** Props: the section id, its (translated) title, an optional intro line and a dark `night` tone. */
 export interface SectionProps {
   id: SectionId;
-  title: string;
+  title: ReactNode;
   intro?: ReactNode;
   tone?: 'paper' | 'night';
   /** Optional short line above the title (Guided Clarity hero). */

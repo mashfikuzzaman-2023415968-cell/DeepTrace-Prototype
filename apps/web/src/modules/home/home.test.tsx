@@ -30,8 +30,8 @@ describe('home: /', () => {
     const { container } = page(<IndexPage />);
     const found = [...container.querySelectorAll('[data-section]')].map((e) => e.getAttribute('data-section'));
     expect(found).toEqual([...SECTION_IDS]);
-    expect(container.querySelectorAll('[data-testid=selected-steps] > li')).toHaveLength(6);
-    expect(container.querySelectorAll('[data-testid=selected-ideas] > li')).toHaveLength(6);
+    expect(container.querySelectorAll('[data-testid=journey-stops] > li')).toHaveLength(6);
+    expect(container.querySelectorAll('[data-testid=journey-ideas] > li')).toHaveLength(6);
   });
 
   it('every figure carries a proposal source, except the design rule', () => {
