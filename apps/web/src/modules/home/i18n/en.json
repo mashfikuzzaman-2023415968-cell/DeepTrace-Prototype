@@ -986,7 +986,9 @@
         "chars": "{{n}} of {{max}}",
         "still": "Keep Law-Mate still",
         "answered": "Law-Mate answered.",
-        "clear": "Clear the chat"
+        "clear": "Clear the chat",
+        "aiShort": "AI answer",
+        "aiInfo": "What is AI answer?"
       },
       "app": {
         "welcome": "Ask about Bangladesh law in your own words. Answers come from checked law sections, each with its source.",
