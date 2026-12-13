@@ -10,4 +10,5 @@
 
 Commands: `npm run check` (your slice, before a PR), `npm run own` (ownership), `npm run check:all` (everything),
 `npm run demo` (build and serve offline on :8000). Rules: `CLAUDE.md`. Plan: `DEEPTRACE_BUILD_SPEC.md`.
+Exposure intelligence (where copies were seen, the exposure map, monitoring): [`docs/unified-tracing-exposure-intelligence.md`](docs/unified-tracing-exposure-intelligence.md).
 
