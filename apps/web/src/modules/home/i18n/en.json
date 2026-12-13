@@ -35,31 +35,31 @@
     "hint": "Swipe or use the arrow keys for more",
     "seal": {
       "title": "Seal now, decide later",
-      "body": "Fingerprint a screenshot on your phone now, with a time record. Report next week, next month or never."
+      "body": "Fingerprint a screenshot now. Report when you are ready, or never."
     },
     "signals": {
       "title": "Signals, not a verdict",
-      "body": "An optional AI check, only after you agree, reads the picture once in memory and keeps nothing. The best open-source detector scored an AUC of only 0.58 on real-world media, so it gives signals, never a verdict."
+      "body": "An optional AI check gives signals, never a verdict. It keeps nothing."
     },
     "spread": {
       "title": "Trace where it spread",
-      "body": "Paste the links where you saw it. DeepTrace opens each public link, checks by fingerprint whether the same picture is there, and follows Telegram's \"forwarded from\" trail back to the earliest observed post."
+      "body": "Paste the links. DeepTrace finds the same picture and follows Telegram forwards to the earliest post."
     },
     "route": {
       "title": "The right legal route",
-      "body": "A visible rules table sends you to the right office. Image abuse is never sent to pre-case mediation."
+      "body": "A clear rules table sends you to the right office. Never to mediation."
     },
     "before": {
       "title": "Before it is shared",
-      "body": "Threatening to publish is already an offence. Seal the threats and lock your accounts while it is still a threat."
+      "body": "A threat to share is already an offence. Act before it is posted."
     },
     "followup": {
       "title": "Follow-up that does not drop you",
-      "body": "Platform, then StopNCII, then PCSW, then the Cyber Tribunal route if a step fails. Each step is tracked."
+      "body": "If one step fails, the next starts: platform, StopNCII, PCSW, tribunal."
     },
     "control": {
       "title": "You stay in control",
-      "body": "Nothing is sent without your tap. You review what is hidden before any export, monitoring is off unless you turn it on, and you can delete everything."
+      "body": "Nothing is sent without your tap. Monitoring stays off unless you turn it on. Delete everything anytime."
     }
   },
   "num": {
