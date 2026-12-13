@@ -12,9 +12,9 @@ DISCOVERY_OPS = ("discover", "inspect", "monitor")
 
 
 def evaluate_source_access(conn: sqlite3.Connection, case: dict, source_id: str, operation: str,
-                           requested_scope: str | None = None) -> dict:
+                           requested_scope: str | None = None, record: bool = True) -> dict:
     """{allowed, denial_reason, permitted_operations, permitted_matching_methods, rate_limit, max_items,
-    policy_version, authorization_record_id, decision_id}. Denials are recorded too."""
+    policy_version, authorization_record_id, decision_id}. Denials are recorded too; `record=False` only for display."""
     src = sources.load(conn, source_id)
     reason = None
     methods: list[str] = []
@@ -55,6 +55,8 @@ def evaluate_source_access(conn: sqlite3.Connection, case: dict, source_id: str,
         "policy_version": config.POLICY_VERSION, "authorization_record_id": src["id"] if src else None,
         "authorization_status": src["authorization_status"] if src else None,
     }
+    if not record:
+        return dec
     conn.execute(
         "INSERT INTO exp_policy_decision (id, case_id, source_id, operation, allowed, denial_reason, permitted_operations,"
         " permitted_methods, min_interval_seconds, max_items, policy_version, authorization_record_id, decided_at)"

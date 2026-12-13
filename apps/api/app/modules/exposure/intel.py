@@ -214,10 +214,5 @@ def coverage(conn, case: dict) -> list[dict]:
 
 def _dry_policy(conn, case: dict, s: dict) -> dict:
     """The same decision as the policy service, for display only (not recorded: no fetch follows)."""
-    conn.execute("SAVEPOINT dry")
-    try:
-        d = evaluate_source_access(conn, case, s["id"], "discover")
-    finally:
-        conn.execute("ROLLBACK TO dry")
-        conn.execute("RELEASE dry")
+    d = evaluate_source_access(conn, case, s["id"], "discover", record=False)
     return {"allowed": d["allowed"], "denial_reason": d["denial_reason"], "methods": d["permitted_matching_methods"]}
