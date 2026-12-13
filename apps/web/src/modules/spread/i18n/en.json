@@ -117,8 +117,8 @@
     "other": "Other"
   },
   "reports": {
-    "title": "Prepare reports",
-    "intro": "Text you can copy into each platform's own report form. The app sends nothing.",
+    "title": "Report to the platforms",
+    "intro": "Step-by-step guides and ready messages for each platform. The app sends nothing: you report in the platform's own app.",
     "tabs": "Platforms",
     "copy": "Copy text",
     "copied": "Copied.",
@@ -129,19 +129,173 @@
       "not_started": "Not reported yet",
       "submitted": "Submitted"
     },
-    "how": {
-      "telegram": "Use Telegram's in-app report on each message, channel or bot.",
-      "facebook": "On each post or page, open the \"…\" menu and choose \"Report\".",
-      "instagram": "On each post or account, open the \"…\" menu and choose \"Report\".",
-      "other": "Use the site's own report or contact form."
-    },
     "none": "No links on this platform yet.",
     "links": "Links in this report",
-    "text": {
-      "telegram": "I am reporting content shared without my consent. It uses my image in a sexual way and harms me. Please remove it and stop it being shared again.\n\nWhere it is:\n{{links}}\n\nI have kept a record of these posts.",
-      "facebook": "I am reporting content shared without my consent. It uses my image in a sexual way and harms me. Please remove it.\n\nWhere it is:\n{{links}}\n\nI have kept a record of these posts.",
-      "instagram": "I am reporting content shared without my consent. It uses my image in a sexual way and harms me. Please remove it.\n\nWhere it is:\n{{links}}",
-      "other": "I am reporting content shared without my consent. It uses my image in a sexual way and harms me. Please remove it.\n\nWhere it is:\n{{links}}"
+    "stepsTitle": "How to report, step by step",
+    "msgTitle": "Ready-made messages",
+    "msgNote": "The messages are in English so platform reviewers can read them quickly. Your links are already filled in. Read each one, and change anything before you send it.",
+    "checked": "Steps checked on the platforms' own help pages on 13 Dec 2026. Platforms change their menus; if a button has a different name, look for the closest one.",
+    "sources": "Sources",
+    "pdf": "Save guide as PDF",
+    "openEmail": "Open in my email app",
+    "subject": "Subject",
+    "linkPlaceholder": "[paste the link to the post here]",
+    "printTitle": "Reporting guide: {{platform}}",
+    "printNote": "Prepared with DeepTrace on {{date}}. Nothing was sent to any platform. Keep this guide private.",
+    "guide": {
+      "meta": [
+        {
+          "title": "Before you report",
+          "steps": [
+            "Seal the post first in DeepTrace (the link or a screenshot). If the platform removes it, your sealed record stays.",
+            "Do not reply to the account, pay, or send more pictures. Reporting is anonymous: the account does not see who reported it."
+          ]
+        },
+        {
+          "title": "Report a post, photo or profile",
+          "steps": [
+            "Open the post, photo or profile.",
+            "Tap Options (the three dots) at the top or bottom right of it.",
+            "Tap Report. Choose the reason closest to what happened, for example nudity, sexual content or sharing private images, and follow the steps on screen.",
+            "Where you can add details, paste the \"Report form\" message below.",
+            "Meta also has a special form for intimate images (Reporting Specific Harms, then Fill in the Form), but it is open only to people in the US. From Bangladesh, the in-app report above is the way."
+          ]
+        },
+        {
+          "title": "Report a Messenger or Instagram message",
+          "steps": [
+            "Open the conversation and tap the message.",
+            "Tap Options next to the message, then Report. Choose a reason, follow the steps and tap Submit Report.",
+            "To report a whole chat with one person: open it, tap More information (top right), then Report. Meta may review up to the 30 most recent messages. In a group chat you can report single messages or people, not the whole group."
+          ]
+        },
+        {
+          "title": "If someone threatens to post a picture",
+          "steps": [
+            "Meta's rules forbid threatening to share intimate images too, including deepfakes. Report the message or the profile in the same way, and use the \"Threat\" message below.",
+            "Seal the chat in DeepTrace first, then block the person."
+          ]
+        },
+        {
+          "title": "After you report",
+          "steps": [
+            "If the content breaks Meta's rules, it is removed, and where possible Meta keeps a fingerprint of the image to find and remove identical copies.",
+            "Check later with \"Was it taken down?\" in DeepTrace (Accounts involved), which re-checks the posts you reported.",
+            "Aged 18 or over, with the original picture: StopNCII.org can block it before it is shared. Under 18 when the picture was taken: TakeItDown.NCMEC.org."
+          ]
+        }
+      ],
+      "telegram": [
+        {
+          "title": "Before you report",
+          "steps": [
+            "Seal each post first in DeepTrace. Channels can delete or forward posts quickly.",
+            "Keep each post's link (t.me/... or @...). Telegram needs links to find the content."
+          ]
+        },
+        {
+          "title": "Report in the app",
+          "steps": [
+            "Android: tap the message, then Report.",
+            "iPhone: press and hold the message, then Report.",
+            "Desktop or Web: right-click the message, then Report.",
+            "Choose a reason. Where you can add a comment, paste the \"In-app comment\" message below.",
+            "Repeat for each message or post."
+          ]
+        },
+        {
+          "title": "Send a takedown email",
+          "steps": [
+            "Telegram's takedown address is abuse@telegram.org. Use the \"Email\" message below: it already contains your links.",
+            "Send it from an email address you are comfortable using. You do not have to give your full name."
+          ]
+        },
+        {
+          "title": "Know the limits",
+          "steps": [
+            "Telegram says it does not handle requests about private groups and chats. For those, report the messages in the app, keep your sealed evidence, and take it to PCSW or the police.",
+            "For copies on Facebook or Instagram, use the Facebook tab."
+          ]
+        }
+      ],
+      "other": [
+        {
+          "title": "How to report",
+          "steps": [
+            "Seal the page first in DeepTrace.",
+            "Use the site's own report or contact form, and paste the message below.",
+            "If the site has no form, take your evidence pack to PCSW or the police."
+          ]
+        }
+      ]
+    },
+    "msg": {
+      "meta": [
+        {
+          "id": "form",
+          "title": "Report form",
+          "hint": "Paste where the report asks for details.",
+          "body": "I am the person shown in this content. It is an intimate image of me, or an image made or edited to look like me, shared without my consent.\n\nSharing intimate images without consent, including AI-generated images, is against Meta's Community Standards. I ask you to:\n1. remove the content listed below;\n2. stop the same image from being shared again;\n3. review the account that posted it.\n\nWhere it is:\n{{links}}\n\nI have kept a dated record of these posts as evidence. Thank you."
+        },
+        {
+          "id": "chat",
+          "title": "Chat with Meta support",
+          "hint": "A short version for a support chat or a message.",
+          "body": "Hello. I need help removing an intimate image of me, or an image edited to look like me, that was shared without my consent. I have already reported it in the app.\n\nLinks:\n{{links}}\n\nPlease remove it and stop it from being shared again. Thank you."
+        },
+        {
+          "id": "threat",
+          "title": "Threat",
+          "hint": "If someone threatens to post a picture of you.",
+          "body": "I am reporting this account for threatening to share intimate images of me, or images edited to look like me, without my consent, to pressure me into doing what they demand.\n\nThe threats are in this conversation. I have kept a dated record of them. Please act on this account and stop any such image from being shared.\n\nAccount or link:\n{{links}}"
+        }
+      ],
+      "telegram": [
+        {
+          "id": "comment",
+          "title": "In-app comment",
+          "hint": "Short enough for the report's comment box.",
+          "body": "Intimate image of me, or edited to look like me, shared without my consent. Please remove it and its forwarded copies. I am the person shown."
+        },
+        {
+          "id": "email",
+          "title": "Email",
+          "hint": "Send to abuse@telegram.org.",
+          "subject": "Takedown request: intimate images shared without consent",
+          "body": "Dear Telegram moderation team,\n\nI am the person shown in the content listed below. It is an intimate image of me, or an image made or edited to look like me, shared publicly on Telegram without my consent.\n\nContent:\n{{links}}\n\nI ask you to remove these posts and any forwarded copies, and to act against the channels or accounts that shared them. I have reported the posts in the app and kept a dated record of them as evidence. Sharing this content may also be an offence under the law of Bangladesh, where I live.\n\nThank you."
+        }
+      ],
+      "other": [
+        {
+          "id": "form",
+          "title": "Report form",
+          "hint": "Paste into the site's report or contact form.",
+          "body": "I am the person shown in this content. It is an intimate image of me, or an image made or edited to look like me, shared without my consent. Please remove it and stop it from being shared again.\n\nWhere it is:\n{{links}}\n\nI have kept a dated record of it as evidence. Thank you."
+        }
+      ]
+    },
+    "sourceList": {
+      "meta": [
+        [
+          "Meta Help Center: Report Non-Consensual Intimate Images (NCII) on Meta Platforms",
+          "https://www.meta.com/help/policies/1437976901029950/"
+        ],
+        [
+          "Facebook Help: threats to share nude or sexual images",
+          "https://www.facebook.com/help/1381617785483471"
+        ]
+      ],
+      "telegram": [
+        [
+          "Telegram FAQ: illegal content, how to take it down",
+          "https://telegram.org/faq"
+        ],
+        [
+          "Telegram Moderation Overview",
+          "https://telegram.org/moderation"
+        ]
+      ],
+      "other": []
     }
   }
 }

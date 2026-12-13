@@ -117,8 +117,8 @@
     "other": "অন্যান্য"
   },
   "reports": {
-    "title": "রিপোর্ট তৈরি করুন",
-    "intro": "প্রতিটি প্ল্যাটফর্মের নিজের রিপোর্ট ফর্মে কপি করার মতো লেখা। অ্যাপ নিজে কিছুই পাঠায় না।",
+    "title": "প্ল্যাটফর্মে রিপোর্ট",
+    "intro": "প্রতিটি প্ল্যাটফর্মের জন্য ধাপে ধাপে নির্দেশনা আর তৈরি বার্তা। অ্যাপ নিজে কিছু পাঠায় না: রিপোর্ট করবেন প্ল্যাটফর্মের নিজের অ্যাপে।",
     "tabs": "প্ল্যাটফর্ম",
     "copy": "লেখাটি কপি করুন",
     "copied": "কপি হয়েছে।",
@@ -129,19 +129,173 @@
       "not_started": "এখনো রিপোর্ট করা হয়নি",
       "submitted": "জমা দেওয়া হয়েছে"
     },
-    "how": {
-      "telegram": "প্রতিটি বার্তা, চ্যানেল বা বটে টেলিগ্রামের অ্যাপের ভেতরের রিপোর্ট ব্যবহার করুন।",
-      "facebook": "প্রতিটি পোস্ট বা পেজের \"…\" মেনু খুলে \"রিপোর্ট\" বেছে নিন।",
-      "instagram": "প্রতিটি পোস্ট বা অ্যাকাউন্টের \"…\" মেনু খুলে \"রিপোর্ট\" বেছে নিন।",
-      "other": "সাইটের নিজের রিপোর্ট বা যোগাযোগ ফর্ম ব্যবহার করুন।"
-    },
     "none": "এই প্ল্যাটফর্মের কোনো লিংক এখনো নেই।",
     "links": "এই রিপোর্টের লিংক",
-    "text": {
-      "telegram": "আমার সম্মতি ছাড়া শেয়ার করা কন্টেন্ট রিপোর্ট করছি। এতে আমার ছবি যৌনভাবে ব্যবহার করা হয়েছে এবং এটি আমার ক্ষতি করছে। দয়া করে এটি সরিয়ে দিন এবং আবার শেয়ার হওয়া বন্ধ করুন।\n\nকোথায় আছে:\n{{links}}\n\nআমি এই পোস্টগুলোর রেকর্ড রেখেছি।",
-      "facebook": "আমার সম্মতি ছাড়া শেয়ার করা কন্টেন্ট রিপোর্ট করছি। এতে আমার ছবি যৌনভাবে ব্যবহার করা হয়েছে এবং এটি আমার ক্ষতি করছে। দয়া করে এটি সরিয়ে দিন।\n\nকোথায় আছে:\n{{links}}\n\nআমি এই পোস্টগুলোর রেকর্ড রেখেছি।",
-      "instagram": "আমার সম্মতি ছাড়া শেয়ার করা কন্টেন্ট রিপোর্ট করছি। এতে আমার ছবি যৌনভাবে ব্যবহার করা হয়েছে এবং এটি আমার ক্ষতি করছে। দয়া করে এটি সরিয়ে দিন।\n\nকোথায় আছে:\n{{links}}",
-      "other": "আমার সম্মতি ছাড়া শেয়ার করা কন্টেন্ট রিপোর্ট করছি। এতে আমার ছবি যৌনভাবে ব্যবহার করা হয়েছে এবং এটি আমার ক্ষতি করছে। দয়া করে এটি সরিয়ে দিন।\n\nকোথায় আছে:\n{{links}}"
+    "stepsTitle": "রিপোর্ট করার ধাপ",
+    "msgTitle": "তৈরি বার্তা",
+    "msgNote": "বার্তাগুলো ইংরেজিতে, যাতে প্ল্যাটফর্মের পর্যালোচকেরা দ্রুত পড়তে পারেন। আপনার লিংকগুলো আগেই বসানো আছে। পাঠানোর আগে পড়ে নিন, চাইলে বদলে নিন।",
+    "checked": "ধাপগুলো ১৩ ডিসেম্বর ২০২৬ তারিখে প্ল্যাটফর্মের নিজের সহায়তা পাতায় মিলিয়ে দেখা। প্ল্যাটফর্ম মেনু বদলায়; বোতামের নাম আলাদা হলে সবচেয়ে কাছেরটি খুঁজুন।",
+    "sources": "উৎস",
+    "pdf": "নির্দেশিকা PDF হিসেবে রাখুন",
+    "openEmail": "ইমেইল অ্যাপে খুলুন",
+    "subject": "বিষয়",
+    "linkPlaceholder": "[paste the link to the post here]",
+    "printTitle": "রিপোর্ট নির্দেশিকা: {{platform}}",
+    "printNote": "DeepTrace দিয়ে {{date}} তারিখে তৈরি। কোনো প্ল্যাটফর্মে কিছু পাঠানো হয়নি। নির্দেশিকাটি গোপনে রাখুন।",
+    "guide": {
+      "meta": [
+        {
+          "title": "রিপোর্টের আগে",
+          "steps": [
+            "আগে DeepTrace-এ পোস্টটি সিল করুন (লিংক বা স্ক্রিনশট)। প্ল্যাটফর্ম সরিয়ে দিলেও আপনার সিল করা রেকর্ড থেকে যাবে।",
+            "অ্যাকাউন্টটিকে উত্তর দেবেন না, টাকা দেবেন না, আর কোনো ছবি পাঠাবেন না। রিপোর্ট বেনামি: কে রিপোর্ট করেছে, অ্যাকাউন্টটি দেখতে পায় না।"
+          ]
+        },
+        {
+          "title": "পোস্ট, ছবি বা প্রোফাইল রিপোর্ট",
+          "steps": [
+            "পোস্ট, ছবি বা প্রোফাইলটি খুলুন।",
+            "উপরে বা নিচে ডান দিকের Options (তিন বিন্দু) চাপুন।",
+            "Report চাপুন। যা ঘটেছে তার সবচেয়ে কাছের কারণটি বাছুন, যেমন নগ্নতা, যৌন কনটেন্ট বা ব্যক্তিগত ছবি শেয়ার, তারপর স্ক্রিনের ধাপগুলো মানুন।",
+            "যেখানে বিস্তারিত লেখা যায়, নিচের \"Report form\" বার্তাটি বসিয়ে দিন।",
+            "অন্তরঙ্গ ছবির জন্য Meta-র একটি বিশেষ ফর্মও আছে (Reporting Specific Harms, তারপর Fill in the Form), তবে তা কেবল যুক্তরাষ্ট্রের মানুষের জন্য। বাংলাদেশ থেকে উপরের অ্যাপের ভেতরের রিপোর্টই পথ।"
+          ]
+        },
+        {
+          "title": "মেসেঞ্জার বা ইনস্টাগ্রামের বার্তা রিপোর্ট",
+          "steps": [
+            "কথোপকথনটি খুলে বার্তাটিতে চাপুন।",
+            "বার্তার পাশে Options, তারপর Report চাপুন। একটি কারণ বাছুন, ধাপগুলো মানুন, তারপর Submit Report চাপুন।",
+            "একজনের সাথে পুরো চ্যাট রিপোর্ট করতে: চ্যাটটি খুলে উপরে ডানে More information, তারপর Report চাপুন। Meta সবশেষ ৩০টি পর্যন্ত বার্তা দেখতে পারে। গ্রুপ চ্যাটে পুরো গ্রুপ নয়, আলাদা বার্তা বা মানুষ রিপোর্ট করা যায়।"
+          ]
+        },
+        {
+          "title": "কেউ ছবি পোস্ট করার হুমকি দিলে",
+          "steps": [
+            "Meta-র নিয়মে অন্তরঙ্গ ছবি শেয়ারের হুমকিও নিষিদ্ধ, ডিপফেকসহ। বার্তা বা প্রোফাইলটি একইভাবে রিপোর্ট করুন, আর নিচের \"Threat\" বার্তাটি ব্যবহার করুন।",
+            "আগে DeepTrace-এ চ্যাটটি সিল করুন, তারপর মানুষটিকে ব্লক করুন।"
+          ]
+        },
+        {
+          "title": "রিপোর্টের পরে",
+          "steps": [
+            "কনটেন্ট Meta-র নিয়ম ভাঙলে তা সরানো হয়, আর সম্ভব হলে Meta ছবিটির একটি ফিঙ্গারপ্রিন্ট রেখে হুবহু কপিগুলো খুঁজে সরায়।",
+            "পরে DeepTrace-এ (জড়িত অ্যাকাউন্ট) \"এটি কি সরানো হয়েছে?\" দিয়ে দেখুন, এটি আপনার রিপোর্ট করা পোস্টগুলো আবার পরীক্ষা করে।",
+            "বয়স ১৮ বা বেশি আর মূল ছবি আপনার কাছে থাকলে: StopNCII.org শেয়ার হওয়ার আগেই আটকাতে পারে। ছবি তোলার সময় বয়স ১৮-র কম হলে: TakeItDown.NCMEC.org।"
+          ]
+        }
+      ],
+      "telegram": [
+        {
+          "title": "রিপোর্টের আগে",
+          "steps": [
+            "আগে DeepTrace-এ প্রতিটি পোস্ট সিল করুন। চ্যানেল দ্রুত পোস্ট মুছে ফেলতে বা ফরোয়ার্ড করতে পারে।",
+            "প্রতিটি পোস্টের লিংক (t.me/... বা @...) রেখে দিন। কনটেন্ট খুঁজে পেতে টেলিগ্রামের লিংক লাগে।"
+          ]
+        },
+        {
+          "title": "অ্যাপের ভেতরে রিপোর্ট",
+          "steps": [
+            "অ্যান্ড্রয়েড: বার্তায় চাপুন, তারপর Report।",
+            "আইফোন: বার্তায় চেপে ধরে রাখুন, তারপর Report।",
+            "ডেস্কটপ বা ওয়েব: বার্তায় রাইট-ক্লিক করুন, তারপর Report।",
+            "একটি কারণ বাছুন। যেখানে মন্তব্য লেখা যায়, নিচের \"In-app comment\" বার্তাটি বসিয়ে দিন।",
+            "প্রতিটি বার্তা বা পোস্টের জন্য আবার করুন।"
+          ]
+        },
+        {
+          "title": "সরানোর অনুরোধ ইমেইলে পাঠান",
+          "steps": [
+            "টেলিগ্রামের সরানোর অনুরোধের ঠিকানা abuse@telegram.org। নিচের \"Email\" বার্তাটি ব্যবহার করুন: এতে আপনার লিংকগুলো আগেই আছে।",
+            "যে ইমেইল ঠিকানা ব্যবহারে আপনি স্বস্তি বোধ করেন, সেটি থেকে পাঠান। পুরো নাম দিতে হবে না।"
+          ]
+        },
+        {
+          "title": "সীমাবদ্ধতা জেনে রাখুন",
+          "steps": [
+            "টেলিগ্রাম বলে, ব্যক্তিগত গ্রুপ ও চ্যাট নিয়ে অনুরোধ তারা দেখে না। সেগুলোর জন্য অ্যাপের ভেতরে বার্তা রিপোর্ট করুন, সিল করা প্রমাণ রাখুন, আর তা নিয়ে পিসিএসডব্লিউ বা পুলিশের কাছে যান।",
+            "ফেসবুক বা ইনস্টাগ্রামের কপির জন্য ফেসবুক ট্যাব দেখুন।"
+          ]
+        }
+      ],
+      "other": [
+        {
+          "title": "রিপোর্ট করার উপায়",
+          "steps": [
+            "আগে DeepTrace-এ পাতাটি সিল করুন।",
+            "সাইটের নিজের রিপোর্ট বা যোগাযোগ ফর্ম ব্যবহার করুন, আর নিচের বার্তাটি বসিয়ে দিন।",
+            "সাইটে ফর্ম না থাকলে প্রমাণ প্যাক নিয়ে পিসিএসডব্লিউ বা পুলিশের কাছে যান।"
+          ]
+        }
+      ]
+    },
+    "msg": {
+      "meta": [
+        {
+          "id": "form",
+          "title": "Report form",
+          "hint": "রিপোর্টে যেখানে বিস্তারিত চায়, সেখানে বসান।",
+          "body": "I am the person shown in this content. It is an intimate image of me, or an image made or edited to look like me, shared without my consent.\n\nSharing intimate images without consent, including AI-generated images, is against Meta's Community Standards. I ask you to:\n1. remove the content listed below;\n2. stop the same image from being shared again;\n3. review the account that posted it.\n\nWhere it is:\n{{links}}\n\nI have kept a dated record of these posts as evidence. Thank you."
+        },
+        {
+          "id": "chat",
+          "title": "Chat with Meta support",
+          "hint": "সাপোর্ট চ্যাট বা বার্তার জন্য ছোট সংস্করণ।",
+          "body": "Hello. I need help removing an intimate image of me, or an image edited to look like me, that was shared without my consent. I have already reported it in the app.\n\nLinks:\n{{links}}\n\nPlease remove it and stop it from being shared again. Thank you."
+        },
+        {
+          "id": "threat",
+          "title": "Threat",
+          "hint": "কেউ আপনার ছবি পোস্ট করার হুমকি দিলে।",
+          "body": "I am reporting this account for threatening to share intimate images of me, or images edited to look like me, without my consent, to pressure me into doing what they demand.\n\nThe threats are in this conversation. I have kept a dated record of them. Please act on this account and stop any such image from being shared.\n\nAccount or link:\n{{links}}"
+        }
+      ],
+      "telegram": [
+        {
+          "id": "comment",
+          "title": "In-app comment",
+          "hint": "রিপোর্টের মন্তব্যের ঘরে ধরে এমন ছোট।",
+          "body": "Intimate image of me, or edited to look like me, shared without my consent. Please remove it and its forwarded copies. I am the person shown."
+        },
+        {
+          "id": "email",
+          "title": "Email",
+          "hint": "abuse@telegram.org ঠিকানায় পাঠান।",
+          "subject": "Takedown request: intimate images shared without consent",
+          "body": "Dear Telegram moderation team,\n\nI am the person shown in the content listed below. It is an intimate image of me, or an image made or edited to look like me, shared publicly on Telegram without my consent.\n\nContent:\n{{links}}\n\nI ask you to remove these posts and any forwarded copies, and to act against the channels or accounts that shared them. I have reported the posts in the app and kept a dated record of them as evidence. Sharing this content may also be an offence under the law of Bangladesh, where I live.\n\nThank you."
+        }
+      ],
+      "other": [
+        {
+          "id": "form",
+          "title": "Report form",
+          "hint": "সাইটের রিপোর্ট বা যোগাযোগ ফর্মে বসান।",
+          "body": "I am the person shown in this content. It is an intimate image of me, or an image made or edited to look like me, shared without my consent. Please remove it and stop it from being shared again.\n\nWhere it is:\n{{links}}\n\nI have kept a dated record of it as evidence. Thank you."
+        }
+      ]
+    },
+    "sourceList": {
+      "meta": [
+        [
+          "Meta Help Center: Report Non-Consensual Intimate Images (NCII) on Meta Platforms",
+          "https://www.meta.com/help/policies/1437976901029950/"
+        ],
+        [
+          "Facebook Help: threats to share nude or sexual images",
+          "https://www.facebook.com/help/1381617785483471"
+        ]
+      ],
+      "telegram": [
+        [
+          "Telegram FAQ: illegal content, how to take it down",
+          "https://telegram.org/faq"
+        ],
+        [
+          "Telegram Moderation Overview",
+          "https://telegram.org/moderation"
+        ]
+      ],
+      "other": []
     }
   }
 }

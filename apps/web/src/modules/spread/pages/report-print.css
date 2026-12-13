@@ -1,0 +1,12 @@
+/* Print for the reporting guide: only the `.report-print` block (rendered straight under <body>) reaches the paper.
+   The app (QuickExit, nav, the screen version) is left out entirely, so it adds no blank pages. Scoped with :has() so
+   other pages, such as the evidence pack, print normally after this one was visited. */
+@media print {
+  html:has(.report-print),
+  body:has(.report-print) {
+    background: white;
+  }
+  body:has(.report-print) > *:not(.report-print) {
+    display: none !important;
+  }
+}
