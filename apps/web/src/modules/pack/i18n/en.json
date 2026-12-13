@@ -64,7 +64,16 @@
       "sealed": "Sealed (device time)",
       "receipt": "Receipt (server time)",
       "context": "Where",
-      "note": "Note"
+      "note": "Note",
+      "time": "Time",
+      "action": "Action",
+      "item": "Item",
+      "account": "Account",
+      "platform": "Platform",
+      "label": "Label",
+      "firstSeen": "First seen",
+      "post": "Post",
+      "link": "Link"
     },
     "noReceipt": "none",
     "noneChosen": "No items were chosen.",
@@ -167,7 +176,11 @@
         "sign": "Signature",
         "date": "Date"
       }
-    }
+    },
+    "ref": "Case reference",
+    "details": "Document details",
+    "noteLabel": "Note",
+    "signedBy": "Complainant (completed by hand)"
   },
   "redact": {
     "title": "Review before sharing",
